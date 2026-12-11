@@ -1,0 +1,1917 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1769E0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sama Preuve">
+<meta name="description" content="Sama Preuve — Vos achats. Vos preuves. Votre tranquillité. Gardez vos reçus et garanties sur votre téléphone, au Sénégal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Sama Preuve — Vos achats. Vos preuves. Votre tranquillité.</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1769E0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1769E0; --blue-dark:#123B70; --blue-deep:#0B2A52; --bg:#F5F8FC; --card:#fff;
+  --ink:#10233F; --muted:#5B6B82; --line:#DCE7F5; --soft:#EAF2FE; --soft2:#F0F6FF;
+  --green:#12805C; --green-bg:#E6F6F0; --amber:#9A6200; --amber-bg:#FFF3D6; --red:#B42318; --red-bg:#FDECEA;
+  --radius:18px; --shadow:0 10px 30px rgba(18,59,112,.10); --shadow-sm:0 4px 14px rgba(18,59,112,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand-font{font-family:Sora,Manrope,system-ui,sans-serif;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button,[role=button],select,summary{min-height:40px}
+input:not([type=checkbox],[type=radio]),textarea{min-height:44px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid rgba(23,105,224,.45);outline-offset:2px;border-radius:8px}
+svg.ic{width:20px;height:20px;flex:none}
+.hidden{display:none!important}
+
+/* ---------- App frame ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 2px;text-align:left;color:var(--ink)}
+.logo-mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(145deg,var(--blue),var(--blue-dark));display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-sm)}
+.logo b{font-family:Sora,sans-serif;font-size:19px;line-height:1;display:block}
+.logo small{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.04em}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.lang-switch{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang-switch button{border:0;background:transparent;border-radius:999px;padding:6px 12px;min-height:36px;font-weight:800;font-size:13px;color:var(--blue-dark)}
+.lang-switch button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:var(--shadow-sm)}
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:26px;padding:26px 18px 60px;align-items:start}
+.sidebar{position:sticky;top:86px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow-sm)}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:transparent;padding:11px 12px;border-radius:12px;font-weight:800;color:var(--muted);font-size:15px}
+.nav-item:hover{background:var(--soft2);color:var(--blue-dark)}
+.nav-item.active{background:var(--blue);color:#fff}
+.nav-badge{margin-left:auto;background:var(--amber-bg);color:var(--amber);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800}
+.nav-item.active .nav-badge{background:#fff;color:var(--amber)}
+.side-note{margin-top:12px;background:var(--soft2);border:1px solid var(--line);border-radius:14px;padding:13px;font-size:13px;line-height:1.5;color:var(--blue-dark)}
+.side-note b{display:block;margin-bottom:3px}
+main{min-width:0}
+.bottomnav{display:none}
+
+/* ---------- Buttons / forms ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:13px;
+  padding:11px 18px;min-height:46px;font-weight:800;font-size:15px;text-decoration:none;transition:transform .12s,background .12s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 18px rgba(23,105,224,.28)}
+.btn-primary:hover{background:#0F57C4}
+.btn-dark{background:var(--blue-dark);color:#fff}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--blue-dark)}
+.btn-ghost:hover{background:var(--soft2)}
+.btn-danger{background:#fff;border-color:#F3C6C2;color:var(--red)}
+.btn-danger:hover{background:var(--red-bg)}
+.btn-sm{padding:8px 13px;min-height:40px;font-size:14px;border-radius:11px}
+.btn-block{width:100%}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:800;font-size:14px;margin-bottom:7px;color:var(--blue-dark)}
+.field .hint{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.45}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;color:var(--ink);font-weight:600}
+.field textarea{min-height:96px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(23,105,224,.18)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:22px}
+.card h2{margin:0 0 6px;font-size:21px}
+.card .sub{color:var(--muted);line-height:1.55;margin:0 0 16px;font-size:14.5px}
+.section-title{font-size:22px;margin:30px 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.section-title:first-child{margin-top:0}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:800;line-height:1.3}
+.pill-green{background:var(--green-bg);color:var(--green)}
+.pill-amber{background:var(--amber-bg);color:var(--amber)}
+.pill-red{background:var(--red-bg);color:var(--red)}
+.pill-blue{background:var(--soft);color:var(--blue-dark)}
+.pill-grey{background:#EDF1F7;color:var(--muted)}
+
+/* ---------- Welcome ---------- */
+.hero{background:linear-gradient(150deg,var(--blue-deep) 0%,var(--blue-dark) 48%,var(--blue) 115%);color:#fff;border-radius:26px;
+  padding:38px 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero-eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  padding:6px 13px;border-radius:999px;font-size:13px;font-weight:800}
+.hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;margin:18px 0 12px}
+.hero h1 .accent{color:#9CC6FF}
+.hero p.lead{font-size:17px;line-height:1.6;color:#D8E8FC;margin:0 0 22px;max-width:34em}
+.hero-lang{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px;position:relative;z-index:2}
+.hero-lang button{border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;border-radius:13px;
+  padding:10px 16px;min-height:48px;font-weight:800;text-align:left;line-height:1.25}
+.hero-lang button small{display:block;font-weight:600;font-size:12px;opacity:.85}
+.hero-lang button[aria-pressed=true]{background:#fff;color:var(--blue-dark);border-color:#fff}
+.hero-cta{display:flex;gap:11px;flex-wrap:wrap;position:relative;z-index:2}
+.btn-white{background:#fff;color:var(--blue-dark)}
+.btn-outline-w{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.hero-trust{margin-top:20px;font-size:13.5px;color:#C9DEFA;display:flex;gap:8px;align-items:flex-start;line-height:1.5;position:relative;z-index:2}
+.phone{background:#fff;color:var(--ink);border-radius:28px;padding:20px;box-shadow:0 24px 50px rgba(4,24,52,.4);align-self:center;position:relative;z-index:2;max-width:330px;justify-self:center;width:100%}
+.phone-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.phone-head b{font-family:Sora,sans-serif}
+.mini-stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mini-stat div{background:var(--soft2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.mini-stat b{font-size:21px;display:block;font-family:Sora,sans-serif;color:var(--blue-dark)}
+.mini-stat span{font-size:12px;color:var(--muted);font-weight:700;line-height:1.3;display:block}
+.mini-item{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:9px}
+.mini-item .thumb{width:42px;height:42px;border-radius:11px;background:var(--soft);color:var(--blue);display:grid;place-items:center}
+.mini-item b{font-size:14px;display:block;line-height:1.3}
+.mini-item span{font-size:12.5px;color:var(--muted);font-weight:600}
+.mini-item .pill{margin-left:auto}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow-sm)}
+.feature .fic{width:46px;height:46px;border-radius:13px;background:var(--soft);color:var(--blue);display:grid;place-items:center;margin-bottom:13px}
+.feature h3{margin:0 0 7px;font-size:17px}
+.feature p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
+.strip{margin-top:22px;border-radius:var(--radius);padding:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.strip-premium{background:var(--blue-dark);color:#fff}
+.strip-premium h3{margin:0 0 5px;font-size:19px}
+.strip-premium p{margin:0;color:#C9DEFA;line-height:1.55;font-size:14.5px}
+.strip .grow{flex:1;min-width:230px}
+.price-big{font-family:Sora,sans-serif;font-size:30px;font-weight:800;white-space:nowrap}
+.price-big small{font-size:14px;font-weight:700;color:#C9DEFA}
+
+/* ---------- Dashboard / products ---------- */
+.page-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.page-head h1{font-size:clamp(26px,3.4vw,34px);margin:0}
+.page-head p{margin:5px 0 0;color:var(--muted);line-height:1.5}
+.page-head .spacer{flex:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm)}
+.stat .sic{width:38px;height:38px;border-radius:11px;background:var(--soft);color:var(--blue);display:grid;place-items:center;margin-bottom:10px}
+.stat b{font-family:Sora,sans-serif;font-size:25px;display:block;line-height:1.1;color:var(--blue-dark)}
+.stat span{font-size:13px;color:var(--muted);font-weight:700;line-height:1.35;display:block;margin-top:3px}
+.stat.warn .sic{background:var(--amber-bg);color:var(--amber)}
+.product-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.product-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow-sm);
+  display:flex;gap:14px;text-align:left;width:100%;color:var(--ink);align-items:flex-start}
+.product-card:hover{border-color:#B9D2F4}
+.p-thumb{width:62px;height:62px;border-radius:15px;background:var(--soft2);border:1px solid var(--line);color:var(--blue);
+  display:grid;place-items:center;overflow:hidden;flex:none}
+.p-thumb img{width:100%;height:100%;object-fit:cover}
+.product-card h3{margin:0 0 3px;font-size:16.5px;line-height:1.3}
+.product-card .meta{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.5}
+.product-card .row{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.empty{background:var(--card);border:1.5px dashed #B9D2F4;border-radius:var(--radius);padding:38px 24px;text-align:center}
+.empty .eic{width:64px;height:64px;border-radius:19px;background:var(--soft);color:var(--blue);display:grid;place-items:center;margin:0 auto 15px}
+.empty h3{margin:0 0 7px;font-size:19px}
+.empty p{color:var(--muted);line-height:1.6;margin:0 auto 19px;max-width:30em}
+.empty .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.alert-row{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px 16px;margin-bottom:10px;box-shadow:var(--shadow-sm);width:100%;text-align:left;color:var(--ink)}
+.alert-row .aic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+.alert-row b{display:block;line-height:1.35}
+.alert-row span{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.45;display:block}
+.alert-row .pill{margin-left:auto;flex:none}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.searchbar .grow{flex:1;min-width:200px;position:relative}
+.searchbar input[type=search]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px 11px 42px;background:#fff;font-weight:600}
+.searchbar .sic{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);display:grid;place-items:center}
+.searchbar select{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;font-weight:700;color:var(--blue-dark)}
+.usage{background:var(--soft2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.usage .bar{height:9px;background:#D8E6F8;border-radius:99px;overflow:hidden;margin-top:9px}
+.usage .bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .3s}
+.usage p{margin:0;font-size:14px;line-height:1.5;color:var(--blue-dark)}
+.usage p b{font-weight:800}
+
+/* ---------- Detail / receipt ---------- */
+.detail-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:15px 18px;margin-top:6px}
+.kv div span{display:block;font-size:12.5px;font-weight:800;letter-spacing:.03em;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.kv div b{font-size:16px;line-height:1.4}
+.receipt-box{border:1.5px dashed #B9D2F4;border-radius:15px;background:var(--soft2);padding:16px;text-align:center}
+.receipt-box img{max-width:100%;max-height:380px;border-radius:11px;box-shadow:var(--shadow-sm);background:#fff}
+.receipt-box p{color:var(--muted);line-height:1.55;font-size:14px;margin:8px 0 0}
+.upload-row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.upload-btn{display:flex;flex-direction:column;align-items:center;gap:7px;border:1.5px dashed #9CC0F2;background:var(--soft2);
+  border-radius:15px;padding:19px 12px;font-weight:800;color:var(--blue-dark);font-size:14.5px;text-align:center;line-height:1.35}
+.upload-btn small{font-weight:600;color:var(--muted);font-size:12.5px}
+.upload-btn:hover{background:var(--soft)}
+.file-chip{display:flex;gap:11px;align-items:center;background:var(--green-bg);border:1px solid #BDE6D5;border-radius:13px;padding:12px 14px;margin-top:12px}
+.file-chip b{display:block;font-size:14px;word-break:break-all;line-height:1.35}
+.file-chip span{font-size:12.5px;color:var(--green);font-weight:700}
+.file-chip button{margin-left:auto}
+.action-stack{display:grid;gap:10px;margin-top:18px}
+.back-btn{background:none;border:0;color:var(--blue);font-weight:800;display:inline-flex;gap:7px;align-items:center;padding:8px 4px;margin-bottom:8px;font-size:15px}
+
+/* ---------- Settings / plan ---------- */
+.set-row{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.set-row:last-child{border-bottom:0;padding-bottom:2px}
+.set-row .grow{flex:1;min-width:210px}
+.set-row h3{margin:0 0 4px;font-size:16px}
+.set-row p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.privacy-note{background:var(--amber-bg);border:1px solid #F0DCA6;border-radius:15px;padding:17px 18px;display:flex;gap:13px;align-items:flex-start}
+.privacy-note p{margin:0;line-height:1.65;font-size:14.5px;color:#5F4300}
+.privacy-note .aic{color:var(--amber);flex:none;margin-top:2px}
+.plan-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.plan-table th,.plan-table td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);line-height:1.45;vertical-align:top}
+.plan-table th{color:var(--blue-dark);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.plan-table td:last-child,.plan-table th:last-child{text-align:right;white-space:nowrap;font-weight:800}
+.plan-table tr.total td{border-bottom:0;font-weight:800;color:var(--blue-dark);font-size:16px}
+pre.code{background:var(--blue-deep);color:#D8E8FC;border-radius:15px;padding:18px;overflow-x:auto;font-size:13px;line-height:1.65;margin:0}
+.check-list{list-style:none;margin:0;padding:0}
+.check-list li{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.55;font-size:14.5px;align-items:flex-start}
+.check-list li:last-child{border-bottom:0}
+.check-list .cic{width:24px;height:24px;border-radius:8px;background:var(--soft);color:var(--blue);display:grid;place-items:center;flex:none;margin-top:1px}
+.check-list .cic svg{width:14px;height:14px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.letter{background:#fff;border:1px solid var(--line);border-radius:15px;padding:24px;line-height:1.7;font-size:15px;white-space:pre-wrap;word-break:break-word;box-shadow:var(--shadow-sm)}
+.toggle{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--blue-dark);cursor:pointer;padding:8px 0}
+.toggle input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+footer.app-foot{max-width:1180px;margin:0 auto;padding:0 18px 110px;color:var(--muted);font-size:13.5px;line-height:1.6;text-align:center}
+footer.app-foot button{background:none;border:0;color:var(--blue);font-weight:800;padding:8px 6px;min-height:36px}
+
+/* ---------- Modal / toast ---------- */
+.modal-back{position:fixed;inset:0;background:rgba(11,42,82,.55);z-index:80;display:grid;place-items:end center;padding:16px;
+  padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.modal{background:#fff;border-radius:22px;max-width:520px;width:100%;padding:26px;box-shadow:0 30px 70px rgba(4,24,52,.4);max-height:88vh;overflow:auto}
+.modal h2{margin:0 0 9px;font-size:22px}
+.modal p{color:var(--muted);line-height:1.65;margin:0 0 14px}
+.modal .cta{display:grid;gap:10px;margin-top:18px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);z-index:90;background:var(--blue-dark);color:#fff;font-weight:800;
+  padding:13px 20px;border-radius:14px;box-shadow:0 16px 40px rgba(4,24,52,.4);font-size:14.5px;max-width:calc(100vw - 32px);text-align:center;
+  bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media (min-width:641px){.modal-back{place-items:center}}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;padding-top:18px}
+  .sidebar{display:none}
+  .hero{grid-template-columns:1fr;padding:30px 22px}
+  .features{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .product-list,.detail-grid,.two-col{grid-template-columns:1fr}
+  .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    padding:6px 6px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottomnav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;
+    font-size:11.5px;font-weight:800;color:var(--muted);padding:7px 2px;border-radius:12px;min-height:54px;position:relative}
+  .bottomnav button.active{color:var(--blue)}
+  .bottomnav .add-fab{background:var(--blue);color:#fff;border-radius:50%;width:50px;height:50px;display:grid;place-items:center;margin:-16px auto 0;box-shadow:0 10px 22px rgba(23,105,224,.4)}
+  .bottomnav .bdot{position:absolute;top:5px;right:calc(50% - 19px);background:var(--amber);color:#fff;border-radius:99px;font-size:10.5px;padding:0 6px;line-height:16px}
+  main{padding-bottom:56px}
+  .logo small{display:none}
+  .lang-switch button{padding:6px 9px}
+}
+@media (max-width:520px){
+  .grid2,.upload-row{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr 1fr}
+  .card{padding:18px}
+  .topbar-in{padding:9px 13px}
+  .shell{padding-left:13px;padding-right:13px}
+}
+@media print{
+  .topbar,.sidebar,.bottomnav,footer.app-foot,.no-print{display:none!important}
+  body{background:#fff;padding:0}
+  .shell{display:block;padding:0}
+  .card,.letter{box-shadow:none;border:0}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="logo" id="logoBtn" aria-label="Sama Preuve">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="m9.5 12 2 2 3.5-4"/></svg>
+      </span>
+      <span><b>Sama Preuve</b><small id="logoTag">VOS ACHATS · VOS PREUVES</small></span>
+    </button>
+    <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-lang="fr">FR</button>
+        <button type="button" data-lang="wo">WO</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" aria-label="Navigation">
+    <nav id="sideNav"></nav>
+    <div class="side-note" id="sideNote"></div>
+  </aside>
+  <main id="app" aria-live="polite"></main>
+</div>
+
+<footer class="app-foot" id="appFoot"></footer>
+<nav class="bottomnav" id="bottomNav" aria-label="Navigation"></nav>
+<div id="overlay"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   Sama Preuve — MVP v1.0
+   One responsive website, installable on Android as a PWA.
+   All data stays on the user's device (localStorage).
+   No accounts, no server uploads, no payments in v1.0.
+   ============================================================ */
+
+var STORE_KEY = "samaPreuve.v1";
+var FREE_LIMIT = 3;
+var PREMIUM_PRICE = "1 000 FCFA";
+
+/* ---------------- Icons (inline SVG) ---------------- */
+function ic(name, size){
+  var paths = {
+    home:'<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+    box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/>',
+    gear:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/>',
+    receipt:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/>',
+    shield:'<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/>',
+    camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+    upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
+    file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
+    download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+    trash:'<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>',
+    edit:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
+    back:'<path d="m15 18-6-6 6-6"/>',
+    check:'<path d="M20 6 9 17l-5-5"/>',
+    alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+    tv:'<rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 22h8"/>',
+    fridge:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 10h12M9 5.5v2M9 13v3"/>',
+    phone:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/>',
+    star:'<path d="m12 2.5 3 6.1 6.7 1-4.9 4.7 1.2 6.7L12 17.8 6 21l1.2-6.7L2.3 9.6l6.7-1z"/>',
+    lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+    wallet:'<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M21 12h-6a2 2 0 0 0 0 4h6z"/>'
+  };
+  var s = size || 20;
+  return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.box)+'</svg>';
+}
+
+/* ---------------- Translations ---------------- */
+var I18N = {
+fr:{
+  tagline:"Vos achats. Vos preuves. Votre tranquillité.",
+  logoTag:"VOS ACHATS · VOS PREUVES",
+  navHome:"Accueil", navProducts:"Produits", navAdd:"Ajouter", navAlerts:"Alertes", navSettings:"Réglages",
+  sideNoteTitle:"Vos données restent chez vous",
+  sideNote:"Reçus et garanties sont gardés sur ce téléphone uniquement. Aucun compte, aucun envoi vers un serveur.",
+  heroEyebrow:"Sénégal · Électronique & électroménager",
+  heroTitle:'Ne perdez plus jamais <span class="accent">un reçu</span>, ni une garantie.',
+  heroLead:"Photographiez le reçu de votre téléviseur, réfrigérateur ou téléphone. Sama Preuve garde la preuve, suit la date de fin de garantie et vous prépare un dossier de réclamation propre, en PDF.",
+  chooseLang:"Choisissez votre langue",
+  start:"Commencer", seePlan:"Voir le plan de lancement",
+  heroTrust:"Gratuit jusqu’à 3 produits. Vos reçus restent sur votre téléphone — rien n’est envoyé sur Internet.",
+  phoneTitle:"Mes garanties", phoneActive:"Garanties actives", phoneSoon:"Expire bientôt",
+  phoneTv:"Téléviseur 43 pouces", phoneTvMeta:"Garantie jusqu’au 12 mars 2027",
+  phoneFridge:"Réfrigérateur 270 L", phoneFridgeMeta:"Garantie jusqu’au 28 juin 2027",
+  feat1T:"1 · Photographiez le reçu", feat1:"Scannez avec l’appareil photo ou importez une photo / un PDF, dès l’achat, avant que le papier ne se perde ou ne s’efface.",
+  feat2T:"2 · Suivez vos garanties", feat2:"Sama Preuve vous signale toute garantie qui se termine dans les 30 jours, pour agir avant qu’il ne soit trop tard.",
+  feat3T:"3 · Réclamez avec preuve", feat3:"En cas de panne, préparez un dossier de réclamation complet et exportez-le en PDF imprimable à remettre au vendeur.",
+  premiumTitle:"Sama Preuve Premium", premiumText:"Produits illimités, pour toute la maison. Le paiement arrive bientôt — dans cette version, aucun paiement n’est demandé.",
+  premiumPer:"/ an", premiumBtn:"Découvrir Premium",
+  dashHello:"Bonjour", dashSub:"Voici vos achats, vos preuves et vos garanties.",
+  addPurchase:"Ajouter un achat",
+  statProducts:"Produits gardés", statActive:"Garanties actives", statSoon:"Expirent sous 30 jours", statValue:"Valeur protégée",
+  reminders:"Rappels de garantie", myProducts:"Mes produits", seeAll:"Tout voir",
+  noReminder:"Aucune garantie n’expire dans les 30 prochains jours. Vous êtes tranquille.",
+  emptyTitle:"Votre première preuve commence ici",
+  emptyText:"Ajoutez un téléviseur, un réfrigérateur, un téléphone… avec la photo de son reçu. C’est gratuit jusqu’à 3 produits.",
+  emptyDemo:"Voir un exemple",
+  usageFree:"<b>Version gratuite :</b> {n} / 3 produits utilisés.",
+  usagePremium:"<b>Premium (aperçu) :</b> produits illimités activés sur cet appareil.",
+  usageUpgrade:"Passer à Premium — 1 000 FCFA/an",
+  searchPh:"Rechercher un produit, un magasin…",
+  filterAll:"Toutes", filterActive:"Actives", filterSoon:"Bientôt expirées", filterExpired:"Expirées",
+  noResult:"Aucun produit ne correspond à cette recherche.",
+  daysLeft:"Plus que {d} jours", dayLeft:"Plus qu’1 jour", endsToday:"Se termine aujourd’hui",
+  expiredAgo:"Expirée depuis {d} jours", expired:"Garantie expirée", active:"Garantie active", soon:"Expire bientôt", noWarranty:"Sans garantie",
+  boughtOn:"Acheté le", warrantyUntil:"Garantie jusqu’au", price:"Prix", shop:"Magasin / vendeur",
+  example:"Exemple", hasReceipt:"Reçu gardé", noReceipt:"Sans reçu",
+  addTitle:"Ajouter un achat", editTitle:"Modifier l’achat",
+  addSub:"Remplissez ce que vous savez. Vous pourrez corriger plus tard.",
+  fProduct:"Nom du produit *", fProductPh:"Ex. Téléviseur Samsung 43 pouces",
+  fCategory:"Catégorie", catElectronics:"Électronique", catAppliance:"Électroménager", catOther:"Autre",
+  fShop:"Magasin / vendeur *", fShopPh:"Ex. Électro Dakar, marché Sandaga",
+  fDate:"Date d’achat *", fPrice:"Prix (FCFA)", fPricePh:"Ex. 285000",
+  fWarranty:"Fin de garantie", fWarrantyHint:"La date écrite sur le reçu ou la carte de garantie. Laissez vide s’il n’y en a pas.",
+  fSerial:"Numéro de série (facultatif)", fSerialPh:"Ex. SN-2026-04812",
+  fNotes:"Notes (facultatif)", fNotesPh:"Ex. Livraison à domicile, vendeur : Moussa",
+  receiptTitle:"Le reçu — votre preuve",
+  receiptSub:"Photographiez le reçu bien à plat, avec une bonne lumière. La photo reste sur ce téléphone.",
+  scanBtn:"Scanner le reçu", scanSub:"Ouvrir l’appareil photo",
+  uploadBtn:"Importer un fichier", uploadSub:"Photo ou PDF du reçu",
+  receiptKept:"Reçu gardé sur ce téléphone", removeFile:"Retirer",
+  save:"Enregistrer", cancel:"Annuler", back:"Retour",
+  errProduct:"Écrivez le nom du produit.", errShop:"Écrivez le magasin ou le vendeur.",
+  errDate:"Choisissez la date d’achat.", errPrice:"Le prix doit être un nombre en FCFA.",
+  errWarranty:"La fin de garantie ne peut pas être avant la date d’achat.",
+  errFileBig:"Ce PDF est trop lourd pour rester sur le téléphone (max. environ 1,5 Mo). Photographiez plutôt le reçu.",
+  errFileType:"Choisissez une photo (JPG, PNG) ou un PDF.",
+  savedToast:"Achat enregistré. Votre preuve est en sécurité sur ce téléphone.",
+  updatedToast:"Modifications enregistrées.",
+  detailReceipt:"Reçu de l’achat", detailNoReceipt:"Aucun reçu gardé pour ce produit. Ajoutez-en un : c’est votre preuve en cas de panne.",
+  downloadReceipt:"Télécharger le reçu", pdfReceipt:"Reçu en PDF gardé sur ce téléphone.",
+  edit:"Modifier", deleteProduct:"Supprimer ce produit",
+  complaintBtn:"Préparer un dossier de réclamation",
+  category:"Catégorie", serial:"Numéro de série", notes:"Notes",
+  alertsTitle:"Alertes de garantie", alertsSub:"Les garanties qui se terminent bientôt, pour réclamer à temps.",
+  alertsSoon:"Se terminent dans les 30 jours", alertsExpired:"Déjà expirées", alertsActive:"Encore actives",
+  alertsNone:"Rien à signaler. Ajoutez vos achats et Sama Preuve surveillera les dates pour vous.",
+  complaintTitle:"Dossier de réclamation",
+  complaintSub:"Remplissez ces quelques lignes : Sama Preuve prépare une lettre propre, avec les détails de l’achat, à exporter en PDF imprimable.",
+  cName:"Votre nom complet", cNamePh:"Ex. Awa Ndiaye",
+  cPhone:"Votre téléphone", cPhonePh:"Ex. 77 123 45 67",
+  cIssue:"Le problème *", cIssuePh:"Ex. L’écran s’est éteint le 3 décembre et ne se rallume plus, malgré un autre câble.",
+  cWant:"Ce que vous demandez", wantRepair:"Réparation sous garantie", wantReplace:"Remplacement du produit", wantRefund:"Remboursement",
+  cPreview:"Aperçu de la lettre", cExport:"Exporter en PDF imprimable", cDownloadLetter:"Télécharger la lettre (HTML)",
+  cErr:"Décrivez le problème en une ou deux phrases.",
+  cNote:"Ce dossier vous aide à présenter votre demande clairement. Ce n’est pas un avis juridique.",
+  pdfDone:"PDF prêt : il vient d’être téléchargé sur votre appareil.",
+  dlReadyTitle:"Votre fichier est prêt",
+  dlReadyText:"Touchez « Télécharger » pour enregistrer le fichier. Sur iPhone, « Partager / Enregistrer » puis « Enregistrer dans Fichiers » fonctionne toujours, même si le téléchargement ne démarre pas dans l’application.",
+  dlShare:"Partager / Enregistrer", dlDownload:"Télécharger", dlOpen:"Ouvrir", dlClose:"Fermer",
+  pdfError:"Le PDF n’a pas pu être créé sur cet appareil. Essayez le bouton « Télécharger la lettre (HTML) » ci-dessous.",
+  settingsTitle:"Réglages & confidentialité",
+  settingsSub:"Votre langue, vos données, votre tranquillité.",
+  setLang:"Langue", setLangText:"Français, Wolof ou English — changez quand vous voulez.",
+  setExport:"Exporter mes données", setExportText:"Téléchargez une copie de vos produits et reçus (fichier JSON), à garder en lieu sûr.",
+  setExportBtn:"Exporter", setImport:"Importer une copie", setImportText:"Restaurez un fichier exporté depuis Sama Preuve. Il remplacera les données actuelles de cet appareil.",
+  setImportBtn:"Importer",
+  setDelete:"Tout supprimer", setDeleteText:"Efface définitivement tous les produits et reçus gardés sur cet appareil. Pensez à exporter avant.",
+  setDeleteBtn:"Tout supprimer",
+  setInstall:"Installer sur Android", setInstallText:"Ouvrez samapreuve.com dans Chrome, touchez le menu ⋮ puis « Ajouter à l’écran d’accueil ». Sama Preuve s’ouvre alors comme une application.",
+  setInstallBtn:"Installer l’application",
+  premiumCardTitle:"Premium — 1 000 FCFA / an",
+  premiumCardText:"Gratuit jusqu’à 3 produits. Premium débloque les produits illimités pour toute la maison. Le paiement (Wave, Orange Money…) arrive dans une prochaine version : rien à payer aujourd’hui.",
+  premiumPreview:"Aperçu Premium sur cet appareil (test, sans paiement)",
+  privacyTitle:"Confidentialité — à lire",
+  privacyText:"Vos reçus et vos données restent uniquement sur ce téléphone : aucun compte, aucun envoi vers un serveur, aucune copie chez Sama Preuve. <b>Attention :</b> ils ne sont <b>pas chiffrés</b> par l’application. Si votre téléphone est perdu ou volé, une personne qui l’ouvre pourrait voir vos reçus, et vos preuves seraient perdues avec lui. Protégez votre téléphone par un code, et exportez une copie de vos données de temps en temps.",
+  planLink:"Plan de lancement, budget et déploiement",
+  deleteTitle:"Supprimer ce produit ?", deleteText:"« {name} » et son reçu seront effacés de ce téléphone. Cette action est définitive.",
+  deleteAllTitle:"Tout supprimer ?", deleteAllText:"Tous vos produits et reçus seront effacés de ce téléphone, définitivement. Exportez d’abord une copie si vous voulez les garder.",
+  confirmDelete:"Oui, supprimer", keepIt:"Non, garder",
+  deletedToast:"Produit supprimé.", deletedAllToast:"Toutes les données ont été supprimées de cet appareil.",
+  exportedToast:"Copie exportée. Gardez ce fichier en lieu sûr.",
+  importedToast:"Données importées avec succès.", importErr:"Ce fichier n’est pas une copie Sama Preuve valide.",
+  demoToast:"Exemple ajouté : touchez-le pour voir un dossier complet. Vous pouvez le supprimer à tout moment.",
+  limitTitle:"Vous avez atteint la limite gratuite",
+  limitText:"La version gratuite garde jusqu’à 3 produits. <b>Premium (1 000 FCFA/an)</b> débloque les produits illimités. Le paiement arrive bientôt — en attendant, vous pouvez activer l’aperçu Premium gratuit dans les Réglages pour continuer vos tests.",
+  limitBtn:"Voir Premium", limitLater:"Plus tard",
+  premiumModalTitle:"Sama Preuve Premium",
+  premiumModalText:"<b>1 000 FCFA par an</b> pour garder les reçus et garanties de toute la maison, sans limite de produits. Le paiement mobile arrive dans la prochaine version. Aujourd’hui, activez l’aperçu gratuit pour tester sans limite.",
+  premiumActivate:"Activer l’aperçu gratuit", premiumOn:"Aperçu Premium activé : produits illimités sur cet appareil.",
+  installReady:"Installation prête : touchez « Installer l’application » dans les Réglages.",
+  installDone:"Sama Preuve est installée sur votre écran d’accueil.",
+  footText:"Sama Preuve · samapreuve.com · Vos achats. Vos preuves. Votre tranquillité.",
+  footPlan:"Plan de lancement & budget (€450)",
+  planTitle:"Plan de lancement — Sama Preuve",
+  planSub:"Spécification, marque, écrans du MVP, structure du projet, instructions et liste de déploiement — dans un budget de 450 €.",
+  planBack:"Retour à l’application"
+},
+en:{
+  tagline:"Your purchases. Your proof. Your peace of mind.",
+  logoTag:"YOUR PURCHASES · YOUR PROOF",
+  navHome:"Home", navProducts:"Products", navAdd:"Add", navAlerts:"Alerts", navSettings:"Settings",
+  sideNoteTitle:"Your data stays with you",
+  sideNote:"Receipts and warranties are kept on this phone only. No account, nothing sent to a server.",
+  heroEyebrow:"Senegal · Electronics & home appliances",
+  heroTitle:'Never lose <span class="accent">a receipt</span> — or a warranty — again.',
+  heroLead:"Photograph the receipt for your TV, fridge or phone. Sama Preuve keeps the proof, tracks the warranty end date and prepares a clean complaint file for you, as a PDF.",
+  chooseLang:"Choose your language",
+  start:"Get started", seePlan:"See the launch plan",
+  heroTrust:"Free for up to 3 products. Your receipts stay on your phone — nothing is sent over the Internet.",
+  phoneTitle:"My warranties", phoneActive:"Active warranties", phoneSoon:"Expiring soon",
+  phoneTv:"43-inch TV", phoneTvMeta:"Warranty until 12 March 2027",
+  phoneFridge:"270 L fridge", phoneFridgeMeta:"Warranty until 28 June 2027",
+  feat1T:"1 · Photograph the receipt", feat1:"Scan it with the camera or import a photo / PDF, right at purchase, before the paper is lost or fades.",
+  feat2T:"2 · Track your warranties", feat2:"Sama Preuve flags every warranty ending within 30 days, so you can act before it is too late.",
+  feat3T:"3 · Claim with proof", feat3:"If it breaks, prepare a complete complaint file and export it as a printable PDF to hand to the seller.",
+  premiumTitle:"Sama Preuve Premium", premiumText:"Unlimited products, for the whole home. Payment is coming soon — in this version, nothing is charged.",
+  premiumPer:"/ year", premiumBtn:"Discover Premium",
+  dashHello:"Hello", dashSub:"Your purchases, your proof and your warranties.",
+  addPurchase:"Add a purchase",
+  statProducts:"Products kept", statActive:"Active warranties", statSoon:"Expiring within 30 days", statValue:"Value protected",
+  reminders:"Warranty reminders", myProducts:"My products", seeAll:"See all",
+  noReminder:"No warranty expires in the next 30 days. You can relax.",
+  emptyTitle:"Your first proof starts here",
+  emptyText:"Add a TV, a fridge, a phone… with a photo of its receipt. Free for up to 3 products.",
+  emptyDemo:"See an example",
+  usageFree:"<b>Free version:</b> {n} / 3 products used.",
+  usagePremium:"<b>Premium (preview):</b> unlimited products enabled on this device.",
+  usageUpgrade:"Go Premium — 1,000 FCFA/year",
+  searchPh:"Search a product, a shop…",
+  filterAll:"All", filterActive:"Active", filterSoon:"Expiring soon", filterExpired:"Expired",
+  noResult:"No product matches this search.",
+  daysLeft:"{d} days left", dayLeft:"1 day left", endsToday:"Ends today",
+  expiredAgo:"Expired {d} days ago", expired:"Warranty expired", active:"Warranty active", soon:"Expiring soon", noWarranty:"No warranty",
+  boughtOn:"Bought on", warrantyUntil:"Warranty until", price:"Price", shop:"Shop / seller",
+  example:"Example", hasReceipt:"Receipt kept", noReceipt:"No receipt",
+  addTitle:"Add a purchase", editTitle:"Edit purchase",
+  addSub:"Fill in what you know. You can correct it later.",
+  fProduct:"Product name *", fProductPh:"E.g. Samsung 43-inch TV",
+  fCategory:"Category", catElectronics:"Electronics", catAppliance:"Home appliance", catOther:"Other",
+  fShop:"Shop / seller *", fShopPh:"E.g. Électro Dakar, Sandaga market",
+  fDate:"Purchase date *", fPrice:"Price (FCFA)", fPricePh:"E.g. 285000",
+  fWarranty:"Warranty end date", fWarrantyHint:"The date written on the receipt or warranty card. Leave empty if there is none.",
+  fSerial:"Serial number (optional)", fSerialPh:"E.g. SN-2026-04812",
+  fNotes:"Notes (optional)", fNotesPh:"E.g. Home delivery, seller: Moussa",
+  receiptTitle:"The receipt — your proof",
+  receiptSub:"Photograph the receipt flat, in good light. The photo stays on this phone.",
+  scanBtn:"Scan the receipt", scanSub:"Open the camera",
+  uploadBtn:"Import a file", uploadSub:"Receipt photo or PDF",
+  receiptKept:"Receipt kept on this phone", removeFile:"Remove",
+  save:"Save", cancel:"Cancel", back:"Back",
+  errProduct:"Write the product name.", errShop:"Write the shop or seller.",
+  errDate:"Choose the purchase date.", errPrice:"The price must be a number in FCFA.",
+  errWarranty:"The warranty end cannot be before the purchase date.",
+  errFileBig:"This PDF is too large to keep on the phone (about 1.5 MB max). Photograph the receipt instead.",
+  errFileType:"Choose a photo (JPG, PNG) or a PDF.",
+  savedToast:"Purchase saved. Your proof is safe on this phone.",
+  updatedToast:"Changes saved.",
+  detailReceipt:"Purchase receipt", detailNoReceipt:"No receipt kept for this product. Add one: it is your proof if it breaks.",
+  downloadReceipt:"Download the receipt", pdfReceipt:"PDF receipt kept on this phone.",
+  edit:"Edit", deleteProduct:"Delete this product",
+  complaintBtn:"Prepare a complaint file",
+  category:"Category", serial:"Serial number", notes:"Notes",
+  alertsTitle:"Warranty alerts", alertsSub:"Warranties ending soon, so you can claim in time.",
+  alertsSoon:"Ending within 30 days", alertsExpired:"Already expired", alertsActive:"Still active",
+  alertsNone:"Nothing to report. Add your purchases and Sama Preuve will watch the dates for you.",
+  complaintTitle:"Complaint file",
+  complaintSub:"Fill in these few lines: Sama Preuve prepares a clean letter with the purchase details, ready to export as a printable PDF.",
+  cName:"Your full name", cNamePh:"E.g. Awa Ndiaye",
+  cPhone:"Your phone", cPhonePh:"E.g. 77 123 45 67",
+  cIssue:"The problem *", cIssuePh:"E.g. The screen went black on 3 December and will not turn back on, even with another cable.",
+  cWant:"What you are asking for", wantRepair:"Repair under warranty", wantReplace:"Replacement product", wantRefund:"Refund",
+  cPreview:"Letter preview", cExport:"Export as printable PDF", cDownloadLetter:"Download the letter (HTML)",
+  cErr:"Describe the problem in one or two sentences.",
+  cNote:"This file helps you present your request clearly. It is not legal advice.",
+  pdfDone:"PDF ready: it has just been downloaded to your device.",
+  dlReadyTitle:"Your file is ready",
+  dlReadyText:"Tap “Download” to save the file. On iPhone, “Share / Save” then “Save to Files” always works, even if the download does not start inside the app.",
+  dlShare:"Share / Save", dlDownload:"Download", dlOpen:"Open", dlClose:"Close",
+  pdfError:"The PDF could not be created on this device. Try the “Download the letter (HTML)” button below.",
+  settingsTitle:"Settings & privacy",
+  settingsSub:"Your language, your data, your peace of mind.",
+  setLang:"Language", setLangText:"Français, Wolof or English — change it any time.",
+  setExport:"Export my data", setExportText:"Download a copy of your products and receipts (JSON file) and keep it somewhere safe.",
+  setExportBtn:"Export", setImport:"Import a copy", setImportText:"Restore a file exported from Sama Preuve. It will replace the current data on this device.",
+  setImportBtn:"Import",
+  setDelete:"Delete everything", setDeleteText:"Permanently erases all products and receipts kept on this device. Export a copy first.",
+  setDeleteBtn:"Delete everything",
+  setInstall:"Install on Android", setInstallText:"Open samapreuve.com in Chrome, tap the ⋮ menu, then “Add to Home screen”. Sama Preuve then opens like an app.",
+  setInstallBtn:"Install the app",
+  premiumCardTitle:"Premium — 1,000 FCFA / year",
+  premiumCardText:"Free for up to 3 products. Premium unlocks unlimited products for the whole home. Payment (Wave, Orange Money…) arrives in a later version: nothing to pay today.",
+  premiumPreview:"Premium preview on this device (test, no payment)",
+  privacyTitle:"Privacy — please read",
+  privacyText:"Your receipts and data stay only on this phone: no account, nothing sent to a server, no copy held by Sama Preuve. <b>Please note:</b> they are <b>not encrypted</b> by the app. If your phone is lost or stolen, someone who opens it could see your receipts, and your proof would be lost with it. Protect your phone with a PIN code, and export a copy of your data from time to time.",
+  planLink:"Launch plan, budget and deployment",
+  deleteTitle:"Delete this product?", deleteText:"“{name}” and its receipt will be erased from this phone. This cannot be undone.",
+  deleteAllTitle:"Delete everything?", deleteAllText:"All your products and receipts will be erased from this phone, permanently. Export a copy first if you want to keep them.",
+  confirmDelete:"Yes, delete", keepIt:"No, keep it",
+  deletedToast:"Product deleted.", deletedAllToast:"All data has been deleted from this device.",
+  exportedToast:"Copy exported. Keep this file somewhere safe.",
+  importedToast:"Data imported successfully.", importErr:"This file is not a valid Sama Preuve copy.",
+  demoToast:"Example added: tap it to see a complete file. You can delete it any time.",
+  limitTitle:"You have reached the free limit",
+  limitText:"The free version keeps up to 3 products. <b>Premium (1,000 FCFA/year)</b> unlocks unlimited products. Payment is coming soon — meanwhile, you can enable the free Premium preview in Settings to keep testing.",
+  limitBtn:"See Premium", limitLater:"Later",
+  premiumModalTitle:"Sama Preuve Premium",
+  premiumModalText:"<b>1,000 FCFA per year</b> to keep receipts and warranties for the whole home, with no product limit. Mobile payment arrives in the next version. Today, enable the free preview to test without limits.",
+  premiumActivate:"Enable the free preview", premiumOn:"Premium preview enabled: unlimited products on this device.",
+  installReady:"Ready to install: tap “Install the app” in Settings.",
+  installDone:"Sama Preuve is installed on your home screen.",
+  footText:"Sama Preuve · samapreuve.com · Your purchases. Your proof. Your peace of mind.",
+  footPlan:"Launch plan & budget (€450)",
+  planTitle:"Launch plan — Sama Preuve",
+  planSub:"Specification, brand, MVP screens, project structure, instructions and deployment checklist — within a €450 budget.",
+  planBack:"Back to the app"
+},
+wo:{
+  tagline:"Sa jënd. Sa firnde. Sa xel mu dal.",
+  logoTag:"SA JËND · SA FIRNDE",
+  navHome:"Kër", navProducts:"Jënd yi", navAdd:"Yokk", navAlerts:"Xibaar yi", navSettings:"Tànn yi",
+  sideNoteTitle:"Sa xibaar, sa loxo la nekk",
+  sideNote:"Resi yi ak garanti yi ci telefòn bi rekk lañu nekk. Amul kont, dara du dem ci serveur.",
+  heroEyebrow:"Senegaal · Elektronik ak aparey kër",
+  heroTitle:'Bul bàyyi mukk <span class="accent">sa resi</span>, walla sa garanti.',
+  heroLead:"Nataal resi sa téléviseur, sa réfrigérateur walla sa telefòn. Sama Preuve dina aar firnde bi, topp bésu jeexu garanti bi, te waajal la dosiye réclamation bu set, ci PDF.",
+  chooseLang:"Tànnal sa làkk",
+  start:"Tàmbali", seePlan:"Xool planu lancement bi",
+  heroTrust:"Amul fay ba 3 jënd. Sa resi yi ci sa telefòn lañu des — dara du dem ci Internet.",
+  phoneTitle:"Samay garanti", phoneActive:"Garanti yu am doole", phoneSoon:"Jeex na ci lu gaaw",
+  phoneTv:"Téléviseur 43 pouces", phoneTvMeta:"Garanti ba 12 mars 2027",
+  phoneFridge:"Réfrigérateur 270 L", phoneFridgeMeta:"Garanti ba 28 juin 2027",
+  feat1T:"1 · Nataal resi bi", feat1:"Jëfandikoo appareil photo bi walla yebal nataal / PDF, ci jamono jënd bi, laata kayit bi réer walla fey.",
+  feat2T:"2 · Topp sa garanti yi", feat2:"Sama Preuve dina la xamal garanti bu jeex ci 30 fan, ngir nga def laata mu jeex.",
+  feat3T:"3 · Réclamer ak firnde", feat3:"Su aparey bi yaqoo, waajal dosiye réclamation bu mat te génne ko ci PDF bu ñu man a imprimé, jox ko jaaykat bi.",
+  premiumTitle:"Sama Preuve Premium", premiumText:"Jënd yu amul dig, ngir kër gi lépp. Fay bi ñëw na — ci version bii, dara ñu laaj.",
+  premiumPer:"/ at", premiumBtn:"Xool Premium",
+  dashHello:"Salaam", dashSub:"Sa jënd yi, sa firnde yi ak sa garanti yi.",
+  addPurchase:"Yokk ab jënd",
+  statProducts:"Jënd yu ñu aar", statActive:"Garanti yu am doole", statSoon:"Jeex ci 30 fan", statValue:"Njariñ bu ñu aar",
+  reminders:"Fàttali garanti yi", myProducts:"Samay jënd", seeAll:"Xool lépp",
+  noReminder:"Amul garanti bu jeex ci 30 fan yu ñëw. Sa xel man na dal.",
+  emptyTitle:"Sa firnde bu jëkk fii la tàmbali",
+  emptyText:"Yokkal téléviseur, réfrigérateur, telefòn… ak nataalu resi bi. Amul fay ba 3 jënd.",
+  emptyDemo:"Xool ab misaal",
+  usageFree:"<b>Version bu amul fay :</b> {n} / 3 jënd.",
+  usagePremium:"<b>Premium (essai) :</b> jënd yu amul dig ci aparey bii.",
+  usageUpgrade:"Dem Premium — 1 000 FCFA/at",
+  searchPh:"Seet ab jënd, ab magasin…",
+  filterAll:"Lépp", filterActive:"Am doole", filterSoon:"Jeex ci lu gaaw", filterExpired:"Jeex na",
+  noResult:"Amul jënd bu méngoo ak seet bii.",
+  daysLeft:"Des na {d} fan", dayLeft:"Des na 1 fan", endsToday:"Tay la jeex",
+  expiredAgo:"Jeex na ginnaaw {d} fan", expired:"Garanti bi jeex na", active:"Garanti bi am na doole", soon:"Jeex na ci lu gaaw", noWarranty:"Amul garanti",
+  boughtOn:"Jënd nañu ko", warrantyUntil:"Garanti ba", price:"Prix", shop:"Magasin / jaaykat",
+  example:"Misaal", hasReceipt:"Resi bi aar nañu ko", noReceipt:"Amul resi",
+  addTitle:"Yokk ab jënd", editTitle:"Soppi jënd bi",
+  addSub:"Bindal li nga xam. Man nga ko soppi ginnaaw.",
+  fProduct:"Turu jënd bi *", fProductPh:"Misaal : Téléviseur Samsung 43 pouces",
+  fCategory:"Catégorie", catElectronics:"Elektronik", catAppliance:"Aparey kër", catOther:"Yeneen",
+  fShop:"Magasin / jaaykat *", fShopPh:"Misaal : Électro Dakar, marché Sandaga",
+  fDate:"Bésu jënd bi *", fPrice:"Prix (FCFA)", fPricePh:"Misaal : 285000",
+  fWarranty:"Jeexu garanti bi", fWarrantyHint:"Bés bi ñu bind ci resi bi walla carte garanti bi. bàyyi ko su amul.",
+  fSerial:"Numéro de série (su la neexee)", fSerialPh:"Misaal : SN-2026-04812",
+  fNotes:"Notes (su la neexee)", fNotesPh:"Misaal : Livraison kër gi, jaaykat : Moussa",
+  receiptTitle:"Resi bi — sa firnde",
+  receiptSub:"Nataal resi bi bu baax, ci leer bu baax. Nataal bi ci telefòn bii la des.",
+  scanBtn:"Scanner resi bi", scanSub:"Ubbi appareil photo bi",
+  uploadBtn:"Yebal fichier", uploadSub:"Nataal walla PDF resi bi",
+  receiptKept:"Resi bi aar nañu ko ci telefòn bii", removeFile:"Dindi",
+  save:"Aar", cancel:"Bàyyi", back:"Dellu",
+  errProduct:"Bindal turu jënd bi.", errShop:"Bindal magasin bi walla jaaykat bi.",
+  errDate:"Tànnal bésu jënd bi.", errPrice:"Prix bi war na nekk lim ci FCFA.",
+  errWarranty:"Jeexu garanti bi manul nekk laata bésu jënd bi.",
+  errFileBig:"PDF bii diis na lool ngir des ci telefòn bi (1,5 Mo lu ëpp). Nataal resi bi moo gën.",
+  errFileType:"Tànnal nataal (JPG, PNG) walla PDF.",
+  savedToast:"Jënd bi aar nañu ko. Sa firnde am na kaaraange ci telefòn bii.",
+  updatedToast:"Soppi yi aar nañu leen.",
+  detailReceipt:"Resi jënd bi", detailNoReceipt:"Amul resi bu ñu aar ngir jënd bii. Yokkal benn : mooy sa firnde su yaqoo.",
+  downloadReceipt:"Wàcce resi bi", pdfReceipt:"Resi PDF aar nañu ko ci telefòn bii.",
+  edit:"Soppi", deleteProduct:"Fey jënd bii",
+  complaintBtn:"Waajal dosiye réclamation",
+  category:"Catégorie", serial:"Numéro de série", notes:"Notes",
+  alertsTitle:"Xibaaru garanti yi", alertsSub:"Garanti yu jeex ci lu gaaw, ngir nga réclamer ci jamono.",
+  alertsSoon:"Jeex ci 30 fan", alertsExpired:"Jeex nañu ba noppi", alertsActive:"Am nañu doole ba léegi",
+  alertsNone:"Amul dara. Yokkal sa jënd yi, Sama Preuve dina topp bés yi ngir yaw.",
+  complaintTitle:"Dosiye réclamation",
+  complaintSub:"Bindal lu néew : Sama Preuve dina waajal bataaxal bu set ak xibaaru jënd bi, ngir génne ko ci PDF bu ñu man a imprimé.",
+  cName:"Sa tur bu mat", cNamePh:"Misaal : Awa Ndiaye",
+  cPhone:"Sa telefòn", cPhonePh:"Misaal : 77 123 45 67",
+  cIssue:"Jafe-jafe bi *", cIssuePh:"Misaal : Écran bi fey na 3 décembre te du taalati, bañ na ak yeneen câble.",
+  cWant:"Li ngay laaj", wantRepair:"Réparation ci garanti bi", wantReplace:"Wéccu jënd bi", wantRefund:"Delloo xaalis bi",
+  cPreview:"Xool bataaxal bi", cExport:"Génne ci PDF bu ñu man a imprimé", cDownloadLetter:"Wàcce bataaxal bi (HTML)",
+  cErr:"Waxal jafe-jafe bi ci benn walla ñaari baat.",
+  cNote:"Dosiye bii dina la dimbali wax sa laaj bu leer. Du avis juridique.",
+  pdfDone:"PDF bi pare na : wàcce nañu ko ci sa aparey.",
+  dlReadyTitle:"Sa fichier bi pare na",
+  dlReadyText:"Tànnal « Wàcce » ngir aar fichier bi. Ci iPhone, « Partager / Aar » ginnaaw « Enregistrer dans Fichiers » dina dox saa su nekk, su wàcce bi tàmbaliwul ci application bi sax.",
+  dlShare:"Partager / Aar", dlDownload:"Wàcce", dlOpen:"Ubbi", dlClose:"Tëj",
+  pdfError:"PDF bi maneesuñu ko sos ci aparey bii. Jéemal bouton « Wàcce bataaxal bi (HTML) » bi ci suuf.",
+  settingsTitle:"Tànn yi & confidentialité",
+  settingsSub:"Sa làkk, sa xibaar, sa xel mu dal.",
+  setLang:"Làkk", setLangText:"Français, Wolof walla English — soppi ko saa su la neexee.",
+  setExport:"Génne samay xibaar", setExportText:"Wàcce copie sa jënd yi ak resi yi (fichier JSON), aar ko ci barab bu wóor.",
+  setExportBtn:"Génne", setImport:"Yebal copie", setImportText:"Delloo fichier bu génne ci Sama Preuve. Dina wéccu xibaar yu nekk ci aparey bii.",
+  setImportBtn:"Yebal",
+  setDelete:"Fey lépp", setDeleteText:"Fey lépp jënd yi ak resi yi ci aparey bii, ba fàww. Génne copie laata.",
+  setDeleteBtn:"Fey lépp",
+  setInstall:"Installer ci Android", setInstallText:"Ubbi samapreuve.com ci Chrome, togal menu ⋮, ginnaaw « Ajouter à l’écran d’accueil ». Sama Preuve dina ubbi ni application.",
+  setInstallBtn:"Installer application bi",
+  premiumCardTitle:"Premium — 1 000 FCFA / at",
+  premiumCardText:"Amul fay ba 3 jënd. Premium ubbi jënd yu amul dig ngir kër gi lépp. Fay bi (Wave, Orange Money…) ñëw na ci version bu ñëw : dara fay tay.",
+  premiumPreview:"Essai Premium ci aparey bii (test, amul fay)",
+  privacyTitle:"Confidentialité — jàngal ko",
+  privacyText:"Sa resi yi ak sa xibaar ci telefòn bii rekk lañu nekk : amul kont, dara du dem ci serveur, Sama Preuve amul copie. <b>Moytul :</b> application bi <b>du leen chiffrer</b>. Su sa telefòn réeree walla ñu sàccee ko, ku ko ubbi man na gis sa resi yi, te sa firnde yi dinañu réer ak moom. Aar sa telefòn ak code, te génne copie sa xibaar saa yu néew.",
+  planLink:"Planu lancement, budget ak déploiement",
+  deleteTitle:"Fey jënd bii ?", deleteText:"« {name} » ak resi bi dinañu fey ci telefòn bii. Manul dellu.",
+  deleteAllTitle:"Fey lépp ?", deleteAllText:"Sa jënd yi ak resi yi lépp dinañu fey ci telefòn bii, ba fàww. Génne copie laata su bëgg nga aar leen.",
+  confirmDelete:"Waaw, fey ko", keepIt:"Déedéet, bàyyi ko",
+  deletedToast:"Jënd bi fey nañu ko.", deletedAllToast:"Xibaar yi lépp fey nañu leen ci aparey bii.",
+  exportedToast:"Copie bi génne na. Aar fichier bii ci barab bu wóor.",
+  importedToast:"Xibaar yi yebal nañu leen bu baax.", importErr:"Fichier bii du copie Sama Preuve bu baax.",
+  demoToast:"Misaal bi yokk nañu ko : togal ko ngir gis dosiye bu mat. Man nga ko fey saa su la neexee.",
+  limitTitle:"Yegg nga digu version bu amul fay bi",
+  limitText:"Version bu amul fay bi aar na ba 3 jënd. <b>Premium (1 000 FCFA/at)</b> ubbi jënd yu amul dig. Fay bi ñëw na — ci jamono jii, man nga taal essai Premium bu amul fay ci Tànn yi ngir wéy sa test yi.",
+  limitBtn:"Xool Premium", limitLater:"Ginnaaw",
+  premiumModalTitle:"Sama Preuve Premium",
+  premiumModalText:"<b>1 000 FCFA ci at</b> ngir aar resi yi ak garanti yi ngir kër gi lépp, amul digu jënd. Fay mobile ñëw na ci version bu ñëw. Tay, taalal essai bu amul fay bi ngir tester amul dig.",
+  premiumActivate:"Taal essai bu amul fay bi", premiumOn:"Essai Premium taal na : jënd yu amul dig ci aparey bii.",
+  installReady:"Pare na ngir installer : togal « Installer application bi » ci Tànn yi.",
+  installDone:"Sama Preuve installer na ci sa écran d’accueil.",
+  footText:"Sama Preuve · samapreuve.com · Sa jënd. Sa firnde. Sa xel mu dal.",
+  footPlan:"Planu lancement & budget (450 €)",
+  planTitle:"Planu lancement — Sama Preuve",
+  planSub:"Spécification, marque, écrans MVP, structure projet bi, instructions ak liste déploiement — ci budget 450 €.",
+  planBack:"Dellu ci application bi"
+}
+};
+
+/* ---------------- State ---------------- */
+var state = {
+  lang: "fr", seenWelcome: false, premiumPreview: false,
+  products: [], view: "welcome", selectedId: null, editingId: null,
+  search: "", filter: "all", draftReceipt: null, complaintFor: null
+};
+var deferredInstall = null;
+
+function load(){
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      var d = JSON.parse(raw);
+      if(d && typeof d === "object"){
+        state.lang = I18N[d.lang] ? d.lang : "fr";
+        state.seenWelcome = !!d.seenWelcome;
+        state.premiumPreview = !!d.premiumPreview;
+        state.products = Array.isArray(d.products) ? d.products : [];
+      }
+    }
+  }catch(e){ /* storage unavailable: keep in-memory state for this session */ }
+  state.view = state.seenWelcome ? "dashboard" : "welcome";
+}
+function save(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      lang: state.lang, seenWelcome: state.seenWelcome,
+      premiumPreview: state.premiumPreview, products: state.products
+    }));
+    return true;
+  }catch(e){ return false; }
+}
+function t(key, vars){
+  var s = (I18N[state.lang] && I18N[state.lang][key]) || I18N.fr[key] || key;
+  if(vars){ for(var k in vars){ s = s.split("{"+k+"}").join(vars[k]); } }
+  return s;
+}
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function uid(){ return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function todayISO(){
+  var d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function parseDate(iso){
+  if(!iso) return null;
+  var p = iso.split("-"); if(p.length !== 3) return null;
+  return new Date(+p[0], +p[1]-1, +p[2]);
+}
+function daysUntil(iso){
+  var d = parseDate(iso); if(!d) return null;
+  var now = new Date(); now.setHours(0,0,0,0);
+  return Math.round((d - now) / 86400000);
+}
+function fmtDate(iso){
+  var d = parseDate(iso); if(!d) return "—";
+  var loc = state.lang === "en" ? "en-GB" : "fr-FR";
+  try{ return d.toLocaleDateString(loc, {day:"numeric", month:"long", year:"numeric"}); }
+  catch(e){ return iso; }
+}
+function fmtFCFA(n){
+  if(n === null || n === undefined || n === "" || isNaN(+n)) return "—";
+  return new Intl.NumberFormat("fr-FR").format(+n) + " FCFA";
+}
+function warrantyStatus(p){
+  if(!p.warrantyEnd) return {kind:"none", days:null};
+  var d = daysUntil(p.warrantyEnd);
+  if(d < 0) return {kind:"expired", days:d};
+  if(d <= 30) return {kind:"soon", days:d};
+  return {kind:"active", days:d};
+}
+function statusPill(p){
+  var s = warrantyStatus(p);
+  if(s.kind === "none") return '<span class="pill pill-grey">'+t("noWarranty")+"</span>";
+  if(s.kind === "expired") return '<span class="pill pill-red">'+t("expired")+"</span>";
+  if(s.kind === "soon"){
+    var lbl = s.days === 0 ? t("endsToday") : (s.days === 1 ? t("dayLeft") : t("daysLeft",{d:s.days}));
+    return '<span class="pill pill-amber">'+ic("clock",13)+" "+lbl+"</span>";
+  }
+  return '<span class="pill pill-green">'+ic("shield",13)+" "+t("active")+"</span>";
+}
+function catIcon(cat){ return cat === "appliance" ? "fridge" : (cat === "electronics" ? "tv" : "box"); }
+function catLabel(cat){
+  return cat === "appliance" ? t("catAppliance") : (cat === "electronics" ? t("catElectronics") : t("catOther"));
+}
+function sortedProducts(){
+  return state.products.slice().sort(function(a,b){
+    var da = a.warrantyEnd || "9999-12-31", db = b.warrantyEnd || "9999-12-31";
+    return da < db ? -1 : (da > db ? 1 : 0);
+  });
+}
+function soonProducts(){
+  return sortedProducts().filter(function(p){ return warrantyStatus(p).kind === "soon"; });
+}
+function toast(msg){
+  var old = document.querySelector(".toast"); if(old) old.remove();
+  var el = document.createElement("div");
+  el.className = "toast"; el.setAttribute("role","status"); el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(function(){ el.remove(); }, 4200);
+}
+function downloadBlob(blob, filename){
+  /* A programmatic a.download click is silently blocked in some in-app
+     browsers / sandboxed frames (notably on iPhone), so present the file
+     in a dialog: the user taps a real link, opens it, or shares it to
+     Files — all direct gestures the browser honours. */
+  var url = URL.createObjectURL(blob);
+  var file = null, canShare = false;
+  try{
+    file = new File([blob], filename, {type: blob.type || "application/octet-stream"});
+    canShare = !!(navigator.canShare && navigator.canShare({files:[file]}));
+  }catch(e){ canShare = false; }
+  var overlay = document.getElementById("overlay");
+  overlay.innerHTML = '<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(t("dlReadyTitle"))+'">'+
+    "<h2>"+esc(t("dlReadyTitle"))+"</h2><p><b>"+esc(filename)+"</b><br>"+esc(t("dlReadyText"))+"</p>"+
+    '<div class="cta">'+
+      (canShare ? '<button type="button" class="btn btn-primary btn-block" id="dlShareBtn">'+ic("upload")+" "+esc(t("dlShare"))+"</button>" : "")+
+      '<a class="btn '+(canShare ? "btn-ghost" : "btn-primary")+' btn-block" id="dlLink" href="'+url+'" download="'+esc(filename)+'">'+ic("download")+" "+esc(t("dlDownload"))+"</a>"+
+      '<a class="btn btn-ghost btn-block" href="'+url+'" target="_blank" rel="noopener">'+ic("file")+" "+esc(t("dlOpen"))+"</a>"+
+      '<button type="button" class="btn btn-ghost btn-block" id="dlCloseBtn">'+esc(t("dlClose"))+"</button>"+
+    "</div></div></div>";
+  function close(){
+    overlay.innerHTML = "";
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+  document.getElementById("dlCloseBtn").addEventListener("click", close);
+  document.getElementById("modalBack").addEventListener("click", function(ev){
+    if(ev.target === ev.currentTarget) close();
+  });
+  if(canShare){
+    document.getElementById("dlShareBtn").addEventListener("click", function(){
+      navigator.share({files:[file], title: filename}).then(close, function(){ /* user cancelled: keep dialog */ });
+    });
+  }
+}
+function dataUrlToBlob(dataUrl){
+  var parts = String(dataUrl).split(",");
+  var mime = (parts[0].match(/:(.*?);/) || [])[1] || "application/octet-stream";
+  var bin = atob(parts[1] || "");
+  var bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], {type: mime});
+}
+
+/* ---------------- Navigation ---------------- */
+var NAV = [
+  {view:"dashboard", icon:"home", key:"navHome"},
+  {view:"products", icon:"box", key:"navProducts"},
+  {view:"add", icon:"plus", key:"navAdd"},
+  {view:"alerts", icon:"bell", key:"navAlerts"},
+  {view:"settings", icon:"gear", key:"navSettings"}
+];
+function navActive(view){
+  if(view === "add" && (state.view === "add" || state.view === "edit")) return true;
+  if(view === "products" && (state.view === "detail" || state.view === "complaint")) return true;
+  return state.view === view;
+}
+function renderNav(){
+  var soon = soonProducts().length;
+  document.getElementById("sideNav").innerHTML = NAV.map(function(n){
+    var badge = (n.view === "alerts" && soon > 0) ? '<span class="nav-badge">'+soon+"</span>" : "";
+    return '<button type="button" class="nav-item'+(navActive(n.view)?" active":"")+'" data-nav="'+n.view+'">'+ic(n.icon)+"<span>"+t(n.key)+"</span>"+badge+"</button>";
+  }).join("");
+  document.getElementById("sideNote").innerHTML = "<b>"+t("sideNoteTitle")+"</b>"+t("sideNote");
+  document.getElementById("bottomNav").innerHTML = NAV.map(function(n){
+    if(n.view === "add"){
+      return '<button type="button" data-nav="add" aria-label="'+t("navAdd")+'"><span class="add-fab">'+ic("plus",24)+"</span><span>"+t("navAdd")+"</span></button>";
+    }
+    var dot = (n.view === "alerts" && soon > 0) ? '<span class="bdot">'+soon+"</span>" : "";
+    return '<button type="button" class="'+(navActive(n.view)?"active":"")+'" data-nav="'+n.view+'">'+dot+ic(n.icon,22)+"<span>"+t(n.key)+"</span></button>";
+  }).join("");
+  document.querySelectorAll("[data-nav]").forEach(function(b){
+    b.addEventListener("click", function(){ go(b.getAttribute("data-nav")); });
+  });
+  document.querySelectorAll(".lang-switch button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang") === state.lang ? "true" : "false");
+  });
+  document.getElementById("logoTag").textContent = t("logoTag");
+  document.getElementById("appFoot").innerHTML =
+    esc(t("footText")) + '<br><button type="button" id="footPlanBtn">'+t("footPlan")+"</button>";
+  var fp = document.getElementById("footPlanBtn");
+  if(fp) fp.addEventListener("click", function(){ go("plan"); });
+  document.documentElement.lang = state.lang === "wo" ? "wo" : state.lang;
+}
+function go(view, opts){
+  opts = opts || {};
+  if(view === "add" && !state.premiumPreview && state.products.length >= FREE_LIMIT && !opts.force){
+    showLimitModal(); return;
+  }
+  state.view = view;
+  if(opts.id !== undefined) state.selectedId = opts.id;
+  if(view !== "edit") state.editingId = null;
+  if(view === "add") state.draftReceipt = null;
+  render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function render(){
+  renderNav();
+  var app = document.getElementById("app");
+  var v = state.view;
+  if(v === "welcome") app.innerHTML = viewWelcome(), bindWelcome();
+  else if(v === "dashboard") app.innerHTML = viewDashboard(), bindProductCards();
+  else if(v === "products") app.innerHTML = viewProducts(), bindProducts();
+  else if(v === "add" || v === "edit") app.innerHTML = viewForm(), bindForm();
+  else if(v === "detail") app.innerHTML = viewDetail(), bindDetail();
+  else if(v === "alerts") app.innerHTML = viewAlerts(), bindProductCards();
+  else if(v === "complaint") app.innerHTML = viewComplaint(), bindComplaint();
+  else if(v === "settings") app.innerHTML = viewSettings(), bindSettings();
+  else if(v === "plan") app.innerHTML = viewPlan(), bindPlan();
+  else app.innerHTML = viewDashboard(), bindProductCards();
+}
+
+/* ---------------- Welcome ---------------- */
+function viewWelcome(){
+  var langs = [
+    {code:"fr", name:"Français", sub:"Vos achats. Vos preuves."},
+    {code:"wo", name:"Wolof", sub:"Sa jënd. Sa firnde."},
+    {code:"en", name:"English", sub:"Your purchases. Your proof."}
+  ];
+  return ''+
+  '<section class="hero">'+
+    "<div>"+
+      '<span class="hero-eyebrow">'+ic("shield",15)+" "+t("heroEyebrow")+"</span>"+
+      "<h1>"+t("heroTitle")+"</h1>"+
+      '<p class="lead">'+t("heroLead")+"</p>"+
+      '<p style="font-weight:800;margin:0 0 10px;position:relative;z-index:2">'+t("chooseLang")+"</p>"+
+      '<div class="hero-lang" role="group" aria-label="'+t("chooseLang")+'">'+
+        langs.map(function(l){
+          return '<button type="button" data-hero-lang="'+l.code+'" aria-pressed="'+(state.lang===l.code)+'">'+l.name+"<small>"+l.sub+"</small></button>";
+        }).join("")+
+      "</div>"+
+      '<div class="hero-cta">'+
+        '<button type="button" class="btn btn-white" id="startBtn">'+t("start")+" "+ic("back",16).replace('m15 18-6-6 6-6','m9 6 6 6-6 6')+"</button>"+
+        '<button type="button" class="btn btn-outline-w" id="planBtn">'+t("seePlan")+"</button>"+
+      "</div>"+
+      '<p class="hero-trust">'+ic("lock",17)+"<span>"+t("heroTrust")+"</span></p>"+
+    "</div>"+
+    '<div class="phone" aria-hidden="true">'+
+      '<div class="phone-head"><b>'+t("phoneTitle")+'</b><span class="pill pill-blue">'+t("example")+"</span></div>"+
+      '<div class="mini-stat"><div><b>2</b><span>'+t("phoneActive")+'</span></div><div><b>1</b><span>'+t("phoneSoon")+"</span></div></div>"+
+      '<div class="mini-item"><span class="thumb">'+ic("tv",21)+'</span><span><b>'+t("phoneTv")+"</b><span>"+t("phoneTvMeta")+'</span></span><span class="pill pill-amber">'+t("soon")+"</span></div>"+
+      '<div class="mini-item"><span class="thumb">'+ic("fridge",21)+'</span><span><b>'+t("phoneFridge")+"</b><span>"+t("phoneFridgeMeta")+'</span></span><span class="pill pill-green">'+t("active")+"</span></div>"+
+      '<div class="mini-item" style="margin-bottom:0"><span class="thumb">'+ic("receipt",21)+'</span><span><b>'+t("hasReceipt")+"</b><span>"+t("sideNoteTitle")+'</span></span><span class="pill pill-blue">PDF</span></div>'+
+    "</div>"+
+  "</section>"+
+  '<section class="features">'+
+    '<article class="feature"><div class="fic">'+ic("camera",23)+"</div><h3>"+t("feat1T")+"</h3><p>"+t("feat1")+"</p></article>"+
+    '<article class="feature"><div class="fic">'+ic("bell",23)+"</div><h3>"+t("feat2T")+"</h3><p>"+t("feat2")+"</p></article>"+
+    '<article class="feature"><div class="fic">'+ic("file",23)+"</div><h3>"+t("feat3T")+"</h3><p>"+t("feat3")+"</p></article>"+
+  "</section>"+
+  '<section class="strip strip-premium">'+
+    '<div class="grow"><h3>'+ic("star",18)+" "+t("premiumTitle")+"</h3><p>"+t("premiumText")+"</p></div>"+
+    '<div class="price-big">1 000 FCFA <small>'+t("premiumPer")+"</small></div>"+
+    '<button type="button" class="btn btn-white" id="premiumBtn">'+t("premiumBtn")+"</button>"+
+  "</section>";
+}
+function bindWelcome(){
+  document.querySelectorAll("[data-hero-lang]").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.getAttribute("data-hero-lang")); });
+  });
+  document.getElementById("startBtn").addEventListener("click", function(){
+    state.seenWelcome = true; save(); go("dashboard");
+  });
+  document.getElementById("planBtn").addEventListener("click", function(){ go("plan"); });
+  document.getElementById("premiumBtn").addEventListener("click", showPremiumModal);
+}
+function setLang(lang){
+  if(!I18N[lang]) return;
+  state.lang = lang; save(); render();
+}
+
+/* ---------------- Dashboard & product cards ---------------- */
+function productCard(p){
+  var thumb = (p.receipt && p.receipt.kind === "image")
+    ? '<img src="'+p.receipt.data+'" alt="">'
+    : ic(catIcon(p.category), 27);
+  return '<button type="button" class="product-card" data-product="'+p.id+'">'+
+    '<span class="p-thumb">'+thumb+"</span>"+
+    "<span style=\"min-width:0\">"+
+      "<h3>"+esc(p.name)+(p.demo ? ' <span class="pill pill-blue">'+t("example")+"</span>" : "")+"</h3>"+
+      '<span class="meta">'+esc(p.shop)+" · "+t("boughtOn")+" "+fmtDate(p.purchaseDate)+
+        (p.price ? "<br>"+fmtFCFA(p.price) : "")+
+        (p.warrantyEnd ? "<br>"+t("warrantyUntil")+" "+fmtDate(p.warrantyEnd) : "")+
+      "</span>"+
+      '<span class="row">'+statusPill(p)+
+        (p.receipt ? '<span class="pill pill-blue">'+ic("receipt",13)+" "+t("hasReceipt")+"</span>"
+                   : '<span class="pill pill-grey">'+t("noReceipt")+"</span>")+
+      "</span>"+
+    "</span></button>";
+}
+function bindProductCards(){
+  document.querySelectorAll("[data-product]").forEach(function(el){
+    el.addEventListener("click", function(){ go("detail", {id: el.getAttribute("data-product")}); });
+  });
+  var add = document.getElementById("dashAdd");
+  if(add) add.addEventListener("click", function(){ go("add"); });
+  var demo = document.getElementById("demoBtn");
+  if(demo) demo.addEventListener("click", addDemo);
+  var all = document.getElementById("seeAllBtn");
+  if(all) all.addEventListener("click", function(){ go("products"); });
+  var up = document.getElementById("usageUpgrade");
+  if(up) up.addEventListener("click", showPremiumModal);
+}
+function usageBlock(){
+  if(state.premiumPreview){
+    return '<div class="usage"><p>'+t("usagePremium")+"</p></div>";
+  }
+  var n = state.products.length;
+  var pct = Math.min(100, Math.round(n / FREE_LIMIT * 100));
+  return '<div class="usage"><p>'+t("usageFree",{n:n})+
+    ' <button type="button" id="usageUpgrade" style="background:none;border:0;color:var(--blue);font-weight:800;padding:6px 2px;min-height:36px">'+t("usageUpgrade")+"</button></p>"+
+    '<div class="bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div></div>';
+}
+function emptyBlock(){
+  return '<div class="empty"><div class="eic">'+ic("receipt",30)+"</div>"+
+    "<h3>"+t("emptyTitle")+"</h3><p>"+t("emptyText")+"</p>"+
+    '<div class="cta"><button type="button" class="btn btn-primary" id="dashAdd">'+ic("plus")+" "+t("addPurchase")+"</button>"+
+    '<button type="button" class="btn btn-ghost" id="demoBtn">'+t("emptyDemo")+"</button></div></div>";
+}
+function viewDashboard(){
+  var ps = sortedProducts();
+  var active = ps.filter(function(p){ var k = warrantyStatus(p).kind; return k === "active" || k === "soon"; }).length;
+  var soon = soonProducts();
+  var value = ps.reduce(function(sum,p){ return sum + (+p.price || 0); }, 0);
+  var html = '<div class="page-head"><div><h1>'+t("dashHello")+"</h1><p>"+t("tagline")+"</p></div>"+
+    '<span class="spacer"></span><button type="button" class="btn btn-primary" id="dashAddTop">'+ic("plus")+" "+t("addPurchase")+"</button></div>";
+  html += '<section class="stats">'+
+    '<div class="stat"><div class="sic">'+ic("box")+"</div><b>"+ps.length+"</b><span>"+t("statProducts")+"</span></div>"+
+    '<div class="stat"><div class="sic">'+ic("shield")+"</div><b>"+active+"</b><span>"+t("statActive")+"</span></div>"+
+    '<div class="stat'+(soon.length ? " warn" : "")+'"><div class="sic">'+ic("bell")+"</div><b>"+soon.length+"</b><span>"+t("statSoon")+"</span></div>"+
+    '<div class="stat"><div class="sic">'+ic("wallet")+"</div><b style=\"font-size:20px;padding-top:4px\">"+fmtFCFA(value)+"</b><span>"+t("statValue")+"</span></div>"+
+  "</section>";
+  html += '<h2 class="section-title">'+ic("bell",21)+" "+t("reminders")+"</h2>";
+  if(soon.length){
+    html += soon.map(function(p){
+      var s = warrantyStatus(p);
+      var lbl = s.days === 0 ? t("endsToday") : (s.days === 1 ? t("dayLeft") : t("daysLeft",{d:s.days}));
+      return '<button type="button" class="alert-row" data-product="'+p.id+'">'+
+        '<span class="aic" style="background:var(--amber-bg);color:var(--amber)">'+ic("clock",21)+"</span>"+
+        "<span><b>"+esc(p.name)+"</b><span>"+t("warrantyUntil")+" "+fmtDate(p.warrantyEnd)+" · "+esc(p.shop)+"</span></span>"+
+        '<span class="pill pill-amber">'+lbl+"</span></button>";
+    }).join("");
+  } else {
+    html += '<div class="card" style="display:flex;gap:13px;align-items:center"><span style="color:var(--green)">'+ic("shield",24)+'</span><p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600">'+t("noReminder")+"</p></div>";
+  }
+  html += '<h2 class="section-title">'+ic("box",21)+" "+t("myProducts")+
+    (ps.length ? '<span class="spacer" style="flex:1"></span><button type="button" class="btn btn-ghost btn-sm" id="seeAllBtn">'+t("seeAll")+"</button>" : "")+"</h2>";
+  html += usageBlock();
+  html += ps.length ? '<div class="product-list">'+ps.slice(0,6).map(productCard).join("")+"</div>" : emptyBlock();
+  setTimeout(function(){
+    var top = document.getElementById("dashAddTop");
+    if(top) top.addEventListener("click", function(){ go("add"); });
+  }, 0);
+  return html;
+}
+function addDemo(){
+  if(!state.premiumPreview && state.products.length >= FREE_LIMIT){ showLimitModal(); return; }
+  var now = new Date();
+  function isoOffset(months, days){
+    var d = new Date(now.getFullYear(), now.getMonth()+months, now.getDate()+days);
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
+  state.products.unshift({
+    id: uid(), demo: true,
+    name: state.lang === "en" ? "43-inch TV (example)" : "Téléviseur 43 pouces (exemple)",
+    category: "electronics", shop: "Électro Dakar — exemple",
+    purchaseDate: isoOffset(-11, 0), price: 285000, warrantyEnd: isoOffset(0, 18),
+    serial: "SN-EXEMPLE-04812", notes: "", receipt: null, createdAt: Date.now()
+  });
+  save(); render(); toast(t("demoToast"));
+}
+
+/* ---------------- Products list ---------------- */
+function viewProducts(){
+  var q = state.search.trim().toLowerCase();
+  var ps = sortedProducts().filter(function(p){
+    var kind = warrantyStatus(p).kind;
+    if(state.filter === "active" && kind !== "active" && kind !== "soon") return false;
+    if(state.filter === "soon" && kind !== "soon") return false;
+    if(state.filter === "expired" && kind !== "expired") return false;
+    if(q && (p.name+" "+p.shop).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  var filters = [["all","filterAll"],["active","filterActive"],["soon","filterSoon"],["expired","filterExpired"]];
+  var html = '<div class="page-head"><div><h1>'+t("myProducts")+"</h1><p>"+t("dashSub")+"</p></div>"+
+    '<span class="spacer"></span><button type="button" class="btn btn-primary" id="dashAdd">'+ic("plus")+" "+t("addPurchase")+"</button></div>";
+  html += usageBlock();
+  html += '<div class="searchbar"><div class="grow"><span class="sic">'+ic("search",18)+'</span>'+
+    '<input type="search" id="searchInput" placeholder="'+esc(t("searchPh"))+'" value="'+esc(state.search)+'" aria-label="'+esc(t("searchPh"))+'"></div>'+
+    '<select id="filterSelect" aria-label="Filter">'+
+      filters.map(function(f){ return '<option value="'+f[0]+'"'+(state.filter===f[0]?" selected":"")+">"+t(f[1])+"</option>"; }).join("")+
+    "</select></div>";
+  if(!state.products.length) html += emptyBlock();
+  else if(!ps.length) html += '<div class="empty"><div class="eic">'+ic("search",28)+"</div><p style=\"margin-bottom:0\">"+t("noResult")+"</p></div>";
+  else html += '<div class="product-list">'+ps.map(productCard).join("")+"</div>";
+  return html;
+}
+function bindProducts(){
+  bindProductCards();
+  var s = document.getElementById("searchInput");
+  if(s) s.addEventListener("input", function(){
+    state.search = s.value;
+    var pos = s.selectionStart;
+    render();
+    var again = document.getElementById("searchInput");
+    if(again){ again.focus(); try{ again.setSelectionRange(pos,pos); }catch(e){} }
+  });
+  var f = document.getElementById("filterSelect");
+  if(f) f.addEventListener("change", function(){ state.filter = f.value; render(); });
+}
+
+/* ---------------- Add / edit form ---------------- */
+function currentProduct(){
+  return state.products.filter(function(p){ return p.id === state.selectedId; })[0] || null;
+}
+function viewForm(){
+  var editing = state.view === "edit"
+    ? state.products.filter(function(p){ return p.id === state.editingId; })[0] : null;
+  var p = editing || {name:"",category:"electronics",shop:"",purchaseDate:todayISO(),price:"",warrantyEnd:"",serial:"",notes:"",receipt:null};
+  if(state.view === "add" && state.draftReceipt === null) state.draftReceipt = undefined;
+  var receipt = state.draftReceipt !== undefined && state.draftReceipt !== null ? state.draftReceipt
+    : (state.draftReceipt === null && state.view === "edit" ? p.receipt : (state.draftReceipt || null));
+  if(state.view === "edit" && state.draftReceipt === undefined) receipt = p.receipt;
+  var html = '<button type="button" class="back-btn" id="backBtn">'+ic("back",17)+" "+t("back")+"</button>"+
+    '<div class="page-head"><div><h1>'+(editing ? t("editTitle") : t("addTitle"))+"</h1><p>"+t("addSub")+"</p></div></div>"+
+    '<form id="purchaseForm" class="card" novalidate>'+
+      '<div class="field"><label for="fName">'+t("fProduct")+'</label><input id="fName" type="text" autocomplete="off" placeholder="'+esc(t("fProductPh"))+'" value="'+esc(p.name)+'"></div>'+
+      '<div class="grid2">'+
+        '<div class="field"><label for="fCategory">'+t("fCategory")+'</label><select id="fCategory">'+
+          '<option value="electronics"'+(p.category==="electronics"?" selected":"")+">"+t("catElectronics")+"</option>"+
+          '<option value="appliance"'+(p.category==="appliance"?" selected":"")+">"+t("catAppliance")+"</option>"+
+          '<option value="other"'+(p.category==="other"?" selected":"")+">"+t("catOther")+"</option>"+
+        "</select></div>"+
+        '<div class="field"><label for="fShop">'+t("fShop")+'</label><input id="fShop" type="text" autocomplete="off" placeholder="'+esc(t("fShopPh"))+'" value="'+esc(p.shop)+'"></div>'+
+      "</div>"+
+      '<div class="grid2">'+
+        '<div class="field"><label for="fDate">'+t("fDate")+'</label><input id="fDate" type="date" value="'+esc(p.purchaseDate)+'"></div>'+
+        '<div class="field"><label for="fPrice">'+t("fPrice")+'</label><input id="fPrice" type="number" inputmode="numeric" min="0" step="1" placeholder="'+esc(t("fPricePh"))+'" value="'+esc(p.price)+'"></div>'+
+      "</div>"+
+      '<div class="grid2">'+
+        '<div class="field"><label for="fWarranty">'+t("fWarranty")+'</label><input id="fWarranty" type="date" value="'+esc(p.warrantyEnd || "")+'"><p class="hint">'+t("fWarrantyHint")+"</p></div>"+
+        '<div class="field"><label for="fSerial">'+t("fSerial")+'</label><input id="fSerial" type="text" autocomplete="off" placeholder="'+esc(t("fSerialPh"))+'" value="'+esc(p.serial || "")+'"></div>'+
+      "</div>"+
+      '<div class="field"><label for="fNotes">'+t("fNotes")+'</label><textarea id="fNotes" placeholder="'+esc(t("fNotesPh"))+'">'+esc(p.notes || "")+"</textarea></div>"+
+      "<h2 style=\"margin-top:8px\">"+t("receiptTitle")+"</h2><p class=\"sub\">"+t("receiptSub")+"</p>"+
+      '<div class="upload-row">'+
+        '<button type="button" class="upload-btn" id="scanBtn">'+ic("camera",26)+t("scanBtn")+"<small>"+t("scanSub")+"</small></button>"+
+        '<button type="button" class="upload-btn" id="uploadBtn">'+ic("upload",26)+t("uploadBtn")+"<small>"+t("uploadSub")+"</small></button>"+
+      "</div>"+
+      '<input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" aria-hidden="true" tabindex="-1">'+
+      '<input type="file" id="fileInput" accept="image/*,application/pdf" class="hidden" aria-hidden="true" tabindex="-1">'+
+      '<div id="receiptPreview">'+receiptPreviewHtml(receipt)+"</div>"+
+      '<p id="formError" role="status" style="color:var(--red);font-weight:800;line-height:1.5;margin:16px 0 0"></p>'+
+      '<div class="action-stack"><button type="submit" class="btn btn-primary btn-block">'+ic("check")+" "+t("save")+"</button>"+
+      '<button type="button" class="btn btn-ghost btn-block" id="cancelBtn">'+t("cancel")+"</button></div>"+
+    "</form>";
+  return html;
+}
+function receiptPreviewHtml(receipt){
+  if(!receipt) return "";
+  var img = receipt.kind === "image"
+    ? '<img src="'+receipt.data+'" alt="" style="max-width:100%;max-height:260px;border-radius:12px;margin-top:14px;box-shadow:var(--shadow-sm)">'
+    : "";
+  return img+'<div class="file-chip"><span style="color:var(--green)">'+ic(receipt.kind==="pdf"?"file":"receipt",22)+"</span>"+
+    "<span><b>"+esc(receipt.name || t("receiptKept"))+"</b><span>"+t("receiptKept")+"</span></span>"+
+    '<button type="button" class="btn btn-ghost btn-sm" id="removeReceipt">'+t("removeFile")+"</button></div>";
+}
+function bindForm(){
+  var editing = state.view === "edit";
+  document.getElementById("backBtn").addEventListener("click", function(){
+    state.draftReceipt = undefined;
+    if(editing && state.editingId) go("detail", {id: state.editingId}); else go("dashboard");
+  });
+  document.getElementById("cancelBtn").addEventListener("click", function(){
+    state.draftReceipt = undefined;
+    if(editing && state.editingId) go("detail", {id: state.editingId}); else go("dashboard");
+  });
+  var cam = document.getElementById("cameraInput");
+  var file = document.getElementById("fileInput");
+  document.getElementById("scanBtn").addEventListener("click", function(){ cam.click(); });
+  document.getElementById("uploadBtn").addEventListener("click", function(){ file.click(); });
+  cam.addEventListener("change", function(){ if(cam.files[0]) handleReceiptFile(cam.files[0]); cam.value=""; });
+  file.addEventListener("change", function(){ if(file.files[0]) handleReceiptFile(file.files[0]); file.value=""; });
+  bindRemoveReceipt();
+  document.getElementById("purchaseForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var shop = document.getElementById("fShop").value.trim();
+    var date = document.getElementById("fDate").value;
+    var priceRaw = document.getElementById("fPrice").value.trim();
+    var warranty = document.getElementById("fWarranty").value;
+    var err = document.getElementById("formError");
+    function fail(msg){ err.textContent = msg; err.scrollIntoView({behavior:"smooth", block:"center"}); }
+    if(!name) return fail(t("errProduct"));
+    if(!shop) return fail(t("errShop"));
+    if(!date) return fail(t("errDate"));
+    if(priceRaw !== "" && (isNaN(+priceRaw) || +priceRaw < 0)) return fail(t("errPrice"));
+    if(warranty && warranty < date) return fail(t("errWarranty"));
+    var existing = editing ? state.products.filter(function(p){ return p.id === state.editingId; })[0] : null;
+    var receipt = state.draftReceipt !== undefined ? state.draftReceipt : (existing ? existing.receipt : null);
+    var data = {
+      name: name, category: document.getElementById("fCategory").value, shop: shop,
+      purchaseDate: date, price: priceRaw === "" ? null : Math.round(+priceRaw),
+      warrantyEnd: warranty || "", serial: document.getElementById("fSerial").value.trim(),
+      notes: document.getElementById("fNotes").value.trim(), receipt: receipt || null
+    };
+    if(existing){
+      for(var k in data) existing[k] = data[k];
+      existing.demo = false;
+      if(!save()){ /* still kept for this session */ }
+      state.draftReceipt = undefined;
+      toast(t("updatedToast"));
+      go("detail", {id: existing.id});
+    } else {
+      var product = Object.assign({id: uid(), demo:false, createdAt: Date.now()}, data);
+      state.products.unshift(product);
+      if(!save()){
+        state.products.shift();
+        return fail(t("errFileBig"));
+      }
+      state.draftReceipt = undefined;
+      toast(t("savedToast"));
+      go("detail", {id: product.id});
+    }
+  });
+}
+function bindRemoveReceipt(){
+  var btn = document.getElementById("removeReceipt");
+  if(btn) btn.addEventListener("click", function(){
+    state.draftReceipt = null;
+    document.getElementById("receiptPreview").innerHTML = "";
+  });
+}
+function handleReceiptFile(fileObj){
+  var err = document.getElementById("formError");
+  var isPdf = fileObj.type === "application/pdf" || /\.pdf$/i.test(fileObj.name);
+  var isImage = /^image\//.test(fileObj.type);
+  if(!isPdf && !isImage){ err.textContent = t("errFileType"); return; }
+  if(isPdf){
+    if(fileObj.size > 1500000){ err.textContent = t("errFileBig"); return; }
+    var reader = new FileReader();
+    reader.onload = function(){
+      state.draftReceipt = {kind:"pdf", name:fileObj.name, data:reader.result};
+      document.getElementById("receiptPreview").innerHTML = receiptPreviewHtml(state.draftReceipt);
+      bindRemoveReceipt();
+    };
+    reader.readAsDataURL(fileObj);
+    return;
+  }
+  /* Compress photos so several receipts fit in on-device storage. */
+  var url = URL.createObjectURL(fileObj);
+  var img = new Image();
+  img.onload = function(){
+    var max = 1300;
+    var scale = Math.min(1, max / Math.max(img.width, img.height));
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    state.draftReceipt = {kind:"image", name:fileObj.name, data:canvas.toDataURL("image/jpeg", 0.82)};
+    document.getElementById("receiptPreview").innerHTML = receiptPreviewHtml(state.draftReceipt);
+    bindRemoveReceipt();
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); err.textContent = t("errFileType"); };
+  img.src = url;
+}
+
+/* ---------------- Detail ---------------- */
+function viewDetail(){
+  var p = currentProduct();
+  if(!p) return emptyBlock();
+  var receiptHtml;
+  if(p.receipt && p.receipt.kind === "image"){
+    receiptHtml = '<div class="receipt-box"><img src="'+p.receipt.data+'" alt="'+esc(t("detailReceipt"))+'">'+
+      '<p>'+esc(p.receipt.name || "")+"</p></div>"+
+      '<div class="action-stack"><button type="button" class="btn btn-ghost" id="dlReceipt">'+ic("download")+" "+t("downloadReceipt")+"</button></div>";
+  } else if(p.receipt && p.receipt.kind === "pdf"){
+    receiptHtml = '<div class="receipt-box"><span style="color:var(--blue)">'+ic("file",40)+"</span><p><b>"+esc(p.receipt.name || "PDF")+"</b><br>"+t("pdfReceipt")+"</p></div>"+
+      '<div class="action-stack"><button type="button" class="btn btn-ghost" id="dlReceipt">'+ic("download")+" "+t("downloadReceipt")+"</button></div>";
+  } else {
+    receiptHtml = '<div class="receipt-box"><span style="color:var(--blue)">'+ic("receipt",40)+"</span><p>"+t("detailNoReceipt")+"</p></div>";
+  }
+  return '<button type="button" class="back-btn" id="backBtn">'+ic("back",17)+" "+t("back")+"</button>"+
+  '<div class="page-head"><div><h1>'+esc(p.name)+(p.demo ? ' <span class="pill pill-blue" style="vertical-align:middle">'+t("example")+"</span>" : "")+"</h1>"+
+  "<p>"+esc(p.shop)+" · "+catLabel(p.category)+"</p></div><span class=\"spacer\"></span>"+statusPill(p)+"</div>"+
+  '<div class="detail-grid">'+
+    '<section class="card"><h2>'+t("myProducts")+"</h2>"+
+      '<div class="kv">'+
+        "<div><span>"+t("shop")+"</span><b>"+esc(p.shop)+"</b></div>"+
+        "<div><span>"+t("category")+"</span><b>"+catLabel(p.category)+"</b></div>"+
+        "<div><span>"+t("boughtOn")+"</span><b>"+fmtDate(p.purchaseDate)+"</b></div>"+
+        "<div><span>"+t("price")+"</span><b>"+fmtFCFA(p.price)+"</b></div>"+
+        "<div><span>"+t("warrantyUntil")+"</span><b>"+(p.warrantyEnd ? fmtDate(p.warrantyEnd) : "—")+"</b></div>"+
+        "<div><span>"+t("serial")+"</span><b>"+esc(p.serial || "—")+"</b></div>"+
+      "</div>"+
+      (p.notes ? '<p style="line-height:1.65;color:var(--muted);margin:18px 0 0"><b style="color:var(--blue-dark)">'+t("notes")+" :</b> "+esc(p.notes)+"</p>" : "")+
+      '<div class="action-stack">'+
+        '<button type="button" class="btn btn-primary btn-block" id="complaintBtn">'+ic("file")+" "+t("complaintBtn")+"</button>"+
+        '<button type="button" class="btn btn-ghost btn-block" id="editBtn">'+ic("edit")+" "+t("edit")+"</button>"+
+        '<button type="button" class="btn btn-danger btn-block" id="deleteBtn">'+ic("trash")+" "+t("deleteProduct")+"</button>"+
+      "</div></section>"+
+    '<section class="card"><h2>'+t("detailReceipt")+"</h2>"+receiptHtml+"</section>"+
+  "</div>";
+}
+function bindDetail(){
+  var p = currentProduct();
+  document.getElementById("backBtn").addEventListener("click", function(){ go("products"); });
+  if(!p){ bindProductCards(); return; }
+  document.getElementById("editBtn").addEventListener("click", function(){
+    state.editingId = p.id; state.draftReceipt = undefined; state.view = "edit"; render(); window.scrollTo(0,0);
+  });
+  document.getElementById("complaintBtn").addEventListener("click", function(){
+    state.complaintFor = p.id; go("complaint");
+  });
+  document.getElementById("deleteBtn").addEventListener("click", function(){
+    showModal({
+      title: t("deleteTitle"), text: t("deleteText", {name: esc(p.name)}),
+      actions: [
+        {label: t("confirmDelete"), cls:"btn-danger", fn:function(){
+          state.products = state.products.filter(function(x){ return x.id !== p.id; });
+          save(); closeModal(); toast(t("deletedToast")); go("products");
+        }},
+        {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
+      ]
+    });
+  });
+  var dl = document.getElementById("dlReceipt");
+  if(dl && p.receipt) dl.addEventListener("click", function(){
+    downloadBlob(dataUrlToBlob(p.receipt.data),
+      p.receipt.name || (p.receipt.kind === "pdf" ? "recu.pdf" : "recu.jpg"));
+  });
+}
+
+/* ---------------- Alerts ---------------- */
+function viewAlerts(){
+  var ps = sortedProducts();
+  var soon = ps.filter(function(p){ return warrantyStatus(p).kind === "soon"; });
+  var expired = ps.filter(function(p){ return warrantyStatus(p).kind === "expired"; });
+  var active = ps.filter(function(p){ return warrantyStatus(p).kind === "active"; });
+  function row(p, color, bg, icon){
+    var s = warrantyStatus(p);
+    var lbl = s.kind === "expired" ? t("expiredAgo",{d:Math.abs(s.days)})
+      : (s.days === 0 ? t("endsToday") : (s.days === 1 ? t("dayLeft") : t("daysLeft",{d:s.days})));
+    return '<button type="button" class="alert-row" data-product="'+p.id+'">'+
+      '<span class="aic" style="background:'+bg+";color:"+color+'">'+ic(icon,21)+"</span>"+
+      "<span><b>"+esc(p.name)+"</b><span>"+t("warrantyUntil")+" "+fmtDate(p.warrantyEnd)+" · "+esc(p.shop)+"</span></span>"+
+      '<span class="pill '+(s.kind==="expired"?"pill-red":(s.kind==="soon"?"pill-amber":"pill-green"))+'">'+lbl+"</span></button>";
+  }
+  var html = '<div class="page-head"><div><h1>'+t("alertsTitle")+"</h1><p>"+t("alertsSub")+"</p></div></div>";
+  if(!ps.length) return html + emptyBlock();
+  if(soon.length) html += '<h2 class="section-title">'+ic("bell",21)+" "+t("alertsSoon")+"</h2>"+soon.map(function(p){return row(p,"var(--amber)","var(--amber-bg)","clock");}).join("");
+  if(active.length) html += '<h2 class="section-title">'+ic("shield",21)+" "+t("alertsActive")+"</h2>"+active.map(function(p){return row(p,"var(--green)","var(--green-bg)","shield");}).join("");
+  if(expired.length) html += '<h2 class="section-title">'+ic("alert",21)+" "+t("alertsExpired")+"</h2>"+expired.map(function(p){return row(p,"var(--red)","var(--red-bg)","alert");}).join("");
+  if(!soon.length && !active.length && !expired.length)
+    html += '<div class="card"><p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600">'+t("alertsNone")+"</p></div>";
+  return html;
+}
+
+/* ---------------- Complaint file ---------------- */
+function complaintLetter(p, name, phone, issue, want){
+  var fr = state.lang !== "en";
+  var today = fmtDate(todayISO());
+  var wantText = {
+    repair: fr ? "la réparation du produit sous garantie" : "repair of the product under warranty",
+    replace: fr ? "le remplacement du produit" : "a replacement product",
+    refund: fr ? "le remboursement du prix d’achat" : "a refund of the purchase price"
+  }[want];
+  if(fr){
+    return "Dossier de réclamation — Sama Preuve\n"+
+      "Date : "+today+"\n\n"+
+      "À l’attention de : "+p.shop+"\n"+
+      "De la part de : "+(name || "—")+(phone ? " ("+phone+")" : "")+"\n\n"+
+      "Objet : Réclamation concernant « "+p.name+" »\n\n"+
+      "Madame, Monsieur,\n\n"+
+      "Je vous écris au sujet du produit suivant, acheté dans votre magasin :\n\n"+
+      "• Produit : "+p.name+"\n"+
+      "• Magasin / vendeur : "+p.shop+"\n"+
+      "• Date d’achat : "+fmtDate(p.purchaseDate)+"\n"+
+      "• Prix payé : "+fmtFCFA(p.price)+"\n"+
+      (p.serial ? "• Numéro de série : "+p.serial+"\n" : "")+
+      (p.warrantyEnd ? "• Garantie jusqu’au : "+fmtDate(p.warrantyEnd)+"\n" : "")+
+      "\nLe problème rencontré :\n"+issue+"\n\n"+
+      "Je vous demande donc "+wantText+", conformément à la garantie du produit. "+
+      "Vous trouverez ci-joint la copie de mon reçu d’achat, qui prouve la date et le prix payés.\n\n"+
+      "Je vous remercie de votre compréhension et reste disponible pour vous apporter le produit et ce dossier.\n\n"+
+      "Cordialement,\n"+(name || "—")+(phone ? "\n"+phone : "")+
+      "\n\n— Dossier préparé avec Sama Preuve (samapreuve.com) : Vos achats. Vos preuves. Votre tranquillité.";
+  }
+  return "Complaint file — Sama Preuve\n"+
+    "Date: "+today+"\n\n"+
+    "To: "+p.shop+"\n"+
+    "From: "+(name || "—")+(phone ? " ("+phone+")" : "")+"\n\n"+
+    "Subject: Complaint regarding “"+p.name+"”\n\n"+
+    "Dear Sir or Madam,\n\n"+
+    "I am writing about the following product, bought from your shop:\n\n"+
+    "• Product: "+p.name+"\n"+
+    "• Shop / seller: "+p.shop+"\n"+
+    "• Purchase date: "+fmtDate(p.purchaseDate)+"\n"+
+    "• Price paid: "+fmtFCFA(p.price)+"\n"+
+    (p.serial ? "• Serial number: "+p.serial+"\n" : "")+
+    (p.warrantyEnd ? "• Warranty until: "+fmtDate(p.warrantyEnd)+"\n" : "")+
+    "\nThe problem:\n"+issue+"\n\n"+
+    "I therefore ask for "+wantText+", in line with the product warranty. "+
+    "A copy of my purchase receipt is attached, proving the date and the price paid.\n\n"+
+    "Thank you for your understanding. I can bring the product and this file to your shop.\n\n"+
+    "Kind regards,\n"+(name || "—")+(phone ? "\n"+phone : "")+
+    "\n\n— File prepared with Sama Preuve (samapreuve.com): Your purchases. Your proof. Your peace of mind.";
+}
+function viewComplaint(){
+  var p = state.products.filter(function(x){ return x.id === state.complaintFor; })[0] || currentProduct();
+  if(!p) return emptyBlock();
+  state.complaintFor = p.id;
+  return '<button type="button" class="back-btn" id="backBtn">'+ic("back",17)+" "+t("back")+"</button>"+
+  '<div class="page-head"><div><h1>'+t("complaintTitle")+"</h1><p>"+t("complaintSub")+"</p></div></div>"+
+  '<div class="two-col">'+
+    '<form class="card" id="complaintForm" novalidate>'+
+      "<h2>"+esc(p.name)+"</h2><p class=\"sub\">"+esc(p.shop)+" · "+t("boughtOn")+" "+fmtDate(p.purchaseDate)+" · "+fmtFCFA(p.price)+"</p>"+
+      '<div class="field"><label for="cName">'+t("cName")+'</label><input id="cName" type="text" autocomplete="name" placeholder="'+esc(t("cNamePh"))+'"></div>'+
+      '<div class="field"><label for="cPhone">'+t("cPhone")+'</label><input id="cPhone" type="tel" autocomplete="tel" placeholder="'+esc(t("cPhonePh"))+'"></div>'+
+      '<div class="field"><label for="cIssue">'+t("cIssue")+'</label><textarea id="cIssue" placeholder="'+esc(t("cIssuePh"))+'"></textarea></div>'+
+      '<div class="field"><label for="cWant">'+t("cWant")+'</label><select id="cWant">'+
+        '<option value="repair">'+t("wantRepair")+'</option><option value="replace">'+t("wantReplace")+'</option><option value="refund">'+t("wantRefund")+"</option>"+
+      "</select></div>"+
+      '<p id="complaintError" role="status" style="color:var(--red);font-weight:800;margin:0 0 12px"></p>'+
+      '<div class="action-stack" style="margin-top:0">'+
+        '<button type="submit" class="btn btn-primary btn-block">'+ic("download")+" "+t("cExport")+"</button>"+
+        '<button type="button" class="btn btn-ghost btn-block" id="letterHtmlBtn">'+t("cDownloadLetter")+"</button>"+
+      "</div>"+
+      '<p class="hint" style="color:var(--muted);font-size:13px;line-height:1.55;margin:14px 0 0">'+t("cNote")+"</p>"+
+    "</form>"+
+    "<section><h2 class=\"section-title\" style=\"margin-top:0\">"+t("cPreview")+'</h2><div class="letter" id="letterPreview"></div>'+
+    (p.receipt && p.receipt.kind === "image"
+      ? '<h2 class="section-title">'+t("detailReceipt")+'</h2><div class="receipt-box"><img src="'+p.receipt.data+'" alt="'+esc(t("detailReceipt"))+'"></div>'
+      : "")+
+    "</section>"+
+  "</div>";
+}
+function bindComplaint(){
+  var p = state.products.filter(function(x){ return x.id === state.complaintFor; })[0];
+  document.getElementById("backBtn").addEventListener("click", function(){
+    if(p) go("detail", {id:p.id}); else go("products");
+  });
+  if(!p){ bindProductCards(); return; }
+  function values(){
+    return {
+      name: document.getElementById("cName").value.trim(),
+      phone: document.getElementById("cPhone").value.trim(),
+      issue: document.getElementById("cIssue").value.trim(),
+      want: document.getElementById("cWant").value
+    };
+  }
+  function refresh(){
+    var v = values();
+    document.getElementById("letterPreview").textContent =
+      complaintLetter(p, v.name, v.phone, v.issue || "…", v.want);
+  }
+  ["cName","cPhone","cIssue","cWant"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", refresh);
+    document.getElementById(id).addEventListener("change", refresh);
+  });
+  refresh();
+  document.getElementById("letterHtmlBtn").addEventListener("click", function(){
+    var v = values();
+    if(!v.issue){ document.getElementById("complaintError").textContent = t("cErr"); return; }
+    var letter = complaintLetter(p, v.name, v.phone, v.issue, v.want);
+    var img = (p.receipt && p.receipt.kind === "image")
+      ? '<h2>'+esc(t("detailReceipt"))+'</h2><img src="'+p.receipt.data+'" style="max-width:100%">' : "";
+    var html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Sama Preuve</title>'+
+      '<style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.7;color:#10233F}pre{white-space:pre-wrap;font:inherit}</style></head>'+
+      "<body><pre>"+esc(letter)+"</pre>"+img+"<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body></html>";
+    downloadBlob(new Blob([html], {type:"text/html"}), "sama-preuve-reclamation.html");
+  });
+  document.getElementById("complaintForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v = values();
+    if(!v.issue){ document.getElementById("complaintError").textContent = t("cErr"); return; }
+    exportComplaintPDF(p, v);
+  });
+}
+/* ---- Built-in PDF writer (no external library to load) ----
+   The complaint PDF used to depend on jsPDF from a CDN; when that script
+   failed to load (offline, in-app browser), export silently fell back to
+   an HTML download that phones also block. Generating the PDF here, with
+   the receipt JPEG embedded as-is, works everywhere, offline included. */
+function winAnsiByte(ch){
+  var code = ch.charCodeAt(0);
+  if(code < 128) return code;
+  var map = {"€":128,"‚":130,"ƒ":131,"„":132,"…":133,"†":134,"‡":135,"ˆ":136,"‰":137,
+    "Š":138,"‹":139,"Œ":140,"Ž":142,"‘":145,"’":146,"“":147,"”":148,"•":149,
+    "–":150,"—":151,"˜":152,"™":153,"š":154,"›":155,"œ":156,"ž":158,"Ÿ":159};
+  if(map[ch] !== undefined) return map[ch];
+  if(code >= 160 && code <= 255) return code; /* é è ê à ç « » etc. */
+  return 63; /* ? */
+}
+function pdfTextBytes(str){
+  var out = [];
+  for(var i = 0; i < str.length; i++){
+    var ch = str[i];
+    if(ch === "\\" || ch === "(" || ch === ")") out.push(92);
+    out.push(winAnsiByte(ch));
+  }
+  return out;
+}
+function measureText(str, size, bold){
+  try{
+    var ctx = measureText._ctx;
+    if(!ctx){
+      if(typeof document === "undefined") throw new Error("no dom");
+      ctx = measureText._ctx = document.createElement("canvas").getContext("2d");
+    }
+    ctx.font = (bold ? "bold " : "") + size + "px Helvetica, Arial, sans-serif";
+    return ctx.measureText(str).width;
+  }catch(e){
+    return str.length * size * 0.52;
+  }
+}
+function wrapLine(line, maxWidth, size){
+  if(!line) return [""];
+  var words = line.split(/\s+/), lines = [], cur = "";
+  words.forEach(function(word){
+    var trial = cur ? cur + " " + word : word;
+    if(cur && measureText(trial, size) > maxWidth){ lines.push(cur); cur = word; }
+    else cur = trial;
+    while(measureText(cur, size) > maxWidth && cur.length > 1){
+      var cut = cur.length - 1;
+      while(cut > 1 && measureText(cur.slice(0, cut), size) > maxWidth) cut--;
+      lines.push(cur.slice(0, cut));
+      cur = cur.slice(cut);
+    }
+  });
+  if(cur || !lines.length) lines.push(cur);
+  return lines;
+}
+function jpegInfo(dataUrl){
+  var bin = atob(String(dataUrl).split(",")[1] || "");
+  var bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  var width = 0, height = 0, pos = 2;
+  while(pos + 9 < bytes.length){
+    if(bytes[pos] !== 0xFF){ pos++; continue; }
+    var marker = bytes[pos + 1];
+    if(marker >= 0xC0 && marker <= 0xCF && marker !== 0xC4 && marker !== 0xC8 && marker !== 0xCC){
+      height = (bytes[pos + 5] << 8) | bytes[pos + 6];
+      width = (bytes[pos + 7] << 8) | bytes[pos + 8];
+      break;
+    }
+    if(marker === 0xD8 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD9)){ pos += 2; continue; }
+    pos += 2 + ((bytes[pos + 2] << 8) | bytes[pos + 3]);
+  }
+  if(!width || !height) throw new Error("unreadable jpeg");
+  return {bytes: bytes, width: width, height: height};
+}
+function buildComplaintPdf(letter, receiptData, lang){
+  var PW = 595.28, PH = 841.89, M = 51, W = PW - M * 2;
+  var pages = []; /* each: {content:[bytes], image:jpegInfo|null} */
+  function newPage(){ var pg = {content: [], image: null}; pages.push(pg); return pg; }
+  function put(pg, str){
+    for(var i = 0; i < str.length; i++) pg.content.push(str.charCodeAt(i) & 0xFF);
+  }
+  function text(pg, str, x, yTop, size, bold, rgb){
+    put(pg, "BT /" + (bold ? "F2" : "F1") + " " + size + " Tf " + rgb + " rg 1 0 0 1 " +
+      x.toFixed(1) + " " + (PH - yTop).toFixed(1) + " Tm (");
+    pg.content = pg.content.concat(pdfTextBytes(str));
+    put(pg, ") Tj ET\n");
+  }
+  var pg = newPage();
+  put(pg, "0.09 0.41 0.88 rg 0 " + (PH - 40).toFixed(1) + " " + PW + " 40 re f\n");
+  text(pg, "Sama Preuve", M, 27, 13, true, "1 1 1");
+  var tag = lang === "en" ? "Your purchases. Your proof. Your peace of mind."
+                          : "Vos achats. Vos preuves. Votre tranquillité.";
+  text(pg, tag, PW - M - measureText(tag, 9), 27, 9, false, "1 1 1");
+  var y = 68, size = 11.5, leading = 17.5;
+  letter.split("\n").forEach(function(raw){
+    wrapLine(raw, W, size).forEach(function(line){
+      if(y > PH - 54){ pg = newPage(); y = 57; }
+      if(line) text(pg, line, M, y, size, false, "0.06 0.14 0.25");
+      y += leading;
+    });
+  });
+  if(receiptData){
+    try{
+      var img = jpegInfo(receiptData);
+      pg = newPage();
+      pg.image = img;
+      text(pg, lang === "en" ? "Purchase receipt" : "Reçu d’achat", M, 57, 14, true, "0.07 0.23 0.44");
+      var w = W, h = w * img.height / img.width, maxH = PH - 130;
+      if(h > maxH){ h = maxH; w = h * img.width / img.height; }
+      put(pg, "q " + w.toFixed(1) + " 0 0 " + h.toFixed(1) + " " + M + " " +
+        (PH - 77 - h).toFixed(1) + " cm /Im1 Do Q\n");
+    }catch(e){ /* receipt image unreadable: letter still exports */ }
+  }
+  /* Assemble objects with byte-accurate xref offsets. */
+  var objects = []; /* 1-based; each an array of byte chunks */
+  function ascii(str){
+    var b = new Uint8Array(str.length);
+    for(var i = 0; i < str.length; i++) b[i] = str.charCodeAt(i) & 0xFF;
+    return b;
+  }
+  var pageObjNums = [], next = 5;
+  pages.forEach(function(p){
+    pageObjNums.push(next);
+    p.pageNum = next++; p.contentNum = next++;
+    if(p.image) p.imageNum = next++;
+  });
+  objects[1] = [ascii("<< /Type /Catalog /Pages 2 0 R >>")];
+  objects[2] = [ascii("<< /Type /Pages /Kids [" +
+    pageObjNums.map(function(n){ return n + " 0 R"; }).join(" ") +
+    "] /Count " + pages.length + " >>")];
+  objects[3] = [ascii("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>")];
+  objects[4] = [ascii("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>")];
+  pages.forEach(function(p){
+    var resources = "<< /Font << /F1 3 0 R /F2 4 0 R >>" +
+      (p.image ? " /XObject << /Im1 " + p.imageNum + " 0 R >>" : "") + " >>";
+    objects[p.pageNum] = [ascii("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PW + " " + PH +
+      "] /Resources " + resources + " /Contents " + p.contentNum + " 0 R >>")];
+    var content = new Uint8Array(p.content);
+    objects[p.contentNum] = [ascii("<< /Length " + content.length + " >>\nstream\n"),
+      content, ascii("\nendstream")];
+    if(p.image){
+      objects[p.imageNum] = [ascii("<< /Type /XObject /Subtype /Image /Width " + p.image.width +
+        " /Height " + p.image.height + " /ColorSpace /DeviceRGB /BitsPerComponent 8 " +
+        "/Filter /DCTDecode /Length " + p.image.bytes.length + " >>\nstream\n"),
+        p.image.bytes, ascii("\nendstream")];
+    }
+  });
+  var chunks = [], offsets = [0], pos = 0;
+  function emit(chunk){ chunks.push(chunk); pos += chunk.length; }
+  emit(ascii("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n"));
+  for(var n = 1; n < next; n++){
+    offsets[n] = pos;
+    emit(ascii(n + " 0 obj\n"));
+    objects[n].forEach(emit);
+    emit(ascii("\nendobj\n"));
+  }
+  var xrefPos = pos;
+  var xref = "xref\n0 " + next + "\n0000000000 65535 f \n";
+  for(var i = 1; i < next; i++){
+    var off = String(offsets[i]);
+    while(off.length < 10) off = "0" + off;
+    xref += off + " 00000 n \n";
+  }
+  xref += "trailer\n<< /Size " + next + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF\n";
+  emit(ascii(xref));
+  var total = 0;
+  chunks.forEach(function(c){ total += c.length; });
+  var out = new Uint8Array(total), at = 0;
+  chunks.forEach(function(c){ out.set(c, at); at += c.length; });
+  return out;
+}
+function exportComplaintPDF(p, v){
+  var letter = complaintLetter(p, v.name, v.phone, v.issue, v.want);
+  try{
+    var bytes = buildComplaintPdf(letter,
+      (p.receipt && p.receipt.kind === "image") ? p.receipt.data : null, state.lang);
+    downloadBlob(new Blob([bytes], {type: "application/pdf"}), "sama-preuve-reclamation.pdf");
+  }catch(e){
+    var err = document.getElementById("complaintError");
+    if(err) err.textContent = t("pdfError");
+    toast(t("pdfError"));
+  }
+}
+
+/* ---------------- Settings ---------------- */
+function viewSettings(){
+  var langs = [["fr","Français"],["wo","Wolof"],["en","English"]];
+  return '<div class="page-head"><div><h1>'+t("settingsTitle")+"</h1><p>"+t("settingsSub")+"</p></div></div>"+
+  '<section class="card" style="margin-bottom:18px">'+
+    '<div class="set-row"><div class="grow"><h3>'+t("premiumCardTitle")+"</h3><p>"+t("premiumCardText")+"</p>"+
+      '<label class="toggle"><input type="checkbox" id="premiumToggle"'+(state.premiumPreview?" checked":"")+"> "+t("premiumPreview")+"</label>"+
+    '</div><span class="pill '+(state.premiumPreview?"pill-green":"pill-blue")+'">'+(state.premiumPreview?"Premium":"Free · 3")+"</span></div>"+
+    '<div class="set-row"><div class="grow"><h3>'+t("setLang")+"</h3><p>"+t("setLangText")+'</p></div>'+
+      '<div class="lang-switch" role="group" aria-label="'+t("setLang")+'">'+
+        langs.map(function(l){ return '<button type="button" data-set-lang="'+l[0]+'" aria-pressed="'+(state.lang===l[0])+'">'+l[1]+"</button>"; }).join("")+
+      "</div></div>"+
+    '<div class="set-row"><div class="grow"><h3>'+t("setInstall")+"</h3><p>"+t("setInstallText")+'</p></div>'+
+      '<button type="button" class="btn btn-primary" id="installBtn">'+ic("download")+" "+t("setInstallBtn")+"</button></div>"+
+    '<div class="set-row"><div class="grow"><h3>'+t("setExport")+"</h3><p>"+t("setExportText")+'</p></div>'+
+      '<button type="button" class="btn btn-ghost" id="exportBtn">'+ic("download")+" "+t("setExportBtn")+"</button></div>"+
+    '<div class="set-row"><div class="grow"><h3>'+t("setImport")+"</h3><p>"+t("setImportText")+'</p></div>'+
+      '<button type="button" class="btn btn-ghost" id="importBtn">'+ic("upload")+" "+t("setImportBtn")+"</button>"+
+      '<input type="file" id="importInput" accept="application/json,.json" class="hidden" aria-hidden="true" tabindex="-1"></div>'+
+    '<div class="set-row"><div class="grow"><h3>'+t("setDelete")+"</h3><p>"+t("setDeleteText")+'</p></div>'+
+      '<button type="button" class="btn btn-danger" id="deleteAllBtn">'+ic("trash")+" "+t("setDeleteBtn")+"</button></div>"+
+  "</section>"+
+  '<section class="privacy-note"><span class="aic">'+ic("alert",24)+"</span><p><b>"+t("privacyTitle")+".</b> "+t("privacyText")+"</p></section>"+
+  '<div class="action-stack"><button type="button" class="btn btn-dark btn-block" id="planBtn2">'+ic("file")+" "+t("planLink")+"</button></div>";
+}
+function bindSettings(){
+  document.querySelectorAll("[data-set-lang]").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.getAttribute("data-set-lang")); });
+  });
+  document.getElementById("premiumToggle").addEventListener("change", function(ev){
+    state.premiumPreview = ev.target.checked; save(); render();
+    if(state.premiumPreview) toast(t("premiumOn"));
+  });
+  document.getElementById("installBtn").addEventListener("click", function(){
+    if(deferredInstall){
+      var showInstall = deferredInstall.prompt.bind(deferredInstall);
+      showInstall();
+      deferredInstall.userChoice.then(function(){ deferredInstall = null; });
+    } else {
+      toast(t("setInstallText"));
+    }
+  });
+  document.getElementById("exportBtn").addEventListener("click", function(){
+    var data = {
+      app: "Sama Preuve", version: 1, exportedAt: new Date().toISOString(),
+      lang: state.lang, products: state.products
+    };
+    downloadBlob(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}),
+      "sama-preuve-export-" + todayISO() + ".json");
+    toast(t("exportedToast"));
+  });
+  var importInput = document.getElementById("importInput");
+  document.getElementById("importBtn").addEventListener("click", function(){ importInput.click(); });
+  importInput.addEventListener("change", function(){
+    var f = importInput.files[0]; importInput.value = "";
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var d = JSON.parse(reader.result);
+        if(!d || !Array.isArray(d.products)) throw new Error("bad file");
+        state.products = d.products.filter(function(p){ return p && p.name; });
+        save(); render(); toast(t("importedToast"));
+      }catch(e){ toast(t("importErr")); }
+    };
+    reader.readAsText(f);
+  });
+  document.getElementById("deleteAllBtn").addEventListener("click", function(){
+    showModal({
+      title: t("deleteAllTitle"), text: t("deleteAllText"),
+      actions: [
+        {label: t("confirmDelete"), cls:"btn-danger", fn:function(){
+          state.products = []; save(); closeModal(); toast(t("deletedAllToast")); go("dashboard");
+        }},
+        {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
+      ]
+    });
+  });
+  document.getElementById("planBtn2").addEventListener("click", function(){ go("plan"); });
+}
+
+/* ---------------- Modals ---------------- */
+function showModal(opts){
+  var overlay = document.getElementById("overlay");
+  overlay.innerHTML = '<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(opts.title)+'">'+
+    "<h2>"+opts.title+"</h2><p>"+opts.text+"</p>"+
+    '<div class="cta">'+opts.actions.map(function(a,i){
+      return '<button type="button" class="btn '+a.cls+' btn-block" data-modal-action="'+i+'">'+a.label+"</button>";
+    }).join("")+"</div></div></div>";
+  overlay.querySelectorAll("[data-modal-action]").forEach(function(b){
+    b.addEventListener("click", function(){ opts.actions[+b.getAttribute("data-modal-action")].fn(); });
+  });
+  document.getElementById("modalBack").addEventListener("click", function(ev){
+    if(ev.target === ev.currentTarget) closeModal();
+  });
+}
+function closeModal(){ document.getElementById("overlay").innerHTML = ""; }
+function showLimitModal(){
+  showModal({
+    title: t("limitTitle"), text: t("limitText"),
+    actions: [
+      {label: t("limitBtn"), cls:"btn-primary", fn:function(){ closeModal(); showPremiumModal(); }},
+      {label: t("limitLater"), cls:"btn-ghost", fn: closeModal}
+    ]
+  });
+}
+function showPremiumModal(){
+  showModal({
+    title: t("premiumModalTitle"), text: t("premiumModalText"),
+    actions: [
+      {label: t("premiumActivate"), cls:"btn-primary", fn:function(){
+        state.premiumPreview = true; save(); closeModal(); render(); toast(t("premiumOn"));
+      }},
+      {label: t("limitLater"), cls:"btn-ghost", fn: closeModal}
+    ]
+  });
+}
+
+/* ---------------- Launch plan ---------------- */
+function viewPlan(){
+  var check = function(txt){ return '<li><span class="cic">'+ic("check",14)+"</span><span>"+txt+"</span></li>"; };
+  return '<button type="button" class="back-btn" id="backBtn">'+ic("back",17)+" "+t("planBack")+"</button>"+
+  '<div class="page-head"><div><h1>'+t("planTitle")+"</h1><p>"+t("planSub")+"</p></div></div>"+
+
+  '<section class="card" style="margin-bottom:18px"><h2>1 · Produit & marque</h2>'+
+    '<p class="sub"><b>Sama Preuve</b> — « Vos achats. Vos preuves. Votre tranquillité. » / « Your purchases. Your proof. Your peace of mind. » '+
+    "Premier marché : le Sénégal, en français, wolof et anglais. Première catégorie : électronique et électroménager (téléviseurs, réfrigérateurs, téléphones, climatiseurs). "+
+    "Domaine : <b>samapreuve.com</b>. Un seul site responsive, installable sur Android comme PWA — pas d’application native en v1.0.</p>"+
+    '<div class="kv">'+
+      "<div><span>Couleur principale</span><b>#1769E0</b></div>"+
+      "<div><span>Bleu foncé</span><b>#123B70</b></div>"+
+      "<div><span>Fond clair</span><b>#F5F8FC</b></div>"+
+      "<div><span>Style</span><b>Moderne, professionnel, bleu & blanc</b></div>"+
+      "<div><span>Gratuit</span><b>Jusqu’à 3 produits</b></div>"+
+      "<div><span>Premium</span><b>1 000 FCFA / an, illimité</b></div>"+
+    "</div></section>"+
+
+  '<section class="card" style="margin-bottom:18px"><h2>2 · Écrans du MVP (v1.0) — déjà fonctionnels ci-dessus</h2>'+
+    '<ul class="check-list">'+
+      check("<b>Accueil & choix de la langue</b> — français, wolof, anglais.")+
+      check("<b>Tableau de bord</b> — produits, garanties actives, valeur protégée, rappels.")+
+      check("<b>Ajouter un achat</b> — produit, magasin/vendeur, date, prix en FCFA, fin de garantie.")+
+      check("<b>Scanner / importer le reçu</b> — photo via l’appareil photo, ou fichier photo/PDF.")+
+      check("<b>Détail produit & garantie</b> — statut, jours restants, reçu, modification, suppression.")+
+      check("<b>Rappels</b> — garanties qui expirent dans les 30 jours.")+
+      check("<b>Dossier de réclamation</b> — lettre générée + export PDF imprimable avec le reçu.")+
+      check("<b>Réglages & confidentialité</b> — langue, export des données, import, tout supprimer, installation PWA.")+
+    "</ul>"+
+    '<p class="sub" style="margin:16px 0 0"><b>Hors v1.0 (volontairement) :</b> paiements en ligne, vérification automatique des garanties, intégrations magasins, lecture IA des reçus, synchronisation cloud, marketplace de réparation, avis juridique, application Android native.</p>'+
+  "</section>"+
+
+  '<section class="card" style="margin-bottom:18px"><h2>3 · Données & confidentialité</h2>'+
+    '<p class="sub" style="margin-bottom:0">Tout reste <b>sur le téléphone du client</b> (stockage local du navigateur) : aucun compte, aucun envoi vers un serveur, aucun coût d’hébergement de données. '+
+    "Les photos de reçus sont compressées avant stockage. L’utilisateur est prévenu clairement : les reçus <b>ne sont pas chiffrés</b> par l’application — en cas de perte ou de vol du téléphone, ils peuvent être vus et sont perdus avec l’appareil. "+
+    "Export JSON et suppression totale sont intégrés dès la v1.0.</p></section>"+
+
+  '<div class="two-col" style="margin-bottom:18px">'+
+    '<section class="card"><h2>4 · Budget — 450 € maximum</h2>'+
+      '<p class="sub">Enveloppes de lancement (à confirmer par devis), pas des prix garantis.</p>'+
+      '<table class="plan-table"><thead><tr><th>Poste</th><th>Budget</th></tr></thead><tbody>'+
+        "<tr><td>Domaine samapreuve.com (1 an) + DNS</td><td>20 €</td></tr>"+
+        "<tr><td>Hébergement statique (GitHub Pages / Netlify / Cloudflare Pages)</td><td>0 €</td></tr>"+
+        "<tr><td>Identité visuelle : logo, icône PWA, captures</td><td>50 €</td></tr>"+
+        "<tr><td>Tests réels au Sénégal : téléphones Android, données mobiles, testeurs</td><td>80 €</td></tr>"+
+        "<tr><td>Relecture juridique / confidentialité (conditions, mentions)</td><td>100 €</td></tr>"+
+        "<tr><td>Premier test marketing (réseaux sociaux, boutiques partenaires)</td><td>150 €</td></tr>"+
+        "<tr><td>Réserve / imprévus</td><td>50 €</td></tr>"+
+        '<tr class="total"><td>Total</td><td>450 €</td></tr>'+
+      "</tbody></table></section>"+
+    '<section class="card"><h2>5 · Structure du projet</h2>'+
+      '<pre class="code">samapreuve/\n'+
+      "├─ index.html        ← cette application\n"+
+      "│                      (HTML + CSS + JS)\n"+
+      "├─ manifest.webmanifest\n"+
+      "├─ sw.js             ← service worker (hors-ligne)\n"+
+      "├─ icons/\n"+
+      "│  ├─ icon-192.png\n"+
+      "│  ├─ icon-512.png\n"+
+      "│  └─ icon-maskable.png\n"+
+      "├─ CNAME             ← samapreuve.com\n"+
+      "└─ README.md         ← instructions\n\n"+
+      "Données : localStorage du téléphone\n"+
+      "Aucun serveur, aucune base de données.</pre></section>"+
+  "</div>"+
+
+  '<section class="card" style="margin-bottom:18px"><h2>6 · Instructions d’implémentation</h2>'+
+    '<ul class="check-list">'+
+      check("<b>Code :</b> un seul fichier <code>index.html</code> autonome (styles et script intégrés), sans framework — rapide sur les téléphones d’entrée de gamme et les connexions lentes.")+
+      check("<b>Traductions :</b> dictionnaire FR / WO / EN dans le script ; ajouter une langue = ajouter un bloc de textes.")+
+      check("<b>Stockage :</b> clé <code>samaPreuve.v1</code> en localStorage ; photos compressées (max ~1300 px, JPEG) ; PDF acceptés jusqu’à ~1,5 Mo.")+
+      check("<b>PDF de réclamation :</b> généré sur l’appareil, sans bibliothèque externe, reçu photo joint en page 2 ; repli HTML imprimable hors-ligne.")+
+      check("<b>PWA :</b> ajouter <code>manifest.webmanifest</code> + <code>sw.js</code> (cache de l’app) + icônes 192/512 pour l’installation Android complète et le mode hors-ligne.")+
+      check("<b>Premium :</b> limite gratuite de 3 produits déjà appliquée ; brancher Wave / Orange Money en v1.1, sans changer le reste.")+
+    "</ul></section>"+
+
+  '<section class="card"><h2>7 · Liste de déploiement — samapreuve.com</h2>'+
+    '<ul class="check-list">'+
+      check("Acheter <b>samapreuve.com</b> chez un registrar (vérifier la disponibilité et le prix au moment de l’achat).")+
+      check("Créer le dépôt GitHub <b>samapreuve</b> et y déposer <code>index.html</code>, le manifest, le service worker et les icônes.")+
+      check("Activer GitHub Pages (ou Netlify / Cloudflare Pages) sur la branche principale.")+
+      check("Configurer le DNS : enregistrements A/AAAA vers l’hébergeur + CNAME <code>www</code>, puis domaine personnalisé <b>samapreuve.com</b>.")+
+      check("Forcer HTTPS (obligatoire pour l’appareil photo et l’installation PWA).")+
+      check("Tester sur un vrai téléphone Android au Sénégal : scan de reçu, ajout, rappel 30 jours, PDF de réclamation, installation « Ajouter à l’écran d’accueil », mode avion.")+
+      check("Tester les 3 langues avec de vrais utilisateurs (français, wolof, anglais) et corriger les formulations wolof avec un locuteur natif.")+
+      check("Valider le prix Premium (1 000 FCFA/an) auprès de 10–20 clients de boutiques d’électronique avant d’investir dans le paiement.")+
+      check("Lancer dans tout le Sénégal : lien WhatsApp, affiches en boutique avec QR code vers samapreuve.com.")+
+    "</ul></section>";
+}
+function bindPlan(){
+  document.getElementById("backBtn").addEventListener("click", function(){
+    go(state.seenWelcome ? "dashboard" : "welcome");
+  });
+}
+
+/* ---------------- Boot ---------------- */
+document.querySelectorAll(".lang-switch button[data-lang]").forEach(function(b){
+  b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+});
+document.getElementById("logoBtn").addEventListener("click", function(){
+  go(state.seenWelcome ? "dashboard" : "welcome");
+});
+window.addEventListener("beforeinstallprompt", function(ev){
+  ev.preventDefault();
+  deferredInstall = ev;
+  toast(t("installReady"));
+});
+window.addEventListener("appinstalled", function(){ toast(t("installDone")); });
+
+load();
+render();
+</script>
+</body>
+</html>
