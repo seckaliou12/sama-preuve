@@ -196,7 +196,7 @@ main{min-width:0}
 .action-stack{display:grid;gap:10px;margin-top:18px}
 .back-btn{background:none;border:0;color:var(--blue);font-weight:800;display:inline-flex;gap:7px;align-items:center;padding:8px 4px;margin-bottom:8px;font-size:15px}
 
-/* ---------- Settings / plan ---------- */
+/* ---------- Settings ---------- */
 .set-row{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .set-row:last-child{border-bottom:0;padding-bottom:2px}
 .set-row .grow{flex:1;min-width:210px}
@@ -205,12 +205,6 @@ main{min-width:0}
 .privacy-note{background:var(--amber-bg);border:1px solid #F0DCA6;border-radius:15px;padding:17px 18px;display:flex;gap:13px;align-items:flex-start}
 .privacy-note p{margin:0;line-height:1.65;font-size:14.5px;color:#5F4300}
 .privacy-note .aic{color:var(--amber);flex:none;margin-top:2px}
-.plan-table{width:100%;border-collapse:collapse;font-size:14.5px}
-.plan-table th,.plan-table td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);line-height:1.45;vertical-align:top}
-.plan-table th{color:var(--blue-dark);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-.plan-table td:last-child,.plan-table th:last-child{text-align:right;white-space:nowrap;font-weight:800}
-.plan-table tr.total td{border-bottom:0;font-weight:800;color:var(--blue-dark);font-size:16px}
-pre.code{background:var(--blue-deep);color:#D8E8FC;border-radius:15px;padding:18px;overflow-x:auto;font-size:13px;line-height:1.65;margin:0}
 .check-list{list-style:none;margin:0;padding:0}
 .check-list li{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.55;font-size:14.5px;align-items:flex-start}
 .check-list li:last-child{border-bottom:0}
@@ -221,7 +215,6 @@ pre.code{background:var(--blue-deep);color:#D8E8FC;border-radius:15px;padding:18
 .toggle{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--blue-dark);cursor:pointer;padding:8px 0}
 .toggle input{width:22px;height:22px;accent-color:var(--blue);flex:none}
 footer.app-foot{max-width:1180px;margin:0 auto;padding:0 18px 110px;color:var(--muted);font-size:13.5px;line-height:1.6;text-align:center}
-footer.app-foot button{background:none;border:0;color:var(--blue);font-weight:800;padding:8px 6px;min-height:36px}
 
 /* ---------- Modal / toast ---------- */
 .modal-back{position:fixed;inset:0;background:rgba(11,42,82,.55);z-index:80;display:grid;place-items:end center;padding:16px;
@@ -424,12 +417,8 @@ footer.app-foot button{background:none;border:0;color:var(--blue);font-weight:80
 
 <script>
 "use strict";
-/* ============================================================
-   Sama Preuve — MVP v1.0
-   One responsive website, installable on Android as a PWA.
-   All data stays on the user's device (localStorage).
-   No accounts, no server uploads, no payments in v1.0.
-   ============================================================ */
+/* Sama Preuve — one responsive website, installable on Android
+   as a PWA. All data stays on the user's device (localStorage). */
 
 var STORE_KEY = "samaPreuve.v1";
 var FREE_LIMIT = 3;
@@ -493,7 +482,7 @@ fr:{
   heroTitle:'Ne perdez plus jamais <span class="accent">un reçu</span>, ni une garantie.',
   heroLead:"Photographiez le reçu de votre téléviseur, réfrigérateur ou téléphone. Sama Preuve garde la preuve, suit la date de fin de garantie et vous prépare un dossier de réclamation propre, en PDF.",
   chooseLang:"Choisissez votre langue",
-  start:"Commencer", seePlan:"Voir le plan de lancement",
+  start:"Commencer",
   heroTrust:"Gratuit jusqu’à 3 produits. Vos reçus restent sur votre téléphone — rien n’est envoyé sur Internet.",
   phoneTitle:"Mes garanties", phoneActive:"Garanties actives", phoneSoon:"Expire bientôt",
   phoneTv:"Téléviseur 43 pouces", phoneTvMeta:"Garantie jusqu’au 12 mars 2027",
@@ -580,7 +569,6 @@ fr:{
   premiumPreview:"Aperçu Premium sur cet appareil (test, sans paiement)",
   privacyTitle:"Confidentialité — à lire",
   privacyText:"Vos reçus et vos données restent uniquement sur ce téléphone : aucun compte, aucun envoi vers un serveur, aucune copie chez Sama Preuve. <b>Attention :</b> ils ne sont <b>pas chiffrés</b> par l’application. Si votre téléphone est perdu ou volé, une personne qui l’ouvre pourrait voir vos reçus, et vos preuves seraient perdues avec lui. Protégez votre téléphone par un code, et exportez une copie de vos données de temps en temps.",
-  planLink:"Plan de lancement, budget et déploiement",
   deleteTitle:"Supprimer ce produit ?", deleteText:"« {name} » et son reçu seront effacés de ce téléphone. Cette action est définitive.",
   deleteAllTitle:"Tout supprimer ?", deleteAllText:"Tous vos produits et reçus seront effacés de ce téléphone, définitivement. Exportez d’abord une copie si vous voulez les garder.",
   confirmDelete:"Oui, supprimer", keepIt:"Non, garder",
@@ -597,10 +585,6 @@ fr:{
   installReady:"Installation prête : touchez « Installer l’application » dans les Réglages.",
   installDone:"Sama Preuve est installée sur votre écran d’accueil.",
   footText:"Sama Preuve · samapreuve.com · Vos achats. Vos preuves. Votre tranquillité.",
-  footPlan:"Plan de lancement & budget (€450)",
-  planTitle:"Plan de lancement — Sama Preuve",
-  planSub:"Spécification, marque, écrans du MVP, structure du projet, instructions et liste de déploiement — dans un budget de 450 €.",
-  planBack:"Retour à l’application"
 },
 en:{
   tagline:"Your purchases. Your proof. Your peace of mind.",
@@ -612,7 +596,7 @@ en:{
   heroTitle:'Never lose <span class="accent">a receipt</span> — or a warranty — again.',
   heroLead:"Photograph the receipt for your TV, fridge or phone. Sama Preuve keeps the proof, tracks the warranty end date and prepares a clean complaint file for you, as a PDF.",
   chooseLang:"Choose your language",
-  start:"Get started", seePlan:"See the launch plan",
+  start:"Get started",
   heroTrust:"Free for up to 3 products. Your receipts stay on your phone — nothing is sent over the Internet.",
   phoneTitle:"My warranties", phoneActive:"Active warranties", phoneSoon:"Expiring soon",
   phoneTv:"43-inch TV", phoneTvMeta:"Warranty until 12 March 2027",
@@ -699,7 +683,6 @@ en:{
   premiumPreview:"Premium preview on this device (test, no payment)",
   privacyTitle:"Privacy — please read",
   privacyText:"Your receipts and data stay only on this phone: no account, nothing sent to a server, no copy held by Sama Preuve. <b>Please note:</b> they are <b>not encrypted</b> by the app. If your phone is lost or stolen, someone who opens it could see your receipts, and your proof would be lost with it. Protect your phone with a PIN code, and export a copy of your data from time to time.",
-  planLink:"Launch plan, budget and deployment",
   deleteTitle:"Delete this product?", deleteText:"“{name}” and its receipt will be erased from this phone. This cannot be undone.",
   deleteAllTitle:"Delete everything?", deleteAllText:"All your products and receipts will be erased from this phone, permanently. Export a copy first if you want to keep them.",
   confirmDelete:"Yes, delete", keepIt:"No, keep it",
@@ -716,10 +699,6 @@ en:{
   installReady:"Ready to install: tap “Install the app” in Settings.",
   installDone:"Sama Preuve is installed on your home screen.",
   footText:"Sama Preuve · samapreuve.com · Your purchases. Your proof. Your peace of mind.",
-  footPlan:"Launch plan & budget (€450)",
-  planTitle:"Launch plan — Sama Preuve",
-  planSub:"Specification, brand, MVP screens, project structure, instructions and deployment checklist — within a €450 budget.",
-  planBack:"Back to the app"
 },
 wo:{
   tagline:"Sa jënd. Sa firnde. Sa xel mu dal.",
@@ -731,7 +710,7 @@ wo:{
   heroTitle:'Bul bàyyi mukk <span class="accent">sa resi</span>, walla sa garanti.',
   heroLead:"Nataal resi sa téléviseur, sa réfrigérateur walla sa telefòn. Sama Preuve dina aar firnde bi, topp bésu jeexu garanti bi, te waajal la dosiye réclamation bu set, ci PDF.",
   chooseLang:"Tànnal sa làkk",
-  start:"Tàmbali", seePlan:"Xool planu lancement bi",
+  start:"Tàmbali",
   heroTrust:"Amul fay ba 3 jënd. Sa resi yi ci sa telefòn lañu des — dara du dem ci Internet.",
   phoneTitle:"Samay garanti", phoneActive:"Garanti yu am doole", phoneSoon:"Jeex na ci lu gaaw",
   phoneTv:"Téléviseur 43 pouces", phoneTvMeta:"Garanti ba 12 mars 2027",
@@ -818,7 +797,6 @@ wo:{
   premiumPreview:"Essai Premium ci aparey bii (test, amul fay)",
   privacyTitle:"Confidentialité — jàngal ko",
   privacyText:"Sa resi yi ak sa xibaar ci telefòn bii rekk lañu nekk : amul kont, dara du dem ci serveur, Sama Preuve amul copie. <b>Moytul :</b> application bi <b>du leen chiffrer</b>. Su sa telefòn réeree walla ñu sàccee ko, ku ko ubbi man na gis sa resi yi, te sa firnde yi dinañu réer ak moom. Aar sa telefòn ak code, te génne copie sa xibaar saa yu néew.",
-  planLink:"Planu lancement, budget ak déploiement",
   deleteTitle:"Fey jënd bii ?", deleteText:"« {name} » ak resi bi dinañu fey ci telefòn bii. Manul dellu.",
   deleteAllTitle:"Fey lépp ?", deleteAllText:"Sa jënd yi ak resi yi lépp dinañu fey ci telefòn bii, ba fàww. Génne copie laata su bëgg nga aar leen.",
   confirmDelete:"Waaw, fey ko", keepIt:"Déedéet, bàyyi ko",
@@ -835,10 +813,6 @@ wo:{
   installReady:"Pare na ngir installer : togal « Installer application bi » ci Tànn yi.",
   installDone:"Sama Preuve installer na ci sa écran d’accueil.",
   footText:"Sama Preuve · samapreuve.com · Sa jënd. Sa firnde. Sa xel mu dal.",
-  footPlan:"Planu lancement & budget (450 €)",
-  planTitle:"Planu lancement — Sama Preuve",
-  planSub:"Spécification, marque, écrans MVP, structure projet bi, instructions ak liste déploiement — ci budget 450 €.",
-  planBack:"Dellu ci application bi"
 }
 };
 
@@ -1414,10 +1388,7 @@ function renderNav(){
     b.setAttribute("aria-pressed", b.getAttribute("data-lang") === state.lang ? "true" : "false");
   });
   document.getElementById("logoTag").textContent = t("logoTag");
-  document.getElementById("appFoot").innerHTML =
-    esc(t("footText")) + '<br><button type="button" id="footPlanBtn">'+t("footPlan")+"</button>";
-  var fp = document.getElementById("footPlanBtn");
-  if(fp) fp.addEventListener("click", function(){ go("plan"); });
+  document.getElementById("appFoot").textContent = t("footText");
   document.documentElement.lang = state.lang === "wo" ? "wo" : state.lang;
 }
 function go(view, opts){
@@ -1457,7 +1428,6 @@ function render(){
   else if(v === "demarches") app.innerHTML = viewDemarches(), bindDemarches();
   else if(v === "guide") app.innerHTML = viewGuide(), bindGuide();
   else if(v === "settings") app.innerHTML = viewSettings(), bindSettings();
-  else if(v === "plan") app.innerHTML = viewPlan(), bindPlan();
   else app.innerHTML = viewDashboard(), bindProductCards();
 }
 
@@ -1482,7 +1452,6 @@ function viewWelcome(){
       "</div>"+
       '<div class="hero-cta">'+
         '<button type="button" class="btn btn-white" id="startBtn">'+t("start")+" "+ic("back",16).replace('m15 18-6-6 6-6','m9 6 6 6-6 6')+"</button>"+
-        '<button type="button" class="btn btn-outline-w" id="planBtn">'+t("seePlan")+"</button>"+
       "</div>"+
       '<p class="hero-trust">'+ic("lock",17)+"<span>"+t("heroTrust")+"</span></p>"+
     "</div>"+
@@ -1512,7 +1481,6 @@ function bindWelcome(){
   document.getElementById("startBtn").addEventListener("click", function(){
     state.seenWelcome = true; save(); go("dashboard");
   });
-  document.getElementById("planBtn").addEventListener("click", function(){ go("plan"); });
   document.getElementById("premiumBtn").addEventListener("click", showPremiumModal);
 }
 function setLang(lang){
@@ -3668,8 +3636,7 @@ function viewSettings(){
     '<div class="set-row"><div class="grow"><h3>'+t("setDelete")+"</h3><p>"+t("setDeleteText")+'</p></div>'+
       '<button type="button" class="btn btn-danger" id="deleteAllBtn">'+ic("trash")+" "+t("setDeleteBtn")+"</button></div>"+
   "</section>"+
-  '<section class="privacy-note"><span class="aic">'+ic("alert",24)+"</span><p><b>"+t("privacyTitle")+".</b> "+t("privacyText")+"</p></section>"+
-  '<div class="action-stack"><button type="button" class="btn btn-dark btn-block" id="planBtn2">'+ic("file")+" "+t("planLink")+"</button></div>";
+  '<section class="privacy-note"><span class="aic">'+ic("alert",24)+"</span><p><b>"+t("privacyTitle")+".</b> "+t("privacyText")+"</p></section>";
 }
 function bindSettings(){
   document.querySelectorAll("[data-set-lang]").forEach(function(b){
@@ -3757,7 +3724,6 @@ function bindSettings(){
       ]
     });
   });
-  document.getElementById("planBtn2").addEventListener("click", function(){ go("plan"); });
 }
 
 /* ---------------- Modals ---------------- */
@@ -3804,103 +3770,6 @@ function showPremiumModal(){
       }},
       {label: t("limitLater"), cls:"btn-ghost", fn: closeModal}
     ]
-  });
-}
-
-/* ---------------- Launch plan ---------------- */
-function viewPlan(){
-  var check = function(txt){ return '<li><span class="cic">'+ic("check",14)+"</span><span>"+txt+"</span></li>"; };
-  return '<button type="button" class="back-btn" id="backBtn">'+ic("back",17)+" "+t("planBack")+"</button>"+
-  '<div class="page-head"><div><h1>'+t("planTitle")+"</h1><p>"+t("planSub")+"</p></div></div>"+
-
-  '<section class="card" style="margin-bottom:18px"><h2>1 · Produit & marque</h2>'+
-    '<p class="sub"><b>Sama Preuve</b> — « Vos achats. Vos preuves. Votre tranquillité. » / « Your purchases. Your proof. Your peace of mind. » '+
-    "Premier marché : le Sénégal, en français, wolof et anglais. Première catégorie : électronique et électroménager (téléviseurs, réfrigérateurs, téléphones, climatiseurs). "+
-    "Domaine : <b>samapreuve.com</b>. Un seul site responsive, installable sur Android comme PWA — pas d’application native en v1.0.</p>"+
-    '<div class="kv">'+
-      "<div><span>Couleur principale</span><b>#1769E0</b></div>"+
-      "<div><span>Bleu foncé</span><b>#123B70</b></div>"+
-      "<div><span>Fond clair</span><b>#F5F8FC</b></div>"+
-      "<div><span>Style</span><b>Moderne, professionnel, bleu & blanc</b></div>"+
-      "<div><span>Gratuit</span><b>3 produits + 3 documents</b></div>"+
-      "<div><span>Premium</span><b>1 000 FCFA / an, illimité</b></div>"+
-    "</div></section>"+
-
-  '<section class="card" style="margin-bottom:18px"><h2>2 · Écrans du MVP (v1.0) — déjà fonctionnels ci-dessus</h2>'+
-    '<ul class="check-list">'+
-      check("<b>Accueil & choix de la langue</b> — français, wolof, anglais.")+
-      check("<b>Tableau de bord</b> — produits, garanties actives, valeur protégée, rappels.")+
-      check("<b>Ajouter un achat</b> — produit, magasin/vendeur, date, prix en FCFA, fin de garantie.")+
-      check("<b>Scanner / importer le reçu</b> — photo via l’appareil photo, ou fichier photo/PDF.")+
-      check("<b>Détail produit & garantie</b> — statut, jours restants, reçu, modification, suppression.")+
-      check("<b>Rappels</b> — garanties qui expirent dans les 30 jours.")+
-      check("<b>Dossier de réclamation</b> — lettre générée + export PDF imprimable avec le reçu.")+
-      check("<b>Documents importants</b> — acte de naissance, acte de vente, titre foncier, passeport… pages multiples, alertes d’expiration à 90 jours, code PIN.")+
-      check("<b>Réglages & confidentialité</b> — langue, code PIN, export des données, import, tout supprimer, installation PWA.")+
-    "</ul>"+
-    '<p class="sub" style="margin:16px 0 0"><b>Hors v1.0 (volontairement) :</b> paiements en ligne, vérification automatique des garanties, intégrations magasins, lecture IA des reçus, synchronisation cloud, marketplace de réparation, avis juridique, application Android native.</p>'+
-  "</section>"+
-
-  '<section class="card" style="margin-bottom:18px"><h2>3 · Données & confidentialité</h2>'+
-    '<p class="sub" style="margin-bottom:0">Tout reste <b>sur le téléphone du client</b> (stockage local du navigateur) : aucun compte, aucun envoi vers un serveur, aucun coût d’hébergement de données. '+
-    "Les photos de reçus sont compressées avant stockage. L’utilisateur est prévenu clairement : les reçus <b>ne sont pas chiffrés</b> par l’application — en cas de perte ou de vol du téléphone, ils peuvent être vus et sont perdus avec l’appareil. "+
-    "Export JSON et suppression totale sont intégrés dès la v1.0.</p></section>"+
-
-  '<div class="two-col" style="margin-bottom:18px">'+
-    '<section class="card"><h2>4 · Budget — 450 € maximum</h2>'+
-      '<p class="sub">Enveloppes de lancement (à confirmer par devis), pas des prix garantis.</p>'+
-      '<table class="plan-table"><thead><tr><th>Poste</th><th>Budget</th></tr></thead><tbody>'+
-        "<tr><td>Domaine samapreuve.com (1 an) + DNS</td><td>20 €</td></tr>"+
-        "<tr><td>Hébergement statique (GitHub Pages / Netlify / Cloudflare Pages)</td><td>0 €</td></tr>"+
-        "<tr><td>Identité visuelle : logo, icône PWA, captures</td><td>50 €</td></tr>"+
-        "<tr><td>Tests réels au Sénégal : téléphones Android, données mobiles, testeurs</td><td>80 €</td></tr>"+
-        "<tr><td>Relecture juridique / confidentialité (conditions, mentions)</td><td>100 €</td></tr>"+
-        "<tr><td>Premier test marketing (réseaux sociaux, boutiques partenaires)</td><td>150 €</td></tr>"+
-        "<tr><td>Réserve / imprévus</td><td>50 €</td></tr>"+
-        '<tr class="total"><td>Total</td><td>450 €</td></tr>'+
-      "</tbody></table></section>"+
-    '<section class="card"><h2>5 · Structure du projet</h2>'+
-      '<pre class="code">samapreuve/\n'+
-      "├─ index.html        ← cette application\n"+
-      "│                      (HTML + CSS + JS)\n"+
-      "├─ manifest.webmanifest\n"+
-      "├─ sw.js             ← service worker (hors-ligne)\n"+
-      "├─ icons/\n"+
-      "│  ├─ icon-192.png\n"+
-      "│  ├─ icon-512.png\n"+
-      "│  └─ icon-maskable.png\n"+
-      "├─ CNAME             ← samapreuve.com\n"+
-      "└─ README.md         ← instructions\n\n"+
-      "Données : localStorage du téléphone\n"+
-      "Aucun serveur, aucune base de données.</pre></section>"+
-  "</div>"+
-
-  '<section class="card" style="margin-bottom:18px"><h2>6 · Instructions d’implémentation</h2>'+
-    '<ul class="check-list">'+
-      check("<b>Code :</b> un seul fichier <code>index.html</code> autonome (styles et script intégrés), sans framework — rapide sur les téléphones d’entrée de gamme et les connexions lentes.")+
-      check("<b>Traductions :</b> dictionnaire FR / WO / EN dans le script ; ajouter une langue = ajouter un bloc de textes.")+
-      check("<b>Stockage :</b> clé <code>samaPreuve.v1</code> en localStorage ; photos compressées (max ~1300 px, JPEG) ; PDF acceptés jusqu’à ~1,5 Mo.")+
-      check("<b>PDF de réclamation :</b> généré sur l’appareil, sans bibliothèque externe, reçu photo joint en page 2 ; repli HTML imprimable hors-ligne.")+
-      check("<b>PWA :</b> ajouter <code>manifest.webmanifest</code> + <code>sw.js</code> (cache de l’app) + icônes 192/512 pour l’installation Android complète et le mode hors-ligne.")+
-      check("<b>Premium :</b> limites gratuites de 3 produits et 3 documents déjà appliquées ; brancher Wave / Orange Money en v1.1, sans changer le reste.")+
-    "</ul></section>"+
-
-  '<section class="card"><h2>7 · Liste de déploiement — samapreuve.com</h2>'+
-    '<ul class="check-list">'+
-      check("Acheter <b>samapreuve.com</b> chez un registrar (vérifier la disponibilité et le prix au moment de l’achat).")+
-      check("Créer le dépôt GitHub <b>samapreuve</b> et y déposer <code>index.html</code>, le manifest, le service worker et les icônes.")+
-      check("Activer GitHub Pages (ou Netlify / Cloudflare Pages) sur la branche principale.")+
-      check("Configurer le DNS : enregistrements A/AAAA vers l’hébergeur + CNAME <code>www</code>, puis domaine personnalisé <b>samapreuve.com</b>.")+
-      check("Forcer HTTPS (obligatoire pour l’appareil photo et l’installation PWA).")+
-      check("Tester sur un vrai téléphone Android au Sénégal : scan de reçu, ajout, rappel 30 jours, PDF de réclamation, installation « Ajouter à l’écran d’accueil », mode avion.")+
-      check("Tester les 3 langues avec de vrais utilisateurs (français, wolof, anglais) et corriger les formulations wolof avec un locuteur natif.")+
-      check("Valider le prix Premium (1 000 FCFA/an) auprès de 10–20 clients de boutiques d’électronique avant d’investir dans le paiement.")+
-      check("Lancer dans tout le Sénégal : lien WhatsApp, affiches en boutique avec QR code vers samapreuve.com.")+
-    "</ul></section>";
-}
-function bindPlan(){
-  document.getElementById("backBtn").addEventListener("click", function(){
-    go(state.seenWelcome ? "dashboard" : "welcome");
   });
 }
 
