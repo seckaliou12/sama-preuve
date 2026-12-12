@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sama Preuve">
-<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (thiak thiak à Dakar, commande WhatsApp, suivi GPS) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money et sachez qui appeler en urgence au Sénégal.">
+<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (thiak thiak à Dakar, commande WhatsApp, suivi GPS) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money, sachez qui appeler en urgence au Sénégal et préparez votre plainte (lettre formelle en PDF, à déposer en personne).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -507,6 +507,18 @@ footer.app-foot{max-width:1180px;margin:0 auto;padding:0 18px 110px;color:var(--
 .more-list b{display:block;font-size:16px;line-height:1.3}
 .more-list span{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.45;display:block}
 .more-list .nav-badge{margin-left:auto;flex:none}
+/* Préparer ma plainte */
+.plainte-note{background:#FFF8E6;border:1.5px solid #E8C96A;border-radius:14px;padding:14px 16px;line-height:1.6;font-size:14.5px;color:#5F4300;margin:0 0 18px}
+.plainte-note b{color:#4A3500}
+.plainte-price{background:#EAF7EE;border:1.5px solid #9BD3AE;border-radius:14px;padding:14px 16px;line-height:1.6;font-size:14.5px;color:#14532D;margin:0 0 18px}
+.plainte-price b{color:#0B3D20}
+.plainte-h{margin:22px 0 12px;font-size:16.5px;display:flex;gap:9px;align-items:center;color:var(--blue-dark)}
+.plainte-h:first-of-type{margin-top:4px}
+#aa-plainte .check-item input{accent-color:var(--red)}
+.plainte-letter{font-family:Georgia,"Times New Roman",serif;font-size:15px;max-height:560px;overflow:auto}
+.plainte-next{background:var(--soft2);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:20px}
+.plainte-next h3{margin:0 0 4px;font-size:17px;display:flex;gap:9px;align-items:center}
+.plainte-next .steps li{font-size:14.5px}
 @media (max-width:900px){
   .bottomnav{grid-template-columns:repeat(5,1fr)}
   .bottomnav button{font-size:11px;padding:7px 2px;min-height:56px}
@@ -1787,13 +1799,13 @@ Object.assign(I18N.fr, {
   moreAlerts:"Garanties et documents qui arrivent à expiration.",
   moreSettings:"Langue, sauvegarde, code PIN, Premium.",
   antiHomeTitle:"Anti-Arnaque — avant d’envoyer de l’argent",
-  antiHomeText:"Un message bizarre, un « agent » Wave, un vendeur qui demande un acompte ? Vérifiez la situation en 1 minute, reconnaissez les arnaques les plus fréquentes au Sénégal et sachez qui appeler en urgence.",
+  antiHomeText:"Un message bizarre, un « agent » Wave, un vendeur qui demande un acompte ? Vérifiez la situation en 1 minute, reconnaissez les arnaques les plus fréquentes au Sénégal, sachez qui appeler en urgence — et si l’argent est parti, préparez votre plainte.",
   antiHomeBtn:"Vérifier une situation",
   antiEyebrow:"Anti-Arnaque · Sénégal",
   antiTitle:"On vous demande de l’argent ou un code ? Arrêtez-vous 1 minute.",
   antiSub:"Vérifiez une situation suspecte, apprenez les arnaques les plus fréquentes au Sénégal (faux agents Wave / Orange Money, faux SMS, vendeurs en ligne, terrains…) et gardez les bons numéros en cas d’urgence.",
   antiPill1:"Vérification en 1 minute", antiPill2:"Numéros d’urgence vérifiés", antiPill3:"Aucune donnée envoyée",
-  aaTabCheck:"Vérifier", aaTabCatalog:"Les arnaques", aaTabEmergency:"Urgence", aaTabReport:"Signaler",
+  aaTabCheck:"Vérifier", aaTabCatalog:"Les arnaques", aaTabEmergency:"Urgence", aaTabReport:"Signaler", aaTabPlainte:"Préparer ma plainte",
   goldTitle:"Les 5 règles d’or",
   goldSub:"Si une seule de ces règles est cassée, arrêtez tout et vérifiez par un autre canal.",
   gold1:"<b>Ne donnez jamais votre code secret (PIN) ni un code reçu par SMS</b> — aucun agent Wave, Orange Money ou de banque ne le demande. Jamais.",
@@ -1851,7 +1863,7 @@ Object.assign(I18N.fr, {
   emStep4T:"4 · Signalez en ligne et par téléphone",
   emStep4:"Pré-signalement en ligne sur <b>signalementcyber.dgpn.sn</b> (plateforme de la Police nationale) et appel gratuit au <b>17</b> ou au <b>800 00 17 00</b>. Attention : le signalement en ligne ne remplace pas une plainte formelle.",
   emStep5T:"5 · Déposez plainte",
-  emStep5:"À la <b>Division spéciale de lutte contre la cybercriminalité (DSC)</b>, angle Corniche et rue Malick Sy, Médina, Dakar — +221 33 889 42 18 — ou au commissariat / à la brigade de gendarmerie le plus proche, avec vos preuves.",
+  emStep5:"À la <b>Division spéciale de lutte contre la cybercriminalité (DSC)</b>, angle Corniche et rue Malick Sy, Médina, Dakar — +221 33 889 42 18 — ou au commissariat / à la brigade de gendarmerie le plus proche, avec vos preuves. Sama Preuve peut préparer votre lettre de plainte ci-dessous : <b>« Préparer ma plainte »</b>.",
   emStep6T:"6 · En cas de litige avec l’opérateur : le médiateur OQSF",
   emStep6:"L’Observatoire de la qualité des services financiers (OQSF) aide gratuitement en cas de litige avec une banque ou un service de mobile money : <b>800 880 880</b>. En revanche, il ne peut pas récupérer l’argent que vous avez vous-même envoyé à un arnaqueur — d’où l’importance d’appeler l’opérateur immédiatement.",
   emCallOrange:"Orange Money — appeler le 888", emCallOrangeSub:"Blocage et assistance Orange Money Sénégal",
@@ -1874,6 +1886,70 @@ Object.assign(I18N.fr, {
   repCopy:"Copier le résumé", repShare:"Partager sur WhatsApp", repPlatform:"Ouvrir la plateforme Police",
   repErr:"Décrivez ce qui s’est passé (ou écrivez le numéro suspect) pour préparer le résumé.",
   repCopied:"Résumé copié. Collez-le sur la plateforme Police ou dans WhatsApp.",
+  plGoBtn:"Préparer ma plainte",
+  plFromReportBtn:"Préparer ma plainte avec ces informations",
+  plPrefilled:"Informations reprises dans le formulaire de plainte ci-dessous.",
+  plaintePriceNote:"<b>Gratuit pendant le lancement.</b> Plus tard : dossier complet <b>500 FCFA</b> — inclus gratuitement dans Premium (1 000 FCFA/an). Aujourd’hui, aucun paiement n’est demandé.",
+  plaintePriceShort:"Gratuit pendant le lancement — aucun paiement demandé pour ce PDF.",
+  plainteTitle:"Préparer ma plainte",
+  plainteSub:"Vous avez perdu de l’argent à cause d’une arnaque ? Remplissez ce formulaire : Sama Preuve rédige une lettre de plainte formelle, propre et complète, à télécharger en PDF, imprimer et signer.",
+  plainteHonest:"<b>En toute honnêteté :</b> Sama Preuve prépare votre plainte, mais <b>c’est vous qui la déposez en personne</b>, avec votre pièce d’identité et votre signature, au commissariat, à la gendarmerie ou à la DSC. Aucune application ne peut porter plainte à votre place — et méfiez-vous de quiconque prétend le faire contre de l’argent.",
+  plVictim:"Vous (la victime)",
+  plName:"Nom complet *", plNamePh:"Ex. Aïssatou Ndiaye",
+  plBirthDate:"Date de naissance (facultatif)",
+  plBirthPlace:"Lieu de naissance (facultatif)", plBirthPlacePh:"Ex. Thiès",
+  plProfession:"Profession (facultatif)", plProfessionPh:"Ex. Commerçante",
+  plAddress:"Adresse / quartier", plAddressPh:"Ex. Parcelles Assainies, Unité 15",
+  plCity:"Ville", plCityPh:"Ex. Dakar",
+  plPhone:"Votre numéro de téléphone", plPhonePh:"Ex. 77 123 45 67",
+  plIdType:"Pièce d’identité (facultatif)", plIdNone:"Ne pas l’indiquer",
+  plIdCni:"Carte nationale d’identité (CNI)", plIdPassport:"Passeport", plIdOther:"Autre pièce",
+  plIdNumber:"Numéro de la pièce (facultatif)", plIdNumberPh:"Uniquement si vous êtes à l’aise",
+  plIdHint:"Vous pouvez laisser le numéro vide et l’écrire à la main sur la lettre imprimée. Le numéro de pièce n’est jamais enregistré par Sama Preuve.",
+  plFacts:"Les faits",
+  plScamType:"Type d’arnaque",
+  plFactDate:"Date et heure des faits", plFactDatePh:"Ex. 12 décembre 2026, vers 21 h",
+  plSuspectNumber:"Numéro suspect (téléphone / compte)", plSuspectNumberPh:"Ex. 78 987 65 43",
+  plSuspectName:"Nom affiché ou présenté par le suspect (facultatif)", plSuspectNamePh:"Ex. « Agent Wave », Mamadou D.",
+  plOperator:"Opérateur concerné", plOpNone:"Non précisé", plOpBank:"Banque", plOpOther:"Autre",
+  plAmount:"Montant perdu (FCFA)",
+  plTxnRefs:"Référence(s) de transaction (facultatif)", plTxnRefsPh:"Ex. TXN-123456, reçue par SMS",
+  plStory:"Racontez ce qui s’est passé *",
+  plStoryPh:"Ex. Le 12 décembre vers 21 h, j’ai reçu un appel du numéro… La personne s’est présentée comme… Elle m’a dit que… J’ai alors… Je me suis rendu compte de l’arnaque quand…",
+  plStoryHint:"Aidez l’enquêteur : premier contact (appel, SMS, WhatsApp, en personne), ce qu’on vous a dit promis ou menacé, ce que vous avez fait, les montants et heures, et le moment où vous avez compris. Restez factuel : dates, heures, numéros.",
+  plPinWarn:"⚠️ N’écrivez jamais votre code secret (PIN) ni un code reçu par SMS dans ce formulaire ni dans la lettre. La police n’en a pas besoin.",
+  plEvidence:"Vos preuves (pièces jointes)",
+  plEvidenceSub:"Cochez ce que vous joindrez à la plainte. Apportez des copies et gardez les originaux chez vous.",
+  evScreenshots:"Captures d’écran des messages / échanges",
+  evReceipts:"Reçus ou relevés des transactions",
+  evCallLog:"Journal des appels / SMS du numéro suspect",
+  evIdCopy:"Copie de ma pièce d’identité",
+  evOperatorRef:"Référence de ma réclamation chez l’opérateur",
+  evOther:"Autre preuve", evOtherPh:"Précisez (facultatif)",
+  plSaveEvidenceBtn:"Garder mes preuves dans Documents",
+  plSaveEvidenceNote:"Photographiez vos preuves dans la section Documents (protégée par code PIN et chiffrement) pour ne pas les perdre. Votre brouillon de plainte reste gardé sur ce téléphone, vous pourrez revenir le terminer.",
+  plRecipient:"À qui adresser la plainte ?",
+  plRecProcureur:"Procureur de la République (Tribunal de Grande Instance de Dakar)",
+  plRecDsc:"Division spéciale de lutte contre la cybercriminalité (DSC), Médina, Dakar",
+  plRecCommissariat:"Commissariat de police de ma ville",
+  plRecCity:"Ville du commissariat", plRecCityHint:"Laissez vide pour utiliser votre ville ci-dessus.",
+  plLetterTitle:"Votre lettre de plainte (aperçu)",
+  plLetterNote:"La lettre est rédigée en français, langue officielle de l’administration et de la justice au Sénégal. Relisez-la, corrigez si besoin dans le formulaire, puis téléchargez le PDF.",
+  plPdfBtn:"Télécharger la plainte en PDF",
+  plCopyBtn:"Copier la lettre",
+  plShareBtn:"Partager le résumé sur WhatsApp",
+  plClearBtn:"Effacer le formulaire",
+  plCleared:"Formulaire de plainte effacé de ce téléphone.",
+  plErr:"Écrivez au minimum votre nom complet et le récit des faits pour générer la plainte.",
+  plCopied:"Lettre copiée. Collez-la où vous voulez (e-mail, document…).",
+  plPrivacy:"Confidentialité : ce formulaire reste sur ce téléphone. Un brouillon (sans le numéro de pièce d’identité, jamais enregistré) est gardé localement pour que vous puissiez le terminer plus tard ; effacez-le avec le bouton ci-dessus quand vous avez fini. Rien n’est envoyé à Sama Preuve ni à qui que ce soit.",
+  plNextTitle:"Et maintenant ?",
+  plNext1:"<b>Pré-signalez en ligne</b> sur <b>signalementcyber.dgpn.sn</b> (Police nationale) et/ou appelez gratuitement le <b>17</b> ou le <b>800 00 17 00</b>. Attention : ce signalement ne remplace pas la plainte formelle.",
+  plNext2:"<b>Imprimez la lettre signée</b> et les copies de vos preuves (captures d’écran, reçus de transaction, copie de pièce d’identité). Gardez les originaux et une copie de tout pour vous.",
+  plNext3:"<b>Déposez la plainte en personne</b>, avec votre pièce d’identité, à la <b>DSC</b> (angle Corniche et rue Malick Sy, Médina, Dakar — 33 889 42 18) ou au commissariat / à la brigade de gendarmerie le plus proche.",
+  plNext4:"<b>Demandez un récépissé ou le numéro de la plainte</b>, et notez le nom de l’agent qui l’a reçue et la date. C’est votre preuve que la plainte est bien déposée.",
+  plNext5:"<b>Suivez votre dossier</b> avec ce numéro. En parallèle, si l’opérateur refuse de vous aider, le médiateur <b>OQSF (800 880 880)</b> est gratuit pour les litiges banque / mobile money. Pour bloquer un compte : Orange Money <b>888</b>, Wave <b>+221 33 869 02 00</b> (vérifiez le numéro dans l’application officielle).",
+  plainteHonestEnd:"<b>Rappel :</b> Sama Preuve prépare votre plainte, mais c’est vous qui la déposez en personne avec votre pièce d’identité. Bon courage — porter plainte aide aussi à protéger les autres.",
   antiVerified:"Numéros et informations vérifiés en décembre 2026.",
   antiSources:"Sources : Police nationale du Sénégal (alerte d’octobre 2026 sur les fausses applications et liens volant les codes Wave / Orange Money ; plateforme signalementcyber.dgpn.sn lancée en février 2026 ; DSC, Médina, Dakar) · Orange Money Sénégal (888) · Wave Sénégal (+221 33 869 02 00, à vérifier dans l’application officielle) · OQSF (800 880 880). Les numéros peuvent changer : en cas de doute, passez par l’application officielle ou une agence."
 });
@@ -1885,13 +1961,13 @@ Object.assign(I18N.en, {
   moreAlerts:"Warranties and documents about to expire.",
   moreSettings:"Language, backup, PIN code, Premium.",
   antiHomeTitle:"Anti-Scam — before you send money",
-  antiHomeText:"A strange message, a Wave “agent”, a seller asking for a deposit? Check the situation in 1 minute, learn the most common scams in Senegal and know who to call in an emergency.",
+  antiHomeText:"A strange message, a Wave “agent”, a seller asking for a deposit? Check the situation in 1 minute, learn the most common scams in Senegal, know who to call in an emergency — and if money is gone, prepare your complaint.",
   antiHomeBtn:"Check a situation",
   antiEyebrow:"Anti-Scam · Senegal",
   antiTitle:"Asked for money or a code? Stop for 1 minute.",
   antiSub:"Check a suspicious situation, learn the most common scams in Senegal (fake Wave / Orange Money agents, fake SMS, online sellers, land…) and keep the right numbers for an emergency.",
   antiPill1:"1-minute check", antiPill2:"Verified emergency numbers", antiPill3:"No data sent",
-  aaTabCheck:"Check", aaTabCatalog:"The scams", aaTabEmergency:"Emergency", aaTabReport:"Report",
+  aaTabCheck:"Check", aaTabCatalog:"The scams", aaTabEmergency:"Emergency", aaTabReport:"Report", aaTabPlainte:"Prepare my complaint",
   goldTitle:"The 5 golden rules",
   goldSub:"If even one of these rules is broken, stop everything and verify through another channel.",
   gold1:"<b>Never give your secret code (PIN) or a code received by SMS</b> — no Wave, Orange Money or bank agent ever asks for it. Ever.",
@@ -1949,7 +2025,7 @@ Object.assign(I18N.en, {
   emStep4T:"4 · Report online and by phone",
   emStep4:"Online pre-report at <b>signalementcyber.dgpn.sn</b> (National Police platform) and free call to <b>17</b> or <b>800 00 17 00</b>. Note: the online report does not replace a formal complaint.",
   emStep5T:"5 · File a complaint",
-  emStep5:"At the <b>Division spéciale de lutte contre la cybercriminalité (DSC)</b>, corner of Corniche and rue Malick Sy, Médina, Dakar — +221 33 889 42 18 — or at the nearest police station / gendarmerie, with your evidence.",
+  emStep5:"At the <b>Division spéciale de lutte contre la cybercriminalité (DSC)</b>, corner of Corniche and rue Malick Sy, Médina, Dakar — +221 33 889 42 18 — or at the nearest police station / gendarmerie, with your evidence. Sama Preuve can prepare your complaint letter below: <b>“Prepare my complaint”</b>.",
   emStep6T:"6 · Dispute with the operator: the OQSF mediator",
   emStep6:"The Observatoire de la qualité des services financiers (OQSF) helps free of charge with bank or mobile-money disputes: <b>800 880 880</b>. But it cannot recover money you sent yourself to a scammer — hence calling the operator immediately.",
   emCallOrange:"Orange Money — call 888", emCallOrangeSub:"Blocking and Orange Money Senegal support",
@@ -1972,6 +2048,70 @@ Object.assign(I18N.en, {
   repCopy:"Copy the summary", repShare:"Share on WhatsApp", repPlatform:"Open the Police platform",
   repErr:"Describe what happened (or write the suspicious number) to prepare the summary.",
   repCopied:"Summary copied. Paste it on the Police platform or in WhatsApp.",
+  plGoBtn:"Prepare my complaint",
+  plFromReportBtn:"Prepare my complaint with this information",
+  plPrefilled:"Information copied into the complaint form below.",
+  plaintePriceNote:"<b>Free during launch.</b> Later: complete dossier <b>500 FCFA</b> — included free with Premium (1,000 FCFA/year). No payment is asked today.",
+  plaintePriceShort:"Free during launch — no payment asked for this PDF.",
+  plainteTitle:"Prepare my complaint (plainte)",
+  plainteSub:"Lost money to a scam? Fill in this form: Sama Preuve writes a formal, complete complaint letter for you to download as PDF, print and sign.",
+  plainteHonest:"<b>Honestly:</b> Sama Preuve prepares your complaint, but <b>you file it in person</b>, with your ID and your signature, at the police station, gendarmerie or the DSC. No app can file a complaint for you — and beware anyone who claims to do it for money.",
+  plVictim:"You (the victim)",
+  plName:"Full name *", plNamePh:"E.g. Aïssatou Ndiaye",
+  plBirthDate:"Date of birth (optional)",
+  plBirthPlace:"Place of birth (optional)", plBirthPlacePh:"E.g. Thiès",
+  plProfession:"Profession (optional)", plProfessionPh:"E.g. Trader",
+  plAddress:"Address / neighbourhood", plAddressPh:"E.g. Parcelles Assainies, Unité 15",
+  plCity:"City", plCityPh:"E.g. Dakar",
+  plPhone:"Your phone number", plPhonePh:"E.g. 77 123 45 67",
+  plIdType:"Identity document (optional)", plIdNone:"Do not mention it",
+  plIdCni:"National ID card (CNI)", plIdPassport:"Passport", plIdOther:"Other document",
+  plIdNumber:"Document number (optional)", plIdNumberPh:"Only if you are comfortable",
+  plIdHint:"You can leave the number empty and write it by hand on the printed letter. The document number is never stored by Sama Preuve.",
+  plFacts:"The facts",
+  plScamType:"Type of scam",
+  plFactDate:"Date and time of the facts", plFactDatePh:"E.g. 12 December 2026, around 9 pm",
+  plSuspectNumber:"Suspect number (phone / account)", plSuspectNumberPh:"E.g. 78 987 65 43",
+  plSuspectName:"Name shown or given by the suspect (optional)", plSuspectNamePh:"E.g. “Wave agent”, Mamadou D.",
+  plOperator:"Operator concerned", plOpNone:"Not specified", plOpBank:"Bank", plOpOther:"Other",
+  plAmount:"Amount lost (FCFA)",
+  plTxnRefs:"Transaction reference(s) (optional)", plTxnRefsPh:"E.g. TXN-123456, received by SMS",
+  plStory:"Tell what happened *",
+  plStoryPh:"E.g. On 12 December around 9 pm, I received a call from the number… The person claimed to be… They told me… I then… I realised it was a scam when…",
+  plStoryHint:"Help the investigator: first contact (call, SMS, WhatsApp, in person), what you were promised or threatened with, what you did, amounts and times, and when you understood. Stick to facts: dates, times, numbers.",
+  plPinWarn:"⚠️ Never write your secret code (PIN) or a code received by SMS in this form or in the letter. The police do not need it.",
+  plEvidence:"Your evidence (attachments)",
+  plEvidenceSub:"Tick what you will attach to the complaint. Bring copies and keep the originals at home.",
+  evScreenshots:"Screenshots of the messages / exchanges",
+  evReceipts:"Transaction receipts or statements",
+  evCallLog:"Call log / SMS from the suspect number",
+  evIdCopy:"Copy of my identity document",
+  evOperatorRef:"Reference of my complaint to the operator",
+  evOther:"Other evidence", evOtherPh:"Specify (optional)",
+  plSaveEvidenceBtn:"Keep my evidence in Documents",
+  plSaveEvidenceNote:"Photograph your evidence into the Documents section (protected by PIN and encryption) so you do not lose it. Your complaint draft stays on this phone; you can come back and finish it.",
+  plRecipient:"Who is the complaint addressed to?",
+  plRecProcureur:"Public Prosecutor (Tribunal de Grande Instance de Dakar)",
+  plRecDsc:"Cybercrime division (DSC), Médina, Dakar",
+  plRecCommissariat:"Police station in my city",
+  plRecCity:"City of the police station", plRecCityHint:"Leave empty to use your city above.",
+  plLetterTitle:"Your complaint letter (preview)",
+  plLetterNote:"The letter is written in French, the official language of administration and justice in Senegal. Read it, correct anything in the form, then download the PDF.",
+  plPdfBtn:"Download the complaint as PDF",
+  plCopyBtn:"Copy the letter",
+  plShareBtn:"Share the summary on WhatsApp",
+  plClearBtn:"Clear the form",
+  plCleared:"Complaint form cleared from this phone.",
+  plErr:"Write at least your full name and the story of what happened to generate the complaint.",
+  plCopied:"Letter copied. Paste it wherever you like (email, document…).",
+  plPrivacy:"Privacy: this form stays on this phone. A draft (without the identity document number, which is never stored) is kept locally so you can finish it later; clear it with the button above when you are done. Nothing is sent to Sama Preuve or anyone else.",
+  plNextTitle:"What now?",
+  plNext1:"<b>Pre-report online</b> at <b>signalementcyber.dgpn.sn</b> (National Police) and/or call <b>17</b> or <b>800 00 17 00</b> free of charge. Note: this report does not replace the formal complaint.",
+  plNext2:"<b>Print the signed letter</b> and copies of your evidence (screenshots, transaction receipts, ID copy). Keep the originals and a copy of everything for yourself.",
+  plNext3:"<b>File the complaint in person</b>, with your identity document, at the <b>DSC</b> (corner of Corniche and rue Malick Sy, Médina, Dakar — 33 889 42 18) or at the nearest police station / gendarmerie.",
+  plNext4:"<b>Ask for a receipt (récépissé) or the complaint number</b>, and note the name of the officer who received it and the date. That is your proof the complaint was filed.",
+  plNext5:"<b>Follow up</b> with that number. In parallel, if the operator refuses to help, the <b>OQSF mediator (800 880 880)</b> is free for bank / mobile-money disputes. To block an account: Orange Money <b>888</b>, Wave <b>+221 33 869 02 00</b> (verify the number in the official app).",
+  plainteHonestEnd:"<b>Reminder:</b> Sama Preuve prepares your complaint, but you file it in person with your identity document. Stay strong — filing a complaint also helps protect others.",
   antiVerified:"Numbers and information verified in December 2026.",
   antiSources:"Sources: Senegal National Police (October 2026 alert on fake apps and links stealing Wave / Orange Money codes; signalementcyber.dgpn.sn platform launched February 2026; DSC, Médina, Dakar) · Orange Money Senegal (888) · Wave Senegal (+221 33 869 02 00, verify in the official app) · OQSF (800 880 880). Numbers can change: if in doubt, use the official app or an agency."
 });
@@ -1983,13 +2123,13 @@ Object.assign(I18N.wo, {
   moreAlerts:"Garantie yi ak kayit yi jege jeex.",
   moreSettings:"Làkk, sauvegarde, code PIN, Premium.",
   antiHomeTitle:"Anti-Arnaque — laata nga yónnee xaalis",
-  antiHomeText:"Message bu doy waar, « agent » Wave, vendeur bu laaj acompte ? Seetal situation bi ci 1 minute, xam arnaque yi gën a bare ci Senegaal, te xam ku nga woote su amee urgence.",
+  antiHomeText:"Message bu doy waar, « agent » Wave, vendeur bu laaj acompte ? Seetal situation bi ci 1 minute, xam arnaque yi gën a bare ci Senegaal, xam ku nga woote su amee urgence — te su xaalis bi dem na, waajal sa plainte.",
   antiHomeBtn:"Seetal situation bi",
   antiEyebrow:"Anti-Arnaque · Senegaal",
   antiTitle:"Ñu laaj nañu la xaalis walla code ? Taxaw 1 minute.",
   antiSub:"Seetal situation bu ñu seexlu, xam arnaque yi gën a bare ci Senegaal (faux agent Wave / Orange Money, faux SMS, vendeur en ligne, terrain…) te aar numéro yu baax yi ngir urgence.",
   antiPill1:"Seet ci 1 minute", antiPill2:"Numéro urgence yu wóor", antiPill3:"Dara du dem",
-  aaTabCheck:"Seetal", aaTabCatalog:"Arnaque yi", aaTabEmergency:"Urgence", aaTabReport:"Signalé",
+  aaTabCheck:"Seetal", aaTabCatalog:"Arnaque yi", aaTabEmergency:"Urgence", aaTabReport:"Signalé", aaTabPlainte:"Waajal sama plainte",
   goldTitle:"5 règle d’or yi",
   goldSub:"Su benn ci règle yii jaas na, taxawal lépp te wóoral ko ci yeneen yoon.",
   gold1:"<b>Bul jox mukk sa code secret (PIN) walla code bu ñu yónnee la ci SMS</b> — agent Wave, Orange Money walla banque du ko laaj mukk.",
@@ -2047,7 +2187,7 @@ Object.assign(I18N.wo, {
   emStep4T:"4 · Signalé ci internet ak ci telefòn",
   emStep4:"Pré-signalement ci <b>signalementcyber.dgpn.sn</b> (plateforme Police nationale) te woote bu amul fay ci <b>17</b> walla <b>800 00 17 00</b>. Xoolal : signalement internet bi du wuutu plainte bu wóor.",
   emStep5T:"5 · Dépose plainte",
-  emStep5:"Ci <b>Division spéciale de lutte contre la cybercriminalité (DSC)</b>, angle Corniche ak rue Malick Sy, Médina, Dakar — +221 33 889 42 18 — walla commissariat / gendarmerie bu gën a jege, ak sa preuve yi.",
+  emStep5:"Ci <b>Division spéciale de lutte contre la cybercriminalité (DSC)</b>, angle Corniche ak rue Malick Sy, Médina, Dakar — +221 33 889 42 18 — walla commissariat / gendarmerie bu gën a jege, ak sa preuve yi. Sama Preuve man na waajal sa bataaxalu plainte ci suuf : <b>« Waajal sama plainte »</b>.",
   emStep6T:"6 · Su amee litige ak opérateur bi : médiateur OQSF",
   emStep6:"Observatoire de la qualité des services financiers (OQSF) dafa ndimbal bu amul fay ci litige banque walla mobile money : <b>800 880 880</b>. Waaye manul dellu xaalis bi nga yónnee sa bopp arnaqueur — moo tax woote opérateur bi léegi am solo.",
   emCallOrange:"Orange Money — woote 888", emCallOrangeSub:"Blocage ak ndimbal Orange Money Senegaal",
@@ -2070,11 +2210,86 @@ Object.assign(I18N.wo, {
   repCopy:"Copier résumé bi", repShare:"Séddale ci WhatsApp", repPlatform:"Ubbi plateforme Police bi",
   repErr:"Waxal li am (walla bind numéro bu ñu seexlu bi) ngir defar résumé bi.",
   repCopied:"Résumé bi copier na. Coller ko ci plateforme Police bi walla ci WhatsApp.",
+  plGoBtn:"Waajal sama plainte",
+  plFromReportBtn:"Waajal sama plainte ak xibaar yii",
+  plPrefilled:"Xibaar yi dem nañu ci formulaire plainte bi ci suuf.",
+  plaintePriceNote:"<b>Amul fay ci lancement bi.</b> Ci kanam : dossier bu mat bi <b>500 FCFA</b> — bokk na ci Premium (1 000 FCFA/at) te amul fay. Tey, dunu laaj fay.",
+  plaintePriceShort:"Amul fay ci lancement bi — dunu laaj fay ngir PDF bii.",
+  plainteTitle:"Waajal sama plainte",
+  plainteSub:"Ñàkk nga xaalis ndax arnaque ? Feesal formulaire bii : Sama Preuve dina bind bataaxalu plainte bu wóor te bu mat, nga wàcce ko ci PDF, imprimé ko te signé ko.",
+  plainteHonest:"<b>Ci dëgg :</b> Sama Preuve dafa waajal sa plainte, waaye <b>yaw nga koy dépose sa bopp</b>, ak sa pièce d’identité ak sa signature, ci commissariat bi, gendarmerie bi walla DSC bi. Application manul porter plainte ngir yaw — te moytu ku wax ne man na ko def ngir xaalis.",
+  plVictim:"Yaw (victime bi)",
+  plName:"Tur bu mat *", plNamePh:"Ex. Aïssatou Ndiaye",
+  plBirthDate:"Bésu juddu (su la neexee)",
+  plBirthPlace:"Barabu juddu (su la neexee)", plBirthPlacePh:"Ex. Thiès",
+  plProfession:"Liggéey (su la neexee)", plProfessionPh:"Ex. Commerçante",
+  plAddress:"Adresse / quartier", plAddressPh:"Ex. Parcelles Assainies, Unité 15",
+  plCity:"Dëkk", plCityPh:"Ex. Dakar",
+  plPhone:"Sa numéro telefòn", plPhonePh:"Ex. 77 123 45 67",
+  plIdType:"Pièce d’identité (su la neexee)", plIdNone:"Bul ko wax",
+  plIdCni:"Carte nationale d’identité (CNI)", plIdPassport:"Passeport", plIdOther:"Yeneen kayit",
+  plIdNumber:"Numéro kayit bi (su la neexee)", plIdNumberPh:"Su la neexee rekk",
+  plIdHint:"Man nga bàyyi numéro bi mu nekk neen te bind ko ak loxo ci bataaxal bi ñu imprimé. Sama Preuve du aar numéro kayit bi mukk.",
+  plFacts:"Li am",
+  plScamType:"Xeetu arnaque",
+  plFactDate:"Bés ak waxtu li am", plFactDatePh:"Ex. 12 décembre 2026, lu tollu 21 h",
+  plSuspectNumber:"Numéro bu ñu seexlu (telefòn / kont)", plSuspectNumberPh:"Ex. 78 987 65 43",
+  plSuspectName:"Tur bi feeñ walla bi suspect bi wax (su la neexee)", plSuspectNamePh:"Ex. « Agent Wave », Mamadou D.",
+  plOperator:"Opérateur bi", plOpNone:"Waxuñu ko", plOpBank:"Banque", plOpOther:"Yeneen",
+  plAmount:"Xaalis bi ñàkk (FCFA)",
+  plTxnRefs:"Référence transaction yi (su la neexee)", plTxnRefsPh:"Ex. TXN-123456, ñu yónnee ko ci SMS",
+  plStory:"Nettali li am *",
+  plStoryPh:"Ex. Le 12 décembre lu tollu 21 h, jot naa woote ci numéro… Nit ki wax na ne… Wax na ma ne… Ginnaaw def naa… Xam naa ne arnaque la bu…",
+  plStoryHint:"Ndimbal enquêteur bi : contact bu njëkk (woote, SMS, WhatsApp, ci kanam), li ñu dig la walla tiit la, li nga def, xaalis yi ak waxtu yi, ak jamono ji nga xam. Waxal li am rekk : bés, waxtu, numéro.",
+  plPinWarn:"⚠️ Bul bind mukk sa code secret (PIN) walla code bu ñu yónnee la ci SMS ci formulaire bii walla ci bataaxal bi. Police bi soxlawu ko.",
+  plEvidence:"Sa preuve yi (pièces jointes)",
+  plEvidenceSub:"Tànnal li nga yokk ci plainte bi. Indil copie yi te aar originaux yi ci kër gi.",
+  evScreenshots:"Capture d’écran message yi / waxtaan yi",
+  evReceipts:"Reçu walla relevé transaction yi",
+  evCallLog:"Journal woote yi / SMS numéro bu ñu seexlu bi",
+  evIdCopy:"Copie sama pièce d’identité",
+  evOperatorRef:"Référence sama réclamation ci opérateur bi",
+  evOther:"Yeneen preuve", evOtherPh:"Waxal ko (su la neexee)",
+  plSaveEvidenceBtn:"Aar sama preuve yi ci Kayit yi",
+  plSaveEvidenceNote:"Nataal sa preuve yi ci barab Kayit yi (code PIN ak chiffrement aar na ko) ngir bañ leen ñàkk. Sa brouillon plainte ci telefòn bii la des ; man nga dellu jeexal ko.",
+  plRecipient:"Ku ñu yónnee plainte bi ?",
+  plRecProcureur:"Procureur de la République (Tribunal de Grande Instance de Dakar)",
+  plRecDsc:"Division spéciale de lutte contre la cybercriminalité (DSC), Médina, Dakar",
+  plRecCommissariat:"Commissariat police sama dëkk",
+  plRecCity:"Dëkku commissariat bi", plRecCityHint:"Bàyyi ko neen ngir jëfandikoo sa dëkk ci kaw.",
+  plLetterTitle:"Sa bataaxalu plainte (xool)",
+  plLetterNote:"Bataaxal bi ci français lañu ko bind, làkku officiel administration ak justice ci Senegaal. Jàngal ko, soppi li la neex ci formulaire bi, ginnaaw wàcce PDF bi.",
+  plPdfBtn:"Wàcce plainte bi ci PDF",
+  plCopyBtn:"Copier bataaxal bi",
+  plShareBtn:"Séddale résumé bi ci WhatsApp",
+  plClearBtn:"Fey formulaire bi",
+  plCleared:"Formulaire plainte bi fey nañu ko ci telefòn bii.",
+  plErr:"Bindal sa tur bu mat ak nettali li am, ngir génne plainte bi.",
+  plCopied:"Bataaxal bi copier nañu ko. Coller ko fu la neex (e-mail, document…).",
+  plPrivacy:"Confidentialité : formulaire bii ci telefòn bii rekk la nekk. Brouillon (te amul numéro pièce d’identité, duñu ko aar mukk) des na fii ngir nga man ko jeexal ginnaaw ; fey ko ak bouton bi ci kaw su pare nga. Dara du dem Sama Preuve walla kenn.",
+  plNextTitle:"Léegi lan ?",
+  plNext1:"<b>Pré-signalé ci internet</b> ci <b>signalementcyber.dgpn.sn</b> (Police nationale) walla woote bu amul fay ci <b>17</b> walla <b>800 00 17 00</b>. Xoolal : signalement bii du wuutu plainte bu wóor bi.",
+  plNext2:"<b>Imprimé bataaxal bi nga signé</b> ak copie sa preuve yi (capture d’écran, reçu transaction, copie pièce d’identité). Aar originaux yi ak copie lépp ngir yaw.",
+  plNext3:"<b>Dépose plainte bi sa bopp</b>, ak sa pièce d’identité, ci <b>DSC</b> bi (angle Corniche ak rue Malick Sy, Médina, Dakar — 33 889 42 18) walla commissariat / gendarmerie bu gën a jege.",
+  plNext4:"<b>Laaj récépissé walla numéro plainte bi</b>, te bind turu agent bi ko jot ak bés bi. Mooy sa preuve ne plainte bi dépose nañu ko.",
+  plNext5:"<b>Toppal sa dossier</b> ak numéro boobu. Su opérateur bi bañee ndimbal, médiateur <b>OQSF (800 880 880)</b> amul fay ngir litige banque / mobile money. Ngir bloquer kont : Orange Money <b>888</b>, Wave <b>+221 33 869 02 00</b> (wóoral numéro bi ci application officiel bi).",
+  plainteHonestEnd:"<b>Fàttali :</b> Sama Preuve dafa waajal sa plainte, waaye yaw nga koy dépose sa bopp ak sa pièce d’identité. Am nañu laata — porter plainte dafa ndimbal aar yeneen ñi itam.",
   antiVerified:"Numéro yi ak xibaar yi wóoral nañu leen ci décembre 2026.",
   antiSources:"Source yi : Police nationale Senegaal (alerte octobre 2026 ci fausse application yi ak lien yi sàcc code Wave / Orange Money ; plateforme signalementcyber.dgpn.sn ubbeeku février 2026 ; DSC, Médina, Dakar) · Orange Money Senegaal (888) · Wave Senegaal (+221 33 869 02 00, wóoral ko ci application officiel bi) · OQSF (800 880 880). Numéro yi man nañu soppi : su amee seexlu, jaar ci application officiel bi walla agence."
 });
 
 /* ---------------- State ---------------- */
+/* "Préparer ma plainte" draft. Kept on this phone only; the identity
+   document number is deliberately never persisted (see save()). */
+function defaultPlainte(){
+  return {name:"", birthDate:"", birthPlace:"", profession:"", address:"",
+    city:"", phone:"", idType:"", idNumber:"",
+    scamType:"faux-agent", factDate:"", suspectNumber:"", suspectName:"",
+    operator:"", amount:"", txnRefs:"", story:"",
+    evidence:{screenshots:false, receipts:false, callLog:false,
+      idCopy:false, operatorRef:false, other:false},
+    otherEvidence:"", recipient:"dsc", recipientCity:""};
+}
 var state = {
   lang: "fr", seenWelcome: false, premiumPreview: false,
   products: [], documents: [], pinHash: null, docsUnlocked: false,
@@ -2092,7 +2307,8 @@ var state = {
   /* Anti-Arnaque: kept in memory only (never saved, never sent) */
   scamId: null, antiScroll: null,
   anti: {type:null, answers:{}, message:"", result:null},
-  antiReport: {number:"", type:"faux-agent", date:"", amount:"", desc:""}
+  antiReport: {number:"", type:"faux-agent", date:"", amount:"", desc:""},
+  plainte: defaultPlainte()
 };
 var deferredInstall = null;
 
@@ -2124,6 +2340,20 @@ function load(){
           if(!QUARTIERS.some(function(q){ return q.id === state.yobbuOrder.to; })) state.yobbuOrder.to = "almadies";
           if(["documents","parcel","errands","food"].indexOf(state.yobbuOrder.pkg) === -1) state.yobbuOrder.pkg = "documents";
         }
+        if(d.plainte && typeof d.plainte === "object"){
+          var pl = defaultPlainte(), dp = d.plainte;
+          Object.keys(pl).forEach(function(k){
+            if(k !== "evidence" && k !== "idNumber" && typeof dp[k] === "string") pl[k] = dp[k].slice(0, 4000);
+          });
+          if(dp.evidence && typeof dp.evidence === "object"){
+            Object.keys(pl.evidence).forEach(function(k){ pl.evidence[k] = !!dp.evidence[k]; });
+          }
+          if(["", "cni", "passeport", "autre"].indexOf(pl.idType) === -1) pl.idType = "";
+          if(["", "wave", "orange", "free", "banque", "autre"].indexOf(pl.operator) === -1) pl.operator = "";
+          if(["procureur", "dsc", "commissariat"].indexOf(pl.recipient) === -1) pl.recipient = "dsc";
+          if(!SCAMS.some(function(s){ return s.id === pl.scamType; })) pl.scamType = "faux-agent";
+          state.plainte = pl;
+        }
       }
     }
   }catch(e){ /* storage unavailable: keep in-memory state for this session */ }
@@ -2137,7 +2367,13 @@ function save(){
       documents: state.enc ? [] : state.documents, pinHash: state.pinHash,
       enc: state.enc, encDocs: state.encDocs,
       demarchesChecks: state.demarchesChecks,
-      yobbuRiders: state.yobbuRiders, yobbuOrder: state.yobbuOrder
+      yobbuRiders: state.yobbuRiders, yobbuOrder: state.yobbuOrder,
+      /* Plainte draft stays on the phone; the ID number never does. */
+      plainte: (function(){
+        var p = {}, src = state.plainte || {};
+        Object.keys(src).forEach(function(k){ if(k !== "idNumber") p[k] = src[k]; });
+        return p;
+      })()
     }));
     return true;
   }catch(e){ return false; }
@@ -5914,6 +6150,287 @@ function antiReportText(){
   lines.push("Je garde les preuves (captures d’écran, références de transaction) et je suis prêt à déposer plainte.");
   return lines.join("\n");
 }
+/* ---- Préparer ma plainte ----
+   The app drafts a formal French complaint letter; filing stays in
+   person, with ID and signature (stated at the start and end). */
+function fmtAmountPlain(n){
+  var digits = String(n == null ? "" : n).replace(/[^\d]/g, "");
+  if(!digits) return "";
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+}
+function fmtDateFr(iso){
+  var d = parseDate(iso); if(!d) return iso || "";
+  try{ return d.toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"}); }
+  catch(e){ return iso; }
+}
+function plainteRecipient(p){
+  var city = (p.recipientCity || p.city || "Dakar").trim() || "Dakar";
+  if(p.recipient === "procureur") return {
+    lines:["Monsieur le Procureur de la République",
+           "près le Tribunal de Grande Instance de Dakar"],
+    salutation:"Monsieur le Procureur"};
+  if(p.recipient === "commissariat") return {
+    lines:["Monsieur le Commissaire de Police de " + city],
+    salutation:"Monsieur le Commissaire"};
+  return {
+    lines:["Monsieur le Commissaire de Police",
+           "Division spéciale de lutte contre la cybercriminalité (DSC)",
+           "Médina, Dakar"],
+    salutation:"Monsieur le Commissaire"};
+}
+function plainteEvidenceFr(p){
+  var items = [];
+  if(p.evidence.screenshots) items.push("Captures d’écran des messages et échanges avec le suspect");
+  if(p.evidence.receipts) items.push("Reçus / relevés des transactions" +
+    (p.txnRefs.trim() ? " (référence(s) : " + p.txnRefs.trim() + ")" : ""));
+  if(p.evidence.callLog) items.push("Journal des appels et SMS reçus du numéro suspect");
+  if(p.evidence.idCopy) items.push("Copie de ma pièce d’identité");
+  if(p.evidence.operatorRef) items.push("Référence de ma réclamation auprès de l’opérateur" +
+    (plainteOperatorFr(p) ? " (" + plainteOperatorFr(p) + ")" : ""));
+  if(p.evidence.other) items.push(p.otherEvidence.trim() || "Autres pièces justificatives");
+  return items;
+}
+function plainteOperatorFr(p){
+  return {wave:"Wave", orange:"Orange Money", free:"Free Money",
+          banque:"Banque", autre:"Autre opérateur"}[p.operator] || "";
+}
+function plainteIdFr(p){
+  var kind = {cni:"Carte nationale d’identité (CNI)", passeport:"Passeport",
+              autre:"Pièce d’identité"}[p.idType];
+  if(!kind) return "";
+  return kind + (p.idNumber.trim() ? " n° " + p.idNumber.trim()
+                                    : " n° ____________ (à compléter à la main)");
+}
+function plainteLetter(){
+  var p = state.plainte;
+  var scam = scamById(p.scamType);
+  var rec = plainteRecipient(p);
+  var city = (p.city || "Dakar").trim() || "Dakar";
+  var today = fmtDateFr(todayISO());
+  var amount = fmtAmountPlain(p.amount);
+  var suspect = p.suspectNumber.trim();
+  var lines = [];
+  lines.push(city + ", le " + today);
+  lines.push("");
+  lines.push(p.name.trim() || "[Votre nom complet]");
+  var birth = [];
+  if(p.birthDate) birth.push("Né(e) le " + fmtDateFr(p.birthDate));
+  if(p.birthPlace.trim()) birth.push("à " + p.birthPlace.trim());
+  if(birth.length) lines.push(birth.join(" "));
+  if(p.profession.trim()) lines.push(p.profession.trim());
+  if(p.address.trim()) lines.push(p.address.trim());
+  lines.push(city);
+  if(p.phone.trim()) lines.push("Tél. : " + p.phone.trim());
+  if(plainteIdFr(p)) lines.push(plainteIdFr(p));
+  lines.push("");
+  lines.push("À l’attention de :");
+  rec.lines.forEach(function(l){ lines.push(l); });
+  lines.push("");
+  lines.push("Objet : Plainte pour escroquerie " +
+    (suspect ? "contre le titulaire du numéro " + suspect : "contre X"));
+  lines.push("");
+  lines.push(rec.salutation + ",");
+  lines.push("");
+  lines.push("J’ai l’honneur de porter plainte " +
+    (suspect ? "contre le titulaire du numéro " + suspect +
+      ", dont j’ignore l’identité réelle" : "contre X") +
+    ", pour des faits d’escroquerie dont j’ai été victime" +
+    (scam ? " (" + scam.title.fr.toLowerCase() + ")" : "") + ".");
+  lines.push("");
+  lines.push("LES FAITS");
+  lines.push(p.story.trim() || "[Racontez ici ce qui s’est passé, dans l’ordre : premier contact, ce qu’on vous a dit, ce que vous avez fait, quand vous avez compris.]");
+  lines.push("");
+  var details = [];
+  if(scam) details.push("- Type d’arnaque : " + scam.title.fr);
+  if(p.factDate.trim()) details.push("- Date et heure des faits : " + p.factDate.trim());
+  if(suspect) details.push("- Numéro / compte suspect : " + suspect);
+  if(p.suspectName.trim()) details.push("- Nom affiché ou présenté par le suspect : " + p.suspectName.trim());
+  if(plainteOperatorFr(p)) details.push("- Opérateur concerné : " + plainteOperatorFr(p));
+  if(amount) details.push("- Montant perdu : " + amount);
+  if(p.txnRefs.trim()) details.push("- Référence(s) de transaction : " + p.txnRefs.trim());
+  if(details.length){
+    lines.push("Éléments permettant d’identifier l’auteur :");
+    details.forEach(function(d){ lines.push(d); });
+    lines.push("");
+  }
+  lines.push("LE PRÉJUDICE");
+  lines.push(amount
+    ? "Je subis un préjudice financier de " + amount +
+      ", somme que je demande à récupérer si elle peut être retrouvée, ainsi qu’un préjudice moral."
+    : "Je subis un préjudice financier et moral du fait de ces agissements.");
+  lines.push("");
+  var evidence = plainteEvidenceFr(p);
+  lines.push("PIÈCES JOINTES");
+  if(evidence.length){
+    evidence.forEach(function(e){ lines.push("- " + e); });
+  } else {
+    lines.push("- Je tiens à votre disposition les preuves en ma possession (captures d’écran, références de transaction) et je suis prêt(e) à vous les remettre.");
+  }
+  lines.push("");
+  lines.push("Je vous demande respectueusement de bien vouloir faire procéder à une enquête afin d’identifier l’auteur de ces faits. Je me tiens à votre disposition pour toute audition et je suis prêt(e) à fournir les originaux des pièces jointes.");
+  lines.push("");
+  lines.push("Dans l’attente de votre diligence, je vous prie d’agréer, " +
+    rec.salutation + ", l’expression de ma considération distinguée.");
+  lines.push("");
+  lines.push("Fait à " + city + ", le " + today);
+  lines.push("");
+  lines.push("Signature :");
+  lines.push("");
+  lines.push("");
+  lines.push(p.name.trim() || "[Votre nom complet]");
+  lines.push("");
+  lines.push("— Lettre préparée avec Sama Preuve (samapreuve.com), à relire, signer et déposer en personne avec une pièce d’identité.");
+  return lines.join("\n");
+}
+function plainteSummaryText(){
+  var p = state.plainte;
+  var scam = scamById(p.scamType);
+  var lines = ["PLAINTE POUR ESCROQUERIE (préparée avec Sama Preuve)", ""];
+  if(scam) lines.push("Type d’arnaque : " + scam.title.fr);
+  if(p.suspectNumber.trim()) lines.push("Numéro suspect : " + p.suspectNumber.trim());
+  if(p.factDate.trim()) lines.push("Date et heure : " + p.factDate.trim());
+  if(fmtAmountPlain(p.amount)) lines.push("Montant perdu : " + fmtAmountPlain(p.amount));
+  lines.push("");
+  lines.push("Je dépose plainte en personne avec ma pièce d’identité et je garde les preuves (captures d’écran, références de transaction). Signalement en ligne : signalementcyber.dgpn.sn — Police : 17 / 800 00 17 00.");
+  return lines.join("\n");
+}
+function plainteValid(){
+  var p = state.plainte;
+  return !!(p.name.trim() && p.story.trim());
+}
+function plainteSectionHtml(){
+  var p = state.plainte;
+  function field(id, labelKey, inputHtml, hintKey){
+    return '<div class="field"><label for="'+id+'">'+t(labelKey)+"</label>"+inputHtml+
+      (hintKey ? '<p class="hint">'+t(hintKey)+"</p>" : "")+"</div>";
+  }
+  function text(id, key, phKey, type, extra){
+    return field(id, key, '<input id="'+id+'" type="'+(type || "text")+'" value="'+
+      esc(p[{plName:"name",plBirthPlace:"birthPlace",plProfession:"profession",
+        plAddress:"address",plCity:"city",plPhone:"phone",plIdNumber:"idNumber",
+        plFactDate:"factDate",plSuspectNumber:"suspectNumber",
+        plSuspectName:"suspectName",plAmount:"amount",plTxnRefs:"txnRefs",
+        plOtherEvidence:"otherEvidence",plRecCity:"recipientCity"}[id]])+
+      '"'+(phKey ? ' placeholder="'+esc(t(phKey))+'"' : "")+" "+(extra || "")+">");
+  }
+  var html = '<section class="card yob-section" id="aa-plainte"><h2>'+ic("file",20)+" "+t("plainteTitle")+"</h2>"+
+    '<p class="sub">'+t("plainteSub")+"</p>"+
+    '<p class="plainte-note">'+t("plainteHonest")+"</p>"+
+    '<p class="plainte-price">'+t("plaintePriceNote")+"</p>"+
+
+    '<h3 class="plainte-h">'+ic("idcard",18)+" "+t("plVictim")+"</h3>"+
+    '<div class="grid2">'+
+      text("plName","plName","plNamePh","text",'autocomplete="name"')+
+      text("plPhone","plPhone","plPhonePh","tel",'autocomplete="tel" inputmode="tel"')+
+    "</div>"+
+    '<div class="grid2">'+
+      field("plBirthDate","plBirthDate",
+        '<input id="plBirthDate" type="date" value="'+esc(p.birthDate)+'">')+
+      text("plBirthPlace","plBirthPlace","plBirthPlacePh")+
+    "</div>"+
+    '<div class="grid2">'+
+      text("plProfession","plProfession","plProfessionPh")+
+      text("plAddress","plAddress","plAddressPh","text",'autocomplete="street-address"')+
+    "</div>"+
+    '<div class="grid2">'+
+      text("plCity","plCity","plCityPh","text",'autocomplete="address-level2"')+
+      field("plIdType","plIdType", '<select id="plIdType">'+
+        [["","plIdNone"],["cni","plIdCni"],["passeport","plIdPassport"],["autre","plIdOther"]]
+          .map(function(o){
+            return '<option value="'+o[0]+'"'+(p.idType === o[0] ? " selected" : "")+">"+t(o[1])+"</option>";
+          }).join("")+"</select>")+
+    "</div>"+
+    field("plIdNumber","plIdNumber",
+      '<input id="plIdNumber" type="text" value="'+esc(p.idNumber)+
+      '" placeholder="'+esc(t("plIdNumberPh"))+'" autocomplete="off">', "plIdHint")+
+
+    '<h3 class="plainte-h">'+ic("alert",18)+" "+t("plFacts")+"</h3>"+
+    '<div class="grid2">'+
+      field("plScamType","plScamType", '<select id="plScamType">'+
+        SCAMS.map(function(s){
+          return '<option value="'+s.id+'"'+(p.scamType === s.id ? " selected" : "")+">"+
+            esc(loc(s.title))+"</option>";
+        }).join("")+"</select>")+
+      text("plFactDate","plFactDate","plFactDatePh")+
+    "</div>"+
+    '<div class="grid2">'+
+      text("plSuspectNumber","plSuspectNumber","plSuspectNumberPh","tel",'inputmode="tel"')+
+      text("plSuspectName","plSuspectName","plSuspectNamePh")+
+    "</div>"+
+    '<div class="grid2">'+
+      field("plOperator","plOperator", '<select id="plOperator">'+
+        [["","plOpNone"],["wave",null],["orange",null],["free",null],
+         ["banque","plOpBank"],["autre","plOpOther"]].map(function(o){
+          var label = o[1] ? t(o[1])
+            : {wave:"Wave", orange:"Orange Money", free:"Free Money"}[o[0]];
+          return '<option value="'+o[0]+'"'+(p.operator === o[0] ? " selected" : "")+">"+label+"</option>";
+        }).join("")+"</select>")+
+      text("plAmount","plAmount",null,"number",'inputmode="numeric" min="0" placeholder="Ex. 50000"')+
+    "</div>"+
+    text("plTxnRefs","plTxnRefs","plTxnRefsPh")+
+    field("plStory","plStory",
+      '<textarea id="plStory" style="min-height:150px" placeholder="'+
+      esc(t("plStoryPh"))+'">'+esc(p.story)+"</textarea>", "plStoryHint")+
+    '<p class="plainte-note" style="margin-top:-4px">'+t("plPinWarn")+"</p>"+
+
+    '<h3 class="plainte-h">'+ic("folder",18)+" "+t("plEvidence")+"</h3>"+
+    '<p class="sub" style="margin-bottom:4px">'+t("plEvidenceSub")+"</p>"+
+    [["screenshots","evScreenshots"],["receipts","evReceipts"],["callLog","evCallLog"],
+     ["idCopy","evIdCopy"],["operatorRef","evOperatorRef"],["other","evOther"]]
+     .map(function(ev){
+       return '<label class="check-item'+(p.evidence[ev[0]] ? " done" : "")+'">'+
+         '<input type="checkbox" data-pl-evidence="'+ev[0]+'" aria-label="'+esc(t(ev[1]))+'"'+
+         (p.evidence[ev[0]] ? " checked" : "")+"><span>"+t(ev[1])+"</span></label>";
+     }).join("")+
+    '<div style="margin-top:14px">'+text("plOtherEvidence","evOther","evOtherPh")+"</div>"+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">'+
+      '<button type="button" class="btn btn-ghost" id="plDocsBtn">'+ic("folder")+" "+t("plSaveEvidenceBtn")+"</button>"+
+    "</div>"+
+    '<p class="hint" style="color:var(--muted);font-size:13px;line-height:1.55;margin:10px 0 0">'+t("plSaveEvidenceNote")+"</p>"+
+
+    '<h3 class="plainte-h">'+ic("compass",18)+" "+t("plRecipient")+"</h3>"+
+    '<div class="grid2">'+
+      field("plRecipient","plRecipient", '<select id="plRecipient">'+
+        [["procureur","plRecProcureur"],["dsc","plRecDsc"],["commissariat","plRecCommissariat"]]
+          .map(function(o){
+            return '<option value="'+o[0]+'"'+(p.recipient === o[0] ? " selected" : "")+">"+t(o[1])+"</option>";
+          }).join("")+"</select>")+
+      field("plRecCity","plRecCity",
+        '<input id="plRecCity" type="text" value="'+esc(p.recipientCity)+
+        '" placeholder="'+esc(t("plCityPh"))+'">', "plRecCityHint")+
+    "</div>"+
+
+    '<h3 class="plainte-h">'+ic("file",18)+" "+t("plLetterTitle")+"</h3>"+
+    '<p class="sub" style="margin-bottom:10px">'+t("plLetterNote")+"</p>"+
+    '<div class="letter plainte-letter" id="plLetterPreview">'+esc(plainteLetter())+"</div>"+
+    '<p id="plError" role="status" style="color:var(--red);font-weight:800;margin:14px 0 0"></p>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'+
+      '<button type="button" class="btn" id="plPdfBtn" style="background:var(--red);color:#fff;box-shadow:0 8px 18px rgba(180,35,24,.28)">'+ic("download")+" "+t("plPdfBtn")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="plCopyBtn">'+ic("file")+" "+t("plCopyBtn")+"</button>"+
+      '<a class="btn btn-wa" id="plShareBtn" target="_blank" rel="noopener noreferrer" href="'+
+        esc(waLink(null, plainteSummaryText()))+'">'+ic("chat")+" "+t("plShareBtn")+"</a>"+
+      '<button type="button" class="btn btn-danger" id="plClearBtn">'+ic("trash")+" "+t("plClearBtn")+"</button>"+
+    "</div>"+
+    '<p class="hint" style="color:#14532D;font-weight:700;font-size:13.5px;line-height:1.55;margin:14px 0 0">'+t("plaintePriceShort")+"</p>"+
+    '<p class="hint" style="color:var(--muted);font-size:13px;line-height:1.55;margin:8px 0 0">'+t("plPrivacy")+"</p>"+
+
+    '<div class="plainte-next" id="plNext"><h3>'+ic("compass",19)+" "+t("plNextTitle")+"</h3>"+
+      '<ol class="steps">'+[1,2,3,4,5].map(function(n){
+        return "<li><span>"+t("plNext"+n)+"</span></li>";
+      }).join("")+"</ol>"+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">'+
+        '<a class="btn btn-ghost btn-sm" href="https://signalementcyber.dgpn.sn" target="_blank" rel="noopener noreferrer">'+ic("external",15)+" "+t("emPlatformBtn")+"</a>"+
+        '<a class="btn btn-ghost btn-sm" href="tel:17">'+ic("call",15)+" "+t("emCallPolice")+"</a>"+
+        '<a class="btn btn-ghost btn-sm" href="tel:800001700">'+ic("call",15)+" "+t("emCallPolice2")+"</a>"+
+        '<a class="btn btn-ghost btn-sm" href="tel:888">'+ic("call",15)+" "+t("emCallOrange")+"</a>"+
+        '<a class="btn btn-ghost btn-sm" href="tel:+221338690200">'+ic("call",15)+" "+t("emCallWave")+"</a>"+
+        '<a class="btn btn-ghost btn-sm" href="tel:+221338894218">'+ic("call",15)+" "+t("emCallDsc")+"</a>"+
+        '<a class="btn btn-ghost btn-sm" href="tel:800880880">'+ic("call",15)+" "+t("emCallOqsf")+"</a>"+
+      "</div></div>"+
+    '<p class="plainte-note" style="margin:18px 0 0">'+t("plainteHonestEnd")+"</p>"+
+  "</section>";
+  return html;
+}
 function viewAnti(){
   var a = state.anti;
   var type = antiTypeById(a.type);
@@ -5932,7 +6449,8 @@ function viewAnti(){
     }).join("")+"</ol></section>";
   html += '<nav class="yob-tabs" aria-label="Anti-Arnaque">'+
     [["aa-check","eye","aaTabCheck"],["aa-catalog","book","aaTabCatalog"],
-     ["aa-emergency","call","aaTabEmergency"],["aa-report","flag","aaTabReport"]].map(function(tab){
+     ["aa-emergency","call","aaTabEmergency"],["aa-report","flag","aaTabReport"],
+     ["aa-plainte","file","aaTabPlainte"]].map(function(tab){
       return '<button type="button" data-aa-scroll="'+tab[0]+'">'+ic(tab[1],16)+" "+t(tab[2])+"</button>";
     }).join("")+"</nav>";
 
@@ -6006,6 +6524,7 @@ function viewAnti(){
     }).join("")+
     '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">'+
       '<a class="btn" style="background:var(--red);color:#fff" href="https://signalementcyber.dgpn.sn" target="_blank" rel="noopener noreferrer">'+ic("external")+" "+t("emPlatformBtn")+"</a>"+
+      '<button type="button" class="btn btn-ghost" data-aa-scroll="aa-plainte">'+ic("file")+" "+t("plGoBtn")+"</button>"+
       '<button type="button" class="btn btn-ghost" id="emDocsBtn">'+ic("folder")+" "+t("emSaveDocsBtn")+"</button>"+
     "</div></section>";
 
@@ -6038,7 +6557,11 @@ function viewAnti(){
       '<a class="btn btn-wa" id="repShareBtn" target="_blank" rel="noopener noreferrer" href="'+
         esc(waLink(null, antiReportText()))+'">'+ic("chat")+" "+t("repShare")+"</a>"+
       '<a class="btn btn-ghost" href="https://signalementcyber.dgpn.sn" target="_blank" rel="noopener noreferrer">'+ic("external")+" "+t("repPlatform")+"</a>"+
+      '<button type="button" class="btn" id="repPlainteBtn" style="background:var(--red);color:#fff">'+ic("file")+" "+t("plFromReportBtn")+"</button>"+
     "</div></section>";
+
+  /* --- Préparer ma plainte --- */
+  html += plainteSectionHtml();
 
   html += '<div class="dem-sources"><b>'+t("antiVerified")+"</b><br>"+t("antiSources")+"</div>";
   return html;
@@ -6166,6 +6689,103 @@ function bindAnti(){
   var repShare = document.getElementById("repShareBtn");
   if(repShare) repShare.addEventListener("click", function(ev){
     if(!reportValid()) ev.preventDefault();
+  });
+
+  /* Préparer ma plainte */
+  var plFields = {plName:"name", plPhone:"phone", plBirthDate:"birthDate",
+    plBirthPlace:"birthPlace", plProfession:"profession", plAddress:"address",
+    plCity:"city", plIdType:"idType", plIdNumber:"idNumber",
+    plScamType:"scamType", plFactDate:"factDate", plSuspectNumber:"suspectNumber",
+    plSuspectName:"suspectName", plOperator:"operator", plAmount:"amount",
+    plTxnRefs:"txnRefs", plStory:"story", plOtherEvidence:"otherEvidence",
+    plRecipient:"recipient", plRecCity:"recipientCity"};
+  function refreshPlainte(){
+    var prev = document.getElementById("plLetterPreview");
+    if(prev) prev.textContent = plainteLetter();
+    var share = document.getElementById("plShareBtn");
+    if(share) share.href = waLink(null, plainteSummaryText());
+  }
+  Object.keys(plFields).forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    function onPl(){
+      state.plainte[plFields[id]] = el.value;
+      save(); refreshPlainte();
+      var err = document.getElementById("plError");
+      if(err && plainteValid()) err.textContent = "";
+    }
+    el.addEventListener("input", onPl);
+    el.addEventListener("change", onPl);
+  });
+  document.querySelectorAll("[data-pl-evidence]").forEach(function(box){
+    box.addEventListener("change", function(){
+      state.plainte.evidence[box.getAttribute("data-pl-evidence")] = box.checked;
+      var lbl = box.closest(".check-item");
+      if(lbl) lbl.classList.toggle("done", box.checked);
+      save(); refreshPlainte();
+    });
+  });
+  function plainteCheck(){
+    var ok = plainteValid();
+    var err = document.getElementById("plError");
+    if(err) err.textContent = ok ? "" : t("plErr");
+    if(!ok){
+      var missing = !state.plainte.name.trim() ? "plName" : "plStory";
+      var el = document.getElementById(missing);
+      if(el){ el.scrollIntoView({behavior:"smooth", block:"center"}); el.focus({preventScroll:true}); }
+    }
+    return ok;
+  }
+  var plPdf = document.getElementById("plPdfBtn");
+  if(plPdf) plPdf.addEventListener("click", function(){
+    if(!plainteCheck()) return;
+    try{
+      var bytes = buildComplaintPdf(plainteLetter(), null, "fr");
+      downloadBlob(new Blob([bytes], {type:"application/pdf"}), "sama-preuve-plainte.pdf");
+      var next = document.getElementById("plNext");
+      if(next) setTimeout(function(){
+        next.scrollIntoView({behavior:"smooth", block:"start"});
+      }, 400);
+    }catch(e){ toast(t("pdfError")); }
+  });
+  var plCopy = document.getElementById("plCopyBtn");
+  if(plCopy) plCopy.addEventListener("click", function(){
+    if(plainteCheck()) copyText(plainteLetter(), t("plCopied"));
+  });
+  var plShare = document.getElementById("plShareBtn");
+  if(plShare) plShare.addEventListener("click", function(ev){
+    if(!plainteCheck()) ev.preventDefault();
+  });
+  var plDocs = document.getElementById("plDocsBtn");
+  if(plDocs) plDocs.addEventListener("click", function(){ save(); go("documents"); });
+  var plClear = document.getElementById("plClearBtn");
+  if(plClear) plClear.addEventListener("click", function(){
+    state.plainte = defaultPlainte();
+    save();
+    state.antiScroll = "aa-plainte";
+    render();
+    toast(t("plCleared"));
+  });
+  var repPlainte = document.getElementById("repPlainteBtn");
+  if(repPlainte) repPlainte.addEventListener("click", function(){
+    var r = state.antiReport, p = state.plainte;
+    p.scamType = r.type;
+    if(!p.suspectNumber.trim()) p.suspectNumber = r.number;
+    if(!p.factDate.trim()) p.factDate = r.date;
+    if(!String(p.amount).trim()) p.amount = r.amount;
+    if(!p.story.trim()) p.story = r.desc;
+    save();
+    /* Reflect the prefill in the already-rendered form. */
+    var setVal = function(id, v){ var el = document.getElementById(id); if(el) el.value = v; };
+    setVal("plScamType", p.scamType);
+    setVal("plSuspectNumber", p.suspectNumber);
+    setVal("plFactDate", p.factDate);
+    setVal("plAmount", p.amount);
+    setVal("plStory", p.story);
+    refreshPlainte();
+    toast(t("plPrefilled"));
+    var target = document.getElementById("aa-plainte");
+    if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
   });
 
   if(state.antiScroll){
