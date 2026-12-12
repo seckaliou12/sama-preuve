@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sama Preuve">
-<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants sur votre téléphone, documents importants chiffrés sur le téléphone par votre code PIN, plus Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne) et Sama Yobbu : estimez le juste prix d’un thiak thiak à Dakar et commandez par WhatsApp avec suivi GPS en direct.">
+<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (thiak thiak à Dakar, commande WhatsApp, suivi GPS) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money et sachez qui appeler en urgence au Sénégal.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -452,6 +452,70 @@ footer.app-foot{max-width:1180px;margin:0 auto;padding:0 18px 110px;color:var(--
   .zone-checks{grid-template-columns:1fr 1fr}
 }
 
+/* ---------- Anti-Arnaque ---------- */
+.anti-hero{background:linear-gradient(150deg,#4A120C 0%,#7A271A 52%,#B42318 125%);color:#fff;border-radius:22px;padding:26px 24px;box-shadow:var(--shadow);margin-bottom:16px}
+.anti-hero h1{margin:12px 0 8px;font-size:clamp(25px,3.4vw,34px);line-height:1.15}
+.anti-hero p{margin:0;color:#FDE3DE;line-height:1.6;max-width:44em}
+.anti-hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.anti-hero .pill{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.32)}
+.gold-rules{background:#FFF8E6;border:1.5px solid #E8C96A;border-radius:18px;padding:20px 22px;margin-bottom:20px}
+.gold-rules h2{margin:0 0 6px;font-size:19px;color:#5F4300;display:flex;gap:9px;align-items:center}
+.gold-rules .sub{color:#7A5A00;margin:0 0 8px;line-height:1.55;font-size:14.5px;font-weight:600}
+.gold-rules .steps li{border-color:#F0DCA6;font-size:15px}
+.gold-rules .steps li::before{background:var(--amber)}
+.type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px}
+.type-opt{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 10px;font-weight:800;color:var(--blue-dark);font-size:13.5px;line-height:1.35;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-height:92px;justify-content:center}
+.type-opt:hover{border-color:#F3C6C2;background:#FFF7F5}
+.type-opt[aria-pressed=true]{border-color:var(--red);background:var(--red-bg);color:#7A271A;box-shadow:0 0 0 2px rgba(180,35,24,.22)}
+.aa-q{display:flex;gap:13px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.aa-q:last-of-type{border-bottom:0}
+.aa-q .qtext{flex:1;min-width:210px;line-height:1.55;font-weight:700;font-size:15px}
+.aa-q.missing .qtext{color:var(--red)}
+.yn{display:flex;gap:7px;flex:none}
+.yn button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;min-height:44px;font-weight:800;color:var(--blue-dark);min-width:74px}
+.yn button[aria-pressed=true].yn-yes{background:var(--red);border-color:var(--red);color:#fff}
+.yn button[aria-pressed=true].yn-no{background:var(--green);border-color:var(--green);color:#fff}
+.aa-progress{height:9px;background:#F3D9D5;border-radius:99px;overflow:hidden;margin:4px 0 8px}
+.aa-progress i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .25s}
+.aa-result{border-radius:18px;padding:21px;margin-top:18px;border:1.5px solid var(--line)}
+.aa-result h3{margin:0 0 6px;font-size:21px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.aa-result p{line-height:1.65;margin:0 0 12px}
+.aa-result.risk-low{background:var(--green-bg);border-color:#BDE6D5}
+.aa-result.risk-medium{background:var(--amber-bg);border-color:#F0DCA6}
+.aa-result.risk-high{background:#FDECEA;border-color:#F3C6C2}
+.aa-result.risk-critical{background:var(--red);border-color:var(--red);color:#fff}
+.aa-result.risk-critical p,.aa-result.risk-critical li{color:#FDECEA}
+.aa-result .check-list li{border-color:rgba(16,35,63,.14)}
+.aa-result.risk-critical .check-list li{border-color:rgba(255,255,255,.3)}
+.aa-result.risk-critical .cic{background:rgba(255,255,255,.18);color:#fff}
+.aa-cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
+.aa-cols h4{margin:14px 0 2px;font-size:15px}
+.call-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.call-btn{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #F3C6C2;border-radius:16px;padding:15px 16px;text-decoration:none;color:var(--ink);min-height:68px}
+.call-btn:hover{background:#FFF7F5}
+.call-btn .cic{width:44px;height:44px;border-radius:13px;background:var(--red-bg);color:var(--red);display:grid;place-items:center;flex:none}
+.call-btn b{display:block;font-size:16.5px;line-height:1.25}
+.call-btn span{color:var(--muted);font-size:13px;font-weight:700;line-height:1.4;display:block}
+.call-btn.urgent{background:var(--red);border-color:var(--red);color:#fff}
+.call-btn.urgent span{color:#FDE3DE}
+.call-btn.urgent .cic{background:rgba(255,255,255,.18);color:#fff}
+.scam-card .gic{background:var(--red-bg);color:var(--red)}
+.more-list{display:grid;gap:9px;margin-top:6px}
+.more-list button{display:flex;gap:13px;align-items:center;text-align:left;background:var(--soft2);border:1px solid var(--line);border-radius:15px;padding:14px 15px;color:var(--ink);width:100%}
+.more-list button:hover{background:var(--soft)}
+.more-list .mic{width:44px;height:44px;border-radius:13px;background:#fff;color:var(--blue);display:grid;place-items:center;flex:none;border:1px solid var(--line)}
+.more-list b{display:block;font-size:16px;line-height:1.3}
+.more-list span{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.45;display:block}
+.more-list .nav-badge{margin-left:auto;flex:none}
+@media (max-width:900px){
+  .bottomnav{grid-template-columns:repeat(5,1fr)}
+  .bottomnav button{font-size:11px;padding:7px 2px;min-height:56px}
+  .bottomnav button .ic{width:22px;height:22px}
+  .bottomnav .add-fab{width:50px;height:50px;margin-top:-16px}
+  .type-grid{grid-template-columns:1fr 1fr}
+  .aa-cols,.call-grid{grid-template-columns:1fr}
+}
+
 @media print{
   .topbar,.sidebar,.bottomnav,footer.app-foot,.no-print{display:none!important}
   body{background:#fff;padding:0}
@@ -548,7 +612,14 @@ function ic(name, size){
     bag:'<path d="M5 8h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/>',
     utensils:'<path d="M6 2v7a2 2 0 0 0 2 2v11M6 2v5M10 2v5a2 2 0 0 1-2 2M17 2c-1.7 1.5-2.5 4-2.5 6.5 0 2 1 3.5 2.5 3.5v10"/>',
     share:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5.5" r="3"/><circle cx="18" cy="18.5" r="3"/><path d="m8.7 10.7 6.6-3.9M8.7 13.3l6.6 3.9"/>',
-    call:'<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>'
+    call:'<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+    more:'<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>',
+    eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+    link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+    chart:'<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>',
+    key:'<circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M17 6l3 3M14.5 8.5l2.5 2.5"/>',
+    flag:'<path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/>',
+    home2:'<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>'
   };
   var s = size || 20;
   return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.box)+'</svg>';
@@ -1707,6 +1778,302 @@ Object.assign(I18N.wo, {
   demYobbuCardBtn:"Xoolal prix course bi"
 });
 
+/* ---- Anti-Arnaque: texts (FR / EN / WO) ---- */
+Object.assign(I18N.fr, {
+  navAnti:"Anti-Arnaque", navMore:"Plus", moreTitle:"Tous les services",
+  moreDem:"Passeport, CNI, casier judiciaire… les pièces et le prix officiel.",
+  moreYob:"Envoyez par moto à Dakar, au juste prix, suivi GPS WhatsApp.",
+  moreAnti:"Vérifiez une situation suspecte avant d’envoyer de l’argent.",
+  moreAlerts:"Garanties et documents qui arrivent à expiration.",
+  moreSettings:"Langue, sauvegarde, code PIN, Premium.",
+  antiHomeTitle:"Anti-Arnaque — avant d’envoyer de l’argent",
+  antiHomeText:"Un message bizarre, un « agent » Wave, un vendeur qui demande un acompte ? Vérifiez la situation en 1 minute, reconnaissez les arnaques les plus fréquentes au Sénégal et sachez qui appeler en urgence.",
+  antiHomeBtn:"Vérifier une situation",
+  antiEyebrow:"Anti-Arnaque · Sénégal",
+  antiTitle:"On vous demande de l’argent ou un code ? Arrêtez-vous 1 minute.",
+  antiSub:"Vérifiez une situation suspecte, apprenez les arnaques les plus fréquentes au Sénégal (faux agents Wave / Orange Money, faux SMS, vendeurs en ligne, terrains…) et gardez les bons numéros en cas d’urgence.",
+  antiPill1:"Vérification en 1 minute", antiPill2:"Numéros d’urgence vérifiés", antiPill3:"Aucune donnée envoyée",
+  aaTabCheck:"Vérifier", aaTabCatalog:"Les arnaques", aaTabEmergency:"Urgence", aaTabReport:"Signaler",
+  goldTitle:"Les 5 règles d’or",
+  goldSub:"Si une seule de ces règles est cassée, arrêtez tout et vérifiez par un autre canal.",
+  gold1:"<b>Ne donnez jamais votre code secret (PIN) ni un code reçu par SMS</b> — aucun agent Wave, Orange Money ou de banque ne le demande. Jamais.",
+  gold2:"<b>Ne cliquez pas sur les liens</b> reçus par SMS ou WhatsApp pour « vérifier » ou « débloquer » votre compte, et n’installez pas d’application envoyée par un inconnu.",
+  gold3:"<b>Vérifiez votre solde vous-même</b> dans l’application officielle ou au #144# (Orange Money) — jamais sur une capture d’écran ou un SMS qu’on vous montre.",
+  gold4:"<b>Pas d’acompte à un inconnu</b> : payez à la livraison, après avoir vu le produit, le terrain ou la personne. Un prix trop beau est un piège.",
+  gold5:"<b>Urgence = danger</b> : « vite, maintenant, ne dis rien à personne » est la phrase préférée des arnaqueurs. Raccrochez et rappelez le numéro que vous connaissez.",
+  checkTitle:"Vérifier une situation",
+  checkSub:"Choisissez ce qui vous arrive, répondez honnêtement aux questions : Sama Preuve vous dit le niveau de risque et quoi faire. Rien n’est envoyé nulle part — tout se passe sur ce téléphone.",
+  checkStep1:"1 · Que se passe-t-il ?",
+  checkStep2:"2 · Répondez par Oui ou Non",
+  aaYes:"Oui", aaNo:"Non",
+  aaProgress:"{n} / {total} réponses",
+  aaMsgLabel:"Collez le message reçu (facultatif)",
+  aaMsgPh:"Ex. « Votre compte Wave sera bloqué, cliquez ici et donnez votre code… »",
+  aaMsgHint:"Sama Preuve cherche des mots suspects (code secret, lien, urgent, gagné…). C’est une aide, pas une garantie : un message sans mot suspect peut quand même être une arnaque. Le texte reste sur ce téléphone.",
+  aaCheckBtn:"Voir le niveau de risque", aaReset:"Recommencer",
+  aaErrType:"Choisissez d’abord la situation qui ressemble à la vôtre.",
+  aaErrAnswers:"Répondez à toutes les questions pour un résultat fiable.",
+  aaResultTitle:"Résultat",
+  risk_low:"Risque faible", risk_medium:"Risque moyen", risk_high:"Risque élevé", risk_critical:"Risque très élevé — arnaque très probable",
+  riskDesc_low:"Aucun signal d’alerte fort dans vos réponses. Restez quand même vigilant : vérifiez toujours par un canal officiel avant d’envoyer de l’argent, et ne donnez jamais votre code secret.",
+  riskDesc_medium:"Plusieurs signaux d’alerte sont présents. Ne payez rien et ne donnez aucun code tant que vous n’avez pas vérifié par un autre canal (numéro officiel, rencontre, famille).",
+  riskDesc_high:"Beaucoup de signaux d’alerte : cette situation ressemble fort à une arnaque. Arrêtez les échanges, ne payez rien, ne cliquez sur rien, et vérifiez auprès de l’organisme officiel ou de la personne par un numéro que vous connaissez déjà.",
+  riskDesc_critical:"Ne faites rien de ce qu’on vous demande. On cherche à voler votre argent ou votre compte. Raccrochez, ne cliquez sur aucun lien, ne donnez aucun code. Si vous avez déjà payé ou donné un code, allez tout de suite à la section Urgence ci-dessous.",
+  aaFlagsFound:"Signaux d’alerte détectés",
+  aaNoFlags:"Aucun signal d’alerte dans vos réponses.",
+  aaMsgSignals:"Dans le message collé",
+  aaDo:"À faire", aaDont:"À ne pas faire",
+  aaDo1:"Raccrocher / arrêter la conversation, puis vérifier par un canal officiel ou un numéro que vous connaissez déjà.",
+  aaDo2:"Parler de la situation à un proche avant toute décision d’argent.",
+  aaDo3:"Garder les preuves : captures d’écran, numéro, heure, référence de transaction.",
+  aaDont1:"Ne jamais donner votre code secret (PIN) ni un code reçu par SMS.",
+  aaDont2:"Ne pas cliquer sur le lien et ne pas installer l’application proposée.",
+  aaDont3:"Ne pas envoyer d’argent « pour débloquer », « pour les frais » ou « en acompte » à un inconnu.",
+  aaShareWarn:"Partager l’alerte sur WhatsApp",
+  aaShareWarnText:"⚠️ ALERTE ARNAQUE (via Sama Preuve)\nSituation vérifiée : {type}\nNiveau de risque : {level}\nRègle d’or : ne donnez jamais votre code secret Wave / Orange Money ni un code reçu par SMS, ne cliquez pas sur les liens de « déblocage », et vérifiez toujours par un numéro officiel. En cas de doute, appelez le 17 ou le 800 00 17 00.",
+  aaSeeScam:"Lire l’arnaque correspondante",
+  aaGoEmergency:"J’ai déjà payé / donné un code",
+  aaGoReport:"Signaler ce numéro",
+  catalogTitle:"Les arnaques les plus fréquentes",
+  catalogSub:"Touchez une arnaque pour comprendre comment elle marche, ses signaux d’alerte et le bon réflexe. Partagez l’alerte à votre famille sur WhatsApp : c’est comme ça qu’on se protège ensemble.",
+  scamHow:"Comment ça marche", scamFlags:"Signaux d’alerte", scamReflex:"Le bon réflexe",
+  scamShare:"Partager l’alerte", scamCopy:"Copier l’alerte",
+  antiBodyFr:"Le détail de cette fiche est en français. Le résumé ci-dessus est dans votre langue.",
+  backAnti:"Retour à Anti-Arnaque",
+  emTitle:"Je me suis fait arnaquer — les bons réflexes, vite",
+  emSub:"Chaque minute compte : plus vous appelez tôt, plus l’opérateur peut bloquer le compte du voleur. Suivez les étapes dans l’ordre.",
+  emStep1T:"1 · Appelez l’opérateur tout de suite pour bloquer",
+  emStep1:"Orange Money : appelez le <b>888</b>. Wave : appelez le <b>+221 33 869 02 00</b> ou passez par l’application Wave officielle — vérifiez le numéro dans l’application, car les arnaqueurs diffusent de faux numéros de « service client ». Demandez le blocage de votre compte et, si l’argent vient de partir, le blocage du compte destinataire.",
+  emStep2T:"2 · Allez dans une agence officielle avec votre pièce d’identité",
+  emStep2:"Agence Orange ou point Wave officiel (pas un kiosque inconnu) : faites changer votre code secret et vérifier les dernières transactions avec un agent, en personne.",
+  emStep3T:"3 · Gardez toutes les preuves",
+  emStep3:"Captures d’écran des messages, numéro de l’arnaqueur, références et heures des transactions, nom affiché du destinataire. Photographiez-les et gardez-les dans la section <b>Documents</b> de Sama Preuve (protégée par code PIN et chiffrement).",
+  emStep4T:"4 · Signalez en ligne et par téléphone",
+  emStep4:"Pré-signalement en ligne sur <b>signalementcyber.dgpn.sn</b> (plateforme de la Police nationale) et appel gratuit au <b>17</b> ou au <b>800 00 17 00</b>. Attention : le signalement en ligne ne remplace pas une plainte formelle.",
+  emStep5T:"5 · Déposez plainte",
+  emStep5:"À la <b>Division spéciale de lutte contre la cybercriminalité (DSC)</b>, angle Corniche et rue Malick Sy, Médina, Dakar — +221 33 889 42 18 — ou au commissariat / à la brigade de gendarmerie le plus proche, avec vos preuves.",
+  emStep6T:"6 · En cas de litige avec l’opérateur : le médiateur OQSF",
+  emStep6:"L’Observatoire de la qualité des services financiers (OQSF) aide gratuitement en cas de litige avec une banque ou un service de mobile money : <b>800 880 880</b>. En revanche, il ne peut pas récupérer l’argent que vous avez vous-même envoyé à un arnaqueur — d’où l’importance d’appeler l’opérateur immédiatement.",
+  emCallOrange:"Orange Money — appeler le 888", emCallOrangeSub:"Blocage et assistance Orange Money Sénégal",
+  emCallWave:"Wave — +221 33 869 02 00", emCallWaveSub:"Ou via l’application Wave officielle (vérifiez le numéro dedans)",
+  emCallPolice:"Police — appeler le 17", emCallPoliceSub:"Urgences et signalement, gratuit",
+  emCallPolice2:"Police — 800 00 17 00", emCallPolice2Sub:"Numéro vert de la Police nationale",
+  emCallDsc:"Cybercriminalité (DSC) — 33 889 42 18", emCallDscSub:"Angle Corniche et rue Malick Sy, Médina, Dakar",
+  emCallOqsf:"Médiateur OQSF — 800 880 880", emCallOqsfSub:"Litiges banque / mobile money, gratuit",
+  emPlatformBtn:"Signaler en ligne : signalementcyber.dgpn.sn",
+  emSaveDocsBtn:"Garder mes preuves dans Documents",
+  reportTitle:"Signaler un numéro suspect",
+  reportSub:"Préparez un résumé propre de ce qui s’est passé, puis envoyez-le sur la plateforme de la Police ou partagez-le pour prévenir vos proches.",
+  reportHonest:"<b>En toute honnêteté :</b> Sama Preuve n’a pas encore de base de données communautaire de numéros d’arnaqueurs — elle arrivera plus tard, avec des comptes et une modération, pour ne pas accuser des innocents. En attendant, ce résumé vous aide à signaler vite et correctement. Rien n’est envoyé automatiquement : vous choisissez où l’envoyer.",
+  repNumber:"Numéro suspect", repNumberPh:"Ex. 77 123 45 67",
+  repType:"Type d’arnaque",
+  repDate:"Date et heure (si vous savez)", repDatePh:"Ex. 12 décembre 2026, vers 21 h",
+  repAmount:"Montant perdu (FCFA, si applicable)", repAmountPh:"Ex. 50000",
+  repDesc:"Que s’est-il passé ? *", repDescPh:"Ex. Il s’est présenté comme agent Wave, m’a demandé mon code secret puis a vidé mon compte…",
+  repPreview:"Résumé prêt à envoyer (en français)",
+  repCopy:"Copier le résumé", repShare:"Partager sur WhatsApp", repPlatform:"Ouvrir la plateforme Police",
+  repErr:"Décrivez ce qui s’est passé (ou écrivez le numéro suspect) pour préparer le résumé.",
+  repCopied:"Résumé copié. Collez-le sur la plateforme Police ou dans WhatsApp.",
+  antiVerified:"Numéros et informations vérifiés en décembre 2026.",
+  antiSources:"Sources : Police nationale du Sénégal (alerte d’octobre 2026 sur les fausses applications et liens volant les codes Wave / Orange Money ; plateforme signalementcyber.dgpn.sn lancée en février 2026 ; DSC, Médina, Dakar) · Orange Money Sénégal (888) · Wave Sénégal (+221 33 869 02 00, à vérifier dans l’application officielle) · OQSF (800 880 880). Les numéros peuvent changer : en cas de doute, passez par l’application officielle ou une agence."
+});
+Object.assign(I18N.en, {
+  navAnti:"Anti-Scam", navMore:"More", moreTitle:"All services",
+  moreDem:"Passport, ID card, criminal record… documents and official fees.",
+  moreYob:"Send by moto in Dakar at a fair price, WhatsApp GPS tracking.",
+  moreAnti:"Check a suspicious situation before sending money.",
+  moreAlerts:"Warranties and documents about to expire.",
+  moreSettings:"Language, backup, PIN code, Premium.",
+  antiHomeTitle:"Anti-Scam — before you send money",
+  antiHomeText:"A strange message, a Wave “agent”, a seller asking for a deposit? Check the situation in 1 minute, learn the most common scams in Senegal and know who to call in an emergency.",
+  antiHomeBtn:"Check a situation",
+  antiEyebrow:"Anti-Scam · Senegal",
+  antiTitle:"Asked for money or a code? Stop for 1 minute.",
+  antiSub:"Check a suspicious situation, learn the most common scams in Senegal (fake Wave / Orange Money agents, fake SMS, online sellers, land…) and keep the right numbers for an emergency.",
+  antiPill1:"1-minute check", antiPill2:"Verified emergency numbers", antiPill3:"No data sent",
+  aaTabCheck:"Check", aaTabCatalog:"The scams", aaTabEmergency:"Emergency", aaTabReport:"Report",
+  goldTitle:"The 5 golden rules",
+  goldSub:"If even one of these rules is broken, stop everything and verify through another channel.",
+  gold1:"<b>Never give your secret code (PIN) or a code received by SMS</b> — no Wave, Orange Money or bank agent ever asks for it. Ever.",
+  gold2:"<b>Do not click links</b> received by SMS or WhatsApp to “verify” or “unblock” your account, and do not install an app sent by a stranger.",
+  gold3:"<b>Check your balance yourself</b> in the official app or with #144# (Orange Money) — never trust a screenshot or an SMS someone shows you.",
+  gold4:"<b>No deposit to a stranger</b>: pay on delivery, after seeing the product, the land or the person. A price that is too good is a trap.",
+  gold5:"<b>Urgency = danger</b>: “quickly, now, don't tell anyone” is the scammers' favourite sentence. Hang up and call back the number you already know.",
+  checkTitle:"Check a situation",
+  checkSub:"Pick what is happening to you and answer honestly: Sama Preuve tells you the risk level and what to do. Nothing is sent anywhere — it all happens on this phone.",
+  checkStep1:"1 · What is happening?",
+  checkStep2:"2 · Answer Yes or No",
+  aaYes:"Yes", aaNo:"No",
+  aaProgress:"{n} / {total} answers",
+  aaMsgLabel:"Paste the message you received (optional)",
+  aaMsgPh:"E.g. “Your Wave account will be blocked, click here and give your code…”",
+  aaMsgHint:"Sama Preuve looks for suspicious words (secret code, link, urgent, won…). It is a help, not a guarantee: a message with no suspicious word can still be a scam. The text stays on this phone.",
+  aaCheckBtn:"See the risk level", aaReset:"Start again",
+  aaErrType:"First pick the situation that looks like yours.",
+  aaErrAnswers:"Answer every question for a reliable result.",
+  aaResultTitle:"Result",
+  risk_low:"Low risk", risk_medium:"Medium risk", risk_high:"High risk", risk_critical:"Very high risk — scam very likely",
+  riskDesc_low:"No strong warning sign in your answers. Stay careful anyway: always verify through an official channel before sending money, and never give your secret code.",
+  riskDesc_medium:"Several warning signs are present. Do not pay anything and do not give any code until you have verified through another channel (official number, meeting, family).",
+  riskDesc_high:"Many warning signs: this situation looks very much like a scam. Stop the conversation, pay nothing, click nothing, and check with the official organisation or the person on a number you already know.",
+  riskDesc_critical:"Do nothing of what you are being asked. Someone is trying to steal your money or your account. Hang up, click no link, give no code. If you already paid or gave a code, go to the Emergency section below right now.",
+  aaFlagsFound:"Warning signs detected",
+  aaNoFlags:"No warning sign in your answers.",
+  aaMsgSignals:"In the pasted message",
+  aaDo:"Do", aaDont:"Do not",
+  aaDo1:"Hang up / stop the conversation, then verify through an official channel or a number you already know.",
+  aaDo2:"Talk about the situation with someone close before any money decision.",
+  aaDo3:"Keep the evidence: screenshots, number, time, transaction reference.",
+  aaDont1:"Never give your secret code (PIN) or a code received by SMS.",
+  aaDont2:"Do not click the link and do not install the suggested app.",
+  aaDont3:"Do not send money “to unblock”, “for fees” or “as a deposit” to a stranger.",
+  aaShareWarn:"Share the alert on WhatsApp",
+  aaShareWarnText:"⚠️ SCAM ALERT (via Sama Preuve)\nSituation checked: {type}\nRisk level: {level}\nGolden rule: never give your Wave / Orange Money secret code or a code received by SMS, do not click “unblock” links, and always verify through an official number. If in doubt, call 17 or 800 00 17 00.",
+  aaSeeScam:"Read the matching scam",
+  aaGoEmergency:"I already paid / gave a code",
+  aaGoReport:"Report this number",
+  catalogTitle:"The most common scams",
+  catalogSub:"Tap a scam to understand how it works, its warning signs and the right reflex. Share the alert with your family on WhatsApp: that is how we protect each other.",
+  scamHow:"How it works", scamFlags:"Warning signs", scamReflex:"The right reflex",
+  scamShare:"Share the alert", scamCopy:"Copy the alert",
+  antiBodyFr:"The detail of this sheet is in French. The summary above is in your language.",
+  backAnti:"Back to Anti-Scam",
+  emTitle:"I was scammed — the right reflexes, fast",
+  emSub:"Every minute counts: the earlier you call, the more the operator can block the thief's account. Follow the steps in order.",
+  emStep1T:"1 · Call the operator immediately to block",
+  emStep1:"Orange Money: call <b>888</b>. Wave: call <b>+221 33 869 02 00</b> or go through the official Wave app — verify the number inside the app, because scammers spread fake “customer service” numbers. Ask to block your account and, if the money just left, the recipient account.",
+  emStep2T:"2 · Go to an official agency with your ID",
+  emStep2:"Orange agency or official Wave point (not an unknown kiosk): have your secret code changed and your latest transactions checked with an agent, in person.",
+  emStep3T:"3 · Keep all the evidence",
+  emStep3:"Screenshots of the messages, the scammer's number, transaction references and times, the recipient name shown. Photograph them and keep them in Sama Preuve's <b>Documents</b> section (protected by PIN and encryption).",
+  emStep4T:"4 · Report online and by phone",
+  emStep4:"Online pre-report at <b>signalementcyber.dgpn.sn</b> (National Police platform) and free call to <b>17</b> or <b>800 00 17 00</b>. Note: the online report does not replace a formal complaint.",
+  emStep5T:"5 · File a complaint",
+  emStep5:"At the <b>Division spéciale de lutte contre la cybercriminalité (DSC)</b>, corner of Corniche and rue Malick Sy, Médina, Dakar — +221 33 889 42 18 — or at the nearest police station / gendarmerie, with your evidence.",
+  emStep6T:"6 · Dispute with the operator: the OQSF mediator",
+  emStep6:"The Observatoire de la qualité des services financiers (OQSF) helps free of charge with bank or mobile-money disputes: <b>800 880 880</b>. But it cannot recover money you sent yourself to a scammer — hence calling the operator immediately.",
+  emCallOrange:"Orange Money — call 888", emCallOrangeSub:"Blocking and Orange Money Senegal support",
+  emCallWave:"Wave — +221 33 869 02 00", emCallWaveSub:"Or via the official Wave app (verify the number inside)",
+  emCallPolice:"Police — call 17", emCallPoliceSub:"Emergencies and reporting, free",
+  emCallPolice2:"Police — 800 00 17 00", emCallPolice2Sub:"National Police free number",
+  emCallDsc:"Cybercrime (DSC) — 33 889 42 18", emCallDscSub:"Corner of Corniche and rue Malick Sy, Médina, Dakar",
+  emCallOqsf:"OQSF mediator — 800 880 880", emCallOqsfSub:"Bank / mobile-money disputes, free",
+  emPlatformBtn:"Report online: signalementcyber.dgpn.sn",
+  emSaveDocsBtn:"Keep my evidence in Documents",
+  reportTitle:"Report a suspicious number",
+  reportSub:"Prepare a clean summary of what happened, then send it on the Police platform or share it to warn people close to you.",
+  reportHonest:"<b>Honestly:</b> Sama Preuve does not yet have a community database of scammer numbers — it will come later, with accounts and moderation, so innocent people are not accused. Meanwhile, this summary helps you report quickly and correctly. Nothing is sent automatically: you choose where to send it.",
+  repNumber:"Suspicious number", repNumberPh:"E.g. 77 123 45 67",
+  repType:"Type of scam",
+  repDate:"Date and time (if you know)", repDatePh:"E.g. 12 December 2026, around 9 pm",
+  repAmount:"Amount lost (FCFA, if applicable)", repAmountPh:"E.g. 50000",
+  repDesc:"What happened? *", repDescPh:"E.g. He claimed to be a Wave agent, asked for my secret code then emptied my account…",
+  repPreview:"Summary ready to send (in French)",
+  repCopy:"Copy the summary", repShare:"Share on WhatsApp", repPlatform:"Open the Police platform",
+  repErr:"Describe what happened (or write the suspicious number) to prepare the summary.",
+  repCopied:"Summary copied. Paste it on the Police platform or in WhatsApp.",
+  antiVerified:"Numbers and information verified in December 2026.",
+  antiSources:"Sources: Senegal National Police (October 2026 alert on fake apps and links stealing Wave / Orange Money codes; signalementcyber.dgpn.sn platform launched February 2026; DSC, Médina, Dakar) · Orange Money Senegal (888) · Wave Senegal (+221 33 869 02 00, verify in the official app) · OQSF (800 880 880). Numbers can change: if in doubt, use the official app or an agency."
+});
+Object.assign(I18N.wo, {
+  navAnti:"Anti-Arnaque", navMore:"Yeneen", moreTitle:"Service yépp",
+  moreDem:"Passeport, CNI, casier judiciaire… kayit yi ak prix officiel bi.",
+  moreYob:"Yónnee ci moto ci Dakar, prix bu baax, suivi GPS WhatsApp.",
+  moreAnti:"Seetal situation bu ñu seexlu laata nga yónnee xaalis.",
+  moreAlerts:"Garantie yi ak kayit yi jege jeex.",
+  moreSettings:"Làkk, sauvegarde, code PIN, Premium.",
+  antiHomeTitle:"Anti-Arnaque — laata nga yónnee xaalis",
+  antiHomeText:"Message bu doy waar, « agent » Wave, vendeur bu laaj acompte ? Seetal situation bi ci 1 minute, xam arnaque yi gën a bare ci Senegaal, te xam ku nga woote su amee urgence.",
+  antiHomeBtn:"Seetal situation bi",
+  antiEyebrow:"Anti-Arnaque · Senegaal",
+  antiTitle:"Ñu laaj nañu la xaalis walla code ? Taxaw 1 minute.",
+  antiSub:"Seetal situation bu ñu seexlu, xam arnaque yi gën a bare ci Senegaal (faux agent Wave / Orange Money, faux SMS, vendeur en ligne, terrain…) te aar numéro yu baax yi ngir urgence.",
+  antiPill1:"Seet ci 1 minute", antiPill2:"Numéro urgence yu wóor", antiPill3:"Dara du dem",
+  aaTabCheck:"Seetal", aaTabCatalog:"Arnaque yi", aaTabEmergency:"Urgence", aaTabReport:"Signalé",
+  goldTitle:"5 règle d’or yi",
+  goldSub:"Su benn ci règle yii jaas na, taxawal lépp te wóoral ko ci yeneen yoon.",
+  gold1:"<b>Bul jox mukk sa code secret (PIN) walla code bu ñu yónnee la ci SMS</b> — agent Wave, Orange Money walla banque du ko laaj mukk.",
+  gold2:"<b>Bul klik ci lien yi</b> ñu yónnee la ci SMS walla WhatsApp ngir « vérifier » walla « débloquer » sa kont, te bul installer application bu ku xamuloo yónnee la.",
+  gold3:"<b>Seetal sa solde sa bopp</b> ci application officiel bi walla ci #144# (Orange Money) — bul gëm capture d’écran walla SMS bu ñu wone la.",
+  gold4:"<b>Amul acompte ngir ku xamuloo</b> : fay bu ñu la joxee, ginnaaw nga gis produit bi, terrain bi walla nit ki. Prix bu baax lool, piège la.",
+  gold5:"<b>Urgence = danger</b> : « gaaw, léegi, bul wax kenn » mooy waxu arnaqueur yi. Bayil woote bi te woote numéro bi nga xam.",
+  checkTitle:"Seetal situation bi",
+  checkSub:"Tànnal li la dal, tontu ci dëgg : Sama Preuve dina la wax niveau risque bi ak li nga war a def. Dara du dem — lépp ci telefòn bii la am.",
+  checkStep1:"1 · Lan mooy am ?",
+  checkStep2:"2 · Tontul Waaw walla Déet",
+  aaYes:"Waaw", aaNo:"Déet",
+  aaProgress:"{n} / {total} tontu",
+  aaMsgLabel:"Coller message bi nga jot (su la neexee)",
+  aaMsgPh:"Ex. « Sa kont Wave dina bloquer, klik fii te jox sa code… »",
+  aaMsgHint:"Sama Preuve dafa seet baat yu ñu seexlu (code secret, lien, urgent, gagné…). Ndimbal la, du garantie : message bu amul baat bu seexlu man na nekk arnaque. Texte bi ci telefòn bii rekk la nekk.",
+  aaCheckBtn:"Xool niveau risque bi", aaReset:"Tambaliwaat",
+  aaErrType:"Tànnal laata situation bi mel ni sa bopp.",
+  aaErrAnswers:"Tontul laaj yépp ngir résultat bu wóor.",
+  aaResultTitle:"Résultat",
+  risk_low:"Risque bu ndaw", risk_medium:"Risque bu digg", risk_high:"Risque bu mag", risk_critical:"Risque bu mag lool — arnaque moo gën a wóor",
+  riskDesc_low:"Amul signal bu mag ci sa tontu yi. Waaye aaral : wóoral saa yu ne ci yoon officiel laata nga yónnee xaalis, te bul jox mukk sa code secret.",
+  riskDesc_medium:"Signal yu bari feeñ nañu. Bul fay dara te bul jox code ba nga wóoral ko ci yeneen yoon (numéro officiel, daje, njaboot).",
+  riskDesc_high:"Signal yu bari lool : situation bii mel na arnaque. Bayil waxtaan wi, bul fay dara, bul klik dara, te wóoral ci organisme officiel bi walla nit ki ci numéro bi nga xam ba noppi.",
+  riskDesc_critical:"Bul def dara ci li ñu la laaj. Ñu bëgg nañu sàcc sa xaalis walla sa kont. Bayil woote bi, bul klik lien, bul jox code. Su fay nga ba noppi walla jox nga code, dem léegi ci barab Urgence bi ci suuf.",
+  aaFlagsFound:"Signal yi ñu gis",
+  aaNoFlags:"Amul signal ci sa tontu yi.",
+  aaMsgSignals:"Ci message bi nga coller",
+  aaDo:"Li nga war a def", aaDont:"Li nga warul a def",
+  aaDo1:"Bayil woote bi / waxtaan wi, ginnaaw wóoral ko ci yoon officiel walla numéro bi nga xam ba noppi.",
+  aaDo2:"Waxal ko ak ku jege la laata nga tànn ci xaalis.",
+  aaDo3:"Aar preuve yi : capture d’écran, numéro, waxtu, référence transaction.",
+  aaDont1:"Bul jox mukk sa code secret (PIN) walla code bu ñu yónnee la ci SMS.",
+  aaDont2:"Bul klik ci lien bi te bul installer application bi ñu jox la.",
+  aaDont3:"Bul yónnee xaalis « ngir débloquer », « ngir frais » walla « acompte » ku xamuloo.",
+  aaShareWarn:"Séddale alerte bi ci WhatsApp",
+  aaShareWarnText:"⚠️ ALERTE ARNAQUE (Sama Preuve)\nSituation bi ñu seet : {type}\nNiveau risque : {level}\nRègle d’or : bul jox mukk sa code secret Wave / Orange Money walla code SMS, bul klik lien « déblocage » yi, te wóoral saa yu ne ci numéro officiel. Su amee seexlu, woote 17 walla 800 00 17 00.",
+  aaSeeScam:"Jàng arnaque bi mu jàpp",
+  aaGoEmergency:"Fay naa ba noppi / jox naa code",
+  aaGoReport:"Signalé numéro bii",
+  catalogTitle:"Arnaque yi gën a bare",
+  catalogSub:"Touche arnaque ngir xam nan la doxe, signal yi ak réflexe bu baax bi. Séddale alerte bi ak sa njaboot ci WhatsApp : noonu lañu aare sunu bopp ëllëg.",
+  scamHow:"Nan la doxe", scamFlags:"Signal yi", scamReflex:"Réflexe bu baax bi",
+  scamShare:"Séddale alerte bi", scamCopy:"Copier alerte bi",
+  antiBodyFr:"Détail fiche bii ci français la nekk. Résumé bi ci kaw ci sa làkk la nekk.",
+  backAnti:"Dellu Anti-Arnaque",
+  emTitle:"Arnaque nañu ma — réflexe yu baax yi, gaaw",
+  emSub:"Minute bu ne am na solo : su woote nga gaaw, opérateur bi man na bloquer kont sàcc bi. Suul étape yi ci seen ordre.",
+  emStep1T:"1 · Woote opérateur bi léegi ngir bloquer",
+  emStep1:"Orange Money : woote <b>888</b>. Wave : woote <b>+221 33 869 02 00</b> walla jaar ci application Wave officiel bi — wóoral numéro bi ci application bi, ndax arnaqueur yi séddale nañu faux numéro « service client ». Laaj ñu bloquer sa kont ak, su xaalis bi génne na léegi, kont bi mu dem.",
+  emStep2T:"2 · Dem ci agence officiel ak sa pièce d’identité",
+  emStep2:"Agence Orange walla point Wave officiel (du kiosque bu xamuloo) : soppi sa code secret te seetal transaction yu mujj yi ak agent, ci sa kanam.",
+  emStep3T:"3 · Aar preuve yépp",
+  emStep3:"Capture d’écran message yi, numéro arnaqueur bi, référence yi ak waxtu transaction yi, tur bi feeñ. Nataal leen te aar leen ci barab <b>Kayit yi</b> ci Sama Preuve (code PIN ak chiffrement aar na ko).",
+  emStep4T:"4 · Signalé ci internet ak ci telefòn",
+  emStep4:"Pré-signalement ci <b>signalementcyber.dgpn.sn</b> (plateforme Police nationale) te woote bu amul fay ci <b>17</b> walla <b>800 00 17 00</b>. Xoolal : signalement internet bi du wuutu plainte bu wóor.",
+  emStep5T:"5 · Dépose plainte",
+  emStep5:"Ci <b>Division spéciale de lutte contre la cybercriminalité (DSC)</b>, angle Corniche ak rue Malick Sy, Médina, Dakar — +221 33 889 42 18 — walla commissariat / gendarmerie bu gën a jege, ak sa preuve yi.",
+  emStep6T:"6 · Su amee litige ak opérateur bi : médiateur OQSF",
+  emStep6:"Observatoire de la qualité des services financiers (OQSF) dafa ndimbal bu amul fay ci litige banque walla mobile money : <b>800 880 880</b>. Waaye manul dellu xaalis bi nga yónnee sa bopp arnaqueur — moo tax woote opérateur bi léegi am solo.",
+  emCallOrange:"Orange Money — woote 888", emCallOrangeSub:"Blocage ak ndimbal Orange Money Senegaal",
+  emCallWave:"Wave — +221 33 869 02 00", emCallWaveSub:"Walla ci application Wave officiel bi (wóoral numéro bi ci biir)",
+  emCallPolice:"Police — woote 17", emCallPoliceSub:"Urgence ak signalement, amul fay",
+  emCallPolice2:"Police — 800 00 17 00", emCallPolice2Sub:"Numéro vert Police nationale",
+  emCallDsc:"Cybercriminalité (DSC) — 33 889 42 18", emCallDscSub:"Angle Corniche ak rue Malick Sy, Médina, Dakar",
+  emCallOqsf:"Médiateur OQSF — 800 880 880", emCallOqsfSub:"Litige banque / mobile money, amul fay",
+  emPlatformBtn:"Signalé ci internet : signalementcyber.dgpn.sn",
+  emSaveDocsBtn:"Aar sama preuve yi ci Kayit yi",
+  reportTitle:"Signalé numéro bu ñu seexlu",
+  reportSub:"Defaral résumé bu set ci li am, ginnaaw yónnee ko ci plateforme Police bi walla séddale ko ngir yéé sa ñoñ.",
+  reportHonest:"<b>Ci dëgg :</b> Sama Preuve amagul base de données communautaire numéro arnaqueur yi — dina ñëw ginnaaw, ak kont yi ak modération, ngir bañ a tuuma ñu amul jub. Ci jamono jii, résumé bii dina la ndimbal ngir signalé gaaw te ci yoon. Dara du dem sa bopp : yaw tànn fu nga ko yónnee.",
+  repNumber:"Numéro bu ñu seexlu", repNumberPh:"Ex. 77 123 45 67",
+  repType:"Xeetu arnaque",
+  repDate:"Bés ak waxtu (su xam nga)", repDatePh:"Ex. 12 décembre 2026, lu tollu 21 h",
+  repAmount:"Xaalis bi ñàkk (FCFA, su amee)", repAmountPh:"Ex. 50000",
+  repDesc:"Lan moo am ? *", repDescPh:"Ex. Wax na ne agent Wave la, laaj na sama code secret ginnaaw mu yàq sama kont…",
+  repPreview:"Résumé bu pare ngir yónnee (ci français)",
+  repCopy:"Copier résumé bi", repShare:"Séddale ci WhatsApp", repPlatform:"Ubbi plateforme Police bi",
+  repErr:"Waxal li am (walla bind numéro bu ñu seexlu bi) ngir defar résumé bi.",
+  repCopied:"Résumé bi copier na. Coller ko ci plateforme Police bi walla ci WhatsApp.",
+  antiVerified:"Numéro yi ak xibaar yi wóoral nañu leen ci décembre 2026.",
+  antiSources:"Source yi : Police nationale Senegaal (alerte octobre 2026 ci fausse application yi ak lien yi sàcc code Wave / Orange Money ; plateforme signalementcyber.dgpn.sn ubbeeku février 2026 ; DSC, Médina, Dakar) · Orange Money Senegaal (888) · Wave Senegaal (+221 33 869 02 00, wóoral ko ci application officiel bi) · OQSF (800 880 880). Numéro yi man nañu soppi : su amee seexlu, jaar ci application officiel bi walla agence."
+});
+
 /* ---------------- State ---------------- */
 var state = {
   lang: "fr", seenWelcome: false, premiumPreview: false,
@@ -1721,7 +2088,11 @@ var state = {
   yobbuOrder: {from:"plateau", to:"almadies", pkg:"documents", what:"",
     pickupDetail:"", dropDetail:"", recipientName:"", recipientPhone:"",
     senderPhone:"", riderId:""},
-  draftReceipt: null, complaintFor: null
+  draftReceipt: null, complaintFor: null,
+  /* Anti-Arnaque: kept in memory only (never saved, never sent) */
+  scamId: null, antiScroll: null,
+  anti: {type:null, answers:{}, message:"", result:null},
+  antiReport: {number:"", type:"faux-agent", date:"", amount:"", desc:""}
 };
 var deferredInstall = null;
 
@@ -1930,6 +2301,7 @@ var NAV = [
   {view:"documents", icon:"folder", key:"navDocuments"},
   {view:"demarches", icon:"compass", key:"navDemarches"},
   {view:"yobbu", icon:"bike", key:"navYobbu"},
+  {view:"antiarnaque", icon:"shield", key:"navAnti"},
   {view:"alerts", icon:"bell", key:"navAlerts"},
   {view:"settings", icon:"gear", key:"navSettings"}
 ];
@@ -1939,6 +2311,7 @@ function navActive(view){
   if(view === "documents" && ["documents","docAdd","docEdit","docDetail"].indexOf(state.view) !== -1) return true;
   if(view === "demarches" && (state.view === "demarches" || state.view === "guide")) return true;
   if(view === "yobbu" && (state.view === "yobbu" || state.view === "yobbuRider")) return true;
+  if(view === "antiarnaque" && (state.view === "antiarnaque" || state.view === "scam")) return true;
   return state.view === view;
 }
 function renderNav(){
@@ -1948,26 +2321,66 @@ function renderNav(){
     return '<button type="button" class="nav-item'+(navActive(n.view)?" active":"")+'" data-nav="'+n.view+'">'+ic(n.icon)+"<span>"+t(n.key)+"</span>"+badge+"</button>";
   }).join("");
   document.getElementById("sideNote").innerHTML = "<b>"+t("sideNoteTitle")+"</b>"+t("sideNote");
-  document.getElementById("bottomNav").innerHTML = NAV.map(function(n){
-    if(n.view === "add"){
-      return '<button type="button" data-nav="add" aria-label="'+t("navAdd")+'"><span class="add-fab">'+ic("plus",24)+"</span><span>"+t("navAdd")+"</span></button>";
-    }
-    var dot = (n.view === "alerts" && soon > 0) ? '<span class="bdot">'+soon+"</span>" : "";
-    var lbl = n.view === "demarches" ? t("navDemarchesShort") : (n.view === "documents" ? t("navDocumentsShort") : t(n.key));
-    return '<button type="button" class="'+(navActive(n.view)?"active":"")+'" data-nav="'+n.view+'">'+dot+ic(n.icon,22)+"<span>"+lbl+"</span></button>";
-  }).join("");
+  /* Mobile bottom bar: 5 big targets (Home, Products, Add, Docs,
+     More). Démarches, Yobbu, Anti-Arnaque, Alerts and Settings live
+     in the "More" sheet so nothing is squeezed into tiny columns. */
+  var moreViews = ["demarches","yobbu","antiarnaque","alerts","settings"];
+  var moreActive = moreViews.some(function(v){ return navActive(v); });
+  document.getElementById("bottomNav").innerHTML =
+    NAV.filter(function(n){ return ["dashboard","products","add","documents"].indexOf(n.view) !== -1; })
+    .map(function(n){
+      if(n.view === "add"){
+        return '<button type="button" data-nav="add" aria-label="'+t("navAdd")+'"><span class="add-fab">'+ic("plus",24)+"</span><span>"+t("navAdd")+"</span></button>";
+      }
+      var lbl = n.view === "documents" ? t("navDocumentsShort") : t(n.key);
+      return '<button type="button" class="'+(navActive(n.view)?"active":"")+'" data-nav="'+n.view+'">'+ic(n.icon,22)+"<span>"+lbl+"</span></button>";
+    }).join("") +
+    '<button type="button" class="'+(moreActive?"active":"")+'" id="moreNavBtn" aria-haspopup="dialog">'+
+      (soon > 0 ? '<span class="bdot">'+soon+"</span>" : "")+ic("more",22)+"<span>"+t("navMore")+"</span></button>";
   document.querySelectorAll("[data-nav]").forEach(function(b){
     b.addEventListener("click", function(){
       var v = b.getAttribute("data-nav");
       if(v === "add") showAddChoiceModal(); else go(v);
     });
   });
+  var moreBtn = document.getElementById("moreNavBtn");
+  if(moreBtn) moreBtn.addEventListener("click", showMoreSheet);
   document.querySelectorAll(".lang-switch button").forEach(function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-lang") === state.lang ? "true" : "false");
   });
   document.getElementById("logoTag").textContent = t("logoTag");
   document.getElementById("appFoot").textContent = t("footText");
   document.documentElement.lang = state.lang === "wo" ? "wo" : state.lang;
+}
+function showMoreSheet(){
+  var soon = soonProducts().length + soonDocuments().length;
+  var items = [
+    {view:"demarches", icon:"compass", key:"navDemarches", desc:"moreDem"},
+    {view:"yobbu", icon:"bike", key:"navYobbu", desc:"moreYob"},
+    {view:"antiarnaque", icon:"shield", key:"navAnti", desc:"moreAnti"},
+    {view:"alerts", icon:"bell", key:"navAlerts", desc:"moreAlerts", badge:soon},
+    {view:"settings", icon:"gear", key:"navSettings", desc:"moreSettings"}
+  ];
+  var overlay = document.getElementById("overlay");
+  overlay.innerHTML = '<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(t("moreTitle"))+'">'+
+    "<h2>"+t("moreTitle")+"</h2>"+
+    '<div class="more-list">'+items.map(function(n){
+      return '<button type="button" data-more-nav="'+n.view+'"><span class="mic">'+ic(n.icon,22)+"</span>"+
+        "<span><b>"+t(n.key)+"</b><span>"+t(n.desc)+"</span></span>"+
+        (n.badge > 0 ? '<span class="nav-badge">'+n.badge+"</span>" : "")+"</button>";
+    }).join("")+"</div>"+
+    '<div class="cta"><button type="button" class="btn btn-ghost btn-block" id="moreCloseBtn">'+t("cancel")+"</button></div>"+
+  "</div></div>";
+  overlay.querySelectorAll("[data-more-nav]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-more-nav");
+      closeModal(); go(v);
+    });
+  });
+  document.getElementById("moreCloseBtn").addEventListener("click", closeModal);
+  document.getElementById("modalBack").addEventListener("click", function(ev){
+    if(ev.target === ev.currentTarget) closeModal();
+  });
 }
 function go(view, opts){
   opts = opts || {};
@@ -2008,6 +2421,8 @@ function render(){
   else if(v === "guide") app.innerHTML = viewGuide(), bindGuide();
   else if(v === "yobbu") app.innerHTML = viewYobbu(), bindYobbu();
   else if(v === "yobbuRider") app.innerHTML = viewYobbuRider(), bindYobbuRider();
+  else if(v === "antiarnaque") app.innerHTML = viewAnti(), bindAnti();
+  else if(v === "scam") app.innerHTML = viewScam(), bindScam();
   else if(v === "settings") app.innerHTML = viewSettings(), bindSettings();
   else app.innerHTML = viewDashboard(), bindProductCards();
 }
@@ -2103,6 +2518,8 @@ function bindProductCards(){
   if(dem) dem.addEventListener("click", function(){ go("demarches"); });
   var yob = document.getElementById("dashYobbuBtn");
   if(yob) yob.addEventListener("click", function(){ go("yobbu"); });
+  var anti = document.getElementById("dashAntiBtn");
+  if(anti) anti.addEventListener("click", function(){ go("antiarnaque"); });
   document.querySelectorAll("[data-guide]").forEach(function(el){
     el.addEventListener("click", function(){ state.guideId = el.getAttribute("data-guide"); go("guide"); });
   });
@@ -2181,6 +2598,13 @@ function viewDashboard(){
       '<p style="margin:0;line-height:1.6;color:#14532D;font-weight:600;flex:1;min-width:220px">'+t("yobbuHomeText")+
         '<br><span class="pill pill-green" style="margin-top:7px;background:#fff">'+ic("pin",13)+" "+t("yobbuPill2")+"</span></p>"+
       '<button type="button" class="btn btn-wa" id="dashYobbuBtn">'+ic("bike")+" "+t("yobbuHomeBtn")+"</button>"+
+    "</div>";
+  html += '<h2 class="section-title">'+ic("shield",21)+" "+t("antiHomeTitle")+"</h2>"+
+    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--red-bg);border-color:#F3C6C2">'+
+      '<span style="color:var(--red)">'+ic("shield",28)+"</span>"+
+      '<p style="margin:0;line-height:1.6;color:#7A271A;font-weight:600;flex:1;min-width:220px">'+t("antiHomeText")+
+        '<br><span class="pill pill-red" style="margin-top:7px;background:#fff">'+ic("alert",13)+" "+t("antiPill1")+"</span></p>"+
+      '<button type="button" class="btn" id="dashAntiBtn" style="background:var(--red);color:#fff;box-shadow:0 8px 18px rgba(180,35,24,.28)">'+ic("shield")+" "+t("antiHomeBtn")+"</button>"+
     "</div>";
   setTimeout(function(){
     var top = document.getElementById("dashAddTop");
@@ -4789,7 +5213,9 @@ function viewYobbu(){
       ["safety1","safety2","safety3","safety4","safety5","safety6"].map(function(k){
         return '<li><span class="cic">'+ic("check",14)+"</span><span>"+t(k)+"</span></li>";
       }).join("")+
-    "</ul></section>";
+    "</ul>"+
+    '<button type="button" class="btn btn-ghost" id="yobAntiBtn" style="margin-top:16px">'+ic("shield")+" "+t("antiHomeBtn")+" — "+t("navAnti")+"</button>"+
+    "</section>";
   return html;
 }
 function refreshYobbuOrder(){
@@ -4971,6 +5397,8 @@ function bindYobbu(){
   document.getElementById("riderCtaBtn").addEventListener("click", function(){
     state.editingRiderId = null; state.riderDraftPhoto = undefined; go("yobbuRider");
   });
+  var yobAnti = document.getElementById("yobAntiBtn");
+  if(yobAnti) yobAnti.addEventListener("click", function(){ go("antiarnaque"); });
   bindRiderCards();
   if(state.yobbuScroll){
     var targetId = state.yobbuScroll;
@@ -5119,6 +5547,685 @@ function bindYobbuRider(){
     toast(t("rfSavedToast"));
     setTimeout(function(){ showRiderShareModal(rider, true); }, 350);
   });
+}
+
+/* ---------------- Anti-Arnaque ----------------
+   Anti-scam module, fully client-side: a red-flag checker, a scam
+   catalogue, emergency steps and a report-summary builder.
+   Facts verified December 2026 (Senegal): Police nationale alert
+   Oct 2026 (fake apps/links stealing Wave/Orange Money PINs);
+   online pre-report signalementcyber.dgpn.sn (Feb 2026, does not
+   replace a formal complaint); free 17 and 800 00 17 00; DSC,
+   angle Corniche et rue Malick Sy, Médina, Dakar, +221 33 889 42 18;
+   Orange Money support 888; Wave +221 33 869 02 00 (verify in the
+   official app); OQSF mediator 800 880 880 (cannot recover money
+   the user sent themselves to a scammer).
+   There is deliberately NO database of scammer numbers: that needs
+   accounts and moderation later, and a fake one would harm people. */
+var ANTI_FLAGS = {
+  pin:{w:4, critical:true,
+    q:{fr:"On vous demande votre code secret (PIN), un code reçu par SMS, ou de taper un code sur votre téléphone ?",
+       en:"Are you being asked for your secret code (PIN), a code received by SMS, or to dial a code on your phone?",
+       wo:"Ñu laaj nañu la sa code secret (PIN), code bu ñu yónnee la ci SMS, walla nga tap code ci sa telefòn ?"},
+    why:{fr:"Aucun agent légitime ne demande un code secret ou un code SMS : c’est la clé de votre argent.",
+         en:"No legitimate agent ever asks for a secret code or SMS code: it is the key to your money.",
+         wo:"Agent bu wóor du laaj mukk code secret walla code SMS : moo di caabi sa xaalis."}},
+  urgency:{w:2,
+    q:{fr:"On vous presse : « vite », « maintenant », « avant qu’il soit trop tard », ou on vous interdit de réfléchir / d’en parler ?",
+       en:"Are you being rushed: “quickly”, “now”, “before it is too late”, or told not to think / not to tell anyone?",
+       wo:"Ñu gaaw nañu la : « gaaw », « léegi », « laata mu yeex », walla ñu tere la nga xalaat / wax ko kenn ?"},
+    why:{fr:"L’urgence empêche de vérifier : c’est l’outil numéro 1 des arnaqueurs.",
+         en:"Urgency stops you checking: it is the scammers' number 1 tool.",
+         wo:"Urgence bi dafa tere wóoral : moo di jumtukaay bu njëkk arnaqueur yi."}},
+  unknown:{w:2,
+    q:{fr:"Le numéro ou la personne vous est inconnu, et vous ne pouvez pas vérifier qui c’est vraiment ?",
+       en:"Is the number or person unknown to you, and you cannot verify who they really are?",
+       wo:"Numéro bi walla nit ki xamuloo ko, te manuloo wóoral ku mu nekk ci dëgg ?"},
+    why:{fr:"Un inconnu peut se faire passer pour un agent, un vendeur ou un proche.",
+         en:"A stranger can pretend to be an agent, a seller or a relative.",
+         wo:"Ku xamuloo man na mel ni agent, vendeur walla ku jege la."}},
+  linkApp:{w:3,
+    q:{fr:"On vous demande de cliquer sur un lien, d’installer une application ou de télécharger un fichier ?",
+       en:"Are you being asked to click a link, install an app or download a file?",
+       wo:"Ñu laaj nañu la nga klik ci lien, installer application walla télécharger fichier ?"},
+    why:{fr:"Les fausses applications et liens volent les codes Wave / Orange Money (alerte Police, octobre 2026).",
+         en:"Fake apps and links steal Wave / Orange Money codes (Police alert, October 2026).",
+         wo:"Fausse application yi ak lien yi sàcc nañu code Wave / Orange Money (alerte Police, octobre 2026)."}},
+  advance:{w:3,
+    q:{fr:"On vous demande de payer d’avance : acompte, « frais de dossier », « frais de déblocage », livraison avant de recevoir quoi que ce soit ?",
+       en:"Are you being asked to pay in advance: deposit, “file fees”, “unblocking fees”, delivery before receiving anything?",
+       wo:"Ñu laaj nañu la nga fay laata : acompte, « frais de dossier », « frais de déblocage », livraison laata nga jot dara ?"},
+    why:{fr:"L’argent envoyé d’avance à un inconnu ne revient presque jamais.",
+         en:"Money sent in advance to a stranger almost never comes back.",
+         wo:"Xaalis bu ñu yónnee laata ku xamuloo du dellu mukk saa yu bari."}},
+  personalPay:{w:2,
+    q:{fr:"Le paiement doit partir vers un numéro personnel, ou un nom différent de celui de l’entreprise / de la personne annoncée ?",
+       en:"Must the payment go to a personal number, or a name different from the announced company / person?",
+       wo:"Paiement bi war na dem ci numéro personnel, walla tur bu wuute ak entreprise bi / nit ki ñu wax ?"},
+    why:{fr:"Les entreprises sérieuses encaissent sur leurs comptes officiels, pas sur un numéro personnel.",
+         en:"Serious businesses collect on their official accounts, not a personal number.",
+         wo:"Entreprise yu baax yi ci seen kont officiel lañu jël, du numéro personnel."}},
+  tooGood:{w:3,
+    q:{fr:"L’offre est trop belle : prix très bas, gain rapide, « rendement garanti », visa ou emploi facile ?",
+       en:"Is the offer too good: very low price, quick profit, “guaranteed return”, easy visa or job?",
+       wo:"Offre bi baax na lool : prix bu suufe lool, gain bu gaaw, « rendement garanti », visa walla liggéey bu yomb ?"},
+    why:{fr:"Si c’est trop beau pour être vrai, c’est presque toujours un piège.",
+         en:"If it is too good to be true, it is almost always a trap.",
+         wo:"Su baax na lool ngir nekk dëgg, saa yu bari piège la."}},
+  refuseMeet:{w:2,
+    q:{fr:"La personne refuse une rencontre, un appel vidéo, une visite du produit / du terrain, ou une vérification indépendante ?",
+       en:"Does the person refuse a meeting, a video call, a visit of the product / land, or an independent check?",
+       wo:"Nit ki bañ na daje, appel vidéo, visite produit bi / terrain bi, walla wóoral bu amul jàpp ?"},
+    why:{fr:"Un vendeur honnête accepte qu’on vérifie avant de payer.",
+         en:"An honest seller accepts being checked before payment.",
+         wo:"Vendeur bu baax dafa nangu ñu wóoral ko laata fay."}},
+  offPlatform:{w:1,
+    q:{fr:"On vous fait quitter la plateforme (Facebook, site…) pour continuer en privé sur WhatsApp ou par téléphone ?",
+       en:"Are you being moved off the platform (Facebook, website…) to continue privately on WhatsApp or by phone?",
+       wo:"Ñu génne nañu la plateforme bi (Facebook, site…) ngir wéy ci WhatsApp walla telefòn ?"},
+    why:{fr:"Hors plateforme, il n’y a plus de trace ni de protection.",
+         en:"Off the platform, there is no trace and no protection.",
+         wo:"Ci biti plateforme bi, amul trace te amul aar."}},
+  secrecy:{w:2,
+    q:{fr:"On vous demande de garder le secret : ne rien dire à la famille, à la banque ou à l’agence ?",
+       en:"Are you being asked to keep it secret: tell nothing to family, bank or agency?",
+       wo:"Ñu laaj nañu la nga aar secret bi : bul wax dara njaboot gi, banque bi walla agence bi ?"},
+    why:{fr:"Le secret protège l’arnaqueur, pas vous.",
+         en:"Secrecy protects the scammer, not you.",
+         wo:"Secret bi arnaqueur bi la aar, du yaw."}},
+  documents:{w:2,
+    q:{fr:"On vous demande des photos de votre pièce d’identité, passeport, carte bancaire ou relevés ?",
+       en:"Are you being asked for photos of your ID, passport, bank card or statements?",
+       wo:"Ñu laaj nañu la nataal sa pièce d’identité, passeport, carte bancaire walla relevé ?"},
+    why:{fr:"Vos documents servent ensuite à usurper votre identité ou ouvrir des comptes à votre nom.",
+         en:"Your documents are then used to steal your identity or open accounts in your name.",
+         wo:"Sa kayit yi dinañu jëfandikoo ngir sàcc sa identité walla ubbi kont ci sa tur."}},
+  threat:{w:3,
+    q:{fr:"On vous menace : compte bloqué, arrestation, amende, si vous n’obéissez pas tout de suite ?",
+       en:"Are you being threatened: blocked account, arrest, fine, if you do not obey immediately?",
+       wo:"Ñu tiit nañu la : kont bu bloquer, arrestation, amende, su dégguloo léegi ?"},
+    why:{fr:"La police et les opérateurs ne règlent pas les comptes par menace au téléphone.",
+         en:"The police and operators do not settle accounts by phone threats.",
+         wo:"Police bi ak opérateur yi duñu régler kont ak tiit ci telefòn."}},
+  noPaper:{w:2,
+    q:{fr:"Il n’y a aucun papier officiel : pas de contrat, pas de reçu, pas d’acte vérifiable, paiement en espèces seulement ?",
+       en:"Is there no official paper: no contract, no receipt, no verifiable deed, cash payment only?",
+       wo:"Amul kayit officiel : amul contrat, amul reçu, amul acte bu ñu man wóoral, fay espèces rekk ?"},
+    why:{fr:"Sans papier vérifiable, vous n’avez aucune preuve en cas de problème.",
+         en:"With no verifiable paper, you have no proof if something goes wrong.",
+         wo:"Su amul kayit bu ñu man wóoral, amuloo preuve su amee jafe-jafe."}},
+  changedNumber:{w:3,
+    q:{fr:"La personne écrit d’un nouveau numéro, ou vous ne reconnaissez pas sa voix / sa façon d’écrire ?",
+       en:"Is the person writing from a new number, or you do not recognise their voice / way of writing?",
+       wo:"Nit ki bind na ci numéro bu bees, walla xamuloo baatam / anam bindam ?"},
+    why:{fr:"« J’ai changé de numéro » est le début classique de l’arnaque au proche en urgence.",
+         en:"“I changed my number” is the classic start of the relative-in-emergency scam.",
+         wo:"« Soppi naa sama numéro » moo di tambali bu mag arnaque ku jege ci urgence."}},
+  callback:{w:3,
+    q:{fr:"On vous empêche de rappeler le numéro habituel de la personne, ou de vérifier auprès d’un autre membre de la famille ?",
+       en:"Are you being stopped from calling the person's usual number back, or checking with another family member?",
+       wo:"Ñu tere nañu la nga woote numéro bu nit ki xam, walla wóoral ci beneen membre njaboot gi ?"},
+    why:{fr:"Un vrai proche en urgence accepte qu’on le rappelle sur son numéro connu.",
+         en:"A real relative in an emergency accepts a call back on their known number.",
+         wo:"Ku jege la ci dëgg ci urgence dafa nangu ñu woote ko ci numéro bi ñu xam."}}
+};
+var ANTI_TYPES = [
+  {id:"code", icon:"key", scam:"faux-agent", flags:["pin","urgency","threat","unknown","linkApp","secrecy"],
+   label:{fr:"On me demande un code", en:"Someone asks me for a code", wo:"Ñu laaj nañu ma code"},
+   action:{fr:"Raccrochez. Aucun agent ne demande un code. Si vous avez un doute sur votre compte, appelez vous-même le 888 (Orange Money) ou passez par l’application Wave officielle.",
+           en:"Hang up. No agent asks for a code. If you doubt your account, call 888 yourself (Orange Money) or use the official Wave app.",
+           wo:"Bayil woote bi. Agent du laaj code. Su amee seexlu ci sa kont, woote sa bopp 888 (Orange Money) walla jaar ci application Wave officiel bi."}},
+  {id:"sms", icon:"chat", scam:"faux-sms", flags:["linkApp","urgency","pin","unknown","threat","tooGood"],
+   label:{fr:"SMS / lien suspect", en:"Suspicious SMS / link", wo:"SMS / lien bu ñu seexlu"},
+   action:{fr:"Ne cliquez pas, supprimez le message. Les SMS officiels Orange Money viennent de « OM » / « Orange » et ne contiennent pas de lien de connexion. Vérifiez votre solde dans l’application ou au #144#.",
+           en:"Do not click, delete the message. Official Orange Money SMS come from “OM” / “Orange” and contain no login link. Check your balance in the app or with #144#.",
+           wo:"Bul klik, fey message bi. SMS officiel Orange Money ci « OM » / « Orange » lañu jóge te amunu lien connexion. Seetal sa solde ci application bi walla ci #144#."}},
+  {id:"seller", icon:"bag", scam:"vendeur", flags:["advance","tooGood","refuseMeet","personalPay","offPlatform","unknown"],
+   label:{fr:"Vendeur en ligne / acompte", en:"Online seller / deposit", wo:"Vendeur en ligne / acompte"},
+   action:{fr:"Payez à la livraison, après avoir vu le produit. Rencontrez le vendeur dans un lieu public, ou envoyez un thiak thiak de confiance vérifier avant de payer.",
+           en:"Pay on delivery, after seeing the product. Meet the seller in a public place, or send a trusted thiak thiak to check before paying.",
+           wo:"Fay bu ñu la joxee, ginnaaw nga gis produit bi. Dajeel ak vendeur bi ci barab bu ñu gis, walla yónnee thiak thiak bu nga gëm mu wóoral laata fay."}},
+  {id:"jobvisa", icon:"book", scam:"emploi-visa", flags:["advance","tooGood","documents","unknown","urgency","noPaper"],
+   label:{fr:"Offre d’emploi / visa", en:"Job / visa offer", wo:"Offre liggéey / visa"},
+   action:{fr:"Aucun vrai employeur ni consulat ne demande de payer des « frais » sur un numéro personnel. Vérifiez l’entreprise, passez par les canaux officiels (ambassade, agence reconnue) et gardez vos documents.",
+           en:"No real employer or consulate asks you to pay “fees” to a personal number. Check the company, use official channels (embassy, recognised agency) and keep your documents.",
+           wo:"Employeur bu wóor walla consulat du laaj nga fay « frais » ci numéro personnel. Wóoral entreprise bi, jaar ci yoon officiel yi (ambassade, agence bu ñu xam) te aar sa kayit."}},
+  {id:"invest", icon:"chart", scam:"investissement", flags:["tooGood","advance","urgency","unknown","secrecy","refuseMeet"],
+   label:{fr:"Investissement / crypto", en:"Investment / crypto", wo:"Investissement / crypto"},
+   action:{fr:"Un « rendement garanti » n’existe pas. Ne versez rien à un groupe WhatsApp/Telegram inconnu. Vérifiez que la société existe vraiment et parlez-en à votre banque avant tout versement.",
+           en:"A “guaranteed return” does not exist. Send nothing to an unknown WhatsApp/Telegram group. Check the company really exists and talk to your bank before any payment.",
+           wo:"« Rendement garanti » amul. Bul yónnee dara groupe WhatsApp/Telegram bu xamuloo. Wóoral société bi am na ci dëgg te waxal ak sa banque laata fay bu ne."}},
+  {id:"land", icon:"home2", scam:"terrain", flags:["advance","noPaper","urgency","tooGood","refuseMeet","personalPay"],
+   label:{fr:"Terrain / maison", en:"Land / house", wo:"Terrain / kër"},
+   action:{fr:"Avant tout paiement : voyez le terrain, exigez l’acte de vente ou le titre foncier, et vérifiez à la mairie / aux Domaines que le vendeur est bien le propriétaire et que le terrain n’a pas déjà été vendu. Photographiez les papiers dans Documents.",
+           en:"Before any payment: see the land, demand the acte de vente or land title, and check at the mairie / Domaines that the seller really owns it and it has not already been sold. Photograph the papers into Documents.",
+           wo:"Laata fay bu ne : gis terrain bi, laaj acte de vente bi walla titre foncier bi, te wóoral ci mairie bi / Domaines yi vendeur bi mooy boroom bi ci dëgg te terrain bi jaayunu ko ba noppi. Nataal kayit yi ci Kayit yi."}},
+  {id:"family", icon:"users", scam:"proche-urgence", flags:["changedNumber","urgency","secrecy","callback","personalPay"],
+   label:{fr:"Proche en urgence", en:"Relative in emergency", wo:"Ku jege ci urgence"},
+   action:{fr:"Raccrochez et rappelez la personne sur son numéro habituel. Posez une question que seul le vrai proche connaît. Prévenez un autre membre de la famille avant tout envoi d’argent.",
+           en:"Hang up and call the person back on their usual number. Ask a question only the real relative knows. Tell another family member before sending any money.",
+           wo:"Bayil woote bi te woote nit ki ci numéro bi mu xam. Laaj laaj bu ku jege la ci dëgg rekk xam. Waxal beneen membre njaboot gi laata yónnee xaalis bu ne."}},
+  {id:"other", icon:"eye", scam:"faux-agent", flags:["pin","linkApp","advance","urgency","tooGood","unknown"],
+   label:{fr:"Autre situation", en:"Other situation", wo:"Yeneen situation"},
+   action:{fr:"Dans le doute, ne payez rien et ne donnez aucun code. Vérifiez par un canal officiel et parlez-en à un proche avant de décider.",
+           en:"When in doubt, pay nothing and give no code. Verify through an official channel and talk to someone close before deciding.",
+           wo:"Su amee seexlu, bul fay dara te bul jox code. Wóoral ko ci yoon officiel te waxal ko ak ku jege la laata tànn."}}
+];
+function antiTypeById(id){
+  return ANTI_TYPES.filter(function(x){ return x.id === id; })[0] || null;
+}
+function loc(obj){ return (obj && (obj[state.lang] || obj.fr)) || ""; }
+
+/* Catalogue: detail in French, summaries FR/EN/WO (like Démarches). */
+var SCAMS = [
+{ id:"faux-agent", icon:"call",
+  title:{fr:"Faux agent Wave / Orange Money", en:"Fake Wave / Orange Money agent", wo:"Faux agent Wave / Orange Money"},
+  summary:{fr:"Un « agent » vous appelle pour « sécuriser » ou « débloquer » votre compte et vous demande votre code secret. Le vrai agent ne le demande jamais.",
+           en:"An “agent” calls to “secure” or “unblock” your account and asks for your secret code. A real agent never asks.",
+           wo:"« Agent » woote na la ngir « sécuriser » walla « débloquer » sa kont te laaj sa code secret. Agent bu wóor du ko laaj mukk."},
+  how:["L’arnaqueur appelle ou écrit sur WhatsApp en se présentant comme le service client Wave, Orange Money ou votre banque.",
+       "Il invente un problème : compte bloqué, transaction suspecte, mise à jour obligatoire, remboursement à recevoir.",
+       "Pour « régler » le problème, il vous demande votre code secret (PIN), un code reçu par SMS, ou de taper un code de transfert sur votre téléphone.",
+       "Avec le code, il vide le compte en quelques minutes."],
+  flags:["On vous demande un code secret ou un code SMS.","Appel ou message d’un numéro personnel inconnu.","Urgence et menaces : « votre compte sera fermé ».","On vous interdit d’aller en agence ou d’en parler."],
+  reflex:["Raccrochez sans rien donner. Aucun agent légitime ne demande un code — c’est la règle d’or.","Si vous avez un doute, appelez vous-même le 888 (Orange Money) ou passez par l’application Wave officielle.","Si vous avez donné un code : appelez l’opérateur immédiatement pour bloquer (voir Urgence)."],
+  share:"⚠️ ARNAQUE — Faux agent Wave / Orange Money\nUn « agent » appelle pour « débloquer » votre compte et demande votre code secret. JAMAIS : aucun vrai agent ne demande un code secret ni un code SMS. Raccrochez, puis appelez vous-même le 888 (Orange Money) ou passez par l’application Wave officielle. Doute ou argent parti : Police 17 / 800 00 17 00."},
+{ id:"code-erreur", icon:"refresh",
+  title:{fr:"Code reçu « par erreur »", en:"Code received “by mistake”", wo:"Code bu ñu yónnee « par erreur »"},
+  summary:{fr:"Vous recevez un vrai code SMS, puis quelqu’un vous appelle : « je me suis trompé de numéro, donnez-moi le code ». Ce code sert à ouvrir VOTRE compte.",
+           en:"You receive a real SMS code, then someone calls: “I dialled the wrong number, give me the code”. That code opens YOUR account.",
+           wo:"Jot nga code SMS bu wóor, ginnaaw kenn woote la : « juum naa numéro, jox ma code bi ». Code boobu sa kont la ubbi."},
+  how:["L’arnaqueur essaie d’ouvrir ou de réinitialiser un compte avec votre numéro : le code de confirmation arrive sur votre téléphone.",
+       "Il vous appelle aussitôt, très poli : « pardon, je me suis trompé de numéro, pouvez-vous me lire le code reçu ? »",
+       "Si vous donnez le code, il prend le contrôle du compte (mobile money, WhatsApp…) et change le code secret."],
+  flags:["Un code arrive sans que vous ayez rien demandé.","Un inconnu vous demande de le lui lire « par erreur ».","Pression : « vite, le code va expirer »."],
+  reflex:["Ne lisez jamais un code reçu par SMS à qui que ce soit, même « par erreur ».","Supprimez le message et ne répondez plus.","Si vous avez donné le code, bloquez le compte tout de suite (voir Urgence)."],
+  share:"⚠️ ARNAQUE — Code reçu « par erreur »\nVous recevez un code par SMS, puis un inconnu appelle : « je me suis trompé de numéro, donnez-moi le code ». NE DONNEZ RIEN : ce code ouvre VOTRE compte Wave / Orange Money / WhatsApp. Supprimez le message. Argent parti : appelez l’opérateur, puis Police 17 / 800 00 17 00."},
+{ id:"faux-sms", icon:"chat",
+  title:{fr:"Faux SMS + lien (phishing)", en:"Fake SMS + link (phishing)", wo:"Faux SMS + lien"},
+  summary:{fr:"Un SMS annonce un compte bloqué, un gain ou un colis, avec un lien à cliquer. Le lien mène à une fausse page qui vole vos codes.",
+           en:"An SMS announces a blocked account, a prize or a parcel, with a link to click. The link leads to a fake page that steals your codes.",
+           wo:"SMS wax na kont bu bloquer, gain walla colis, ak lien bu ñu klik. Lien bi dem na ci fausse page bu sàcc sa code yi."},
+  how:["Le SMS imite Wave, Orange, une banque, la poste ou un service de livraison, parfois avec un nom d’expéditeur trompeur.",
+       "Le lien ouvre une page presque identique à l’officielle, qui demande numéro et code secret.",
+       "Tout ce que vous tapez part chez l’arnaqueur, qui se connecte à votre vrai compte."],
+  flags:["Lien dans un SMS pour « vérifier » ou « débloquer » un compte.","Expéditeur inconnu ou numéro personnel (les SMS officiels Orange Money viennent de « OM » / « Orange », sans lien de connexion).","Fautes, adresse de site bizarre, urgence."],
+  reflex:["Ne cliquez jamais : ouvrez vous-même l’application officielle ou tapez l’adresse connue.","Vérifiez le solde dans l’application ou au #144# (Orange Money), jamais via un lien reçu.","Supprimez le SMS et prévenez vos proches."],
+  share:"⚠️ ARNAQUE — Faux SMS avec lien\n« Votre compte sera bloqué, cliquez ici » : NE CLIQUEZ PAS. Les SMS officiels Orange Money viennent de « OM » / « Orange » et n’ont pas de lien de connexion. Ouvrez vous-même l’application officielle ou composez #144#. Doute : Police 17 / 800 00 17 00."},
+{ id:"fausse-app", icon:"phone",
+  title:{fr:"Fausse application", en:"Fake application", wo:"Fausse application"},
+  summary:{fr:"On vous envoie une application « Wave » ou « Orange Money » à installer hors des magasins officiels : elle enregistre vos codes et vide le compte.",
+           en:"You are sent a “Wave” or “Orange Money” app to install outside the official stores: it records your codes and empties the account.",
+           wo:"Ñu yónnee nañu la application « Wave » walla « Orange Money » nga installer ko ci biti magasin officiel yi : dafa enregistrer sa code yi te yàq kont bi."},
+  how:["Le lien d’installation arrive par WhatsApp, SMS ou réseau social, parfois après un faux appel d’« agent ».",
+       "L’application copie l’apparence de l’officielle et demande numéro + code secret.",
+       "C’est un logiciel espion : la Police nationale a alerté en octobre 2026 sur ces applications et liens qui volent les codes Wave / Orange Money."],
+  flags:["Installation hors Google Play / App Store, via un lien reçu.","On vous « guide » au téléphone pendant l’installation.","L’application demande des autorisations étranges (SMS, accessibilité)."],
+  reflex:["Installez uniquement depuis Google Play ou l’App Store, en vérifiant l’éditeur officiel.","N’installez jamais une application envoyée par un inconnu, même « agent ».","Si vous l’avez installée : supprimez-la, changez votre code secret depuis un autre téléphone et appelez l’opérateur."],
+  share:"⚠️ ARNAQUE — Fausse application Wave / Orange Money\nN’installez jamais une application envoyée par WhatsApp ou SMS : ce sont des logiciels espions qui volent vos codes (alerte Police, octobre 2026). Installez uniquement depuis Google Play / App Store. Déjà installée : supprimez-la et appelez l’opérateur, puis Police 17 / 800 00 17 00."},
+{ id:"vendeur", icon:"bag",
+  title:{fr:"Vendeur en ligne / acompte", en:"Online seller / deposit", wo:"Vendeur en ligne / acompte"},
+  summary:{fr:"Téléphone, moto ou meuble à prix cassé sur Facebook Marketplace : le « vendeur » demande un acompte pour « réserver », puis disparaît.",
+           en:"Phone, moto or furniture at a bargain price on Facebook Marketplace: the “seller” asks a deposit to “reserve”, then disappears.",
+           wo:"Telefòn, moto walla meuble prix bu suufe ci Facebook Marketplace : « vendeur » bi laaj na acompte ngir « réserver », ginnaaw mu réer."},
+  how:["L’annonce montre de belles photos volées et un prix bien en dessous du marché.",
+       "Le vendeur est « en déplacement » ou « très demandé » : il faut envoyer un acompte tout de suite pour réserver.",
+       "Après le transfert, le numéro ne répond plus, ou le produit n’existe pas."],
+  flags:["Prix trop beau, photos trop parfaites.","Acompte exigé avant de voir le produit, vers un numéro personnel.","Refus de rencontre ou d’appel vidéo, compte Facebook récent."],
+  reflex:["Payez à la livraison, après avoir vu et testé le produit.","Rencontrez-vous dans un lieu public ; à Dakar, un thiak thiak de confiance peut vérifier et payer à la remise (voir Sama Yobbu).","Gardez les captures d’écran et le numéro : ce sont vos preuves."],
+  share:"⚠️ ARNAQUE — Vendeur en ligne / acompte\nPrix trop beau sur Facebook + acompte « pour réserver » = arnaque presque sûre. Payez à la livraison, après avoir vu le produit, dans un lieu public. Ne versez jamais d’acompte à un inconnu. Victime : gardez les preuves et appelez Police 17 / 800 00 17 00."},
+{ id:"emploi-visa", icon:"book",
+  title:{fr:"Faux emploi / faux visa", en:"Fake job / fake visa", wo:"Faux liggéey / faux visa"},
+  summary:{fr:"Un emploi de rêve à l’étranger ou un « visa garanti » contre des frais de dossier payés sur un numéro personnel. L’emploi et le visa n’existent pas.",
+           en:"A dream job abroad or a “guaranteed visa” for file fees paid to a personal number. The job and visa do not exist.",
+           wo:"Liggéey bu baax ci biti walla « visa garanti » ngir frais de dossier ci numéro personnel. Liggéey bi ak visa bi amunu."},
+  how:["L’offre circule sur WhatsApp/Facebook : salaire élevé, départ rapide, « places limitées ».",
+       "On demande des frais de dossier, de visite médicale ou de billet, à payer vite sur un numéro personnel.",
+       "On collecte aussi passeport et pièces d’identité, réutilisés pour d’autres arnaques."],
+  flags:["Frais à payer avant tout contrat, sur un numéro personnel.","Aucune entreprise vérifiable, aucun bureau, tout par WhatsApp.","Promesse de visa « garanti » : seul un consulat décide."],
+  reflex:["Vérifiez l’entreprise et passez par les canaux officiels : ambassade, agences reconnues, site officiel.","Ne payez jamais de « frais » sans contrat ni reçu officiel.","Gardez vos documents : n’envoyez pas de photos de passeport à un inconnu."],
+  share:"⚠️ ARNAQUE — Faux emploi / faux visa\n« Visa garanti » ou emploi à l’étranger contre des frais payés sur un numéro personnel = arnaque. Seul un consulat délivre un visa. Vérifiez l’entreprise, passez par les canaux officiels et n’envoyez pas vos documents à un inconnu. Doute : Police 17 / 800 00 17 00."},
+{ id:"investissement", icon:"chart",
+  title:{fr:"Investissement / crypto / Ponzi", en:"Investment / crypto / Ponzi", wo:"Investissement / crypto"},
+  summary:{fr:"« Doublez votre argent en 7 jours, rendement garanti » : les premiers sont payés avec l’argent des suivants, jusqu’à l’effondrement.",
+           en:"“Double your money in 7 days, guaranteed return”: the first are paid with the money of the next, until it collapses.",
+           wo:"« Ñaari yoon sa xaalis ci 7 fan, rendement garanti » : ñu njëkk yi ñu fay leen ak xaalisu ñu topp yi, ba mu daanu."},
+  how:["Un groupe WhatsApp/Telegram ou un « coach » promet des gains rapides et sûrs en crypto, trading ou « tontine moderne ».",
+       "Les premiers participants reçoivent de petits gains (payés avec les versements des nouveaux) et témoignent.",
+       "Quand les versements ralentissent, la plateforme ferme et les organisateurs disparaissent avec l’argent."],
+  flags:["« Rendement garanti », gains très élevés et rapides.","Pression pour verser vite et recruter des proches.","Société introuvable, aucun document officiel, tout en ligne."],
+  reflex:["Un rendement garanti n’existe pas : plus le gain promis est haut, plus le risque est total.","Ne versez rien à un groupe inconnu ; parlez-en à votre banque.","Méfiez-vous même si un proche a « déjà gagné » : c’est le mécanisme du piège."],
+  share:"⚠️ ARNAQUE — Investissement / crypto « rendement garanti »\n« Doublez votre argent en 7 jours » = pyramide de Ponzi. Les premiers gains sont payés avec l’argent des suivants, puis tout s’effondre. Ne versez rien à un groupe WhatsApp/Telegram inconnu. Doute : Police 17 / 800 00 17 00."},
+{ id:"terrain", icon:"home2", land:true,
+  title:{fr:"Terrain / maison : double vente", en:"Land / house: double sale", wo:"Terrain / kër : jaay ñaari yoon"},
+  summary:{fr:"Le même terrain est vendu à plusieurs personnes, ou par quelqu’un qui n’en est pas propriétaire. Sans vérification à la mairie, l’acte ne vaut rien.",
+           en:"The same land is sold to several people, or by someone who does not own it. Without checking at the mairie, the deed is worthless.",
+           wo:"Terrain boobu ñu jaay nañu ko ñu bari, walla ku du boroom bi jaay ko. Su wóoruloo ci mairie bi, acte bi amul solo."},
+  how:["Le vendeur montre un terrain bien placé à prix attractif et un acte de vente d’apparence officielle.",
+       "Le même terrain a déjà été vendu à d’autres, ou le vendeur n’est pas le propriétaire (héritage non réglé, faux papiers).",
+       "L’acheteur paie, parfois en espèces, puis découvre les autres « propriétaires » au moment de construire."],
+  flags:["Pression pour payer vite, prix très en dessous du quartier.","Acte de vente sans titre foncier, vendeur qui refuse la mairie / les Domaines.","Paiement en espèces, pas de reçu officiel, témoins « de la famille » seulement."],
+  reflex:["Visitez le terrain et parlez aux voisins : qui est le vrai propriétaire ?","Exigez l’acte de vente ou le titre foncier et vérifiez à la mairie et aux Domaines avant tout paiement.","Payez par un moyen traçable, avec reçu, et photographiez tous les papiers dans la section Documents de Sama Preuve."],
+  share:"⚠️ ARNAQUE — Terrain vendu plusieurs fois\nAvant d’acheter un terrain : visitez-le, parlez aux voisins, exigez l’acte de vente / titre foncier et vérifiez à la mairie et aux Domaines que le vendeur est le vrai propriétaire. Ne payez jamais vite en espèces sans vérification. Doute : Police 17 / 800 00 17 00."},
+{ id:"whatsapp", icon:"chat",
+  title:{fr:"Usurpation WhatsApp", en:"WhatsApp takeover", wo:"Usurpation WhatsApp"},
+  summary:{fr:"On vous demande le code de vérification WhatsApp reçu par SMS : avec lui, l’arnaqueur prend votre compte et demande de l’argent à vos contacts.",
+           en:"You are asked for the WhatsApp verification code received by SMS: with it, the scammer takes your account and asks your contacts for money.",
+           wo:"Ñu laaj nañu la code vérification WhatsApp bi ñu yónnee la ci SMS : ak moom, arnaqueur bi jël na sa kont te laaj xaalis sa contact yi."},
+  how:["L’arnaqueur lance l’inscription de votre numéro sur son téléphone : WhatsApp vous envoie un code à 6 chiffres.",
+       "Il vous le demande sous un prétexte (« je me suis trompé », « c’est pour un groupe », faux support WhatsApp).",
+       "Votre compte passe chez lui : il écrit à votre famille et vos amis en se faisant passer pour vous et demande des transferts urgents."],
+  flags:["Code WhatsApp reçu sans que vous changiez de téléphone.","Quelqu’un vous demande ce code, même un « ami ».","Messages étranges envoyés depuis votre compte."],
+  reflex:["Ne donnez jamais le code de vérification WhatsApp, à personne.","Activez la vérification en deux étapes dans WhatsApp (Réglages → Compte) avec un code PIN que vous seul connaissez.","Compte volé : réinstallez WhatsApp avec votre numéro pour le récupérer, puis prévenez vos contacts."],
+  share:"⚠️ ARNAQUE — Vol de compte WhatsApp\nSi on vous demande le code WhatsApp reçu par SMS, NE LE DONNEZ JAMAIS : l’arnaqueur prend votre compte et demande de l’argent à vos contacts en votre nom. Activez la vérification en deux étapes dans WhatsApp (Réglages → Compte)."},
+{ id:"proche-urgence", icon:"users",
+  title:{fr:"Proche en urgence (faux neveu)", en:"Relative in emergency (fake nephew)", wo:"Ku jege ci urgence"},
+  summary:{fr:"« Tonton, c’est moi, j’ai changé de numéro, j’ai eu un accident, envoie vite de l’argent » : ce n’est pas votre proche, c’est un arnaqueur.",
+           en:"“Uncle, it's me, I changed my number, I had an accident, send money quickly”: it is not your relative, it is a scammer.",
+           wo:"« Tonton, man la, soppi naa numéro, am naa accident, yónnee gaaw xaalis » : du sa ñoñ, arnaqueur la."},
+  how:["Le message arrive d’un nouveau numéro : « c’est moi » sans dire le prénom, pour que vous le donniez vous-même.",
+       "Histoire urgente : accident, hospitalisation, blocage à l’étranger, téléphone volé — et surtout « ne dis rien à la famille ».",
+       "L’argent doit partir tout de suite, souvent vers un autre numéro « d’un ami »."],
+  flags:["Nouveau numéro, voix ou écriture différente.","Urgence + secret + argent tout de suite.","On vous empêche d’appeler l’ancien numéro."],
+  reflex:["Rappelez la personne sur son numéro habituel avant tout envoi.","Posez une question que seul le vrai proche connaît.","Prévenez un autre membre de la famille : à deux, on voit le piège."],
+  share:"⚠️ ARNAQUE — Faux proche en urgence\n« Tonton, j’ai changé de numéro, accident, envoie vite de l’argent, ne dis rien » = arnaque. Rappelez toujours la personne sur son numéro habituel et prévenez la famille avant tout envoi. Doute : Police 17 / 800 00 17 00."}
+];
+function scamById(id){
+  return SCAMS.filter(function(s){ return s.id === id; })[0] || null;
+}
+/* Simple keyword heuristics on a pasted message. An aid, never a
+   guarantee: it only adds points and names what it spotted. */
+function analyzeAntiMessage(msg){
+  var s = normText(msg);
+  if(!s.trim()) return {points:0, signals:[], critical:false};
+  var rules = [
+    {pts:3, critical:true, test:function(){ return /(code secret|code pin|votre code|donnez[^.]*code|code sms|code de verification|\botp\b)/.test(s); },
+     label:{fr:"Demande de code secret / code SMS", en:"Asks for a secret / SMS code", wo:"Laaj code secret / code SMS"}},
+    {pts:2, test:function(){ return /(https?:|www\.|bit\.ly|cliquez|cliquer)/.test(s); },
+     label:{fr:"Lien à cliquer", en:"Link to click", wo:"Lien bu ñu klik"}},
+    {pts:2, test:function(){ return /(installez|installer|telechargez|telecharger)/.test(s); },
+     label:{fr:"Application / fichier à installer", en:"App / file to install", wo:"Application / fichier bu ñu installer"}},
+    {pts:2, test:function(){ return /(wave|orange)/.test(s) && /(bloqu|verifi|code|clique|securis|debloqu)/.test(s); },
+     label:{fr:"Wave / Orange + blocage, vérification ou code", en:"Wave / Orange + blocking, verification or code", wo:"Wave / Orange + blocage, vérification walla code"}},
+    {pts:2, test:function(){ return /(compte[^.]*bloqu|suspendu|fermeture du compte|sera bloque|sera ferme)/.test(s); },
+     label:{fr:"Menace de compte bloqué / fermé", en:"Threat of blocked / closed account", wo:"Tiit kont bu bloquer / tëj"}},
+    {pts:2, test:function(){ return /(gagnez|vous avez gagne|felicitations|cadeau|tirage|lot a gagner)/.test(s); },
+     label:{fr:"Gain / cadeau promis", en:"Prize / gift promised", wo:"Gain / cadeau bu ñu dig"}},
+    {pts:2, test:function(){ return /(rendement garanti|doublez|profit garanti|gains garantis|investissement)/.test(s); },
+     label:{fr:"Rendement / gain « garanti »", en:"“Guaranteed” return / profit", wo:"Rendement / gain « garanti »"}},
+    {pts:2, test:function(){ return /(frais de dossier|frais de deblocage|acompte|payer les frais|frais a payer)/.test(s); },
+     label:{fr:"Frais / acompte à payer", en:"Fees / deposit to pay", wo:"Frais / acompte bu ñu fay"}},
+    {pts:1, test:function(){ return /(urgent|immediatement|tout de suite|avant qu|expire|dernier delai)/.test(s); },
+     label:{fr:"Urgence / pression du temps", en:"Urgency / time pressure", wo:"Urgence / gaaw"}}
+  ];
+  var points = 0, signals = [], critical = false;
+  rules.forEach(function(r){
+    if(r.test()){ points += r.pts; signals.push(r.label); if(r.critical) critical = true; }
+  });
+  return {points: Math.min(points, 6), signals: signals, critical: critical};
+}
+function antiResultHtml(r){
+  var type = antiTypeById(r.type);
+  var shareText = t("aaShareWarnText", {type: type ? loc(type.label) : "", level: t("risk_" + r.level)});
+  var html = '<div class="aa-result risk-'+r.level+'" role="status">'+
+    "<h3>"+ic(r.level === "low" ? "shield" : "alert", 24)+" "+t("aaResultTitle")+" : "+t("risk_" + r.level)+"</h3>"+
+    "<p>"+t("riskDesc_" + r.level)+"</p>";
+  if(type) html += "<p><b>"+loc(type.action)+"</b></p>";
+  html += "<h4 style=\"margin:14px 0 2px;font-size:15px\">"+t("aaFlagsFound")+"</h4>";
+  if(r.flagIds.length){
+    html += '<ul class="check-list">'+r.flagIds.map(function(id){
+      return '<li><span class="cic">'+ic("alert",14)+"</span><span>"+loc(ANTI_FLAGS[id].why)+"</span></li>";
+    }).join("")+"</ul>";
+  } else {
+    html += '<p style="margin:6px 0 0">'+t("aaNoFlags")+"</p>";
+  }
+  if(r.signals.length){
+    html += "<h4 style=\"margin:14px 0 2px;font-size:15px\">"+t("aaMsgSignals")+"</h4>"+
+      '<ul class="check-list">'+r.signals.map(function(s){
+        return '<li><span class="cic">'+ic("eye",14)+"</span><span>"+esc(loc(s))+"</span></li>";
+      }).join("")+"</ul>";
+  }
+  html += '<div class="aa-cols"><div><h4>'+t("aaDo")+'</h4><ul class="check-list">'+
+      ["aaDo1","aaDo2","aaDo3"].map(function(k){
+        return '<li><span class="cic">'+ic("check",14)+"</span><span>"+t(k)+"</span></li>";
+      }).join("")+"</ul></div>"+
+    "<div><h4>"+t("aaDont")+'</h4><ul class="check-list">'+
+      ["aaDont1","aaDont2","aaDont3"].map(function(k){
+        return '<li><span class="cic">'+ic("x",14)+"</span><span>"+t(k)+"</span></li>";
+      }).join("")+"</ul></div></div>";
+  html += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">'+
+    '<a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="'+esc(waLink(null, shareText))+'">'+ic("chat")+" "+t("aaShareWarn")+"</a>"+
+    (type && type.scam ? '<button type="button" class="btn btn-ghost" data-aa-scam="'+type.scam+'">'+ic("book")+" "+t("aaSeeScam")+"</button>" : "")+
+    '<button type="button" class="btn btn-ghost" data-aa-scroll="aa-emergency">'+ic("call")+" "+t("aaGoEmergency")+"</button>"+
+    '<button type="button" class="btn btn-ghost" data-aa-scroll="aa-report">'+ic("flag")+" "+t("aaGoReport")+"</button>"+
+  "</div></div>";
+  return html;
+}
+function antiReportText(){
+  var r = state.antiReport;
+  var scam = scamById(r.type);
+  var lines = ["SIGNALEMENT D’ARNAQUE (préparé avec Sama Preuve)", ""];
+  lines.push("Type d’arnaque : " + (scam ? scam.title.fr : r.type));
+  if(r.number.trim()) lines.push("Numéro suspect : " + r.number.trim());
+  if(r.date.trim()) lines.push("Date et heure : " + r.date.trim());
+  if(r.amount.trim()) lines.push("Montant perdu : " + fmtFCFA(r.amount.replace(/[^\d]/g, "")));
+  if(r.desc.trim()){ lines.push(""); lines.push("Ce qui s’est passé :"); lines.push(r.desc.trim()); }
+  lines.push("");
+  lines.push("Je garde les preuves (captures d’écran, références de transaction) et je suis prêt à déposer plainte.");
+  return lines.join("\n");
+}
+function viewAnti(){
+  var a = state.anti;
+  var type = antiTypeById(a.type);
+  var html = '<section class="anti-hero">'+
+    '<span class="hero-eyebrow">'+ic("shield",15)+" "+t("antiEyebrow")+"</span>"+
+    "<h1>"+t("antiTitle")+"</h1><p>"+t("antiSub")+"</p>"+
+    '<div class="pills">'+
+      '<span class="pill">'+ic("eye",13)+" "+t("antiPill1")+"</span>"+
+      '<span class="pill">'+ic("call",13)+" "+t("antiPill2")+"</span>"+
+      '<span class="pill">'+ic("lock",13)+" "+t("antiPill3")+"</span>"+
+    "</div></section>";
+  html += '<section class="gold-rules"><h2>'+ic("star",21)+" "+t("goldTitle")+"</h2>"+
+    '<p class="sub">'+t("goldSub")+"</p>"+
+    '<ol class="steps">'+["gold1","gold2","gold3","gold4","gold5"].map(function(k){
+      return "<li><span>"+t(k)+"</span></li>";
+    }).join("")+"</ol></section>";
+  html += '<nav class="yob-tabs" aria-label="Anti-Arnaque">'+
+    [["aa-check","eye","aaTabCheck"],["aa-catalog","book","aaTabCatalog"],
+     ["aa-emergency","call","aaTabEmergency"],["aa-report","flag","aaTabReport"]].map(function(tab){
+      return '<button type="button" data-aa-scroll="'+tab[0]+'">'+ic(tab[1],16)+" "+t(tab[2])+"</button>";
+    }).join("")+"</nav>";
+
+  /* --- Checker --- */
+  html += '<section class="card yob-section" id="aa-check"><h2>'+ic("eye",20)+" "+t("checkTitle")+"</h2>"+
+    '<p class="sub">'+t("checkSub")+"</p>"+
+    '<div class="field"><label>'+t("checkStep1")+'</label><div class="type-grid" role="group" aria-label="'+esc(t("checkStep1"))+'">'+
+      ANTI_TYPES.map(function(x){
+        return '<button type="button" class="type-opt" data-aa-type="'+x.id+'" aria-pressed="'+(a.type === x.id)+'">'+
+          ic(x.icon,23)+"<span>"+esc(loc(x.label))+"</span></button>";
+      }).join("")+"</div></div>";
+  if(type){
+    var answered = type.flags.filter(function(id){ return a.answers[id] !== undefined; }).length;
+    html += '<div class="field"><label>'+t("checkStep2")+'</label>'+
+      '<div class="aa-progress" aria-hidden="true"><i id="aaProgressBar" style="width:'+
+        Math.round(answered / type.flags.length * 100)+'%"></i></div>'+
+      '<p class="hint" id="aaProgressText" style="margin:0 0 4px">'+
+        t("aaProgress",{n:answered, total:type.flags.length})+"</p>"+
+      type.flags.map(function(id){
+        var v = a.answers[id];
+        return '<div class="aa-q" data-aa-q="'+id+'"><span class="qtext">'+esc(loc(ANTI_FLAGS[id].q))+"</span>"+
+          '<span class="yn" role="group" aria-label="'+esc(loc(ANTI_FLAGS[id].q))+'">'+
+            '<button type="button" class="yn-yes" data-aa-answer="'+id+':yes" aria-pressed="'+(v === true)+'">'+t("aaYes")+"</button>"+
+            '<button type="button" class="yn-no" data-aa-answer="'+id+':no" aria-pressed="'+(v === false)+'">'+t("aaNo")+"</button>"+
+          "</span></div>";
+      }).join("")+"</div>"+
+    '<div class="field"><label for="aaMessage">'+t("aaMsgLabel")+'</label>'+
+      '<textarea id="aaMessage" placeholder="'+esc(t("aaMsgPh"))+'">'+esc(a.message)+"</textarea>"+
+      '<p class="hint">'+t("aaMsgHint")+"</p></div>"+
+    '<p id="aaError" role="status" style="color:var(--red);font-weight:800;margin:0 0 12px"></p>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+      '<button type="button" class="btn" id="aaCheckBtn" style="background:var(--red);color:#fff;box-shadow:0 8px 18px rgba(180,35,24,.28)">'+ic("shield")+" "+t("aaCheckBtn")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="aaResetBtn">'+ic("refresh")+" "+t("aaReset")+"</button>"+
+    "</div>"+
+    '<div id="aaResult" aria-live="polite">'+(a.result ? antiResultHtml(a.result) : "")+"</div>";
+  } else {
+    html += '<p id="aaError" role="status" style="color:var(--red);font-weight:800;margin:0"></p>';
+  }
+  html += "</section>";
+
+  /* --- Catalogue --- */
+  html += '<section class="yob-section" id="aa-catalog">'+
+    '<h2 class="section-title" style="margin-top:0">'+ic("book",21)+" "+t("catalogTitle")+"</h2>"+
+    '<p style="color:var(--muted);line-height:1.6;margin:-6px 0 16px;font-weight:600">'+t("catalogSub")+"</p>"+
+    '<div class="guide-grid">'+SCAMS.map(function(s){
+      return '<button type="button" class="guide-card scam-card" data-scam="'+s.id+'">'+
+        '<span class="gic">'+ic(s.icon,24)+"</span>"+
+        "<h3>"+esc(loc(s.title))+"</h3>"+
+        '<span class="gmeta">'+esc(loc(s.summary))+"</span>"+
+        '<span class="row"><span class="pill pill-red">'+ic("alert",13)+" "+t("scamFlags")+"</span></span>"+
+      "</button>";
+    }).join("")+"</div></section>";
+
+  /* --- Emergency --- */
+  var calls = [
+    {href:"tel:888", label:"emCallOrange", sub:"emCallOrangeSub", urgent:false},
+    {href:"tel:+221338690200", label:"emCallWave", sub:"emCallWaveSub", urgent:false},
+    {href:"tel:17", label:"emCallPolice", sub:"emCallPoliceSub", urgent:true},
+    {href:"tel:800001700", label:"emCallPolice2", sub:"emCallPolice2Sub", urgent:true},
+    {href:"tel:+221338894218", label:"emCallDsc", sub:"emCallDscSub", urgent:false},
+    {href:"tel:800880880", label:"emCallOqsf", sub:"emCallOqsfSub", urgent:false}
+  ];
+  html += '<section class="card yob-section" id="aa-emergency" style="border-color:#F3C6C2"><h2>'+ic("call",20)+" "+t("emTitle")+"</h2>"+
+    '<p class="sub">'+t("emSub")+"</p>"+
+    '<div class="call-grid">'+calls.map(function(c){
+      return '<a class="call-btn'+(c.urgent ? " urgent" : "")+'" href="'+c.href+'">'+
+        '<span class="cic">'+ic("call",21)+"</span><span><b>"+t(c.label)+"</b><span>"+t(c.sub)+"</span></span></a>";
+    }).join("")+"</div>"+
+    [1,2,3,4,5,6].map(function(n){
+      return '<div class="set-row"><div class="grow"><h3>'+t("emStep"+n+"T")+"</h3><p>"+t("emStep"+n)+"</p></div></div>";
+    }).join("")+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">'+
+      '<a class="btn" style="background:var(--red);color:#fff" href="https://signalementcyber.dgpn.sn" target="_blank" rel="noopener noreferrer">'+ic("external")+" "+t("emPlatformBtn")+"</a>"+
+      '<button type="button" class="btn btn-ghost" id="emDocsBtn">'+ic("folder")+" "+t("emSaveDocsBtn")+"</button>"+
+    "</div></section>";
+
+  /* --- Report --- */
+  var r = state.antiReport;
+  html += '<section class="card yob-section" id="aa-report"><h2>'+ic("flag",20)+" "+t("reportTitle")+"</h2>"+
+    '<p class="sub">'+t("reportSub")+"</p>"+
+    '<div class="est-note" style="margin:0 0 18px">'+t("reportHonest")+"</div>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="repNumber">'+t("repNumber")+'</label>'+
+        '<input id="repNumber" type="tel" inputmode="tel" value="'+esc(r.number)+'" placeholder="'+esc(t("repNumberPh"))+'"></div>'+
+      '<div class="field"><label for="repType">'+t("repType")+'</label><select id="repType">'+
+        SCAMS.map(function(s){
+          return '<option value="'+s.id+'"'+(r.type === s.id ? " selected" : "")+">"+esc(loc(s.title))+"</option>";
+        }).join("")+"</select></div>"+
+    "</div>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="repDate">'+t("repDate")+'</label>'+
+        '<input id="repDate" type="text" value="'+esc(r.date)+'" placeholder="'+esc(t("repDatePh"))+'"></div>'+
+      '<div class="field"><label for="repAmount">'+t("repAmount")+'</label>'+
+        '<input id="repAmount" type="number" inputmode="numeric" min="0" value="'+esc(r.amount)+'" placeholder="'+esc(t("repAmountPh"))+'"></div>'+
+    "</div>"+
+    '<div class="field"><label for="repDesc">'+t("repDesc")+'</label>'+
+      '<textarea id="repDesc" placeholder="'+esc(t("repDescPh"))+'">'+esc(r.desc)+"</textarea></div>"+
+    '<div class="field"><label for="repPreview">'+t("repPreview")+'</label>'+
+      '<textarea class="msg-preview" id="repPreview" readonly>'+esc(antiReportText())+"</textarea></div>"+
+    '<p id="repError" role="status" style="color:var(--red);font-weight:800;margin:0 0 12px"></p>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+      '<button type="button" class="btn btn-primary" id="repCopyBtn">'+ic("file")+" "+t("repCopy")+"</button>"+
+      '<a class="btn btn-wa" id="repShareBtn" target="_blank" rel="noopener noreferrer" href="'+
+        esc(waLink(null, antiReportText()))+'">'+ic("chat")+" "+t("repShare")+"</a>"+
+      '<a class="btn btn-ghost" href="https://signalementcyber.dgpn.sn" target="_blank" rel="noopener noreferrer">'+ic("external")+" "+t("repPlatform")+"</a>"+
+    "</div></section>";
+
+  html += '<div class="dem-sources"><b>'+t("antiVerified")+"</b><br>"+t("antiSources")+"</div>";
+  return html;
+}
+function bindAntiScrollButtons(root){
+  (root || document).querySelectorAll("[data-aa-scroll]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var target = document.getElementById(b.getAttribute("data-aa-scroll"));
+      if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+  (root || document).querySelectorAll("[data-aa-scam]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.scamId = b.getAttribute("data-aa-scam"); go("scam");
+    });
+  });
+}
+function bindAnti(){
+  bindAntiScrollButtons(document);
+  document.querySelectorAll("[data-aa-type]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-aa-type");
+      if(state.anti.type !== id){
+        state.anti.type = id; state.anti.answers = {}; state.anti.result = null;
+      }
+      state.antiScroll = "aa-check";
+      render();
+    });
+  });
+  document.querySelectorAll("[data-scam]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.scamId = b.getAttribute("data-scam"); go("scam");
+    });
+  });
+  var type = antiTypeById(state.anti.type);
+  if(type){
+    document.querySelectorAll("[data-aa-answer]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var parts = b.getAttribute("data-aa-answer").split(":");
+        state.anti.answers[parts[0]] = parts[1] === "yes";
+        state.anti.result = null;
+        var row = document.querySelector('[data-aa-q="'+parts[0]+'"]');
+        if(row){
+          row.classList.remove("missing");
+          row.querySelectorAll("[data-aa-answer]").forEach(function(x){
+            x.setAttribute("aria-pressed", x === b ? "true" : "false");
+          });
+        }
+        var answered = type.flags.filter(function(id){ return state.anti.answers[id] !== undefined; }).length;
+        var bar = document.getElementById("aaProgressBar");
+        var txt = document.getElementById("aaProgressText");
+        if(bar) bar.style.width = Math.round(answered / type.flags.length * 100) + "%";
+        if(txt) txt.textContent = t("aaProgress",{n:answered, total:type.flags.length});
+        var res = document.getElementById("aaResult");
+        if(res) res.innerHTML = "";
+      });
+    });
+    var msg = document.getElementById("aaMessage");
+    if(msg) msg.addEventListener("input", function(){ state.anti.message = msg.value; });
+    var checkBtn = document.getElementById("aaCheckBtn");
+    if(checkBtn) checkBtn.addEventListener("click", function(){
+      var err = document.getElementById("aaError");
+      var missing = type.flags.filter(function(id){ return state.anti.answers[id] === undefined; });
+      if(missing.length){
+        err.textContent = t("aaErrAnswers");
+        missing.forEach(function(id){
+          var row = document.querySelector('[data-aa-q="'+id+'"]');
+          if(row) row.classList.add("missing");
+        });
+        var first = document.querySelector('[data-aa-q="'+missing[0]+'"]');
+        if(first) first.scrollIntoView({behavior:"smooth", block:"center"});
+        return;
+      }
+      err.textContent = "";
+      var flagIds = type.flags.filter(function(id){ return state.anti.answers[id] === true; });
+      var score = flagIds.reduce(function(sum, id){ return sum + ANTI_FLAGS[id].w; }, 0);
+      var msgRes = analyzeAntiMessage(state.anti.message);
+      score += msgRes.points;
+      var critical = msgRes.critical || flagIds.some(function(id){ return ANTI_FLAGS[id].critical; });
+      var level = critical || score >= 8 ? "critical"
+        : score >= 5 ? "high" : score >= 2 ? "medium" : "low";
+      state.anti.result = {type:type.id, level:level, score:score, flagIds:flagIds, signals:msgRes.signals};
+      var res = document.getElementById("aaResult");
+      res.innerHTML = antiResultHtml(state.anti.result);
+      bindAntiScrollButtons(res);
+      res.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    var resetBtn = document.getElementById("aaResetBtn");
+    if(resetBtn) resetBtn.addEventListener("click", function(){
+      state.anti = {type:null, answers:{}, message:"", result:null};
+      state.antiScroll = "aa-check";
+      render();
+    });
+  }
+  var emDocs = document.getElementById("emDocsBtn");
+  if(emDocs) emDocs.addEventListener("click", function(){ go("documents"); });
+
+  /* Report builder */
+  var repFields = {repNumber:"number", repType:"type", repDate:"date", repAmount:"amount", repDesc:"desc"};
+  function refreshReport(){
+    var prev = document.getElementById("repPreview");
+    if(prev) prev.value = antiReportText();
+    var share = document.getElementById("repShareBtn");
+    if(share) share.href = waLink(null, antiReportText());
+  }
+  Object.keys(repFields).forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener("input", function(){
+      state.antiReport[repFields[id]] = el.value; refreshReport();
+    });
+    if(el) el.addEventListener("change", function(){
+      state.antiReport[repFields[id]] = el.value; refreshReport();
+    });
+  });
+  function reportValid(){
+    var ok = !!(state.antiReport.desc.trim() || state.antiReport.number.trim());
+    var err = document.getElementById("repError");
+    if(err) err.textContent = ok ? "" : t("repErr");
+    return ok;
+  }
+  var repCopy = document.getElementById("repCopyBtn");
+  if(repCopy) repCopy.addEventListener("click", function(){
+    if(reportValid()) copyText(antiReportText(), t("repCopied"));
+  });
+  var repShare = document.getElementById("repShareBtn");
+  if(repShare) repShare.addEventListener("click", function(ev){
+    if(!reportValid()) ev.preventDefault();
+  });
+
+  if(state.antiScroll){
+    var target = document.getElementById(state.antiScroll);
+    state.antiScroll = null;
+    if(target) setTimeout(function(){ target.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
+  }
+}
+function viewScam(){
+  var s = scamById(state.scamId);
+  if(!s) return viewAnti();
+  var html = '<button type="button" class="back-btn" id="scamBackBtn">'+ic("back",17)+" "+t("backAnti")+"</button>"+
+  '<section class="card">'+
+    '<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">'+
+      '<span class="gic" style="width:54px;height:54px;border-radius:15px;background:var(--red-bg);color:var(--red);display:grid;place-items:center;flex:none">'+ic(s.icon,27)+"</span>"+
+      '<div style="flex:1;min-width:220px"><h1 style="margin:0 0 6px;font-size:clamp(23px,3.2vw,30px)">'+esc(loc(s.title))+"</h1>"+
+      '<p style="margin:0;color:var(--muted);line-height:1.65;font-weight:600">'+esc(loc(s.summary))+"</p></div>"+
+    "</div>"+
+    (state.lang !== "fr" ? '<p style="color:var(--muted);font-weight:700;margin:16px 0 0">'+t("antiBodyFr")+"</p>" : "")+
+    '<h2 class="section-title">'+ic("eye",20)+" "+t("scamHow")+"</h2>"+
+    '<ol class="steps">'+s.how.map(function(x){ return "<li><span>"+esc(x)+"</span></li>"; }).join("")+"</ol>"+
+    '<h2 class="section-title">'+ic("alert",20)+" "+t("scamFlags")+"</h2>"+
+    '<ul class="check-list">'+s.flags.map(function(x){
+      return '<li><span class="cic" style="background:var(--red-bg);color:var(--red)">'+ic("alert",14)+"</span><span>"+esc(x)+"</span></li>";
+    }).join("")+"</ul>"+
+    '<h2 class="section-title">'+ic("shield",20)+" "+t("scamReflex")+"</h2>"+
+    '<ul class="check-list">'+s.reflex.map(function(x){
+      return '<li><span class="cic">'+ic("check",14)+"</span><span>"+esc(x)+"</span></li>";
+    }).join("")+"</ul>"+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">'+
+      '<a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="'+esc(waLink(null, s.share))+'">'+ic("chat")+" "+t("scamShare")+"</a>"+
+      '<button type="button" class="btn btn-ghost" id="scamCopyBtn">'+ic("file")+" "+t("scamCopy")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="scamEmergencyBtn">'+ic("call")+" "+t("aaTabEmergency")+"</button>"+
+    "</div>"+
+    (s.land ?
+      '<div class="est-note" style="margin-top:18px"><b>'+esc(loc(s.title))+" — Sama Preuve</b><br>"+
+      '<span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">'+
+        '<button type="button" class="btn btn-primary btn-sm" id="scamDocsBtn">'+ic("folder",15)+" "+t("navDocuments")+"</button>"+
+        '<button type="button" class="btn btn-ghost btn-sm" id="scamDemBtn">'+ic("compass",15)+" "+t("navDemarches")+"</button>"+
+      "</span></div>" : "")+
+  "</section>"+
+  '<div class="dem-sources"><b>'+t("antiVerified")+"</b><br>"+t("antiSources")+"</div>";
+  return html;
+}
+function bindScam(){
+  var s = scamById(state.scamId);
+  if(!s){ bindAnti(); return; }
+  document.getElementById("scamBackBtn").addEventListener("click", function(){
+    state.antiScroll = "aa-catalog"; go("antiarnaque");
+  });
+  document.getElementById("scamCopyBtn").addEventListener("click", function(){
+    copyText(s.share, t("summaryCopied"));
+  });
+  document.getElementById("scamEmergencyBtn").addEventListener("click", function(){
+    state.antiScroll = "aa-emergency"; go("antiarnaque");
+  });
+  var docs = document.getElementById("scamDocsBtn");
+  if(docs) docs.addEventListener("click", function(){ go("documents"); });
+  var dem = document.getElementById("scamDemBtn");
+  if(dem) dem.addEventListener("click", function(){ go("demarches"); });
 }
 
 /* ---------------- Settings ---------------- */
@@ -5324,6 +6431,8 @@ function bindSettings(){
             pickupDetail:"", dropDetail:"", recipientName:"", recipientPhone:"",
             senderPhone:"", riderId:""};
           state.pinHash = null; state.enc = null; state.encDocs = [];
+          state.anti = {type:null, answers:{}, message:"", result:null};
+          state.antiReport = {number:"", type:"faux-agent", date:"", amount:"", desc:""};
           lockDocuments();
           save(); closeModal(); toast(t("deletedAllToast")); go("dashboard");
         }},
