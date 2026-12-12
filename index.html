@@ -1482,14 +1482,7 @@ function bindComplaint(){
       ? '<h2>'+esc(t("detailReceipt"))+'</h2><img src="'+p.receipt.data+'" style="max-width:100%">' : "";
     var html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Sama Preuve</title>'+
       '<style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.7;color:#10233F}pre{white-space:pre-wrap;font:inherit}</style></head>'+
-      "<body><pre>"+esc(letter)+"</pre>"+img+"<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
-  });
-}
-</script>
-</body></html>";
+      "<body><pre>"+esc(letter)+"</pre>"+img+"</body></html>";
     downloadBlob(new Blob([html], {type:"text/html"}), "sama-preuve-reclamation.html");
   });
   document.getElementById("complaintForm").addEventListener("submit", function(ev){
@@ -1912,6 +1905,13 @@ window.addEventListener("appinstalled", function(){ toast(t("installDone")); });
 
 load();
 render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
