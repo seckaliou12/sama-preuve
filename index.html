@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sama Preuve">
-<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Gardez vos reçus, garanties et documents importants (acte de naissance, acte de vente…) sur votre téléphone, au Sénégal.">
+<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants sur votre téléphone, plus Sama Démarches : passeport, carte d’identité, casier judiciaire en ligne — pièces, prix officiels et où aller, au Sénégal.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -341,6 +341,47 @@ footer.app-foot button{background:none;border:0;color:var(--blue);font-weight:80
 .scanner-tools button[aria-pressed=true]{background:#fff;color:var(--blue-dark);border-color:#fff}
 @media (max-width:720px){.scanner-adjust{grid-template-columns:1fr}.scanner-stage video{max-height:60vh}}
 
+
+/* ---------- Sama Démarches ---------- */
+.dem-hero{background:linear-gradient(150deg,var(--blue-deep),var(--blue-dark) 55%,var(--blue) 130%);color:#fff;border-radius:22px;padding:26px 24px;box-shadow:var(--shadow);margin-bottom:18px}
+.dem-hero h1{margin:0 0 8px;font-size:clamp(25px,3.4vw,34px)}
+.dem-hero p{margin:0;color:#D8E8FC;line-height:1.6;max-width:44em}
+.dem-hero .pill{margin-top:14px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.dem-news{display:flex;gap:13px;align-items:flex-start;background:var(--green-bg);border:1px solid #BDE6D5;border-radius:15px;padding:16px;margin-bottom:18px}
+.dem-news .aic{color:var(--green);flex:none;margin-top:2px}
+.dem-news h2{margin:0 0 4px;font-size:16.5px;color:#0B4F3A}
+.dem-news p{margin:0;line-height:1.6;font-size:14.5px;color:#14532D}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow-sm);text-align:left;width:100%;color:var(--ink);display:block}
+.guide-card:hover{border-color:#B9D2F4}
+.guide-card .gic{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--blue);display:grid;place-items:center;margin-bottom:12px}
+.guide-card h3{margin:0 0 6px;font-size:17.5px;line-height:1.3}
+.guide-card .gmeta{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55;display:block}
+.guide-card .row{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;align-items:center}
+.guide-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.guide-fact{background:var(--soft2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.guide-fact span{display:flex;gap:7px;align-items:center;font-size:12.5px;font-weight:800;letter-spacing:.03em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+.guide-fact b{font-size:15.5px;line-height:1.45;display:block;color:var(--blue-dark)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.steps li{display:flex;gap:13px;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:15px;align-items:flex-start}
+.steps li:last-child{border-bottom:0}
+.steps li::before{counter-increment:step;content:counter(step);flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px;margin-top:1px}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.55;font-size:15px;cursor:pointer}
+.check-item:last-child{border-bottom:0}
+.check-item input{width:23px;height:23px;accent-color:var(--blue);flex:none;margin-top:1px}
+.check-item.done span{color:var(--muted);text-decoration:line-through}
+.dem-warn{background:var(--amber-bg);border:1px solid #F0DCA6;border-radius:15px;padding:16px 17px;display:flex;gap:12px;align-items:flex-start;margin-top:18px}
+.dem-warn .aic{color:var(--amber);flex:none;margin-top:2px}
+.dem-warn p{margin:0;line-height:1.65;font-size:14.5px;color:#5F4300}
+.dem-sources{margin-top:18px;color:var(--muted);font-size:13.5px;line-height:1.7}
+.dem-sources a{font-weight:700;word-break:break-word}
+@media (max-width:900px){
+  .guide-grid{grid-template-columns:1fr}
+  .bottomnav{grid-template-columns:repeat(7,1fr)}
+  .bottomnav button{font-size:10px;letter-spacing:-.02em;padding:7px 0}
+}
+@media (max-width:520px){.guide-facts{grid-template-columns:1fr}}
+
 @media print{
   .topbar,.sidebar,.bottomnav,footer.app-foot,.no-print{display:none!important}
   body{background:#fff;padding:0}
@@ -429,6 +470,11 @@ function ic(name, size){
     x:'<path d="M18 6 6 18M6 6l12 12"/>',
     refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/>',
     scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M3 12h18"/>',
+    compass:'<circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
+    globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/>',
+    pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+    external:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/>',
+    book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
     wallet:'<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M21 12h-6a2 2 0 0 0 0 4h6z"/>'
   };
   var s = size || 20;
@@ -1098,6 +1144,78 @@ Object.assign(I18N.wo, {
   pinRemovedToast:"Code PIN dindi nañu ko."
 });
 
+
+/* ---- Sama Démarches: texts (FR / EN / WO) ---- */
+Object.assign(I18N.fr, {
+  navDemarches:"Démarches", navDemarchesShort:"Démarches", navDocumentsShort:"Docs",
+  demTitle:"Sama Démarches", demSub:"L’assistant administratif du Sénégal : passeport, carte d’identité, acte de naissance, casier judiciaire… Les pièces, le prix officiel, où aller — sans intermédiaire.",
+  demSearchPh:"Rechercher une démarche : passeport, casier, mariage…",
+  demNoResult:"Aucune démarche ne correspond à cette recherche.",
+  demOnline:"En ligne", demFree:"Guides gratuits",
+  demWhatsNew:"Quoi de neuf",
+  demWhatsNewText:"<b>Mars 2026 :</b> l’extrait du casier judiciaire (bulletin n°3) et le certificat de nationalité se demandent désormais <b>en ligne</b> sur le portail officiel <b>e-Sénégal</b> (e-senegal.sn), d’abord dans les juridictions pilotes.",
+  demUpdatesNote:"Quand une procédure ou un prix change, la nouveauté apparaîtra ici, dans l’application. Les notifications push arriveront dans une prochaine version.",
+  demFee:"Coût officiel", demWhere:"Où aller", demDelay:"Délai", demValidity:"Validité",
+  demWho:"Pour qui ?", demSteps:"Étape par étape", demDocs:"Pièces à préparer",
+  demDocsProgress:"{n} / {total} pièce(s) prête(s) — coché sur ce téléphone",
+  demReset:"Tout décocher", demTips:"Conseils & pièges à éviter",
+  demSources:"Sources consultées", demVerified:"Dernière vérification : décembre 2026",
+  demDisclaimer:"Les prix et procédures peuvent changer. Confirmez toujours le montant exact au guichet avant de payer, et méfiez-vous des faux sites et des intermédiaires qui font payer plus cher : aucun intermédiaire n’est obligatoire.",
+  demAddToDocs:"Ajouter ce document à mes Documents",
+  demOpenOfficial:"Ouvrir le service officiel",
+  demOnlineTitle:"Disponible en ligne",
+  demBodyFr:"Le détail de ce guide est en français (langue de l’administration). Le résumé ci-dessus est dans votre langue.",
+  demHomeTitle:"Sama Démarches — vos papiers, sans stress",
+  demHomeText:"Passeport, carte d’identité, acte de naissance, casier judiciaire en ligne… Les pièces, le prix officiel et où aller, étape par étape. Gratuit.",
+  demHomeBtn:"Voir les démarches", demGuideResults:"Démarches correspondantes"
+});
+Object.assign(I18N.en, {
+  navDemarches:"Procedures", navDemarchesShort:"Guides", navDocumentsShort:"Docs",
+  demTitle:"Sama Démarches", demSub:"The Senegal administrative assistant: passport, ID card, birth certificate, criminal record… The documents, the official fee, where to go — no middleman.",
+  demSearchPh:"Search a procedure: passport, criminal record, marriage…",
+  demNoResult:"No procedure matches this search.",
+  demOnline:"Online", demFree:"Free guides",
+  demWhatsNew:"What changed",
+  demWhatsNewText:"<b>March 2026:</b> the criminal record extract (bulletin n°3) and the nationality certificate can now be requested <b>online</b> on the official <b>e-Sénégal</b> portal (e-senegal.sn), starting with pilot jurisdictions.",
+  demUpdatesNote:"When a procedure or a fee changes, the update will appear here, inside the app. Push notifications will come in a later version.",
+  demFee:"Official fee", demWhere:"Where to go", demDelay:"Delay", demValidity:"Validity",
+  demWho:"Who is it for?", demSteps:"Step by step", demDocs:"Documents to prepare",
+  demDocsProgress:"{n} / {total} document(s) ready — ticked on this phone",
+  demReset:"Untick all", demTips:"Tips & traps to avoid",
+  demSources:"Sources consulted", demVerified:"Last verified: December 2026",
+  demDisclaimer:"Fees and procedures can change. Always confirm the exact amount at the counter before paying, and beware of fake websites and middlemen who overcharge: no middleman is ever required.",
+  demAddToDocs:"Add this document to my Documents",
+  demOpenOfficial:"Open the official service",
+  demOnlineTitle:"Available online",
+  demBodyFr:"The full detail of this guide is in French (the language of the administration). The summary above is in your language.",
+  demHomeTitle:"Sama Démarches — your papers, without stress",
+  demHomeText:"Passport, ID card, birth certificate, criminal record online… The documents, the official fee and where to go, step by step. Free.",
+  demHomeBtn:"See the procedures", demGuideResults:"Matching procedures"
+});
+Object.assign(I18N.wo, {
+  navDemarches:"Yoon yi", navDemarchesShort:"Yoon yi", navDocumentsShort:"Kayit",
+  demTitle:"Sama Démarches", demSub:"Ndimbal administratif Senegaal : passeport, carte d’identité, acte de naissance, casier judiciaire… Kayit yi, prix officiel bi, fu ñu dem — amul intermédiaire.",
+  demSearchPh:"Seet ab yoon : passeport, casier, mariage…",
+  demNoResult:"Amul yoon bu méngoo ak seet bii.",
+  demOnline:"Ci internet", demFree:"Guide yu amul fay",
+  demWhatsNew:"Lan moo bees",
+  demWhatsNewText:"<b>Mars 2026 :</b> casier judiciaire (bulletin n°3) ak certificat de nationalité man nañu leen laaj <b>ci internet</b> ci portail officiel <b>e-Sénégal</b> (e-senegal.sn), ci juridictions pilotes yi laata.",
+  demUpdatesNote:"Su ab yoon walla ab prix soppeekoo, xibaar bu bees bi dina feeñ fii, ci application bi. Notification push dina ñëw ci version bu ñëw.",
+  demFee:"Prix officiel", demWhere:"Fu ñu dem", demDelay:"Jamono", demValidity:"Doole",
+  demWho:"Ku ko war ?", demSteps:"Tartib bi", demDocs:"Kayit yu ñu waajal",
+  demDocsProgress:"{n} / {total} kayit pare na — ci telefòn bii",
+  demReset:"Dindi lépp", demTips:"Ndimbal & pièges yu ñu moytu",
+  demSources:"Sources yu ñu xool", demVerified:"Xool bu mujj : décembre 2026",
+  demDisclaimer:"Prix yi ak yoon yi man nañu soppi. Wóoral saa su nekk montant bu wóor bi ci guichet bi laata fay, te moytul faux sites ak intermédiaires yu faylo lu ëpp : amul intermédiaire bu war.",
+  demAddToDocs:"Yokkal kayit bii ci samay Kayit",
+  demOpenOfficial:"Ubbi service officiel bi",
+  demOnlineTitle:"Am na ci internet",
+  demBodyFr:"Guide bii ci français lañu ko bind lépp (làkku administration bi). Résumé bi ci kaw ci sa làkk la nekk.",
+  demHomeTitle:"Sama Démarches — sa kayit, amul stress",
+  demHomeText:"Passeport, carte d’identité, acte de naissance, casier judiciaire ci internet… Kayit yi, prix officiel bi ak fu ñu dem, tartib-tartib. Amul fay.",
+  demHomeBtn:"Xool yoon yi", demGuideResults:"Yoon yu méngoo"
+});
+
 /* ---------------- State ---------------- */
 var state = {
   lang: "fr", seenWelcome: false, premiumPreview: false,
@@ -1105,6 +1223,7 @@ var state = {
   view: "welcome", selectedId: null, editingId: null,
   selectedDocId: null, editingDocId: null, draftDocFiles: undefined,
   search: "", filter: "all", docSearch: "", docFilter: "all",
+  demarchesChecks: {}, guideId: null, guideSearch: "", presetDoc: null,
   draftReceipt: null, complaintFor: null
 };
 var deferredInstall = null;
@@ -1120,6 +1239,7 @@ function load(){
         state.premiumPreview = !!d.premiumPreview;
         state.products = Array.isArray(d.products) ? d.products : [];
         state.documents = Array.isArray(d.documents) ? d.documents : [];
+        state.demarchesChecks = (d.demarchesChecks && typeof d.demarchesChecks === "object") ? d.demarchesChecks : {};
         state.pinHash = (typeof d.pinHash === "string" && d.pinHash) ? d.pinHash : null;
       }
     }
@@ -1131,7 +1251,8 @@ function save(){
     localStorage.setItem(STORE_KEY, JSON.stringify({
       lang: state.lang, seenWelcome: state.seenWelcome,
       premiumPreview: state.premiumPreview, products: state.products,
-      documents: state.documents, pinHash: state.pinHash
+      documents: state.documents, pinHash: state.pinHash,
+      demarchesChecks: state.demarchesChecks
     }));
     return true;
   }catch(e){ return false; }
@@ -1257,6 +1378,7 @@ var NAV = [
   {view:"products", icon:"box", key:"navProducts"},
   {view:"add", icon:"plus", key:"navAdd"},
   {view:"documents", icon:"folder", key:"navDocuments"},
+  {view:"demarches", icon:"compass", key:"navDemarches"},
   {view:"alerts", icon:"bell", key:"navAlerts"},
   {view:"settings", icon:"gear", key:"navSettings"}
 ];
@@ -1264,6 +1386,7 @@ function navActive(view){
   if(view === "add" && (state.view === "add" || state.view === "edit")) return true;
   if(view === "products" && (state.view === "detail" || state.view === "complaint")) return true;
   if(view === "documents" && ["documents","docAdd","docEdit","docDetail"].indexOf(state.view) !== -1) return true;
+  if(view === "demarches" && (state.view === "demarches" || state.view === "guide")) return true;
   return state.view === view;
 }
 function renderNav(){
@@ -1278,7 +1401,8 @@ function renderNav(){
       return '<button type="button" data-nav="add" aria-label="'+t("navAdd")+'"><span class="add-fab">'+ic("plus",24)+"</span><span>"+t("navAdd")+"</span></button>";
     }
     var dot = (n.view === "alerts" && soon > 0) ? '<span class="bdot">'+soon+"</span>" : "";
-    return '<button type="button" class="'+(navActive(n.view)?"active":"")+'" data-nav="'+n.view+'">'+dot+ic(n.icon,22)+"<span>"+t(n.key)+"</span></button>";
+    var lbl = n.view === "demarches" ? t("navDemarchesShort") : (n.view === "documents" ? t("navDocumentsShort") : t(n.key));
+    return '<button type="button" class="'+(navActive(n.view)?"active":"")+'" data-nav="'+n.view+'">'+dot+ic(n.icon,22)+"<span>"+lbl+"</span></button>";
   }).join("");
   document.querySelectorAll("[data-nav]").forEach(function(b){
     b.addEventListener("click", function(){
@@ -1304,6 +1428,7 @@ function go(view, opts){
   if(view === "docAdd" && !state.premiumPreview && state.documents.length >= DOC_FREE_LIMIT && !opts.force){
     showLimitModal(); return;
   }
+  if(view === "docAdd" && !opts.preset) state.presetDoc = null;
   if(view === "docAdd") state.draftDocFiles = [];
   if(view !== "docEdit") state.editingDocId = null;
   state.view = view;
@@ -1329,6 +1454,8 @@ function render(){
   else if(v === "documents") app.innerHTML = viewDocuments(), bindDocuments();
   else if(v === "docAdd" || v === "docEdit") app.innerHTML = viewDocForm(), bindDocForm();
   else if(v === "docDetail") app.innerHTML = viewDocDetail(), bindDocDetail();
+  else if(v === "demarches") app.innerHTML = viewDemarches(), bindDemarches();
+  else if(v === "guide") app.innerHTML = viewGuide(), bindGuide();
   else if(v === "settings") app.innerHTML = viewSettings(), bindSettings();
   else if(v === "plan") app.innerHTML = viewPlan(), bindPlan();
   else app.innerHTML = viewDashboard(), bindProductCards();
@@ -1423,6 +1550,11 @@ function bindProductCards(){
   if(demo) demo.addEventListener("click", addDemo);
   var all = document.getElementById("seeAllBtn");
   if(all) all.addEventListener("click", function(){ go("products"); });
+  var dem = document.getElementById("dashDemBtn");
+  if(dem) dem.addEventListener("click", function(){ go("demarches"); });
+  document.querySelectorAll("[data-guide]").forEach(function(el){
+    el.addEventListener("click", function(){ state.guideId = el.getAttribute("data-guide"); go("guide"); });
+  });
   var up = document.getElementById("usageUpgrade");
   if(up) up.addEventListener("click", showPremiumModal);
 }
@@ -1485,6 +1617,13 @@ function viewDashboard(){
       "</p>"+
       '<button type="button" class="btn btn-primary" id="dashDocsBtn">'+ic("folder")+" "+t("navDocuments")+"</button>"+
     "</div>";
+  html += '<h2 class="section-title">'+ic("compass",21)+" "+t("demHomeTitle")+"</h2>"+
+    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--soft2)">'+
+      '<span style="color:var(--blue)">'+ic("compass",28)+"</span>"+
+      '<p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600;flex:1;min-width:220px">'+t("demHomeText")+
+        '<br><span class="pill pill-green" style="margin-top:7px">'+ic("globe",13)+" "+t("demOnline")+" : casier judiciaire · certificat de nationalité</span></p>"+
+      '<button type="button" class="btn btn-primary" id="dashDemBtn">'+ic("compass")+" "+t("demHomeBtn")+"</button>"+
+    "</div>";
   setTimeout(function(){
     var top = document.getElementById("dashAddTop");
     if(top) top.addEventListener("click", function(){ go("add"); });
@@ -1531,6 +1670,13 @@ function viewProducts(){
   if(!state.products.length) html += emptyBlock();
   else if(!ps.length) html += '<div class="empty"><div class="eic">'+ic("search",28)+"</div><p style=\"margin-bottom:0\">"+t("noResult")+"</p></div>";
   else html += '<div class="product-list">'+ps.map(productCard).join("")+"</div>";
+  if(q){
+    var guides = matchingGuides(q);
+    if(guides.length){
+      html += '<h2 class="section-title">'+ic("compass",21)+" "+t("demGuideResults")+"</h2>"+
+        '<div class="guide-grid">'+guides.map(guideCard).join("")+"</div>";
+    }
+  }
   return html;
 }
 function bindProducts(){
@@ -2125,7 +2271,7 @@ function exportComplaintPDF(p, v){
    90 days ahead, optional PIN privacy lock. Same on-device storage. */
 var DOC_CATEGORIES = ["identity","property","vehicle","family","studies","other"];
 var DOC_TYPES = {
-  identity: ["birth","idcard","passport"],
+  identity: ["birth","idcard","passport","casier","nationalite"],
   property: ["acteVente","titreFoncier","deliberation"],
   vehicle: ["carteGrise","assurance"],
   family: ["marriage","familyBook"],
@@ -2320,7 +2466,10 @@ function docTypeOptions(cat, selected){
 function viewDocForm(){
   var editing = state.view === "docEdit"
     ? state.documents.filter(function(d){ return d.id === state.editingDocId; })[0] : null;
-  var d = editing || {category:"property", type:"acteVente", title:"", reference:"",
+  var preset = (!editing && state.presetDoc) ? state.presetDoc : null;
+  var d = editing || {category: preset ? preset.category : "property",
+                      type: preset ? preset.type : "acteVente",
+                      title: preset ? preset.title : "", reference:"",
                       issueDate:"", expiryDate:"", notes:"", files:[]};
   if(state.draftDocFiles === undefined) state.draftDocFiles = (d.files || []).slice();
   return '<button type="button" class="back-btn" id="backBtn">'+ic("back",17)+" "+t("back")+"</button>"+
@@ -3112,6 +3261,376 @@ function applyDocFilter(canvas, filter){
   ctx.putImageData(outImg, 0, 0);
 }
 
+/* ---------------- Sama Démarches ----------------
+   Senegal administrative-procedures assistant: free guides with
+   official fees, required documents (tickable checklist kept on
+   this phone), where to go, delays and official online links.
+   Content verified December 2026 against official pages
+   (Ministère de l’Intérieur, Sénégal Services, e-Sénégal). */
+Object.assign(I18N.fr, { docType_casier:"Casier judiciaire (bulletin n°3)", docType_nationalite:"Certificat de nationalité" });
+Object.assign(I18N.en, { docType_casier:"Criminal record (bulletin n°3)", docType_nationalite:"Nationality certificate" });
+Object.assign(I18N.wo, { docType_casier:"Casier judiciaire (bulletin n°3)", docType_nationalite:"Certificat de nationalité" });
+
+var GUIDES = [
+{
+  id:"passeport", icon:"book", online:false, docCat:"identity", docType:"passport",
+  keywords:"passeport passport voyage travel timbre quittance commissariat",
+  title:{fr:"Passeport biométrique", en:"Biometric passport", wo:"Passeport biométrique"},
+  fee:{fr:"20 000 FCFA (10 000 FCFA élèves / étudiants)", en:"20,000 FCFA (10,000 FCFA pupils / students)", wo:"20 000 FCFA (10 000 FCFA jàngkat yi)"},
+  where:{fr:"Commissariat de police de votre domicile", en:"Police station (commissariat) of your home area", wo:"Commissariat bu sa dëkk"},
+  delay:{fr:"Environ 2 semaines de fabrication", en:"About 2 weeks to produce", wo:"Lu tollu 2 ayubés ngir defar ko"},
+  validity:{fr:"4 ans selon le ministère de l’Intérieur (la date inscrite sur le passeport fait foi)", en:"4 years according to the Ministry of the Interior (the date printed on the passport prevails)", wo:"4 at (bésu ñu bind ci passeport bi moo wóor)"},
+  who:"Tout citoyen sénégalais, dès la naissance. Indispensable pour voyager hors de l’espace CEDEAO par avion. Les élèves, étudiants et évacuations sanitaires sont traités en priorité.",
+  steps:[
+    "Préparez vos pièces (voir la liste ci-dessous). Pour un élève ou étudiant, ajoutez le certificat de scolarité ou la carte d’étudiant en cours de validité pour payer 10 000 FCFA au lieu de 20 000 FCFA.",
+    "Payez le timbre fiscal à la Direction de l’Enregistrement, des Domaines et du Timbre : on vous remet une quittance. Gardez-la précieusement, son numéro sert pour le rendez-vous.",
+    "Déposez le dossier au commissariat de police dont relève votre domicile. À Dakar, le dépôt se fait sur rendez-vous : après avoir payé la quittance, appelez le serveur vocal Africatel AVS au 88 628 19 01 (appel surtaxé d’environ 400 FCFA) avec le numéro de quittance. Le rendez-vous peut prendre de 2 à 25 jours selon l’affluence.",
+    "Présentez-vous au rendez-vous avec l’original de votre carte d’identité : photo et empreintes sont prises sur place.",
+    "Retirez votre passeport au commissariat environ 2 semaines après le dépôt, puis photographiez-le dans Sama Preuve (Documents) pour garder une copie en sécurité."
+  ],
+  docs:[
+    "Carte nationale d’identité biométrique : original + copie certifiée conforme",
+    "3 photos d’identité en couleur",
+    "Quittance du timbre fiscal (20 000 FCFA, ou 10 000 FCFA élève / étudiant)",
+    "Élève / étudiant : certificat de scolarité ou carte d’étudiant valide",
+    "Mineur : autorisation parentale + copie certifiée conforme de la CNI du père ou de la mère + certificat de prise en charge (mairie ou justice)",
+    "Renouvellement : ancien passeport + nouvelle quittance",
+    "Perte / vol : déclaration de perte ou de vol, puis dossier complet comme une première demande"
+  ],
+  tips:[
+    "Le passeport ne se demande ni entièrement en ligne, ni auprès d’une agence privée : méfiez-vous des « passeports rapides » vendus bien plus cher que le tarif officiel.",
+    "Diaspora : adressez-vous à l’ambassade ou au consulat du Sénégal de votre pays de résidence ; le rendez-vous en ligne est souvent obligatoire et les tarifs en euros diffèrent.",
+    "Certains commissariats demandent en plus un extrait de naissance récent ou un certificat de résidence : demandez la liste exacte avant de vous déplacer, un document en plus ne coûte rien."
+  ],
+  sources:[
+    {label:"Ministère de l’Intérieur — Passeport ordinaire (fiche officielle)", url:"https://www.interieur.gouv.sn/services/services-aux-usagers/passeport-ordinaire"}
+  ]
+},
+{
+  id:"cni", icon:"idcard", online:false, docCat:"identity", docType:"idcard",
+  keywords:"carte identite identité cni cedeao biométrique duplicata perte",
+  title:{fr:"Carte nationale d’identité (CNI)", en:"National ID card (CNI)", wo:"Carte d’identité (CNI)"},
+  fee:{fr:"Timbre fiscal 1 000 FCFA (page officielle) — confirmez au commissariat", en:"1,000 FCFA tax stamp (official page) — confirm at the station", wo:"Timbre 1 000 FCFA — wóoral ko ci commissariat bi"},
+  where:{fr:"Commissariat, gendarmerie, préfecture ou sous-préfecture du domicile", en:"Police station, gendarmerie, prefecture or sub-prefecture of your home area", wo:"Commissariat, gendarmerie walla préfecture bu sa dëkk"},
+  delay:{fr:"Environ 2 semaines (variable selon le contexte)", en:"About 2 weeks (varies)", wo:"Lu tollu 2 ayubés"},
+  validity:{fr:"10 ans", en:"10 years", wo:"10 at"},
+  who:"Tout citoyen sénégalais dès 5 ans ; la carte est obligatoire dès 15 ans. Elle sert à voter, ouvrir un compte, et elle est exigée pour le passeport. Votre présence physique est obligatoire, pour la demande comme pour le retrait (photo et empreintes). Attention : la CNI ne se fait pas à la mairie.",
+  steps:[
+    "Préparez vos pièces selon votre situation (première demande, renouvellement ou perte — voir la liste ci-dessous).",
+    "Achetez le timbre fiscal et gardez la quittance.",
+    "Présentez-vous en personne au commissariat de police, à la brigade de gendarmerie, à la préfecture ou à la sous-préfecture dont relève votre domicile, avec le dossier complet.",
+    "Photo et empreintes sont prises sur place ; on vous remet un récépissé. Gardez-le : il sert en attendant la carte.",
+    "Retirez la carte environ 2 semaines plus tard, en personne, puis gardez une copie dans Sama Preuve (Documents) avec sa date d’expiration : vous serez prévenu 90 jours avant."
+  ],
+  docs:[
+    "Première demande : extrait de naissance de moins de 3 mois (ou ancienne pièce d’identité)",
+    "Première demande : copie littérale d’acte de naissance",
+    "Première demande : certificat de résidence",
+    "Timbre fiscal de 1 000 FCFA (montant de la page officielle Sénégal Services)",
+    "Renouvellement (CNI expirée) : ancienne CNI + extrait de naissance + copie littérale + quittance de 1 000 FCFA",
+    "Perte / vol : déclaration à la police ou à la gendarmerie, puis certificat de perte + extrait de naissance de moins de 3 mois + copie littérale + certificat de résidence",
+    "En cas de doute sur la nationalité : certificat de nationalité (voir le guide dédié)",
+    "Si vous portez des lunettes : ordonnance ou certificat médical"
+  ],
+  tips:[
+    "Les sources ne donnent pas toutes le même montant : la page officielle Sénégal Services indique un timbre de 1 000 FCFA et une quittance de 6 000 FCFA pour un duplicata après perte, tandis qu’une infographie officielle récente parle de 10 000 FCFA pour une CNI perdue. Confirmez le montant actuel au commissariat avant de payer quoi que ce soit d’autre.",
+    "En période de révision des listes électorales, le timbre peut être réduit (500 FCFA à l’intérieur du pays selon la page officielle).",
+    "Personne ne peut faire la démarche à votre place : refusez tout intermédiaire qui promet une carte sans votre présence."
+  ],
+  onlineText:"La fiche officielle de la démarche est sur le portail Sénégal Services. La demande elle-même se fait en personne, pour la photo et les empreintes.",
+  onlineUrl:"https://bo.senegalservices.sn/demarches/citoyennete-justice-et-securite/nationalite-et-identite/demander-une-carte-nationale-didentite",
+  onlineLabel:"Fiche officielle — Sénégal Services",
+  sources:[
+    {label:"Sénégal Services — Demander une carte nationale d’identité (page officielle)", url:"https://bo.senegalservices.sn/demarches/citoyennete-justice-et-securite/nationalite-et-identite/demander-une-carte-nationale-didentite"}
+  ]
+},
+{
+  id:"naissance", icon:"file", online:false, docCat:"identity", docType:"birth",
+  keywords:"acte naissance extrait copie littérale bulletin mairie état civil birth certificate",
+  title:{fr:"Extrait d’acte de naissance", en:"Birth certificate extract", wo:"Acte de naissance (extrait)"},
+  fee:{fr:"Vignette 200 à 500 FCFA (communes) ; 75 à 150 FCFA (communautés rurales)", en:"200–500 FCFA stamp (towns); 75–150 FCFA (rural communities)", wo:"Vignette 200 ba 500 FCFA"},
+  where:{fr:"Centre d’état civil de la mairie où la naissance a été déclarée", en:"Civil registry office (mairie) where the birth was declared", wo:"Mairie fu ñu bind juddu bi"},
+  delay:{fr:"Le jour même, en général", en:"Usually the same day", wo:"Bés boobu rekk, saa yu bari"},
+  validity:{fr:"Beaucoup de dossiers exigent un extrait de moins de 3 mois", en:"Many files require an extract less than 3 months old", wo:"Dossier yu bari laaj nañu extrait bu amul 3 weer"},
+  who:"Toute personne dont la naissance a été déclarée au Sénégal : l’extrait (ou la copie littérale, plus complète) est la pièce de base de presque toutes les démarches — CNI, passeport, école, mariage, concours. Vous pouvez le demander à tout moment, et redemander une copie en cas de perte.",
+  steps:[
+    "Identifiez la bonne mairie : celle du lieu où la naissance a été DÉCLARÉE — pas forcément le lieu de naissance, et pas votre domicile actuel. C’est elle qui détient le registre.",
+    "Apportez un repère pour retrouver l’acte : ancien extrait ou bulletin de naissance, livret de famille, volet n°1 de l’acte, ou simplement l’année et le numéro d’enregistrement si vous les connaissez. Une pièce d’identité aide aussi.",
+    "Au bureau d’état civil, demandez un extrait ou une copie littérale et payez la vignette (200 à 500 FCFA en commune).",
+    "Récupérez le document, en général le jour même. Vérifiez l’orthographe des noms et la date avant de quitter le guichet : une erreur bloque ensuite la CNI ou le passeport.",
+    "Photographiez l’extrait dans Sama Preuve (Documents) : la prochaine fois, vous aurez le numéro d’acte sous la main."
+  ],
+  docs:[
+    "Ancien extrait ou bulletin de naissance, OU livret de famille, OU volet n°1 de l’acte",
+    "À défaut : l’année et le numéro d’enregistrement de l’acte",
+    "Une pièce d’identité si vous en avez une",
+    "Le montant de la vignette (200 à 500 FCFA en commune)"
+  ],
+  tips:[
+    "Né à l’étranger : ce n’est pas une mairie sénégalaise qu’il faut voir, mais le ministère des Affaires étrangères (MAESE) ou le consulat du Sénégal du pays de naissance, pour l’établissement ou la transcription de l’acte.",
+    "Naissance jamais déclarée dans les délais : il faut un jugement supplétif au tribunal avant de pouvoir obtenir un acte. Le tribunal n’intervient que dans ce cas.",
+    "Les intermédiaires près des mairies ne sont jamais obligatoires pour un document qui coûte quelques centaines de francs."
+  ],
+  sources:[
+    {label:"Commune de Louga — démarches d’état civil (vignette et délais)", url:"https://www.lougacommune.com/demarches.php"},
+    {label:"Commune de Rufisque Ouest — demander un extrait du registre des actes de naissance", url:"https://rufisqueouest.org/demander-un-extrait-du-registre-des-actes-de-naissance/"}
+  ]
+},
+{
+  id:"casier", icon:"shield", online:true, docCat:"identity", docType:"casier",
+  keywords:"casier judiciaire bulletin 3 extrait criminal record e-senegal en ligne online",
+  title:{fr:"Casier judiciaire (bulletin n°3)", en:"Criminal record extract (bulletin n°3)", wo:"Casier judiciaire (bulletin n°3)"},
+  fee:{fr:"400 FCFA au guichet (200 timbre + 200 frais) ; vérifiez le montant affiché en ligne", en:"400 FCFA at the counter (200 stamp + 200 fees); check the amount shown online", wo:"400 FCFA ci guichet bi"},
+  where:{fr:"En ligne sur e-Sénégal, ou greffe du tribunal du lieu de naissance", en:"Online on e-Sénégal, or court registry (greffe) of your birthplace", wo:"Ci internet e-Sénégal, walla greffe tribunal bu fu juddu"},
+  delay:{fr:"1 jour au guichet", en:"1 day at the counter", wo:"Benn bés ci guichet bi"},
+  validity:{fr:"3 mois", en:"3 months", wo:"3 weer"},
+  who:"Le bulletin n°3 est l’extrait que l’on vous demande pour un emploi, un concours, un dossier de visa ou la création d’entreprise. C’est le seul bulletin remis au particulier lui-même (les bulletins n°1 et n°2 sont réservés aux administrations). Il est délivré aux Sénégalais nés au Sénégal, aux Sénégalais nés à l’étranger et aux étrangers résidant au Sénégal.",
+  steps:[
+    "En ligne (depuis mars 2026) : créez votre compte sur le portail officiel e-Sénégal, cherchez la démarche « casier judiciaire », remplissez le formulaire et gardez votre numéro de dossier. Le service démarre dans les juridictions pilotes : si votre tribunal n’est pas encore raccordé, passez par le guichet.",
+    "Au guichet : identifiez le bon greffe — tribunal de grande instance du lieu de NAISSANCE si vous êtes né au Sénégal ; greffe de la Cour d’appel de Dakar si vous êtes né à l’étranger ou étranger résidant au Sénégal.",
+    "Présentez un extrait d’acte de naissance, ou votre carte d’identité (original ou copie certifiée conforme — une copie simple peut être refusée).",
+    "Payez 400 FCFA (200 FCFA de timbre fiscal + 200 FCFA de frais de délivrance) et déposez la demande.",
+    "Retirez le bulletin, en principe le jour même ou le lendemain. Il est valable 3 mois : gardez une copie dans Sama Preuve (Documents) avec la date d’expiration."
+  ],
+  docs:[
+    "Extrait d’acte de naissance, OU carte nationale d’identité (original ou copie certifiée conforme)",
+    "400 FCFA (timbre + frais) pour la demande au guichet",
+    "En ligne : un compte sur e-Sénégal et vos informations d’état civil"
+  ],
+  onlineText:"Depuis mars 2026, la demande se fait en ligne sur le portail officiel e-Sénégal (juridictions pilotes). Les documents délivrés en ligne ont la même valeur que la version papier, selon le ministère de la Justice.",
+  onlineUrl:"https://e-senegal.sn",
+  onlineLabel:"e-Sénégal — portail officiel",
+  tips:[
+    "Attention aux faux sites : dès 2020, le ministère de la Justice a publiquement désavoué un site privé qui se présentait comme son partenaire pour délivrer des casiers. Passez uniquement par e-Sénégal (e-senegal.sn) ou par le greffe du tribunal.",
+    "Le lieu de retrait dépend du lieu de naissance, pas du domicile : se tromper de greffe fait perdre une journée.",
+    "Un casier de plus de 3 mois est généralement refusé dans les dossiers : demandez-le au dernier moment."
+  ],
+  sources:[
+    {label:"e-Sénégal — portail officiel des démarches en ligne", url:"https://e-senegal.sn"}
+  ]
+},
+{
+  id:"nationalite", icon:"users", online:true, docCat:"identity", docType:"nationalite",
+  keywords:"certificat nationalité sénégalaise tribunal e-senegal en ligne online nationality",
+  title:{fr:"Certificat de nationalité", en:"Nationality certificate", wo:"Certificat de nationalité"},
+  fee:{fr:"Environ 2 000 à 3 000 FCFA de timbre — à confirmer au greffe ou sur e-Sénégal", en:"About 2,000–3,000 FCFA stamp — confirm at the registry or on e-Sénégal", wo:"Lu tollu 2 000 ba 3 000 FCFA — wóoral ko"},
+  where:{fr:"En ligne sur e-Sénégal, ou greffe du tribunal d’instance de votre résidence", en:"Online on e-Sénégal, or registry of the district court (tribunal d’instance) of your residence", wo:"Ci internet e-Sénégal, walla greffe tribunal bu sa dëkk"},
+  delay:{fr:"1 à 2 jours au guichet selon les sources ; délai en ligne à vérifier sur le portail", en:"1–2 days at the counter per sources; online delay to check on the portal", wo:"1 ba 2 fan ci guichet bi"},
+  validity:{fr:"Sans limite de durée en principe — il n’est délivré qu’une fois, gardez-le précieusement", en:"No expiry in principle — issued only once, keep it safe", wo:"Amul jeex — benn yoon rekk lañu ko génne"},
+  who:"Le certificat atteste officiellement que vous êtes citoyen sénégalais. On le demande en cas de doute sur la nationalité lors d’une demande de CNI, pour certains concours et emplois publics, et souvent dans les dossiers de passeport de la diaspora auprès d’un consulat. Ni la mairie ni le commissariat ne le délivrent : c’est le tribunal.",
+  steps:[
+    "En ligne (depuis mars 2026) : demandez le certificat sur le portail officiel e-Sénégal, dans les juridictions pilotes, et suivez votre dossier avec son numéro.",
+    "Au guichet : adressez-vous au greffe du tribunal d’instance de votre lieu de résidence. Si vous êtes né à l’étranger, marié à l’étranger ou résidez à l’étranger, seul le Tribunal d’Instance Hors Classe de Dakar est compétent.",
+    "Déposez la demande avec vos pièces d’état civil (voir la liste ci-dessous) et le timbre fiscal.",
+    "Retirez le certificat — 1 à 2 jours selon les sources quand le dossier est complet. Le montant exact du timbre n’est pas publié clairement : confirmez-le au greffe (environ 2 000 FCFA, plus parfois des frais de délivrance).",
+    "Le certificat n’est délivré qu’une fois : photographiez-le immédiatement dans Sama Preuve (Documents). En cas de perte, demandez une expédition (copie certifiée conforme) au greffier en chef du tribunal qui l’a délivré."
+  ],
+  docs:[
+    "Demande adressée au président du tribunal d’instance de votre résidence",
+    "Votre extrait d’acte de naissance de moins de 3 mois (ou copie littérale)",
+    "Extrait de naissance de moins de 3 mois de votre père ou de votre mère (ou copie certifiée conforme de sa CNI)",
+    "Certificat de résidence",
+    "Timbre fiscal d’environ 2 000 FCFA (à confirmer au greffe)"
+  ],
+  onlineText:"Depuis mars 2026, le certificat de nationalité se demande aussi en ligne sur le portail officiel e-Sénégal (juridictions pilotes).",
+  onlineUrl:"https://e-senegal.sn",
+  onlineLabel:"e-Sénégal — portail officiel",
+  tips:[
+    "Les montants rapportés varient (2 000 FCFA de timbre, parfois 2 300 FCFA avec les frais, jusqu’à 3 000 FCFA en ligne) et aucun tarif officiel clair n’est publié : vérifiez le montant affiché sur e-Sénégal ou demandé au greffe avant de payer.",
+    "Tout document rédigé dans une langue autre que le français doit être traduit et certifié par le ministère des Affaires étrangères.",
+    "Ce certificat prouve une nationalité déjà acquise ; il ne faut pas le confondre avec la naturalisation (devenir sénégalais par décret), qui est une procédure différente et beaucoup plus longue."
+  ],
+  sources:[
+    {label:"e-Sénégal — portail officiel des démarches en ligne", url:"https://e-senegal.sn"}
+  ]
+},
+{
+  id:"mariage", icon:"users", online:false, docCat:"family", docType:"marriage",
+  keywords:"mariage acte certificat célébration mairie bans livret famille marriage wedding",
+  title:{fr:"Acte de mariage / célébration", en:"Marriage certificate / civil wedding", wo:"Acte de mariage"},
+  fee:{fr:"Célébration gratuite selon la fiche officielle ; copie d’acte : vignette 200 à 500 FCFA", en:"Ceremony free per the official sheet; copy of the act: 200–500 FCFA stamp", wo:"Célébration bi amul fay ; copie bi 200 ba 500 FCFA"},
+  where:{fr:"Centre principal d’état civil (mairie) du lieu de célébration", en:"Main civil registry office (mairie) of the place of celebration", wo:"Mairie bu fu mariage bi am"},
+  delay:{fr:"Présentez-vous 1 mois avant ; bans publiés 15 jours avant ; acte délivré le jour même", en:"Apply 1 month ahead; banns published 15 days ahead; act issued the same day", wo:"Ñëw 1 weer laata ; acte bi bés boobu"},
+  validity:{fr:"Pour les dossiers, un extrait de moins de 3 mois est souvent exigé", en:"For files, an extract less than 3 months old is often required", wo:"Dossier yi laaj nañu saa yu bari extrait bu amul 3 weer"},
+  who:"Les futurs conjoints qui veulent un mariage civil reconnu : l’acte de mariage et le livret de famille prouvent l’union pour les dossiers administratifs, le regroupement familial, les visas et les droits du conjoint. Un mariage religieux ou coutumier doit être déclaré à l’état civil dans les six mois, sinon un jugement devient nécessaire.",
+  steps:[
+    "Présentez-vous ensemble devant l’officier de l’état civil du centre principal du lieu de célébration, un mois avant la date prévue. Âge minimum : 18 ans pour l’homme, 16 ans pour la femme (sauf dispense du président du tribunal pour motif grave).",
+    "Déposez les pièces : copies des actes de naissance de moins de 3 mois portant la mention « délivrée en vue de mariage », copies certifiées conformes des pièces d’identité des deux conjoints et des deux témoins majeurs.",
+    "Les bans sont publiés 15 jours avant la célébration (sauf dispense du procureur de la République).",
+    "Le jour J, la présence des deux époux et des deux témoins majeurs (un par conjoint, avec pièce d’identité) est obligatoire. Le mari déclare publiquement l’option matrimoniale (monogamie ou polygamie) : parlez-en avant, elle engage.",
+    "Vous recevez le jour même le volet n°1 de l’acte de mariage et deux livrets de famille. Photographiez-les dans Sama Preuve (Documents). Pour une copie plus tard : mairie où le mariage a été enregistré, avec le volet n°1 ou le livret de famille et une vignette de 200 à 500 FCFA."
+  ],
+  docs:[
+    "Copies des actes de naissance des 2 époux, de moins de 3 mois, mention « délivrée en vue de mariage »",
+    "Copies certifiées conformes des pièces d’identité des 2 conjoints",
+    "Copies certifiées conformes des pièces d’identité des 2 témoins majeurs",
+    "Sans acte de naissance : acte de notoriété du tribunal du lieu de naissance",
+    "Certificat de résidence et certificat médical prénuptial : souvent demandés par les mairies (à confirmer sur place)",
+    "Conjoint étranger : pièces supplémentaires du consulat (certificat de capacité à mariage, traductions…) — renseignez-vous tôt"
+  ],
+  tips:[
+    "La fiche officielle indique une célébration gratuite, mais des frais de dossier variables sont rapportés selon les communes : demandez le détail des frais à votre mairie et exigez un reçu pour tout paiement.",
+    "Mariage célébré à la mosquée ou à l’église : déclarez-le à l’état civil dans les six mois pour obtenir l’acte ; après ce délai, il faudra un jugement supplétif au tribunal.",
+    "En cas de perte de l’acte ou du livret : demandez une copie de l’acte de mariage ou un duplicata du livret au centre d’état civil où le mariage a été enregistré."
+  ],
+  onlineText:"La fiche officielle de la démarche est sur le portail Sénégal Services. La célébration elle-même se fait en personne à la mairie.",
+  onlineUrl:"https://bo.senegalservices.sn/demarches/citoyennete-justice-et-securite/etat-civil/demander-la-celebration-dun-mariage",
+  onlineLabel:"Fiche officielle — Sénégal Services",
+  sources:[
+    {label:"Sénégal Services — Demander la célébration d’un mariage (page officielle)", url:"https://bo.senegalservices.sn/demarches/citoyennete-justice-et-securite/etat-civil/demander-la-celebration-dun-mariage"}
+  ]
+}
+];
+
+function guideById(id){
+  return GUIDES.filter(function(g){ return g.id === id; })[0] || null;
+}
+function normText(s){
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+function matchingGuides(q){
+  var nq = normText(q);
+  if(!nq) return GUIDES.slice();
+  return GUIDES.filter(function(g){
+    var hay = normText(g.title.fr + " " + g.title.en + " " + g.title.wo + " " + g.keywords + " " + g.who);
+    return nq.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
+  });
+}
+function guideChecks(g){
+  var c = state.demarchesChecks[g.id] || {};
+  var n = g.docs.filter(function(_, i){ return !!c[i]; }).length;
+  return {map:c, done:n, total:g.docs.length};
+}
+function guideCard(g){
+  var lang = state.lang;
+  var chk = guideChecks(g);
+  return '<button type="button" class="guide-card" data-guide="'+g.id+'">'+
+    '<span class="gic">'+ic(g.icon,24)+"</span>"+
+    "<h3>"+esc(g.title[lang] || g.title.fr)+"</h3>"+
+    '<span class="gmeta">'+ic("wallet",14)+" "+esc(g.fee[lang] || g.fee.fr)+
+      "<br>"+ic("pin",14)+" "+esc(g.where[lang] || g.where.fr)+
+      "<br>"+ic("clock",14)+" "+esc(g.delay[lang] || g.delay.fr)+"</span>"+
+    '<span class="row">'+
+      (g.online ? '<span class="pill pill-green">'+ic("globe",13)+" "+t("demOnline")+"</span>" : "")+
+      (chk.done ? '<span class="pill pill-blue">'+ic("check",13)+" "+chk.done+" / "+chk.total+"</span>" : "")+
+      '<span class="pill pill-grey">'+t("demFree")+"</span>"+
+    "</span></button>";
+}
+function viewDemarches(){
+  var guides = matchingGuides(state.guideSearch);
+  var html = '<section class="dem-hero">'+
+    '<span class="hero-eyebrow">'+ic("compass",15)+" Sama Démarches</span>"+
+    "<h1>"+t("demTitle")+"</h1><p>"+t("demSub")+"</p>"+
+    '<span class="pill">'+ic("check",14)+" "+t("demFree")+" · "+t("demVerified")+"</span>"+
+  "</section>";
+  html += '<div class="dem-news"><span class="aic">'+ic("bell",22)+"</span><div>"+
+    "<h2>"+t("demWhatsNew")+"</h2><p>"+t("demWhatsNewText")+"<br>"+t("demUpdatesNote")+"</p></div></div>";
+  html += '<div class="searchbar"><div class="grow"><span class="sic">'+ic("search",18)+"</span>"+
+    '<input type="search" id="guideSearchInput" placeholder="'+esc(t("demSearchPh"))+'" value="'+esc(state.guideSearch)+'" aria-label="'+esc(t("demSearchPh"))+'"></div></div>';
+  html += guides.length
+    ? '<div class="guide-grid">'+guides.map(guideCard).join("")+"</div>"
+    : '<div class="empty"><div class="eic">'+ic("search",28)+'</div><p style="margin-bottom:0">'+t("demNoResult")+"</p></div>";
+  html += '<div class="dem-warn"><span class="aic">'+ic("alert",21)+"</span><p><b>"+t("demVerified")+".</b> "+t("demDisclaimer")+"</p></div>";
+  return html;
+}
+function bindDemarches(){
+  document.querySelectorAll("[data-guide]").forEach(function(el){
+    el.addEventListener("click", function(){ state.guideId = el.getAttribute("data-guide"); go("guide"); });
+  });
+  var s = document.getElementById("guideSearchInput");
+  if(s) s.addEventListener("input", function(){
+    state.guideSearch = s.value;
+    var pos = s.selectionStart;
+    render();
+    var again = document.getElementById("guideSearchInput");
+    if(again){ again.focus(); try{ again.setSelectionRange(pos,pos); }catch(e){} }
+  });
+}
+function viewGuide(){
+  var g = guideById(state.guideId) || GUIDES[0];
+  var lang = state.lang;
+  var chk = guideChecks(g);
+  var pct = chk.total ? Math.round(chk.done / chk.total * 100) : 0;
+  var html = '<button type="button" class="back-btn" id="guideBackBtn">'+ic("back",17)+" "+t("back")+"</button>"+
+    '<div class="page-head"><div><h1>'+esc(g.title[lang] || g.title.fr)+"</h1>"+
+    (lang !== "fr" ? "<p>"+esc(g.title.fr)+"</p>" : "")+"</div>"+
+    '<span class="spacer"></span>'+
+    (g.online ? '<span class="pill pill-green">'+ic("globe",13)+" "+t("demOnline")+"</span>" : "")+
+    '<span class="pill pill-grey">'+t("demFree")+"</span></div>";
+  html += '<section class="guide-facts">'+
+    '<div class="guide-fact"><span>'+ic("wallet",15)+" "+t("demFee")+"</span><b>"+esc(g.fee[lang] || g.fee.fr)+"</b></div>"+
+    '<div class="guide-fact"><span>'+ic("pin",15)+" "+t("demWhere")+"</span><b>"+esc(g.where[lang] || g.where.fr)+"</b></div>"+
+    '<div class="guide-fact"><span>'+ic("clock",15)+" "+t("demDelay")+"</span><b>"+esc(g.delay[lang] || g.delay.fr)+"</b></div>"+
+    '<div class="guide-fact"><span>'+ic("calendar",15)+" "+t("demValidity")+"</span><b>"+esc(g.validity[lang] || g.validity.fr)+"</b></div>"+
+  "</section>";
+  if(g.onlineUrl){
+    html += '<div class="card" style="margin-bottom:18px;border-color:#BDE6D5;background:var(--green-bg)">'+
+      "<h2>"+ic(g.online ? "globe" : "file",20)+" "+t("demOnlineTitle")+"</h2>"+
+      '<p class="sub" style="color:#14532D">'+esc(g.onlineText || "")+"</p>"+
+      '<a class="btn btn-primary" href="'+g.onlineUrl+'" target="_blank" rel="noopener noreferrer">'+
+        ic("external",17)+" "+esc(g.onlineLabel || t("demOpenOfficial"))+"</a></div>";
+  }
+  if(lang !== "fr"){
+    html += '<div class="doc-banner"><span class="aic">'+ic("book",20)+"</span><p>"+t("demBodyFr")+"</p></div>";
+  }
+  html += '<section class="card" style="margin-bottom:18px"><h2>'+t("demWho")+"</h2>"+
+    '<p style="margin:0;line-height:1.65;color:var(--muted);font-weight:600">'+esc(g.who)+"</p></section>";
+  html += '<section class="card" style="margin-bottom:18px"><h2>'+t("demSteps")+"</h2>"+
+    '<ol class="steps">'+g.steps.map(function(st){ return "<li><span>"+esc(st)+"</span></li>"; }).join("")+"</ol></section>";
+  html += '<section class="card" style="margin-bottom:18px"><h2>'+t("demDocs")+"</h2>"+
+    '<div class="usage" style="margin-bottom:6px"><p>'+t("demDocsProgress",{n:chk.done,total:chk.total})+"</p>"+
+    '<div class="bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div></div>'+
+    g.docs.map(function(d, i){
+      var on = !!chk.map[i];
+      return '<label class="check-item'+(on ? " done" : "")+'">'+
+        '<input type="checkbox" data-check="'+i+'"'+(on ? " checked" : "")+"><span>"+esc(d)+"</span></label>";
+    }).join("")+
+    (chk.done ? '<button type="button" class="btn btn-ghost btn-sm" id="guideResetBtn" style="margin-top:12px">'+ic("refresh",15)+" "+t("demReset")+"</button>" : "")+
+  "</section>";
+  html += '<section class="card"><h2>'+t("demTips")+"</h2>"+
+    '<ul class="check-list">'+g.tips.map(function(tp){
+      return '<li><span class="cic">'+ic("alert",14)+"</span><span>"+esc(tp)+"</span></li>";
+    }).join("")+"</ul>"+
+    '<div class="action-stack"><button type="button" class="btn btn-primary btn-block" id="guideAddDocBtn">'+
+      ic("folder")+" "+t("demAddToDocs")+"</button></div>"+
+  "</section>";
+  html += '<div class="dem-warn"><span class="aic">'+ic("alert",21)+"</span><p><b>"+t("demVerified")+".</b> "+t("demDisclaimer")+"</p></div>";
+  html += '<p class="dem-sources"><b>'+t("demSources")+" :</b><br>"+
+    g.sources.map(function(src){
+      return '<a href="'+src.url+'" target="_blank" rel="noopener noreferrer">'+esc(src.label)+"</a>";
+    }).join("<br>")+"</p>";
+  return html;
+}
+function bindGuide(){
+  var g = guideById(state.guideId) || GUIDES[0];
+  var back = document.getElementById("guideBackBtn");
+  if(back) back.addEventListener("click", function(){ go("demarches"); });
+  document.querySelectorAll("[data-check]").forEach(function(box){
+    box.addEventListener("change", function(){
+      if(!state.demarchesChecks[g.id]) state.demarchesChecks[g.id] = {};
+      state.demarchesChecks[g.id][box.getAttribute("data-check")] = box.checked;
+      save();
+      var lbl = box.closest(".check-item");
+      if(lbl) lbl.classList.toggle("done", box.checked);
+      var chk = guideChecks(g);
+      var usage = document.querySelector(".usage p");
+      if(usage) usage.textContent = t("demDocsProgress",{n:chk.done,total:chk.total});
+      var bar = document.querySelector(".usage .bar i");
+      if(bar) bar.style.width = (chk.total ? Math.round(chk.done/chk.total*100) : 0) + "%";
+    });
+  });
+  var reset = document.getElementById("guideResetBtn");
+  if(reset) reset.addEventListener("click", function(){
+    state.demarchesChecks[g.id] = {}; save(); render();
+  });
+  var add = document.getElementById("guideAddDocBtn");
+  if(add) add.addEventListener("click", function(){
+    state.presetDoc = {category:g.docCat, type:g.docType, title:g.title.fr};
+    go("docAdd", {preset:true});
+  });
+}
+
+
 /* ---------------- Settings ---------------- */
 function viewSettings(){
   var langs = [["fr","Français"],["wo","Wolof"],["en","English"]];
@@ -3198,7 +3717,8 @@ function bindSettings(){
   document.getElementById("exportBtn").addEventListener("click", function(){
     var data = {
       app: "Sama Preuve", version: 2, exportedAt: new Date().toISOString(),
-      lang: state.lang, products: state.products, documents: state.documents
+      lang: state.lang, products: state.products, documents: state.documents,
+      demarchesChecks: state.demarchesChecks
     };
     downloadBlob(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}),
       "sama-preuve-export-" + todayISO() + ".json");
@@ -3218,6 +3738,7 @@ function bindSettings(){
         state.documents = Array.isArray(d.documents)
           ? d.documents.filter(function(doc){ return doc && doc.title && Array.isArray(doc.files); })
           : [];
+        if(d.demarchesChecks && typeof d.demarchesChecks === "object") state.demarchesChecks = d.demarchesChecks;
         save(); render(); toast(t("importedToast"));
       }catch(e){ toast(t("importErr")); }
     };
@@ -3228,7 +3749,7 @@ function bindSettings(){
       title: t("deleteAllTitle"), text: t("deleteAllText"),
       actions: [
         {label: t("confirmDelete"), cls:"btn-danger", fn:function(){
-          state.products = []; state.documents = [];
+          state.products = []; state.documents = []; state.demarchesChecks = {};
           state.pinHash = null; state.docsUnlocked = false;
           save(); closeModal(); toast(t("deletedAllToast")); go("dashboard");
         }},
