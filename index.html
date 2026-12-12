@@ -8,11 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sama Preuve">
-<meta name="description" content="Sama Preuve — Vos achats. Vos preuves. Votre tranquillité. Gardez vos reçus et garanties sur votre téléphone, au Sénégal.">
+<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Gardez vos reçus, garanties et documents importants (acte de naissance, acte de vente…) sur votre téléphone, au Sénégal.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<title>Sama Preuve — Vos achats. Vos preuves. Votre tranquillité.</title>
+<title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1769E0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -185,7 +184,7 @@ main{min-width:0}
 .receipt-box{border:1.5px dashed #B9D2F4;border-radius:15px;background:var(--soft2);padding:16px;text-align:center}
 .receipt-box img{max-width:100%;max-height:380px;border-radius:11px;box-shadow:var(--shadow-sm);background:#fff}
 .receipt-box p{color:var(--muted);line-height:1.55;font-size:14px;margin:8px 0 0}
-.upload-row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.upload-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:11px}
 .upload-btn{display:flex;flex-direction:column;align-items:center;gap:7px;border:1.5px dashed #9CC0F2;background:var(--soft2);
   border-radius:15px;padding:19px 12px;font-weight:800;color:var(--blue-dark);font-size:14.5px;text-align:center;line-height:1.35}
 .upload-btn small{font-weight:600;color:var(--muted);font-size:12.5px}
@@ -243,11 +242,11 @@ footer.app-foot button{background:none;border:0;color:var(--blue);font-weight:80
   .features{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
   .product-list,.detail-grid,.two-col{grid-template-columns:1fr}
-  .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;
+  .bottomnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;
     background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);
     padding:6px 6px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .bottomnav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;
-    font-size:11.5px;font-weight:800;color:var(--muted);padding:7px 2px;border-radius:12px;min-height:54px;position:relative}
+    font-size:10.5px;font-weight:800;color:var(--muted);padding:7px 1px;border-radius:12px;min-height:54px;position:relative}
   .bottomnav button.active{color:var(--blue)}
   .bottomnav .add-fab{background:var(--blue);color:#fff;border-radius:50%;width:50px;height:50px;display:grid;place-items:center;margin:-16px auto 0;box-shadow:0 10px 22px rgba(23,105,224,.4)}
   .bottomnav .bdot{position:absolute;top:5px;right:calc(50% - 19px);background:var(--amber);color:#fff;border-radius:99px;font-size:10.5px;padding:0 6px;line-height:16px}
@@ -262,6 +261,86 @@ footer.app-foot button{background:none;border:0;color:var(--blue);font-weight:80
   .topbar-in{padding:9px 13px}
   .shell{padding-left:13px;padding-right:13px}
 }
+
+/* ---------- Documents ---------- */
+.doc-group-title{font-size:17px;margin:24px 0 12px;color:var(--blue-dark);display:flex;align-items:center;gap:9px}
+.doc-group-title:first-of-type{margin-top:4px}
+.pin-card{max-width:440px;margin:34px auto;text-align:center}
+.pin-card .eic{width:64px;height:64px;border-radius:19px;background:var(--soft);color:var(--blue);display:grid;place-items:center;margin:0 auto 15px}
+.pin-card h1{font-size:24px;margin:0 0 8px}
+.pin-card p{color:var(--muted);line-height:1.6;margin:0 0 18px}
+.pin-input{width:100%;text-align:center;font-size:30px;font-weight:800;letter-spacing:.55em;text-indent:.55em;
+  border:1.5px solid var(--line);border-radius:14px;padding:13px;background:#fff;color:var(--ink)}
+.pin-input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(23,105,224,.18)}
+.pin-error{color:var(--red);font-weight:800;min-height:22px;margin:12px 0 0}
+.pin-fields{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+.pin-fields input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;font-weight:700;text-align:center;letter-spacing:.3em}
+.doc-banner{display:flex;gap:13px;align-items:center;background:var(--amber-bg);border:1px solid #F0DCA6;border-radius:15px;padding:15px 16px;margin-bottom:18px;flex-wrap:wrap}
+.doc-banner p{margin:0;line-height:1.55;font-size:14.5px;color:#5F4300;flex:1;min-width:220px}
+.doc-banner .aic{color:var(--amber);flex:none}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.photo-thumb{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft2);padding:0;text-align:left}
+.photo-thumb img{width:100%;height:150px;object-fit:cover;display:block}
+.photo-thumb span{display:block;padding:8px 10px;font-size:12.5px;font-weight:800;color:var(--blue-dark)}
+.draft-list{display:grid;gap:10px;margin-top:14px}
+.draft-row{display:flex;gap:11px;align-items:center;background:var(--green-bg);border:1px solid #BDE6D5;border-radius:13px;padding:9px 12px}
+.draft-row img{width:46px;height:46px;object-fit:cover;border-radius:9px;flex:none}
+.draft-row .grow{flex:1;min-width:0}
+.draft-row b{display:block;font-size:13.5px;word-break:break-all;line-height:1.35}
+.draft-row small{color:var(--green);font-weight:700}
+.draft-row .mini-btns{display:flex;gap:5px;flex:none}
+.draft-row .mini-btns button{border:1px solid var(--line);background:#fff;border-radius:9px;min-height:36px;min-width:36px;display:grid;place-items:center;color:var(--blue-dark);font-weight:800}
+.viewer-back{position:fixed;inset:0;background:rgba(6,20,40,.94);z-index:95;display:flex;flex-direction:column;
+  padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.viewer-top{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:10px}
+.viewer-top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewer-top button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:11px;
+  min-height:42px;padding:8px 13px;font-weight:800;display:inline-flex;gap:7px;align-items:center}
+.viewer-img{flex:1;min-height:0;display:grid;place-items:center}
+.viewer-img img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+.viewer-nav{display:flex;gap:10px;justify-content:center;align-items:center;color:#fff;margin-top:12px;font-weight:800}
+.viewer-nav button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:11px;min-height:44px;min-width:52px;display:grid;place-items:center}
+@media (max-width:520px){.pin-fields{grid-template-columns:1fr}.photo-grid{grid-template-columns:1fr 1fr}}
+
+
+/* ---------- In-app document scanner ---------- */
+.scanner-back{position:fixed;inset:0;background:#06142A;z-index:96;color:#fff;overflow:auto;
+  padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.scanner-wrap{max-width:880px;margin:0 auto}
+.scanner-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.scanner-top h2{flex:1;margin:0;font-size:20px}
+.scanner-top button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;
+  border-radius:11px;min-height:42px;padding:8px 13px;font-weight:800;display:inline-flex;gap:7px;align-items:center}
+.scanner-stage{position:relative;border-radius:18px;overflow:hidden;background:#000}
+.scanner-stage video{width:100%;max-height:68vh;object-fit:cover;display:block}
+.scanner-guide{position:absolute;inset:7% 6%;border:2.5px dashed rgba(255,255,255,.92);border-radius:14px;pointer-events:none;
+  box-shadow:0 0 0 999px rgba(6,20,42,.38)}
+.scanner-guide::before,.scanner-guide::after{content:"";position:absolute;width:34px;height:34px;border:5px solid #4DA3FF}
+.scanner-guide::before{left:-4px;top:-4px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.scanner-guide::after{right:-4px;bottom:-4px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.scanner-hint{text-align:center;color:#C9DEFA;font-weight:700;line-height:1.55;margin:14px 6px}
+.scanner-actions{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.scanner-capture{width:76px;height:76px;border-radius:50%;border:6px solid rgba(255,255,255,.55);
+  background:#fff;display:grid;place-items:center;color:var(--blue-dark);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.scanner-msg{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:16px;
+  padding:20px;line-height:1.65;text-align:center;margin-top:16px}
+.scanner-adjust{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.scanner-crop{position:relative;border-radius:16px;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+.scanner-crop img{width:100%;display:block;max-height:62vh;object-fit:contain;background:#111}
+.scanner-crop svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scanner-handle{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;
+  background:rgba(23,105,224,.92);border:3.5px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.5);
+  touch-action:none;cursor:grab;z-index:3;padding:0;min-height:38px}
+.scanner-handle:active{cursor:grabbing;background:#4DA3FF}
+.scanner-preview{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px}
+.scanner-preview h3{margin:0 0 10px;font-size:15px}
+.scanner-preview canvas{width:100%;max-height:46vh;object-fit:contain;background:#fff;border-radius:10px;display:block}
+.scanner-tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.scanner-tools button{flex:1;min-width:104px;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.3);
+  color:#fff;border-radius:12px;min-height:46px;padding:9px 10px;font-weight:800;display:inline-flex;gap:7px;align-items:center;justify-content:center}
+.scanner-tools button[aria-pressed=true]{background:#fff;color:var(--blue-dark);border-color:#fff}
+@media (max-width:720px){.scanner-adjust{grid-template-columns:1fr}.scanner-stage video{max-height:60vh}}
+
 @media print{
   .topbar,.sidebar,.bottomnav,footer.app-foot,.no-print{display:none!important}
   body{background:#fff;padding:0}
@@ -278,7 +357,7 @@ footer.app-foot button{background:none;border:0;color:var(--blue);font-weight:80
       <span class="logo-mark" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="m9.5 12 2 2 3.5-4"/></svg>
       </span>
-      <span><b>Sama Preuve</b><small id="logoTag">VOS ACHATS · VOS PREUVES</small></span>
+      <span><b>Sama Preuve</b><small id="logoTag">VOS ACHATS · VOS DOCUMENTS</small></span>
     </button>
     <div class="top-actions">
       <div class="lang-switch" role="group" aria-label="Language / Langue">
@@ -342,6 +421,14 @@ function ic(name, size){
     star:'<path d="m12 2.5 3 6.1 6.7 1-4.9 4.7 1.2 6.7L12 17.8 6 21l1.2-6.7L2.3 9.6l6.7-1z"/>',
     lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+    folder:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+    idcard:'<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2.2"/><path d="M5.5 16.5c.6-1.4 1.4-2 2.5-2s1.9.6 2.5 2M14 9.5h5M14 13h5"/>',
+    car:'<path d="M5 16 6.5 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 2 1.5L19 16"/><path d="M3 16h18v4h-2.5M3 20h2.5"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/>',
+    users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 15.4c1.6.8 2.6 2.3 3 4.6"/>',
+    grad:'<path d="m12 4 10 4.5-10 4.5L2 8.5z"/><path d="M6 10.8V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.2M22 8.5V15"/>',
+    x:'<path d="M18 6 6 18M6 6l12 12"/>',
+    refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/>',
+    scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M3 12h18"/>',
     wallet:'<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M21 12h-6a2 2 0 0 0 0 4h6z"/>'
   };
   var s = size || 20;
@@ -709,11 +796,316 @@ wo:{
 }
 };
 
+/* ---- Documents section: texts + updated copy (FR / EN / WO) ---- */
+Object.assign(I18N.fr, {
+  tagline:"Vos achats. Vos documents. Votre tranquillité.",
+  logoTag:"VOS ACHATS · VOS DOCUMENTS",
+  navDocuments:"Documents",
+  sideNote:"Reçus, garanties et documents importants sont gardés sur ce téléphone uniquement. Aucun compte, aucun envoi vers un serveur.",
+  heroEyebrow:"Sénégal · Reçus, garanties & documents",
+  heroTitle:'Ne perdez plus jamais <span class="accent">un reçu</span>, ni un acte de vente.',
+  heroLead:"Photographiez vos reçus de téléviseur, réfrigérateur ou téléphone — et vos documents importants : acte de naissance, acte de vente de votre maison ou terrain, passeport, carte grise. Sama Preuve garde les preuves, suit les dates de fin de garantie et d’expiration, et prépare un dossier de réclamation propre, en PDF.",
+  heroTrust:"Gratuit jusqu’à 3 produits et 3 documents. Tout reste sur votre téléphone — rien n’est envoyé sur Internet.",
+  phoneDoc:"Acte de vente — terrain", phoneDocMeta:"3 pages gardées en sécurité",
+  feat2T:"2 · Gardez vos documents importants", feat2:"Acte de naissance, acte de vente, titre foncier, passeport, diplômes… Photographiez chaque page, protégez la section par un code PIN, et retrouvez tout en quelques secondes.",
+  feat3T:"3 · Alertes & réclamations", feat3:"Sama Preuve vous signale les garanties qui se terminent sous 30 jours et les documents qui expirent sous 90 jours. En cas de panne, exportez un dossier de réclamation en PDF imprimable.",
+  premiumText:"Produits et documents illimités, pour toute la maison et toute la famille. Le paiement arrive bientôt — dans cette version, aucun paiement n’est demandé.",
+  dashSub:"Voici vos achats, vos documents et vos garanties.",
+  premiumCardText:"Gratuit jusqu’à 3 produits et 3 documents. Premium débloque les produits et documents illimités pour toute la famille. Le paiement (Wave, Orange Money…) arrive dans une prochaine version : rien à payer aujourd’hui.",
+  premiumModalText:"<b>1 000 FCFA par an</b> pour garder les reçus, garanties et documents importants de toute la famille, sans limite. Le paiement mobile arrive dans la prochaine version. Aujourd’hui, activez l’aperçu gratuit pour tester sans limite.",
+  premiumOn:"Aperçu Premium activé : produits et documents illimités sur cet appareil.",
+  usagePremium:"<b>Premium (aperçu) :</b> produits et documents illimités activés sur cet appareil.",
+  limitText:"La version gratuite garde jusqu’à 3 produits et 3 documents. <b>Premium (1 000 FCFA/an)</b> débloque tout, sans limite. Le paiement arrive bientôt — en attendant, vous pouvez activer l’aperçu Premium gratuit dans les Réglages pour continuer vos tests.",
+  setExportText:"Téléchargez une copie de vos produits, reçus et documents (fichier JSON), à garder en lieu sûr. Le code PIN n’est pas inclus.",
+  setDeleteText:"Efface définitivement tous les produits, reçus et documents gardés sur cet appareil, ainsi que le code PIN. Pensez à exporter avant.",
+  deleteAllText:"Tous vos produits, reçus et documents seront effacés de ce téléphone, définitivement, ainsi que le code PIN. Exportez d’abord une copie si vous voulez les garder.",
+  privacyText:"Vos reçus, vos documents et vos données restent uniquement sur ce téléphone : aucun compte, aucun envoi vers un serveur, aucune copie chez Sama Preuve. <b>Attention :</b> ils ne sont <b>pas chiffrés</b> par l’application. Un acte de vente, une carte d’identité ou un passeport sont des documents sensibles : si votre téléphone est perdu ou volé, une personne qui l’ouvre pourrait les voir, et vos preuves seraient perdues avec lui. Le code PIN de la section Documents est un verrou de confidentialité, pas un chiffrement. <b>Gardez toujours votre téléphone verrouillé par un code ou votre empreinte</b>, et exportez une copie de vos données de temps en temps.",
+  footText:"Sama Preuve · samapreuve.com · Vos achats. Vos documents. Votre tranquillité.",
+  addChoiceTitle:"Que voulez-vous ajouter ?",
+  addChoicePurchase:"Un achat (reçu & garantie)",
+  addChoiceDoc:"Un document important",
+  docsTitle:"Mes documents",
+  docsSub:"Acte de naissance, acte de vente, passeport… vos papiers importants, en sécurité sur ce téléphone.",
+  addDocument:"Ajouter un document",
+  docsEmptyTitle:"Vos papiers importants, au même endroit",
+  docsEmptyText:"Ajoutez votre acte de naissance, l’acte de vente de votre maison ou de votre terrain, votre passeport… Photographiez chaque page : si le papier se perd, la preuve reste.",
+  docsSearchPh:"Rechercher un document, un numéro…",
+  docsNoResult:"Aucun document ne correspond à cette recherche.",
+  docUsageFree:"<b>Version gratuite :</b> {n} / 3 documents utilisés.",
+  docCat_identity:"Identité", docCat_property:"Propriété", docCat_vehicle:"Véhicule",
+  docCat_family:"Famille", docCat_studies:"Études & travail", docCat_other:"Autre",
+  docType_birth:"Acte de naissance", docType_idcard:"Carte d’identité", docType_passport:"Passeport",
+  docType_acteVente:"Acte de vente (maison / terrain)", docType_titreFoncier:"Titre foncier",
+  docType_deliberation:"Délibération", docType_carteGrise:"Carte grise", docType_assurance:"Assurance",
+  docType_marriage:"Acte de mariage", docType_familyBook:"Livret de famille",
+  docType_diploma:"Diplôme", docType_contract:"Contrat", docType_other:"Autre document",
+  docAddTitle:"Ajouter un document", docEditTitle:"Modifier le document",
+  docAddSub:"Choisissez le type de document, puis photographiez chaque page, dans l’ordre.",
+  docCategory:"Catégorie", docType:"Type de document",
+  docTitle:"Titre", docTitleHint:"Laissez vide pour utiliser le type de document. Ex. « Acte de vente — terrain à Thiès ».",
+  docRef:"Numéro / référence (facultatif)", docRefPh:"Ex. N° 1234/2026",
+  docIssue:"Date de délivrance (facultatif)",
+  docExpiry:"Date d’expiration (facultatif)", docExpiryHint:"Passeport, carte d’identité, assurance… Sama Preuve vous préviendra 90 jours avant.",
+  docNotesPh:"Ex. Original gardé chez ma mère à Dakar",
+  docPages:"Les pages du document",
+  docPagesSub:"Un acte de vente a souvent plusieurs pages : photographiez-les une par une, dans l’ordre. Vous pouvez aussi importer des photos ou un PDF.",
+  docScanBtn:"Photographier une page", docScanSub:"Ouvrir l’appareil photo",
+  docUploadBtn:"Importer des fichiers", docUploadSub:"Photos ou PDF, plusieurs à la fois",
+  docPage:"Page {n}", docPagesCount:"{n} page(s)", docPdfKept:"PDF gardé sur ce téléphone",
+  docErrFile:"Ajoutez au moins une photo ou un PDF du document.",
+  docErrDates:"La date d’expiration ne peut pas être avant la date de délivrance.",
+  docErrStorage:"Il n’y a plus assez de place sur ce téléphone pour garder ce document. Retirez une page ou exportez vos données.",
+  docSavedToast:"Document enregistré. Vos papiers sont en sécurité sur ce téléphone.",
+  docUpdatedToast:"Document mis à jour.",
+  docDetailPages:"Pages du document",
+  docNoPages:"Aucune page gardée pour ce document.",
+  docDownloadPdf:"Télécharger en PDF",
+  docDownloadFile:"Télécharger ce fichier",
+  docDelete:"Supprimer ce document",
+  docDeleteTitle:"Supprimer ce document ?",
+  docDeleteText:"« {name} » et ses pages seront effacés de ce téléphone. Cette action est définitive.",
+  docDeletedToast:"Document supprimé.",
+  docExpiresOn:"Expire le", docIssuedOn:"Délivré le", docReference:"Référence",
+  docExpired:"Document expiré", docExpiringSoon:"Expire bientôt", docValid:"En cours de validité",
+  docNoExpiry:"Sans date d’expiration",
+  alertsDocsSoon:"Documents qui expirent dans les 90 jours",
+  alertsDocsExpired:"Documents déjà expirés",
+  alertsTitle:"Alertes",
+  alertsSub:"Garanties et documents qui se terminent bientôt, pour agir à temps.",
+  docLockedAlert:"Document protégé par code PIN",
+  docLockedAlertMeta:"Entrez votre code PIN pour voir ce document.",
+  dashDocsTitle:"Mes documents importants",
+  dashDocsText:"{n} document(s) gardé(s) sur ce téléphone.",
+  dashDocsEmpty:"Acte de naissance, acte de vente, passeport… gardez une copie de vos papiers importants ici.",
+  dashDocsSoon:"{n} document(s) expire(nt) sous 90 jours.",
+  pinBannerText:"<b>Protégez vos documents.</b> Un acte de vente ou une carte d’identité sont sensibles : définissez un code PIN à 4 chiffres pour verrouiller cette section.",
+  pinBannerBtn:"Définir un code PIN",
+  pinLockTitle:"Documents verrouillés",
+  pinLockText:"Entrez votre code PIN à 4 chiffres pour ouvrir vos documents.",
+  pinUnlock:"Ouvrir", pinWrong:"Code PIN incorrect. Essayez encore.",
+  pinForgot:"Code oublié ? Il ne peut pas être récupéré. Vous pouvez tout supprimer dans les Réglages, mais vos documents seront effacés avec.",
+  pinLockNow:"Verrouiller",
+  pinSetTitle:"Code PIN des documents",
+  pinSetText:"Un code à 4 chiffres pour ouvrir la section Documents. C’est un verrou de confidentialité, pas un chiffrement : gardez aussi votre téléphone verrouillé.",
+  pinIsSet:"Un code PIN protège vos documents.",
+  pinNewPh:"Nouveau code (4 chiffres)", pinConfirmPh:"Confirmer le code", pinCurrentPh:"Code actuel",
+  pinSetBtn:"Définir le code PIN", pinChangeBtn:"Changer le code PIN", pinRemoveBtn:"Retirer le code PIN",
+  pinErrFormat:"Le code PIN doit contenir exactement 4 chiffres.",
+  pinErrMatch:"Les deux codes ne correspondent pas.",
+  pinErrCurrent:"Le code actuel est incorrect.",
+  pinSetToast:"Code PIN défini : vos documents sont verrouillés.",
+  pinChangedToast:"Code PIN changé.",
+  pinRemovedToast:"Code PIN retiré."
+});
+Object.assign(I18N.en, {
+  tagline:"Your purchases. Your documents. Your peace of mind.",
+  logoTag:"YOUR PURCHASES · YOUR DOCUMENTS",
+  navDocuments:"Documents",
+  sideNote:"Receipts, warranties and important documents are kept on this phone only. No account, nothing sent to a server.",
+  heroEyebrow:"Senegal · Receipts, warranties & documents",
+  heroTitle:'Never lose <span class="accent">a receipt</span> — or an acte de vente — again.',
+  heroLead:"Photograph the receipts for your TV, fridge or phone — and your important documents: birth certificate, the acte de vente for your house or land, passport, vehicle registration. Sama Preuve keeps the proof, tracks warranty and expiry dates, and prepares a clean complaint file as a PDF.",
+  heroTrust:"Free for up to 3 products and 3 documents. Everything stays on your phone — nothing is sent over the Internet.",
+  phoneDoc:"Acte de vente — land", phoneDocMeta:"3 pages kept safely",
+  feat2T:"2 · Keep your important documents", feat2:"Birth certificate, acte de vente, land title, passport, diplomas… Photograph every page, protect the section with a PIN code, and find everything in seconds.",
+  feat3T:"3 · Alerts & complaints", feat3:"Sama Preuve flags warranties ending within 30 days and documents expiring within 90 days. If something breaks, export a printable complaint file as PDF.",
+  premiumText:"Unlimited products and documents, for the whole home and family. Payment is coming soon — in this version, nothing is charged.",
+  dashSub:"Your purchases, your documents and your warranties.",
+  premiumCardText:"Free for up to 3 products and 3 documents. Premium unlocks unlimited products and documents for the whole family. Payment (Wave, Orange Money…) arrives in a later version: nothing to pay today.",
+  premiumModalText:"<b>1,000 FCFA per year</b> to keep receipts, warranties and important documents for the whole family, with no limits. Mobile payment arrives in the next version. Today, enable the free preview to test without limits.",
+  premiumOn:"Premium preview enabled: unlimited products and documents on this device.",
+  usagePremium:"<b>Premium (preview):</b> unlimited products and documents enabled on this device.",
+  limitText:"The free version keeps up to 3 products and 3 documents. <b>Premium (1,000 FCFA/year)</b> unlocks everything, with no limits. Payment is coming soon — meanwhile, you can enable the free Premium preview in Settings to keep testing.",
+  setExportText:"Download a copy of your products, receipts and documents (JSON file) and keep it somewhere safe. Your PIN code is not included.",
+  setDeleteText:"Permanently erases all products, receipts and documents kept on this device, and your PIN code. Export a copy first.",
+  deleteAllText:"All your products, receipts and documents will be erased from this phone, permanently, along with your PIN code. Export a copy first if you want to keep them.",
+  privacyText:"Your receipts, documents and data stay only on this phone: no account, nothing sent to a server, no copy held by Sama Preuve. <b>Please note:</b> they are <b>not encrypted</b> by the app. An acte de vente, ID card or passport is a sensitive document: if your phone is lost or stolen, someone who opens it could see them, and your proof would be lost with it. The Documents PIN is a privacy lock, not encryption. <b>Always keep your phone locked with a code or your fingerprint</b>, and export a copy of your data from time to time.",
+  footText:"Sama Preuve · samapreuve.com · Your purchases. Your documents. Your peace of mind.",
+  addChoiceTitle:"What do you want to add?",
+  addChoicePurchase:"A purchase (receipt & warranty)",
+  addChoiceDoc:"An important document",
+  docsTitle:"My documents",
+  docsSub:"Birth certificate, acte de vente, passport… your important papers, safe on this phone.",
+  addDocument:"Add a document",
+  docsEmptyTitle:"Your important papers, in one place",
+  docsEmptyText:"Add your birth certificate, the acte de vente for your house or land, your passport… Photograph every page: if the paper is lost, the proof remains.",
+  docsSearchPh:"Search a document, a number…",
+  docsNoResult:"No document matches this search.",
+  docUsageFree:"<b>Free version:</b> {n} / 3 documents used.",
+  docCat_identity:"Identity", docCat_property:"Property", docCat_vehicle:"Vehicle",
+  docCat_family:"Family", docCat_studies:"Studies & work", docCat_other:"Other",
+  docType_birth:"Birth certificate (acte de naissance)", docType_idcard:"ID card", docType_passport:"Passport",
+  docType_acteVente:"Acte de vente (house / land deed)", docType_titreFoncier:"Land title (titre foncier)",
+  docType_deliberation:"Délibération", docType_carteGrise:"Vehicle registration (carte grise)", docType_assurance:"Insurance",
+  docType_marriage:"Marriage certificate", docType_familyBook:"Family book (livret de famille)",
+  docType_diploma:"Diploma", docType_contract:"Contract", docType_other:"Other document",
+  docAddTitle:"Add a document", docEditTitle:"Edit document",
+  docAddSub:"Choose the document type, then photograph every page, in order.",
+  docCategory:"Category", docType:"Document type",
+  docTitle:"Title", docTitleHint:"Leave empty to use the document type. E.g. “Acte de vente — land in Thiès”.",
+  docRef:"Number / reference (optional)", docRefPh:"E.g. No. 1234/2026",
+  docIssue:"Issue date (optional)",
+  docExpiry:"Expiry date (optional)", docExpiryHint:"Passport, ID card, insurance… Sama Preuve will warn you 90 days before.",
+  docNotesPh:"E.g. Original kept at my mother’s in Dakar",
+  docPages:"Document pages",
+  docPagesSub:"An acte de vente often has several pages: photograph them one by one, in order. You can also import photos or a PDF.",
+  docScanBtn:"Photograph a page", docScanSub:"Open the camera",
+  docUploadBtn:"Import files", docUploadSub:"Photos or PDF, several at once",
+  docPage:"Page {n}", docPagesCount:"{n} page(s)", docPdfKept:"PDF kept on this phone",
+  docErrFile:"Add at least one photo or PDF of the document.",
+  docErrDates:"The expiry date cannot be before the issue date.",
+  docErrStorage:"There is not enough space left on this phone to keep this document. Remove a page or export your data.",
+  docSavedToast:"Document saved. Your papers are safe on this phone.",
+  docUpdatedToast:"Document updated.",
+  docDetailPages:"Document pages",
+  docNoPages:"No page kept for this document.",
+  docDownloadPdf:"Download as PDF",
+  docDownloadFile:"Download this file",
+  docDelete:"Delete this document",
+  docDeleteTitle:"Delete this document?",
+  docDeleteText:"“{name}” and its pages will be erased from this phone. This cannot be undone.",
+  docDeletedToast:"Document deleted.",
+  docExpiresOn:"Expires on", docIssuedOn:"Issued on", docReference:"Reference",
+  docExpired:"Document expired", docExpiringSoon:"Expiring soon", docValid:"Currently valid",
+  docNoExpiry:"No expiry date",
+  alertsDocsSoon:"Documents expiring within 90 days",
+  alertsDocsExpired:"Documents already expired",
+  alertsTitle:"Alerts",
+  alertsSub:"Warranties and documents ending soon, so you can act in time.",
+  docLockedAlert:"Document protected by PIN",
+  docLockedAlertMeta:"Enter your PIN code to see this document.",
+  dashDocsTitle:"My important documents",
+  dashDocsText:"{n} document(s) kept on this phone.",
+  dashDocsEmpty:"Birth certificate, acte de vente, passport… keep a copy of your important papers here.",
+  dashDocsSoon:"{n} document(s) expire within 90 days.",
+  pinBannerText:"<b>Protect your documents.</b> An acte de vente or ID card is sensitive: set a 4-digit PIN code to lock this section.",
+  pinBannerBtn:"Set a PIN code",
+  pinLockTitle:"Documents locked",
+  pinLockText:"Enter your 4-digit PIN code to open your documents.",
+  pinUnlock:"Open", pinWrong:"Wrong PIN code. Try again.",
+  pinForgot:"Forgot your PIN? It cannot be recovered. You can delete everything in Settings, but your documents will be erased too.",
+  pinLockNow:"Lock",
+  pinSetTitle:"Documents PIN code",
+  pinSetText:"A 4-digit code to open the Documents section. It is a privacy lock, not encryption: keep your phone locked too.",
+  pinIsSet:"A PIN code protects your documents.",
+  pinNewPh:"New code (4 digits)", pinConfirmPh:"Confirm the code", pinCurrentPh:"Current code",
+  pinSetBtn:"Set the PIN code", pinChangeBtn:"Change the PIN code", pinRemoveBtn:"Remove the PIN code",
+  pinErrFormat:"The PIN code must contain exactly 4 digits.",
+  pinErrMatch:"The two codes do not match.",
+  pinErrCurrent:"The current code is wrong.",
+  pinSetToast:"PIN code set: your documents are locked.",
+  pinChangedToast:"PIN code changed.",
+  pinRemovedToast:"PIN code removed."
+});
+Object.assign(I18N.wo, {
+  tagline:"Sa jënd. Sa kayit. Sa xel mu dal.",
+  logoTag:"SA JËND · SA KAYIT",
+  navDocuments:"Kayit yi",
+  sideNote:"Resi yi, garanti yi ak kayit yu am solo yi ci telefòn bii rekk lañu nekk. Amul kont, dara du dem ci serveur.",
+  heroEyebrow:"Senegaal · Resi, garanti & kayit",
+  heroTitle:'Bul bàyyi mukk <span class="accent">sa resi</span>, walla sa acte de vente.',
+  heroLead:"Nataal resi sa téléviseur, réfrigérateur walla telefòn — ak sa kayit yu am solo : acte de naissance, acte de vente sa kër walla sa suuf, passeport, carte grise. Sama Preuve dina aar firnde yi, topp bésu jeexu garanti ak expiration yi, te waajal dosiye réclamation bu set ci PDF.",
+  heroTrust:"Amul fay ba 3 jënd ak 3 kayit. Lépp ci sa telefòn la des — dara du dem ci Internet.",
+  phoneDoc:"Acte de vente — suuf", phoneDocMeta:"3 xët yu ñu aar bu baax",
+  feat2T:"2 · Aar sa kayit yu am solo", feat2:"Acte de naissance, acte de vente, titre foncier, passeport, diplômes… Nataal xët bu nekk, aar barab bi ak code PIN, te gis lépp ci ay sekond.",
+  feat3T:"3 · Xibaar & réclamation", feat3:"Sama Preuve dina la xamal garanti yu jeex ci 30 fan ak kayit yu jeex ci 90 fan. Su aparey yaqoo, génne dosiye réclamation ci PDF bu ñu man a imprimé.",
+  premiumText:"Jënd ak kayit yu amul dig, ngir kër gi ak njaboot gi lépp. Fay bi ñëw na — ci version bii, dara ñu laaj.",
+  dashSub:"Sa jënd yi, sa kayit yi ak sa garanti yi.",
+  premiumCardText:"Amul fay ba 3 jënd ak 3 kayit. Premium ubbi jënd ak kayit yu amul dig ngir njaboot gi lépp. Fay bi (Wave, Orange Money…) ñëw na ci version bu ñëw : dara fay tay.",
+  premiumModalText:"<b>1 000 FCFA ci at</b> ngir aar resi yi, garanti yi ak kayit yu am solo yu njaboot gi lépp, amul dig. Fay mobile ñëw na ci version bu ñëw. Tay, taalal essai bu amul fay bi ngir tester amul dig.",
+  premiumOn:"Essai Premium taal na : jënd ak kayit yu amul dig ci aparey bii.",
+  usagePremium:"<b>Premium (essai) :</b> jënd ak kayit yu amul dig ci aparey bii.",
+  limitText:"Version bu amul fay bi aar na ba 3 jënd ak 3 kayit. <b>Premium (1 000 FCFA/at)</b> ubbi lépp, amul dig. Fay bi ñëw na — ci jamono jii, man nga taal essai Premium bu amul fay ci Tànn yi ngir wéy sa test yi.",
+  setExportText:"Wàcce copie sa jënd yi, resi yi ak kayit yi (fichier JSON), aar ko ci barab bu wóor. Code PIN bi du ci biir.",
+  setDeleteText:"Fey lépp jënd yi, resi yi ak kayit yi ci aparey bii, ak code PIN bi, ba fàww. Génne copie laata.",
+  deleteAllText:"Sa jënd yi, resi yi ak kayit yi lépp dinañu fey ci telefòn bii, ba fàww, ak code PIN bi. Génne copie laata su bëgg nga aar leen.",
+  privacyText:"Sa resi yi, sa kayit yi ak sa xibaar ci telefòn bii rekk lañu nekk : amul kont, dara du dem ci serveur, Sama Preuve amul copie. <b>Moytul :</b> application bi <b>du leen chiffrer</b>. Acte de vente, carte d’identité walla passeport kayit yu am solo lañu : su sa telefòn réeree walla ñu sàccee ko, ku ko ubbi man na leen gis, te sa firnde yi dinañu réer ak moom. Code PIN bu Kayit yi verrou la, du chiffrement. <b>Aar saa su nekk sa telefòn ak code walla sa baaraam</b>, te génne copie sa xibaar saa yu néew.",
+  footText:"Sama Preuve · samapreuve.com · Sa jënd. Sa kayit. Sa xel mu dal.",
+  addChoiceTitle:"Lan nga bëgg yokk ?",
+  addChoicePurchase:"Ab jënd (resi & garanti)",
+  addChoiceDoc:"Ab kayit bu am solo",
+  docsTitle:"Samay kayit",
+  docsSub:"Acte de naissance, acte de vente, passeport… sa kayit yu am solo, ci kaaraange ci telefòn bii.",
+  addDocument:"Yokk ab kayit",
+  docsEmptyTitle:"Sa kayit yu am solo, ci benn barab",
+  docsEmptyText:"Yokkal sa acte de naissance, acte de vente sa kër walla sa suuf, sa passeport… Nataal xët bu nekk : su kayit bi réeree, firnde bi des na.",
+  docsSearchPh:"Seet ab kayit, ab numéro…",
+  docsNoResult:"Amul kayit bu méngoo ak seet bii.",
+  docUsageFree:"<b>Version bu amul fay :</b> {n} / 3 kayit.",
+  docCat_identity:"Identité", docCat_property:"Propriété", docCat_vehicle:"Woto",
+  docCat_family:"Njaboot", docCat_studies:"Jàng & liggéey", docCat_other:"Yeneen",
+  docType_birth:"Acte de naissance", docType_idcard:"Carte d’identité", docType_passport:"Passeport",
+  docType_acteVente:"Acte de vente (kër / suuf)", docType_titreFoncier:"Titre foncier",
+  docType_deliberation:"Délibération", docType_carteGrise:"Carte grise", docType_assurance:"Assurance",
+  docType_marriage:"Acte de mariage", docType_familyBook:"Livret de famille",
+  docType_diploma:"Diplôme", docType_contract:"Contrat", docType_other:"Yeneen kayit",
+  docAddTitle:"Yokk ab kayit", docEditTitle:"Soppi kayit bi",
+  docAddSub:"Tànnal xeetu kayit bi, ginnaaw nataal xët bu nekk, ci tartib bi.",
+  docCategory:"Catégorie", docType:"Xeetu kayit bi",
+  docTitle:"Tur", docTitleHint:"Bàyyi ko su bëgg nga jëfandikoo xeetu kayit bi. Misaal : « Acte de vente — suuf Thiès ».",
+  docRef:"Numéro / référence (su la neexee)", docRefPh:"Misaal : N° 1234/2026",
+  docIssue:"Bésu génne bi (su la neexee)",
+  docExpiry:"Bésu jeex bi (su la neexee)", docExpiryHint:"Passeport, carte d’identité, assurance… Sama Preuve dina la xamal 90 fan laata.",
+  docNotesPh:"Misaal : Original bi nekk na kër sama yaay Ndakaaru",
+  docPages:"Xët yi kayit bi",
+  docPagesSub:"Acte de vente am na saa yu bari ay xët yu bari : nataal leen benn-benn, ci tartib bi. Man nga yebal nataal walla PDF itam.",
+  docScanBtn:"Nataal ab xët", docScanSub:"Ubbi appareil photo bi",
+  docUploadBtn:"Yebal fichier yi", docUploadSub:"Nataal walla PDF, yu bari ci benn yoon",
+  docPage:"Xët {n}", docPagesCount:"{n} xët", docPdfKept:"PDF aar nañu ko ci telefòn bii",
+  docErrFile:"Yokkal nataal walla PDF bu kayit bi, benn rekk sax.",
+  docErrDates:"Bésu jeex bi manul nekk laata bésu génne bi.",
+  docErrStorage:"Amul barab bu doy ci telefòn bii ngir aar kayit bii. Dindi ab xët walla génne sa xibaar.",
+  docSavedToast:"Kayit bi aar nañu ko. Sa kayit am nañu kaaraange ci telefòn bii.",
+  docUpdatedToast:"Kayit bi soppi nañu ko.",
+  docDetailPages:"Xët yi kayit bi",
+  docNoPages:"Amul xët bu ñu aar ngir kayit bii.",
+  docDownloadPdf:"Wàcce ci PDF",
+  docDownloadFile:"Wàcce fichier bii",
+  docDelete:"Fey kayit bii",
+  docDeleteTitle:"Fey kayit bii ?",
+  docDeleteText:"« {name} » ak xët yi dinañu fey ci telefòn bii. Manul dellu.",
+  docDeletedToast:"Kayit bi fey nañu ko.",
+  docExpiresOn:"Jeex na", docIssuedOn:"Génne nañu ko", docReference:"Référence",
+  docExpired:"Kayit bi jeex na", docExpiringSoon:"Jeex na ci lu gaaw", docValid:"Am na doole ba léegi",
+  docNoExpiry:"Amul bésu jeex",
+  alertsDocsSoon:"Kayit yu jeex ci 90 fan",
+  alertsDocsExpired:"Kayit yu jeex nañu ba noppi",
+  alertsTitle:"Xibaar yi",
+  alertsSub:"Garanti ak kayit yu jeex ci lu gaaw, ngir nga def ci jamono.",
+  docLockedAlert:"Kayit bu code PIN aar",
+  docLockedAlertMeta:"Dugal sa code PIN ngir gis kayit bii.",
+  dashDocsTitle:"Samay kayit yu am solo",
+  dashDocsText:"{n} kayit yu ñu aar ci telefòn bii.",
+  dashDocsEmpty:"Acte de naissance, acte de vente, passeport… aar copie sa kayit yu am solo fii.",
+  dashDocsSoon:"{n} kayit jeex nañu ci 90 fan.",
+  pinBannerText:"<b>Aaral sa kayit yi.</b> Acte de vente walla carte d’identité am na solo lool : defal code PIN bu 4 lim ngir tëj barab bii.",
+  pinBannerBtn:"Def code PIN",
+  pinLockTitle:"Kayit yi tëj nañu",
+  pinLockText:"Dugal sa code PIN bu 4 lim ngir ubbi sa kayit yi.",
+  pinUnlock:"Ubbi", pinWrong:"Code PIN bi baaxul. Jéemaat.",
+  pinForgot:"Fàtte nga code bi ? Manul dellu. Man nga fey lépp ci Tànn yi, waaye sa kayit yi dinañu fey ak moom.",
+  pinLockNow:"Tëj",
+  pinSetTitle:"Code PIN bu kayit yi",
+  pinSetText:"Code bu 4 lim ngir ubbi barabu Kayit yi. Verrou la, du chiffrement : aar sa telefòn itam.",
+  pinIsSet:"Code PIN aar na sa kayit yi.",
+  pinNewPh:"Code bu bees (4 lim)", pinConfirmPh:"Wóoral code bi", pinCurrentPh:"Code bu léegi",
+  pinSetBtn:"Def code PIN bi", pinChangeBtn:"Soppi code PIN bi", pinRemoveBtn:"Dindi code PIN bi",
+  pinErrFormat:"Code PIN bi war na am 4 lim rekk.",
+  pinErrMatch:"Ñaari code yi méngoowuñu.",
+  pinErrCurrent:"Code bu léegi baaxul.",
+  pinSetToast:"Code PIN def nañu ko : sa kayit yi tëj nañu.",
+  pinChangedToast:"Code PIN soppi nañu ko.",
+  pinRemovedToast:"Code PIN dindi nañu ko."
+});
+
 /* ---------------- State ---------------- */
 var state = {
   lang: "fr", seenWelcome: false, premiumPreview: false,
-  products: [], view: "welcome", selectedId: null, editingId: null,
-  search: "", filter: "all", draftReceipt: null, complaintFor: null
+  products: [], documents: [], pinHash: null, docsUnlocked: false,
+  view: "welcome", selectedId: null, editingId: null,
+  selectedDocId: null, editingDocId: null, draftDocFiles: undefined,
+  search: "", filter: "all", docSearch: "", docFilter: "all",
+  draftReceipt: null, complaintFor: null
 };
 var deferredInstall = null;
 
@@ -727,6 +1119,8 @@ function load(){
         state.seenWelcome = !!d.seenWelcome;
         state.premiumPreview = !!d.premiumPreview;
         state.products = Array.isArray(d.products) ? d.products : [];
+        state.documents = Array.isArray(d.documents) ? d.documents : [];
+        state.pinHash = (typeof d.pinHash === "string" && d.pinHash) ? d.pinHash : null;
       }
     }
   }catch(e){ /* storage unavailable: keep in-memory state for this session */ }
@@ -736,7 +1130,8 @@ function save(){
   try{
     localStorage.setItem(STORE_KEY, JSON.stringify({
       lang: state.lang, seenWelcome: state.seenWelcome,
-      premiumPreview: state.premiumPreview, products: state.products
+      premiumPreview: state.premiumPreview, products: state.products,
+      documents: state.documents, pinHash: state.pinHash
     }));
     return true;
   }catch(e){ return false; }
@@ -861,16 +1256,18 @@ var NAV = [
   {view:"dashboard", icon:"home", key:"navHome"},
   {view:"products", icon:"box", key:"navProducts"},
   {view:"add", icon:"plus", key:"navAdd"},
+  {view:"documents", icon:"folder", key:"navDocuments"},
   {view:"alerts", icon:"bell", key:"navAlerts"},
   {view:"settings", icon:"gear", key:"navSettings"}
 ];
 function navActive(view){
   if(view === "add" && (state.view === "add" || state.view === "edit")) return true;
   if(view === "products" && (state.view === "detail" || state.view === "complaint")) return true;
+  if(view === "documents" && ["documents","docAdd","docEdit","docDetail"].indexOf(state.view) !== -1) return true;
   return state.view === view;
 }
 function renderNav(){
-  var soon = soonProducts().length;
+  var soon = soonProducts().length + soonDocuments().length;
   document.getElementById("sideNav").innerHTML = NAV.map(function(n){
     var badge = (n.view === "alerts" && soon > 0) ? '<span class="nav-badge">'+soon+"</span>" : "";
     return '<button type="button" class="nav-item'+(navActive(n.view)?" active":"")+'" data-nav="'+n.view+'">'+ic(n.icon)+"<span>"+t(n.key)+"</span>"+badge+"</button>";
@@ -884,7 +1281,10 @@ function renderNav(){
     return '<button type="button" class="'+(navActive(n.view)?"active":"")+'" data-nav="'+n.view+'">'+dot+ic(n.icon,22)+"<span>"+t(n.key)+"</span></button>";
   }).join("");
   document.querySelectorAll("[data-nav]").forEach(function(b){
-    b.addEventListener("click", function(){ go(b.getAttribute("data-nav")); });
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-nav");
+      if(v === "add") showAddChoiceModal(); else go(v);
+    });
   });
   document.querySelectorAll(".lang-switch button").forEach(function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-lang") === state.lang ? "true" : "false");
@@ -901,6 +1301,11 @@ function go(view, opts){
   if(view === "add" && !state.premiumPreview && state.products.length >= FREE_LIMIT && !opts.force){
     showLimitModal(); return;
   }
+  if(view === "docAdd" && !state.premiumPreview && state.documents.length >= DOC_FREE_LIMIT && !opts.force){
+    showLimitModal(); return;
+  }
+  if(view === "docAdd") state.draftDocFiles = [];
+  if(view !== "docEdit") state.editingDocId = null;
   state.view = view;
   if(opts.id !== undefined) state.selectedId = opts.id;
   if(view !== "edit") state.editingId = null;
@@ -919,6 +1324,11 @@ function render(){
   else if(v === "detail") app.innerHTML = viewDetail(), bindDetail();
   else if(v === "alerts") app.innerHTML = viewAlerts(), bindProductCards();
   else if(v === "complaint") app.innerHTML = viewComplaint(), bindComplaint();
+  else if(["documents","docAdd","docEdit","docDetail"].indexOf(v) !== -1 && docsLocked())
+    app.innerHTML = viewDocLock(), bindDocLock();
+  else if(v === "documents") app.innerHTML = viewDocuments(), bindDocuments();
+  else if(v === "docAdd" || v === "docEdit") app.innerHTML = viewDocForm(), bindDocForm();
+  else if(v === "docDetail") app.innerHTML = viewDocDetail(), bindDocDetail();
   else if(v === "settings") app.innerHTML = viewSettings(), bindSettings();
   else if(v === "plan") app.innerHTML = viewPlan(), bindPlan();
   else app.innerHTML = viewDashboard(), bindProductCards();
@@ -927,9 +1337,9 @@ function render(){
 /* ---------------- Welcome ---------------- */
 function viewWelcome(){
   var langs = [
-    {code:"fr", name:"Français", sub:"Vos achats. Vos preuves."},
-    {code:"wo", name:"Wolof", sub:"Sa jënd. Sa firnde."},
-    {code:"en", name:"English", sub:"Your purchases. Your proof."}
+    {code:"fr", name:"Français", sub:"Vos achats. Vos documents."},
+    {code:"wo", name:"Wolof", sub:"Sa jënd. Sa kayit."},
+    {code:"en", name:"English", sub:"Your purchases. Your documents."}
   ];
   return ''+
   '<section class="hero">'+
@@ -954,7 +1364,7 @@ function viewWelcome(){
       '<div class="mini-stat"><div><b>2</b><span>'+t("phoneActive")+'</span></div><div><b>1</b><span>'+t("phoneSoon")+"</span></div></div>"+
       '<div class="mini-item"><span class="thumb">'+ic("tv",21)+'</span><span><b>'+t("phoneTv")+"</b><span>"+t("phoneTvMeta")+'</span></span><span class="pill pill-amber">'+t("soon")+"</span></div>"+
       '<div class="mini-item"><span class="thumb">'+ic("fridge",21)+'</span><span><b>'+t("phoneFridge")+"</b><span>"+t("phoneFridgeMeta")+'</span></span><span class="pill pill-green">'+t("active")+"</span></div>"+
-      '<div class="mini-item" style="margin-bottom:0"><span class="thumb">'+ic("receipt",21)+'</span><span><b>'+t("hasReceipt")+"</b><span>"+t("sideNoteTitle")+'</span></span><span class="pill pill-blue">PDF</span></div>'+
+      '<div class="mini-item" style="margin-bottom:0"><span class="thumb">'+ic("folder",21)+'</span><span><b>'+t("phoneDoc")+"</b><span>"+t("phoneDocMeta")+'</span></span><span class="pill pill-blue">PDF</span></div>'+
     "</div>"+
   "</section>"+
   '<section class="features">'+
@@ -1003,6 +1413,7 @@ function productCard(p){
     "</span></button>";
 }
 function bindProductCards(){
+  bindDocCards();
   document.querySelectorAll("[data-product]").forEach(function(el){
     el.addEventListener("click", function(){ go("detail", {id: el.getAttribute("data-product")}); });
   });
@@ -1035,6 +1446,7 @@ function viewDashboard(){
   var ps = sortedProducts();
   var active = ps.filter(function(p){ var k = warrantyStatus(p).kind; return k === "active" || k === "soon"; }).length;
   var soon = soonProducts();
+  var docSoon = soonDocuments();
   var value = ps.reduce(function(sum,p){ return sum + (+p.price || 0); }, 0);
   var html = '<div class="page-head"><div><h1>'+t("dashHello")+"</h1><p>"+t("tagline")+"</p></div>"+
     '<span class="spacer"></span><button type="button" class="btn btn-primary" id="dashAddTop">'+ic("plus")+" "+t("addPurchase")+"</button></div>";
@@ -1045,7 +1457,7 @@ function viewDashboard(){
     '<div class="stat"><div class="sic">'+ic("wallet")+"</div><b style=\"font-size:20px;padding-top:4px\">"+fmtFCFA(value)+"</b><span>"+t("statValue")+"</span></div>"+
   "</section>";
   html += '<h2 class="section-title">'+ic("bell",21)+" "+t("reminders")+"</h2>";
-  if(soon.length){
+  if(soon.length || docSoon.length){
     html += soon.map(function(p){
       var s = warrantyStatus(p);
       var lbl = s.days === 0 ? t("endsToday") : (s.days === 1 ? t("dayLeft") : t("daysLeft",{d:s.days}));
@@ -1054,6 +1466,7 @@ function viewDashboard(){
         "<span><b>"+esc(p.name)+"</b><span>"+t("warrantyUntil")+" "+fmtDate(p.warrantyEnd)+" · "+esc(p.shop)+"</span></span>"+
         '<span class="pill pill-amber">'+lbl+"</span></button>";
     }).join("");
+    html += docSoon.map(docAlertRow).join("");
   } else {
     html += '<div class="card" style="display:flex;gap:13px;align-items:center"><span style="color:var(--green)">'+ic("shield",24)+'</span><p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600">'+t("noReminder")+"</p></div>";
   }
@@ -1061,6 +1474,17 @@ function viewDashboard(){
     (ps.length ? '<span class="spacer" style="flex:1"></span><button type="button" class="btn btn-ghost btn-sm" id="seeAllBtn">'+t("seeAll")+"</button>" : "")+"</h2>";
   html += usageBlock();
   html += ps.length ? '<div class="product-list">'+ps.slice(0,6).map(productCard).join("")+"</div>" : emptyBlock();
+  html += '<h2 class="section-title">'+ic("folder",21)+" "+t("dashDocsTitle")+"</h2>"+
+    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">'+
+      '<span style="color:var(--blue)">'+ic("folder",28)+"</span>"+
+      '<p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600;flex:1;min-width:220px">'+
+        (state.documents.length
+          ? t("dashDocsText",{n:state.documents.length}) +
+            (docSoon.length ? "<br><b style=\"color:var(--amber)\">"+t("dashDocsSoon",{n:docSoon.length})+"</b>" : "")
+          : t("dashDocsEmpty"))+
+      "</p>"+
+      '<button type="button" class="btn btn-primary" id="dashDocsBtn">'+ic("folder")+" "+t("navDocuments")+"</button>"+
+    "</div>";
   setTimeout(function(){
     var top = document.getElementById("dashAddTop");
     if(top) top.addEventListener("click", function(){ go("add"); });
@@ -1158,6 +1582,7 @@ function viewForm(){
       '<div class="field"><label for="fNotes">'+t("fNotes")+'</label><textarea id="fNotes" placeholder="'+esc(t("fNotesPh"))+'">'+esc(p.notes || "")+"</textarea></div>"+
       "<h2 style=\"margin-top:8px\">"+t("receiptTitle")+"</h2><p class=\"sub\">"+t("receiptSub")+"</p>"+
       '<div class="upload-row">'+
+        '<button type="button" class="upload-btn" id="scannerBtn">'+ic("scan",26)+t("scannerBtn")+"<small>"+t("scannerSub")+"</small></button>"+
         '<button type="button" class="upload-btn" id="scanBtn">'+ic("camera",26)+t("scanBtn")+"<small>"+t("scanSub")+"</small></button>"+
         '<button type="button" class="upload-btn" id="uploadBtn">'+ic("upload",26)+t("uploadBtn")+"<small>"+t("uploadSub")+"</small></button>"+
       "</div>"+
@@ -1192,6 +1617,17 @@ function bindForm(){
   var cam = document.getElementById("cameraInput");
   var file = document.getElementById("fileInput");
   document.getElementById("scanBtn").addEventListener("click", function(){ cam.click(); });
+  document.getElementById("scannerBtn").addEventListener("click", function(){
+    openScanner({
+      multi: false,
+      onPage: function(dataUrl){
+        state.draftReceipt = {kind:"image", name:"scan-recu.jpg", data:dataUrl};
+        document.getElementById("receiptPreview").innerHTML = receiptPreviewHtml(state.draftReceipt);
+        bindRemoveReceipt();
+      },
+      onFallback: function(){ file.click(); }
+    });
+  });
   document.getElementById("uploadBtn").addEventListener("click", function(){ file.click(); });
   cam.addEventListener("change", function(){ if(cam.files[0]) handleReceiptFile(cam.files[0]); cam.value=""; });
   file.addEventListener("change", function(){ if(file.files[0]) handleReceiptFile(file.files[0]); file.value=""; });
@@ -1349,6 +1785,9 @@ function bindDetail(){
 /* ---------------- Alerts ---------------- */
 function viewAlerts(){
   var ps = sortedProducts();
+  var docs = sortedDocuments();
+  var docSoon = docs.filter(function(d){ return docStatus(d).kind === "soon"; });
+  var docExpired = docs.filter(function(d){ return docStatus(d).kind === "expired"; });
   var soon = ps.filter(function(p){ return warrantyStatus(p).kind === "soon"; });
   var expired = ps.filter(function(p){ return warrantyStatus(p).kind === "expired"; });
   var active = ps.filter(function(p){ return warrantyStatus(p).kind === "active"; });
@@ -1362,11 +1801,13 @@ function viewAlerts(){
       '<span class="pill '+(s.kind==="expired"?"pill-red":(s.kind==="soon"?"pill-amber":"pill-green"))+'">'+lbl+"</span></button>";
   }
   var html = '<div class="page-head"><div><h1>'+t("alertsTitle")+"</h1><p>"+t("alertsSub")+"</p></div></div>";
-  if(!ps.length) return html + emptyBlock();
+  if(!ps.length && !docs.length) return html + emptyBlock();
+  if(docSoon.length) html += '<h2 class="section-title">'+ic("folder",21)+" "+t("alertsDocsSoon")+"</h2>"+docSoon.map(docAlertRow).join("");
+  if(docExpired.length) html += '<h2 class="section-title">'+ic("alert",21)+" "+t("alertsDocsExpired")+"</h2>"+docExpired.map(docAlertRow).join("");
   if(soon.length) html += '<h2 class="section-title">'+ic("bell",21)+" "+t("alertsSoon")+"</h2>"+soon.map(function(p){return row(p,"var(--amber)","var(--amber-bg)","clock");}).join("");
   if(active.length) html += '<h2 class="section-title">'+ic("shield",21)+" "+t("alertsActive")+"</h2>"+active.map(function(p){return row(p,"var(--green)","var(--green-bg)","shield");}).join("");
   if(expired.length) html += '<h2 class="section-title">'+ic("alert",21)+" "+t("alertsExpired")+"</h2>"+expired.map(function(p){return row(p,"var(--red)","var(--red-bg)","alert");}).join("");
-  if(!soon.length && !active.length && !expired.length)
+  if(!soon.length && !active.length && !expired.length && !docSoon.length && !docExpired.length)
     html += '<div class="card"><p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600">'+t("alertsNone")+"</p></div>";
   return html;
 }
@@ -1399,7 +1840,7 @@ function complaintLetter(p, name, phone, issue, want){
       "Vous trouverez ci-joint la copie de mon reçu d’achat, qui prouve la date et le prix payés.\n\n"+
       "Je vous remercie de votre compréhension et reste disponible pour vous apporter le produit et ce dossier.\n\n"+
       "Cordialement,\n"+(name || "—")+(phone ? "\n"+phone : "")+
-      "\n\n— Dossier préparé avec Sama Preuve (samapreuve.com) : Vos achats. Vos preuves. Votre tranquillité.";
+      "\n\n— Dossier préparé avec Sama Preuve (samapreuve.com) : Vos achats. Vos documents. Votre tranquillité.";
   }
   return "Complaint file — Sama Preuve\n"+
     "Date: "+today+"\n\n"+
@@ -1419,7 +1860,7 @@ function complaintLetter(p, name, phone, issue, want){
     "A copy of my purchase receipt is attached, proving the date and the price paid.\n\n"+
     "Thank you for your understanding. I can bring the product and this file to your shop.\n\n"+
     "Kind regards,\n"+(name || "—")+(phone ? "\n"+phone : "")+
-    "\n\n— File prepared with Sama Preuve (samapreuve.com): Your purchases. Your proof. Your peace of mind.";
+    "\n\n— File prepared with Sama Preuve (samapreuve.com): Your purchases. Your documents. Your peace of mind.";
 }
 function viewComplaint(){
   var p = state.products.filter(function(x){ return x.id === state.complaintFor; })[0] || currentProduct();
@@ -1565,7 +2006,7 @@ function jpegInfo(dataUrl){
   if(!width || !height) throw new Error("unreadable jpeg");
   return {bytes: bytes, width: width, height: height};
 }
-function buildComplaintPdf(letter, receiptData, lang){
+function buildComplaintPdf(letter, receiptData, lang, imageHeading){
   var PW = 595.28, PH = 841.89, M = 51, W = PW - M * 2;
   var pages = []; /* each: {content:[bytes], image:jpegInfo|null} */
   function newPage(){ var pg = {content: [], image: null}; pages.push(pg); return pg; }
@@ -1581,8 +2022,8 @@ function buildComplaintPdf(letter, receiptData, lang){
   var pg = newPage();
   put(pg, "0.09 0.41 0.88 rg 0 " + (PH - 40).toFixed(1) + " " + PW + " 40 re f\n");
   text(pg, "Sama Preuve", M, 27, 13, true, "1 1 1");
-  var tag = lang === "en" ? "Your purchases. Your proof. Your peace of mind."
-                          : "Vos achats. Vos preuves. Votre tranquillité.";
+  var tag = lang === "en" ? "Your purchases. Your documents. Your peace of mind."
+                          : "Vos achats. Vos documents. Votre tranquillité.";
   text(pg, tag, PW - M - measureText(tag, 9), 27, 9, false, "1 1 1");
   var y = 68, size = 11.5, leading = 17.5;
   letter.split("\n").forEach(function(raw){
@@ -1592,18 +2033,21 @@ function buildComplaintPdf(letter, receiptData, lang){
       y += leading;
     });
   });
-  if(receiptData){
+  var imageList = !receiptData ? [] : (Array.isArray(receiptData) ? receiptData : [receiptData]);
+  imageList.forEach(function(data, idx){
     try{
-      var img = jpegInfo(receiptData);
+      var img = jpegInfo(data);
       pg = newPage();
       pg.image = img;
-      text(pg, lang === "en" ? "Purchase receipt" : "Reçu d’achat", M, 57, 14, true, "0.07 0.23 0.44");
+      var heading = imageHeading || (lang === "en" ? "Purchase receipt" : "Reçu d’achat");
+      if(imageList.length > 1) heading += " — " + (idx + 1) + " / " + imageList.length;
+      text(pg, heading, M, 57, 14, true, "0.07 0.23 0.44");
       var w = W, h = w * img.height / img.width, maxH = PH - 130;
       if(h > maxH){ h = maxH; w = h * img.width / img.height; }
       put(pg, "q " + w.toFixed(1) + " 0 0 " + h.toFixed(1) + " " + M + " " +
         (PH - 77 - h).toFixed(1) + " cm /Im1 Do Q\n");
-    }catch(e){ /* receipt image unreadable: letter still exports */ }
-  }
+    }catch(e){ /* image unreadable: the rest still exports */ }
+  });
   /* Assemble objects with byte-accurate xref offsets. */
   var objects = []; /* 1-based; each an array of byte chunks */
   function ascii(str){
@@ -1675,6 +2119,999 @@ function exportComplaintPDF(p, v){
   }
 }
 
+/* ---------------- Documents ----------------
+   Important personal papers (acte de naissance, acte de vente, titre
+   foncier, passport…): multi-page photos or a PDF, expiry reminders
+   90 days ahead, optional PIN privacy lock. Same on-device storage. */
+var DOC_CATEGORIES = ["identity","property","vehicle","family","studies","other"];
+var DOC_TYPES = {
+  identity: ["birth","idcard","passport"],
+  property: ["acteVente","titreFoncier","deliberation"],
+  vehicle: ["carteGrise","assurance"],
+  family: ["marriage","familyBook"],
+  studies: ["diploma","contract"],
+  other: ["other"]
+};
+var DOC_FREE_LIMIT = 3;
+var DOC_EXPIRY_DAYS = 90;
+var DOC_MAX_FILES = 10;
+
+function docCatIcon(cat){
+  return {identity:"idcard", property:"home", vehicle:"car", family:"users",
+          studies:"grad", other:"folder"}[cat] || "folder";
+}
+function docCatLabel(cat){ return t("docCat_" + cat); }
+function docTypeLabel(type){ return t("docType_" + type); }
+function currentDocument(){
+  return state.documents.filter(function(d){ return d.id === state.selectedDocId; })[0] || null;
+}
+function docStatus(d){
+  if(!d.expiryDate) return {kind:"none", days:null};
+  var days = daysUntil(d.expiryDate);
+  if(days < 0) return {kind:"expired", days:days};
+  if(days <= DOC_EXPIRY_DAYS) return {kind:"soon", days:days};
+  return {kind:"active", days:days};
+}
+function docStatusPill(d){
+  var s = docStatus(d);
+  if(s.kind === "none") return '<span class="pill pill-grey">'+t("docNoExpiry")+"</span>";
+  if(s.kind === "expired") return '<span class="pill pill-red">'+t("docExpired")+"</span>";
+  if(s.kind === "soon"){
+    var lbl = s.days === 0 ? t("endsToday") : (s.days === 1 ? t("dayLeft") : t("daysLeft",{d:s.days}));
+    return '<span class="pill pill-amber">'+ic("clock",13)+" "+lbl+"</span>";
+  }
+  return '<span class="pill pill-green">'+ic("shield",13)+" "+t("docValid")+"</span>";
+}
+function sortedDocuments(){
+  return state.documents.slice().sort(function(a,b){
+    var da = a.expiryDate || "9999-12-31", db = b.expiryDate || "9999-12-31";
+    if(da !== db) return da < db ? -1 : 1;
+    return (b.createdAt || 0) - (a.createdAt || 0);
+  });
+}
+function soonDocuments(){
+  return sortedDocuments().filter(function(d){ return docStatus(d).kind === "soon"; });
+}
+function docsLocked(){ return !!state.pinHash && !state.docsUnlocked; }
+/* Privacy lock only: a salted, iterated hash so the PIN itself is never
+   stored in plain text. This is NOT encryption of the documents. */
+function pinHashOf(pin){
+  var s = "sama-preuve::documents::" + pin;
+  var h1 = 5381, h2 = 52711;
+  for(var round = 0; round < 4000; round++){
+    for(var i = 0; i < s.length; i++){
+      var c = s.charCodeAt(i);
+      h1 = ((h1 * 33) ^ c) >>> 0;
+      h2 = ((h2 * 31) + c + round) >>> 0;
+    }
+    s = h1.toString(36) + ":" + h2.toString(36) + ":" + pin;
+  }
+  return "v1$" + h1.toString(16) + "$" + h2.toString(16);
+}
+function docCard(d){
+  var firstImg = (d.files || []).filter(function(f){ return f.kind === "image"; })[0];
+  var thumb = firstImg ? '<img src="'+firstImg.data+'" alt="">' : ic(docCatIcon(d.category), 27);
+  return '<button type="button" class="product-card" data-doc="'+d.id+'">'+
+    '<span class="p-thumb">'+thumb+"</span>"+
+    '<span style="min-width:0">'+
+      "<h3>"+esc(d.title)+"</h3>"+
+      '<span class="meta">'+esc(docTypeLabel(d.type))+" · "+esc(docCatLabel(d.category))+
+        (d.reference ? "<br>"+t("docReference")+" : "+esc(d.reference) : "")+
+        (d.expiryDate ? "<br>"+t("docExpiresOn")+" "+fmtDate(d.expiryDate) : "")+
+      "</span>"+
+      '<span class="row">'+docStatusPill(d)+
+        '<span class="pill pill-blue">'+ic("file",13)+" "+t("docPagesCount",{n:(d.files || []).length})+"</span>"+
+      "</span>"+
+    "</span></button>";
+}
+function bindDocCards(){
+  document.querySelectorAll("[data-doc]").forEach(function(el){
+    el.addEventListener("click", function(){
+      state.selectedDocId = el.getAttribute("data-doc");
+      go("docDetail");
+    });
+  });
+  var add = document.getElementById("addDocBtn");
+  if(add) add.addEventListener("click", function(){ go("docAdd"); });
+  var open = document.getElementById("dashDocsBtn");
+  if(open) open.addEventListener("click", function(){ go("documents"); });
+  var up = document.getElementById("docUsageUpgrade");
+  if(up) up.addEventListener("click", showPremiumModal);
+  var pinBtn = document.getElementById("pinBannerBtn");
+  if(pinBtn) pinBtn.addEventListener("click", function(){ go("settings"); });
+  var lockBtn = document.getElementById("lockDocsBtn");
+  if(lockBtn) lockBtn.addEventListener("click", function(){
+    state.docsUnlocked = false; render(); window.scrollTo(0,0);
+  });
+}
+function docUsageBlock(){
+  if(state.premiumPreview) return "";
+  var n = state.documents.length;
+  var pct = Math.min(100, Math.round(n / DOC_FREE_LIMIT * 100));
+  return '<div class="usage"><p>'+t("docUsageFree",{n:n})+
+    ' <button type="button" id="docUsageUpgrade" style="background:none;border:0;color:var(--blue);font-weight:800;padding:6px 2px;min-height:36px">'+t("usageUpgrade")+"</button></p>"+
+    '<div class="bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div></div>';
+}
+function viewDocuments(){
+  var q = state.docSearch.trim().toLowerCase();
+  var docs = sortedDocuments().filter(function(d){
+    if(state.docFilter !== "all" && d.category !== state.docFilter) return false;
+    if(q && (d.title+" "+docTypeLabel(d.type)+" "+(d.reference || "")).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  var html = '<div class="page-head"><div><h1>'+t("docsTitle")+"</h1><p>"+t("docsSub")+"</p></div>"+
+    '<span class="spacer"></span>'+
+    (state.pinHash ? '<button type="button" class="btn btn-ghost" id="lockDocsBtn">'+ic("lock")+" "+t("pinLockNow")+"</button>" : "")+
+    '<button type="button" class="btn btn-primary" id="addDocBtn">'+ic("plus")+" "+t("addDocument")+"</button></div>";
+  if(!state.pinHash){
+    html += '<div class="doc-banner"><span class="aic">'+ic("lock",24)+"</span><p>"+t("pinBannerText")+"</p>"+
+      '<button type="button" class="btn btn-dark btn-sm" id="pinBannerBtn">'+t("pinBannerBtn")+"</button></div>";
+  }
+  html += docUsageBlock();
+  html += '<div class="searchbar"><div class="grow"><span class="sic">'+ic("search",18)+'</span>'+
+    '<input type="search" id="docSearchInput" placeholder="'+esc(t("docsSearchPh"))+'" value="'+esc(state.docSearch)+'" aria-label="'+esc(t("docsSearchPh"))+'"></div>'+
+    '<select id="docFilterSelect" aria-label="'+esc(t("docCategory"))+'">'+
+      '<option value="all"'+(state.docFilter==="all"?" selected":"")+">"+t("filterAll")+"</option>"+
+      DOC_CATEGORIES.map(function(c){
+        return '<option value="'+c+'"'+(state.docFilter===c?" selected":"")+">"+docCatLabel(c)+"</option>";
+      }).join("")+
+    "</select></div>";
+  if(!state.documents.length){
+    html += '<div class="empty"><div class="eic">'+ic("folder",30)+"</div>"+
+      "<h3>"+t("docsEmptyTitle")+"</h3><p>"+t("docsEmptyText")+"</p>"+
+      '<div class="cta"><button type="button" class="btn btn-primary" id="addDocBtn2">'+ic("plus")+" "+t("addDocument")+"</button></div></div>";
+  } else if(!docs.length){
+    html += '<div class="empty"><div class="eic">'+ic("search",28)+'</div><p style="margin-bottom:0">'+t("docsNoResult")+"</p></div>";
+  } else if(state.docFilter !== "all" || q){
+    html += '<div class="product-list">'+docs.map(docCard).join("")+"</div>";
+  } else {
+    DOC_CATEGORIES.forEach(function(cat){
+      var inCat = docs.filter(function(d){ return d.category === cat; });
+      if(!inCat.length) return;
+      html += '<h2 class="doc-group-title">'+ic(docCatIcon(cat),19)+" "+docCatLabel(cat)+"</h2>"+
+        '<div class="product-list">'+inCat.map(docCard).join("")+"</div>";
+    });
+  }
+  return html;
+}
+function bindDocuments(){
+  bindDocCards();
+  var add2 = document.getElementById("addDocBtn2");
+  if(add2) add2.addEventListener("click", function(){ go("docAdd"); });
+  var s = document.getElementById("docSearchInput");
+  if(s) s.addEventListener("input", function(){
+    state.docSearch = s.value;
+    var pos = s.selectionStart;
+    render();
+    var again = document.getElementById("docSearchInput");
+    if(again){ again.focus(); try{ again.setSelectionRange(pos,pos); }catch(e){} }
+  });
+  var f = document.getElementById("docFilterSelect");
+  if(f) f.addEventListener("change", function(){ state.docFilter = f.value; render(); });
+}
+function viewDocLock(){
+  return '<section class="card pin-card"><div class="eic">'+ic("lock",30)+"</div>"+
+    "<h1>"+t("pinLockTitle")+"</h1><p>"+t("pinLockText")+"</p>"+
+    '<form id="pinForm" novalidate>'+
+      '<input class="pin-input" id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN" placeholder="••••">'+
+      '<p class="pin-error" id="pinError" role="status"></p>'+
+      '<button type="submit" class="btn btn-primary btn-block">'+ic("lock")+" "+t("pinUnlock")+"</button>"+
+    "</form>"+
+    '<p style="font-size:13.5px;margin:18px 0 0">'+t("pinForgot")+"</p></section>";
+}
+function bindDocLock(){
+  var input = document.getElementById("pinInput");
+  if(input) setTimeout(function(){ input.focus(); }, 60);
+  document.getElementById("pinForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if(pinHashOf(input.value.trim()) === state.pinHash){
+      state.docsUnlocked = true; render(); window.scrollTo(0,0);
+    } else {
+      document.getElementById("pinError").textContent = t("pinWrong");
+      input.value = ""; input.focus();
+    }
+  });
+}
+function docTypeOptions(cat, selected){
+  return (DOC_TYPES[cat] || DOC_TYPES.other).map(function(type){
+    return '<option value="'+type+'"'+(type === selected ? " selected" : "")+">"+docTypeLabel(type)+"</option>";
+  }).join("");
+}
+function viewDocForm(){
+  var editing = state.view === "docEdit"
+    ? state.documents.filter(function(d){ return d.id === state.editingDocId; })[0] : null;
+  var d = editing || {category:"property", type:"acteVente", title:"", reference:"",
+                      issueDate:"", expiryDate:"", notes:"", files:[]};
+  if(state.draftDocFiles === undefined) state.draftDocFiles = (d.files || []).slice();
+  return '<button type="button" class="back-btn" id="backBtn">'+ic("back",17)+" "+t("back")+"</button>"+
+    '<div class="page-head"><div><h1>'+(editing ? t("docEditTitle") : t("docAddTitle"))+"</h1><p>"+t("docAddSub")+"</p></div></div>"+
+    '<form id="docForm" class="card" novalidate>'+
+      '<div class="grid2">'+
+        '<div class="field"><label for="dCategory">'+t("docCategory")+'</label><select id="dCategory">'+
+          DOC_CATEGORIES.map(function(c){
+            return '<option value="'+c+'"'+(d.category === c ? " selected" : "")+">"+docCatLabel(c)+"</option>";
+          }).join("")+
+        "</select></div>"+
+        '<div class="field"><label for="dType">'+t("docType")+'</label><select id="dType">'+
+          docTypeOptions(d.category, d.type)+
+        "</select></div>"+
+      "</div>"+
+      '<div class="field"><label for="dTitle">'+t("docTitle")+'</label>'+
+        '<input id="dTitle" type="text" autocomplete="off" placeholder="'+esc(docTypeLabel(d.type))+'" value="'+esc(d.title)+'">'+
+        '<p class="hint">'+t("docTitleHint")+"</p></div>"+
+      '<div class="field"><label for="dRef">'+t("docRef")+'</label>'+
+        '<input id="dRef" type="text" autocomplete="off" placeholder="'+esc(t("docRefPh"))+'" value="'+esc(d.reference || "")+'"></div>'+
+      '<div class="grid2">'+
+        '<div class="field"><label for="dIssue">'+t("docIssue")+'</label><input id="dIssue" type="date" value="'+esc(d.issueDate || "")+'"></div>'+
+        '<div class="field"><label for="dExpiry">'+t("docExpiry")+'</label><input id="dExpiry" type="date" value="'+esc(d.expiryDate || "")+'">'+
+        '<p class="hint">'+t("docExpiryHint")+"</p></div>"+
+      "</div>"+
+      '<div class="field"><label for="dNotes">'+t("notes")+'</label><textarea id="dNotes" placeholder="'+esc(t("docNotesPh"))+'">'+esc(d.notes || "")+"</textarea></div>"+
+      "<h2 style=\"margin-top:8px\">"+t("docPages")+"</h2><p class=\"sub\">"+t("docPagesSub")+"</p>"+
+      '<div class="upload-row">'+
+        '<button type="button" class="upload-btn" id="docScannerBtn">'+ic("scan",26)+t("docScannerBtn")+"<small>"+t("docScannerSub")+"</small></button>"+
+        '<button type="button" class="upload-btn" id="docScanBtn">'+ic("camera",26)+t("docScanBtn")+"<small>"+t("docScanSub")+"</small></button>"+
+        '<button type="button" class="upload-btn" id="docUploadBtn">'+ic("upload",26)+t("docUploadBtn")+"<small>"+t("docUploadSub")+"</small></button>"+
+      "</div>"+
+      '<input type="file" id="docCameraInput" accept="image/*" capture="environment" class="hidden" aria-hidden="true" tabindex="-1">'+
+      '<input type="file" id="docFileInput" accept="image/*,application/pdf" multiple class="hidden" aria-hidden="true" tabindex="-1">'+
+      '<div id="docDraftList">'+docDraftListHtml()+"</div>"+
+      '<p id="docFormError" role="status" style="color:var(--red);font-weight:800;line-height:1.5;margin:16px 0 0"></p>'+
+      '<div class="action-stack"><button type="submit" class="btn btn-primary btn-block">'+ic("check")+" "+t("save")+"</button>"+
+      '<button type="button" class="btn btn-ghost btn-block" id="cancelBtn">'+t("cancel")+"</button></div>"+
+    "</form>";
+}
+function docDraftListHtml(){
+  var files = state.draftDocFiles || [];
+  if(!files.length) return "";
+  return '<div class="draft-list">'+files.map(function(f, i){
+    var thumb = f.kind === "image"
+      ? '<img src="'+f.data+'" alt="">'
+      : '<span style="color:var(--blue);display:grid;place-items:center;width:46px;height:46px;flex:none">'+ic("file",26)+"</span>";
+    return '<div class="draft-row">'+thumb+
+      '<span class="grow"><b>'+esc(f.name || t("docPage",{n:i+1}))+"</b><small>"+
+        (f.kind === "pdf" ? t("docPdfKept") : t("docPage",{n:i+1}))+"</small></span>"+
+      '<span class="mini-btns">'+
+        '<button type="button" data-doc-up="'+i+'" aria-label="↑"'+(i === 0 ? " disabled" : "")+">↑</button>"+
+        '<button type="button" data-doc-down="'+i+'" aria-label="↓"'+(i === files.length - 1 ? " disabled" : "")+">↓</button>"+
+        '<button type="button" data-doc-remove="'+i+'" aria-label="'+esc(t("removeFile"))+'">'+ic("trash",16)+"</button>"+
+      "</span></div>";
+  }).join("")+"</div>";
+}
+function refreshDocDraft(){
+  var el = document.getElementById("docDraftList");
+  if(el) el.innerHTML = docDraftListHtml();
+  bindDocDraftButtons();
+}
+function bindDocDraftButtons(){
+  document.querySelectorAll("[data-doc-remove]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.draftDocFiles.splice(+b.getAttribute("data-doc-remove"), 1);
+      refreshDocDraft();
+    });
+  });
+  document.querySelectorAll("[data-doc-up]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = +b.getAttribute("data-doc-up");
+      if(i > 0){ var tmp = state.draftDocFiles[i-1]; state.draftDocFiles[i-1] = state.draftDocFiles[i]; state.draftDocFiles[i] = tmp; }
+      refreshDocDraft();
+    });
+  });
+  document.querySelectorAll("[data-doc-down]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = +b.getAttribute("data-doc-down");
+      if(i < state.draftDocFiles.length - 1){ var tmp = state.draftDocFiles[i+1]; state.draftDocFiles[i+1] = state.draftDocFiles[i]; state.draftDocFiles[i] = tmp; }
+      refreshDocDraft();
+    });
+  });
+}
+function handleDocFiles(fileList){
+  var err = document.getElementById("docFormError");
+  var files = Array.prototype.slice.call(fileList || []);
+  function next(idx){
+    if(idx >= files.length){ refreshDocDraft(); return; }
+    var fileObj = files[idx];
+    if((state.draftDocFiles || []).length >= DOC_MAX_FILES){
+      err.textContent = t("docErrStorage"); refreshDocDraft(); return;
+    }
+    var isPdf = fileObj.type === "application/pdf" || /\.pdf$/i.test(fileObj.name);
+    var isImage = /^image\//.test(fileObj.type);
+    if(!isPdf && !isImage){ err.textContent = t("errFileType"); next(idx + 1); return; }
+    if(isPdf){
+      if(fileObj.size > 1500000){ err.textContent = t("errFileBig"); next(idx + 1); return; }
+      var reader = new FileReader();
+      reader.onload = function(){
+        state.draftDocFiles.push({kind:"pdf", name:fileObj.name, data:reader.result});
+        refreshDocDraft(); next(idx + 1);
+      };
+      reader.readAsDataURL(fileObj);
+      return;
+    }
+    var url = URL.createObjectURL(fileObj);
+    var img = new Image();
+    img.onload = function(){
+      var max = 1300;
+      var scale = Math.min(1, max / Math.max(img.width, img.height));
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      state.draftDocFiles.push({kind:"image", name:fileObj.name,
+        data:canvas.toDataURL("image/jpeg", 0.8)});
+      refreshDocDraft(); next(idx + 1);
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); err.textContent = t("errFileType"); next(idx + 1); };
+    img.src = url;
+  }
+  next(0);
+}
+function bindDocForm(){
+  var editing = state.view === "docEdit";
+  function leave(){
+    state.draftDocFiles = undefined;
+    if(editing && state.editingDocId){ state.selectedDocId = state.editingDocId; go("docDetail"); }
+    else go("documents");
+  }
+  document.getElementById("backBtn").addEventListener("click", leave);
+  document.getElementById("cancelBtn").addEventListener("click", leave);
+  var catSel = document.getElementById("dCategory");
+  var typeSel = document.getElementById("dType");
+  catSel.addEventListener("change", function(){
+    typeSel.innerHTML = docTypeOptions(catSel.value, null);
+    document.getElementById("dTitle").placeholder = docTypeLabel(typeSel.value);
+  });
+  typeSel.addEventListener("change", function(){
+    document.getElementById("dTitle").placeholder = docTypeLabel(typeSel.value);
+  });
+  var cam = document.getElementById("docCameraInput");
+  var file = document.getElementById("docFileInput");
+  document.getElementById("docScanBtn").addEventListener("click", function(){ cam.click(); });
+  document.getElementById("docScannerBtn").addEventListener("click", function(){
+    openScanner({
+      multi: true,
+      onPage: function(dataUrl, pageNum){
+        if((state.draftDocFiles || []).length >= DOC_MAX_FILES) return;
+        state.draftDocFiles.push({kind:"image", name:"scan-page-"+pageNum+".jpg", data:dataUrl});
+        refreshDocDraft();
+      },
+      onFallback: function(){ file.click(); }
+    });
+  });
+  document.getElementById("docUploadBtn").addEventListener("click", function(){ file.click(); });
+  cam.addEventListener("change", function(){ handleDocFiles(cam.files); cam.value = ""; });
+  file.addEventListener("change", function(){ handleDocFiles(file.files); file.value = ""; });
+  bindDocDraftButtons();
+  document.getElementById("docForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var err = document.getElementById("docFormError");
+    function fail(msg){ err.textContent = msg; err.scrollIntoView({behavior:"smooth", block:"center"}); }
+    var issue = document.getElementById("dIssue").value;
+    var expiry = document.getElementById("dExpiry").value;
+    if(issue && expiry && expiry < issue) return fail(t("docErrDates"));
+    if(!state.draftDocFiles || !state.draftDocFiles.length) return fail(t("docErrFile"));
+    var type = typeSel.value;
+    var data = {
+      category: catSel.value, type: type,
+      title: document.getElementById("dTitle").value.trim() || docTypeLabel(type),
+      reference: document.getElementById("dRef").value.trim(),
+      issueDate: issue || "", expiryDate: expiry || "",
+      notes: document.getElementById("dNotes").value.trim(),
+      files: state.draftDocFiles.slice()
+    };
+    var existing = editing
+      ? state.documents.filter(function(d){ return d.id === state.editingDocId; })[0] : null;
+    if(existing){
+      var backup = {};
+      for(var k in existing) backup[k] = existing[k];
+      for(var k2 in data) existing[k2] = data[k2];
+      if(!save()){
+        for(var k3 in backup) existing[k3] = backup[k3];
+        return fail(t("docErrStorage"));
+      }
+      state.draftDocFiles = undefined;
+      state.selectedDocId = existing.id;
+      toast(t("docUpdatedToast"));
+      go("docDetail");
+    } else {
+      var doc = Object.assign({id: uid(), createdAt: Date.now()}, data);
+      state.documents.unshift(doc);
+      if(!save()){
+        state.documents.shift();
+        return fail(t("docErrStorage"));
+      }
+      state.draftDocFiles = undefined;
+      state.selectedDocId = doc.id;
+      toast(t("docSavedToast"));
+      go("docDetail");
+    }
+  });
+}
+function viewDocDetail(){
+  var d = currentDocument();
+  if(!d) return '<div class="empty"><div class="eic">'+ic("folder",30)+"</div><h3>"+t("docsEmptyTitle")+"</h3><p>"+t("docsEmptyText")+"</p></div>";
+  var images = (d.files || []).filter(function(f){ return f.kind === "image"; });
+  var pdfs = (d.files || []).filter(function(f){ return f.kind === "pdf"; });
+  var pagesHtml = "";
+  if(images.length){
+    pagesHtml += '<div class="photo-grid">'+images.map(function(f, i){
+      return '<button type="button" class="photo-thumb" data-photo="'+i+'"><img src="'+f.data+'" alt="'+esc(t("docPage",{n:i+1}))+'">'+
+        "<span>"+t("docPage",{n:i+1})+" / "+images.length+"</span></button>";
+    }).join("")+"</div>";
+  }
+  pdfs.forEach(function(f, i){
+    pagesHtml += '<div class="file-chip"><span style="color:var(--blue)">'+ic("file",22)+"</span>"+
+      "<span><b>"+esc(f.name || "PDF")+"</b><span>"+t("docPdfKept")+"</span></span>"+
+      '<button type="button" class="btn btn-ghost btn-sm" data-pdf-file="'+i+'">'+ic("download",15)+" "+t("docDownloadFile")+"</button></div>";
+  });
+  if(!pagesHtml) pagesHtml = '<div class="receipt-box"><span style="color:var(--blue)">'+ic("folder",40)+"</span><p>"+t("docNoPages")+"</p></div>";
+  return '<button type="button" class="back-btn" id="backBtn">'+ic("back",17)+" "+t("back")+"</button>"+
+  '<div class="page-head"><div><h1>'+esc(d.title)+"</h1>"+
+  "<p>"+esc(docTypeLabel(d.type))+" · "+esc(docCatLabel(d.category))+"</p></div>"+
+  '<span class="spacer"></span>'+docStatusPill(d)+"</div>"+
+  '<div class="detail-grid">'+
+    '<section class="card"><h2>'+t("docsTitle")+"</h2>"+
+      '<div class="kv">'+
+        "<div><span>"+t("docType")+"</span><b>"+esc(docTypeLabel(d.type))+"</b></div>"+
+        "<div><span>"+t("docCategory")+"</span><b>"+esc(docCatLabel(d.category))+"</b></div>"+
+        "<div><span>"+t("docReference")+"</span><b>"+esc(d.reference || "—")+"</b></div>"+
+        "<div><span>"+t("docPages")+"</span><b>"+t("docPagesCount",{n:(d.files || []).length})+"</b></div>"+
+        "<div><span>"+t("docIssuedOn")+"</span><b>"+(d.issueDate ? fmtDate(d.issueDate) : "—")+"</b></div>"+
+        "<div><span>"+t("docExpiresOn")+"</span><b>"+(d.expiryDate ? fmtDate(d.expiryDate) : "—")+"</b></div>"+
+      "</div>"+
+      (d.notes ? '<p style="line-height:1.65;color:var(--muted);margin:18px 0 0"><b style="color:var(--blue-dark)">'+t("notes")+" :</b> "+esc(d.notes)+"</p>" : "")+
+      '<div class="action-stack">'+
+        (images.length ? '<button type="button" class="btn btn-primary btn-block" id="docPdfBtn">'+ic("download")+" "+t("docDownloadPdf")+"</button>" : "")+
+        '<button type="button" class="btn btn-ghost btn-block" id="docEditBtn">'+ic("edit")+" "+t("edit")+"</button>"+
+        '<button type="button" class="btn btn-danger btn-block" id="docDeleteBtn">'+ic("trash")+" "+t("docDelete")+"</button>"+
+      "</div></section>"+
+    '<section class="card"><h2>'+t("docDetailPages")+"</h2>"+pagesHtml+"</section>"+
+  "</div>";
+}
+function bindDocDetail(){
+  var d = currentDocument();
+  document.getElementById("backBtn").addEventListener("click", function(){ go("documents"); });
+  if(!d) return;
+  var images = (d.files || []).filter(function(f){ return f.kind === "image"; });
+  var pdfs = (d.files || []).filter(function(f){ return f.kind === "pdf"; });
+  document.querySelectorAll("[data-photo]").forEach(function(el){
+    el.addEventListener("click", function(){ openPhotoViewer(d, images, +el.getAttribute("data-photo")); });
+  });
+  document.querySelectorAll("[data-pdf-file]").forEach(function(el){
+    el.addEventListener("click", function(){
+      var f = pdfs[+el.getAttribute("data-pdf-file")];
+      if(f) downloadBlob(dataUrlToBlob(f.data), f.name || "document.pdf");
+    });
+  });
+  var pdfBtn = document.getElementById("docPdfBtn");
+  if(pdfBtn) pdfBtn.addEventListener("click", function(){ exportDocumentPDF(d, images); });
+  document.getElementById("docEditBtn").addEventListener("click", function(){
+    state.editingDocId = d.id; state.draftDocFiles = undefined;
+    state.view = "docEdit"; render(); window.scrollTo(0,0);
+  });
+  document.getElementById("docDeleteBtn").addEventListener("click", function(){
+    showModal({
+      title: t("docDeleteTitle"), text: t("docDeleteText", {name: esc(d.title)}),
+      actions: [
+        {label: t("confirmDelete"), cls:"btn-danger", fn:function(){
+          state.documents = state.documents.filter(function(x){ return x.id !== d.id; });
+          save(); closeModal(); toast(t("docDeletedToast")); go("documents");
+        }},
+        {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
+      ]
+    });
+  });
+}
+function openPhotoViewer(d, images, index){
+  var overlay = document.getElementById("overlay");
+  function show(i){
+    index = (i + images.length) % images.length;
+    overlay.innerHTML = '<div class="viewer-back" role="dialog" aria-modal="true" aria-label="'+esc(d.title)+'">'+
+      '<div class="viewer-top"><b>'+esc(d.title)+" — "+t("docPage",{n:index+1})+" / "+images.length+"</b>"+
+        '<button type="button" id="viewerDl">'+ic("download",16)+" "+t("dlDownload")+"</button>"+
+        '<button type="button" id="viewerClose" aria-label="'+esc(t("dlClose"))+'">'+ic("x",18)+"</button></div>"+
+      '<div class="viewer-img"><img src="'+images[index].data+'" alt="'+esc(t("docPage",{n:index+1}))+'"></div>'+
+      (images.length > 1
+        ? '<div class="viewer-nav"><button type="button" id="viewerPrev" aria-label="←">'+ic("back",20)+"</button>"+
+          "<span>"+(index+1)+" / "+images.length+"</span>"+
+          '<button type="button" id="viewerNext" aria-label="→">'+ic("back",20).replace("m15 18-6-6 6-6","m9 6 6 6-6 6")+"</button></div>"
+        : "")+
+    "</div>";
+    document.getElementById("viewerClose").addEventListener("click", closeModal);
+    document.getElementById("viewerDl").addEventListener("click", function(){
+      downloadBlob(dataUrlToBlob(images[index].data),
+        images[index].name || ("page-" + (index+1) + ".jpg"));
+    });
+    var prev = document.getElementById("viewerPrev");
+    var next = document.getElementById("viewerNext");
+    if(prev) prev.addEventListener("click", function(){ show(index - 1); });
+    if(next) next.addEventListener("click", function(){ show(index + 1); });
+  }
+  show(index);
+}
+function exportDocumentPDF(d, images){
+  var lines = [
+    d.title, "",
+    docTypeLabel(d.type) + " · " + docCatLabel(d.category),
+    d.reference ? t("docReference") + " : " + d.reference : "",
+    d.issueDate ? t("docIssuedOn") + " : " + fmtDate(d.issueDate) : "",
+    d.expiryDate ? t("docExpiresOn") + " : " + fmtDate(d.expiryDate) : "",
+    d.notes ? t("notes") + " : " + d.notes : "",
+    "", t("docPagesCount", {n: images.length})
+  ].filter(function(l, i){ return l !== "" || i === 1; }).join("\n");
+  try{
+    var bytes = buildComplaintPdf(lines, images.map(function(f){ return f.data; }),
+      state.lang, t("docDetailPages"));
+    var slug = d.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "document";
+    downloadBlob(new Blob([bytes], {type:"application/pdf"}), "sama-preuve-" + slug + ".pdf");
+  }catch(e){
+    toast(t("pdfError"));
+  }
+}
+function docAlertRow(d){
+  var s = docStatus(d);
+  var lbl = s.kind === "expired" ? t("expiredAgo",{d:Math.abs(s.days)})
+    : (s.days === 0 ? t("endsToday") : (s.days === 1 ? t("dayLeft") : t("daysLeft",{d:s.days})));
+  var locked = docsLocked();
+  return '<button type="button" class="alert-row" data-doc="'+d.id+'">'+
+    '<span class="aic" style="background:'+(s.kind === "expired" ? "var(--red-bg)" : "var(--amber-bg)")+
+      ";color:"+(s.kind === "expired" ? "var(--red)" : "var(--amber)")+'">'+ic(locked ? "lock" : docCatIcon(d.category),21)+"</span>"+
+    "<span><b>"+(locked ? t("docLockedAlert") : esc(d.title))+"</b><span>"+
+      (locked ? t("docLockedAlertMeta") : esc(docTypeLabel(d.type))+" · ")+
+      " "+t("docExpiresOn")+" "+fmtDate(d.expiryDate)+"</span></span>"+
+    '<span class="pill '+(s.kind === "expired" ? "pill-red" : "pill-amber")+'">'+lbl+"</span></button>";
+}
+
+/* ---------------- In-app document scanner ----------------
+   Camera capture with a frame guide, draggable crop corners (with a
+   simple edge-detection first guess), rotation, and document filters
+   (original / enhanced / black & white). The straightened result is
+   attached exactly like a photo. Photo & PDF upload remain available. */
+Object.assign(I18N.fr, {
+  scanBtn:"Photo", scanSub:"Appareil photo du téléphone",
+  docScanBtn:"Photo", docScanSub:"Appareil photo du téléphone",
+  scannerBtn:"Scanner", scannerSub:"Cadre, recadrage et netteté",
+  docScannerBtn:"Scanner une page", docScannerSub:"Cadre, recadrage et netteté",
+  scannerTitle:"Scanner le document",
+  scannerHint:"Placez le document dans le cadre, bien à plat, avec une bonne lumière. Puis touchez le bouton rond.",
+  scannerCapture:"Capturer",
+  scannerAdjustTitle:"Ajustez les coins",
+  scannerAdjustHint:"Déplacez les 4 coins bleus sur les coins du document. L’aperçu se redresse automatiquement.",
+  scannerPreview:"Aperçu redressé",
+  scannerFilterOriginal:"Original", scannerFilterEnhanced:"Amélioré", scannerFilterBw:"Noir & blanc",
+  scannerRotate:"Pivoter", scannerRetake:"Reprendre", scannerUse:"Utiliser ce scan",
+  scannerAnother:"Scanner une autre page", scannerDone:"Terminer",
+  scannerSavedPage:"Page scannée ajoutée.",
+  scannerDenied:"La caméra n’est pas disponible ou l’autorisation a été refusée. Vous pouvez importer une photo du document à la place.",
+  scannerFallback:"Importer une photo",
+  scannerClose:"Fermer le scanner"
+});
+Object.assign(I18N.en, {
+  scanBtn:"Photo", scanSub:"Phone camera",
+  docScanBtn:"Photo", docScanSub:"Phone camera",
+  scannerBtn:"Scan", scannerSub:"Frame guide, crop & enhance",
+  docScannerBtn:"Scan a page", docScannerSub:"Frame guide, crop & enhance",
+  scannerTitle:"Scan the document",
+  scannerHint:"Place the document inside the frame, flat, in good light. Then tap the round button.",
+  scannerCapture:"Capture",
+  scannerAdjustTitle:"Adjust the corners",
+  scannerAdjustHint:"Drag the 4 blue corners onto the document corners. The preview straightens automatically.",
+  scannerPreview:"Straightened preview",
+  scannerFilterOriginal:"Original", scannerFilterEnhanced:"Enhanced", scannerFilterBw:"Black & white",
+  scannerRotate:"Rotate", scannerRetake:"Retake", scannerUse:"Use this scan",
+  scannerAnother:"Scan another page", scannerDone:"Done",
+  scannerSavedPage:"Scanned page added.",
+  scannerDenied:"The camera is unavailable or permission was refused. You can import a photo of the document instead.",
+  scannerFallback:"Import a photo",
+  scannerClose:"Close scanner"
+});
+Object.assign(I18N.wo, {
+  scanBtn:"Nataal", scanSub:"Appareil photo telefòn bi",
+  docScanBtn:"Nataal", docScanSub:"Appareil photo telefòn bi",
+  scannerBtn:"Scanner", scannerSub:"Cadre, recadrage ak leer",
+  docScannerBtn:"Scanner ab xët", docScannerSub:"Cadre, recadrage ak leer",
+  scannerTitle:"Scanner kayit bi",
+  scannerHint:"Tegal kayit bi ci cadre bi, bu baax, ci leer bu baax. Ginnaaw togal bouton bu rond bi.",
+  scannerCapture:"Jël nataal bi",
+  scannerAdjustTitle:"Jubbal coin yi",
+  scannerAdjustHint:"Yëngal 4 coin yu bulo yi ci coin yi kayit bi. Aperçu bi dina jubbanti boppam.",
+  scannerPreview:"Aperçu bu jubbanti",
+  scannerFilterOriginal:"Original", scannerFilterEnhanced:"Gën a leer", scannerFilterBw:"Ñuul & weex",
+  scannerRotate:"Wër", scannerRetake:"Jëlaat", scannerUse:"Jëfandikoo scan bii",
+  scannerAnother:"Scanner beneen xët", scannerDone:"Jeexal",
+  scannerSavedPage:"Xët bu scanner yokk nañu ko.",
+  scannerDenied:"Caméra bi amul walla autorisation bi bañ nañu ko. Man nga yebal nataalu kayit bi ci palaasam.",
+  scannerFallback:"Yebal ab nataal",
+  scannerClose:"Tëj scanner bi"
+});
+
+var scanner = null;
+function openScanner(opts){
+  scanner = {
+    multi: !!opts.multi, onPage: opts.onPage, onFallback: opts.onFallback,
+    stream: null, source: null, corners: null, filter: "enhanced", pages: 0
+  };
+  scannerCameraStep();
+}
+function scannerStopStream(){
+  if(scanner && scanner.stream){
+    scanner.stream.getTracks().forEach(function(tr){ tr.stop(); });
+    scanner.stream = null;
+  }
+}
+function closeScanner(){
+  scannerStopStream();
+  scanner = null;
+  document.getElementById("overlay").innerHTML = "";
+}
+function scannerShell(title, bodyHtml){
+  document.getElementById("overlay").innerHTML =
+    '<div class="scanner-back" role="dialog" aria-modal="true" aria-label="'+esc(title)+'">'+
+    '<div class="scanner-wrap"><div class="scanner-top"><h2>'+esc(title)+"</h2>"+
+    '<button type="button" id="scannerCloseBtn">'+ic("x",17)+" "+t("dlClose")+"</button></div>"+
+    bodyHtml+"</div></div>";
+  document.getElementById("scannerCloseBtn").addEventListener("click", closeScanner);
+}
+function scannerCameraStep(){
+  scannerShell(t("scannerTitle"),
+    '<div class="scanner-stage"><video id="scannerVideo" autoplay playsinline muted></video>'+
+    '<div class="scanner-guide" aria-hidden="true"></div></div>'+
+    '<p class="scanner-hint">'+t("scannerHint")+"</p>"+
+    '<div class="scanner-actions"><button type="button" class="scanner-capture" id="scannerCaptureBtn" aria-label="'+esc(t("scannerCapture"))+'">'+
+    ic("camera",30)+"</button></div>"+
+    '<div id="scannerMsg"></div>');
+  var video = document.getElementById("scannerVideo");
+  function denied(){
+    var msg = document.getElementById("scannerMsg");
+    if(!msg) return;
+    msg.innerHTML = '<div class="scanner-msg"><p style="margin:0 0 14px">'+t("scannerDenied")+"</p>"+
+      '<button type="button" class="btn btn-white" id="scannerFallbackBtn">'+ic("upload")+" "+t("scannerFallback")+"</button></div>";
+    var fb = document.getElementById("scannerFallbackBtn");
+    if(fb) fb.addEventListener("click", function(){
+      var cb = scanner && scanner.onFallback;
+      closeScanner();
+      if(cb) cb();
+    });
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ denied(); return; }
+  navigator.mediaDevices.getUserMedia({
+    video: {facingMode: {ideal: "environment"}, width: {ideal: 1920}, height: {ideal: 1440}},
+    audio: false
+  }).then(function(stream){
+    if(!scanner){ stream.getTracks().forEach(function(tr){ tr.stop(); }); return; }
+    scanner.stream = stream;
+    video.srcObject = stream;
+    video.play().catch(function(){});
+  }).catch(denied);
+  document.getElementById("scannerCaptureBtn").addEventListener("click", function(){
+    if(!video.videoWidth){ denied(); return; }
+    var canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0);
+    scannerStopStream();
+    scanner.source = canvas;
+    scanner.corners = detectDocCorners(canvas);
+    scannerAdjustStep();
+  });
+}
+/* Simple first guess: strong edges (Sobel) row/column density gives the
+   document bounding box. Manual corner dragging is the real tool. */
+function detectDocCorners(canvas){
+  var inset = [{x:.06,y:.06},{x:.94,y:.06},{x:.94,y:.94},{x:.06,y:.94}];
+  try{
+    var w = 320, h = Math.max(40, Math.round(320 * canvas.height / canvas.width));
+    var small = document.createElement("canvas");
+    small.width = w; small.height = h;
+    var ctx = small.getContext("2d");
+    ctx.drawImage(canvas, 0, 0, w, h);
+    var data = ctx.getImageData(0, 0, w, h).data;
+    var gray = new Float32Array(w * h);
+    for(var i = 0; i < w * h; i++){
+      gray[i] = data[i*4] * .299 + data[i*4+1] * .587 + data[i*4+2] * .114;
+    }
+    var rowSum = new Float32Array(h), colSum = new Float32Array(w), maxEdge = 0;
+    var edges = new Float32Array(w * h);
+    for(var y = 1; y < h - 1; y++){
+      for(var x = 1; x < w - 1; x++){
+        var gx = -gray[(y-1)*w+x-1] - 2*gray[y*w+x-1] - gray[(y+1)*w+x-1]
+                 + gray[(y-1)*w+x+1] + 2*gray[y*w+x+1] + gray[(y+1)*w+x+1];
+        var gy = -gray[(y-1)*w+x-1] - 2*gray[(y-1)*w+x] - gray[(y-1)*w+x+1]
+                 + gray[(y+1)*w+x-1] + 2*gray[(y+1)*w+x] + gray[(y+1)*w+x+1];
+        var m = Math.abs(gx) + Math.abs(gy);
+        edges[y*w+x] = m;
+        if(m > maxEdge) maxEdge = m;
+      }
+    }
+    if(!maxEdge) return inset;
+    var thresh = maxEdge * 0.18;
+    for(var y2 = 0; y2 < h; y2++){
+      for(var x2 = 0; x2 < w; x2++){
+        if(edges[y2*w+x2] > thresh){ rowSum[y2]++; colSum[x2]++; }
+      }
+    }
+    function bounds(sums, len, minCount){
+      var first = -1, last = -1;
+      for(var i = 0; i < len; i++){
+        if(sums[i] >= minCount){ if(first === -1) first = i; last = i; }
+      }
+      return [first, last];
+    }
+    var rb = bounds(rowSum, h, Math.max(6, w * 0.10));
+    var cb = bounds(colSum, w, Math.max(6, h * 0.10));
+    if(rb[0] < 0 || cb[0] < 0) return inset;
+    var x0 = cb[0] / w, x1 = cb[1] / w, y0 = rb[0] / h, y1 = rb[1] / h;
+    if(x1 - x0 < 0.35 || y1 - y0 < 0.35) return inset;
+    if(x1 - x0 > 0.985 && y1 - y0 > 0.985) return inset;
+    return [{x:x0,y:y0},{x:x1,y:y0},{x:x1,y:y1},{x:x0,y:y1}];
+  }catch(e){ return inset; }
+}
+function scannerAdjustStep(){
+  var srcUrl = scanner.source.toDataURL("image/jpeg", 0.85);
+  scannerShell(t("scannerAdjustTitle"),
+    '<p class="scanner-hint" style="text-align:left;margin-top:0">'+t("scannerAdjustHint")+"</p>"+
+    '<div class="scanner-adjust">'+
+      '<div><div class="scanner-crop" id="scannerCrop">'+
+        '<img id="scannerImg" src="'+srcUrl+'" alt="">'+
+        '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+
+          '<polygon id="scannerPoly" fill="rgba(23,105,224,.18)" stroke="#4DA3FF" stroke-width="0.7"/></svg>'+
+        scanner.corners.map(function(c, i){
+          return '<button type="button" class="scanner-handle" data-corner="'+i+'" aria-label="Corner '+(i+1)+
+            '" style="left:'+(c.x*100)+'%;top:'+(c.y*100)+'%"></button>';
+        }).join("")+
+      "</div>"+
+      '<div class="scanner-tools">'+
+        '<button type="button" id="scannerRotateBtn">'+ic("refresh",16)+" "+t("scannerRotate")+"</button>"+
+        '<button type="button" id="scannerRetakeBtn">'+ic("camera",16)+" "+t("scannerRetake")+"</button>"+
+      "</div></div>"+
+      '<div class="scanner-preview"><h3>'+t("scannerPreview")+'</h3><canvas id="scannerPreviewCanvas"></canvas>'+
+        '<div class="scanner-tools" role="group" aria-label="Filter">'+
+          ["original","enhanced","bw"].map(function(f){
+            var lbl = f === "original" ? t("scannerFilterOriginal")
+              : (f === "enhanced" ? t("scannerFilterEnhanced") : t("scannerFilterBw"));
+            return '<button type="button" data-filter="'+f+'" aria-pressed="'+(scanner.filter === f)+'">'+lbl+"</button>";
+          }).join("")+
+        "</div>"+
+        '<div class="scanner-actions" style="justify-content:stretch">'+
+          '<button type="button" class="btn btn-white btn-block" id="scannerUseBtn">'+ic("check")+" "+t("scannerUse")+"</button>"+
+        "</div>"+
+      "</div>"+
+    "</div>");
+  function drawPoly(){
+    var poly = document.getElementById("scannerPoly");
+    if(poly) poly.setAttribute("points",
+      scanner.corners.map(function(c){ return (c.x*100)+","+(c.y*100); }).join(" "));
+    document.querySelectorAll(".scanner-handle").forEach(function(hEl){
+      var c = scanner.corners[+hEl.getAttribute("data-corner")];
+      hEl.style.left = (c.x*100)+"%"; hEl.style.top = (c.y*100)+"%";
+    });
+  }
+  function refreshPreview(){
+    var out = warpAndFilter(scanner.source, scanner.corners, scanner.filter, 760);
+    var prev = document.getElementById("scannerPreviewCanvas");
+    if(!prev) return;
+    prev.width = out.width; prev.height = out.height;
+    prev.getContext("2d").drawImage(out, 0, 0);
+  }
+  drawPoly(); refreshPreview();
+  var crop = document.getElementById("scannerCrop");
+  document.querySelectorAll(".scanner-handle").forEach(function(hEl){
+    var idx = +hEl.getAttribute("data-corner");
+    hEl.addEventListener("pointerdown", function(ev){
+      ev.preventDefault();
+      hEl.setPointerCapture(ev.pointerId);
+      function move(e2){
+        var rect = crop.getBoundingClientRect();
+        scanner.corners[idx] = {
+          x: Math.min(1, Math.max(0, (e2.clientX - rect.left) / rect.width)),
+          y: Math.min(1, Math.max(0, (e2.clientY - rect.top) / rect.height))
+        };
+        drawPoly();
+      }
+      function up(){
+        hEl.removeEventListener("pointermove", move);
+        hEl.removeEventListener("pointerup", up);
+        hEl.removeEventListener("pointercancel", up);
+        refreshPreview();
+      }
+      hEl.addEventListener("pointermove", move);
+      hEl.addEventListener("pointerup", up);
+      hEl.addEventListener("pointercancel", up);
+    });
+  });
+  document.querySelectorAll("[data-filter]").forEach(function(b){
+    b.addEventListener("click", function(){
+      scanner.filter = b.getAttribute("data-filter");
+      document.querySelectorAll("[data-filter]").forEach(function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      refreshPreview();
+    });
+  });
+  document.getElementById("scannerRotateBtn").addEventListener("click", function(){
+    var src = scanner.source;
+    var rotated = document.createElement("canvas");
+    rotated.width = src.height; rotated.height = src.width;
+    var ctx = rotated.getContext("2d");
+    ctx.translate(rotated.width / 2, rotated.height / 2);
+    ctx.rotate(Math.PI / 2);
+    ctx.drawImage(src, -src.width / 2, -src.height / 2);
+    scanner.source = rotated;
+    scanner.corners = scanner.corners.map(function(c){ return {x: 1 - c.y, y: c.x}; });
+    /* keep TL,TR,BR,BL order after a 90° clockwise turn */
+    scanner.corners = [scanner.corners[3], scanner.corners[0], scanner.corners[1], scanner.corners[2]];
+    scannerAdjustStep();
+  });
+  document.getElementById("scannerRetakeBtn").addEventListener("click", scannerCameraStep);
+  document.getElementById("scannerUseBtn").addEventListener("click", function(){
+    var out = warpAndFilter(scanner.source, scanner.corners, scanner.filter, 1500);
+    scanner.pages++;
+    var dataUrl = out.toDataURL("image/jpeg", 0.85);
+    if(scanner.onPage) scanner.onPage(dataUrl, scanner.pages);
+    if(scanner.multi){
+      scannerShell(t("scannerTitle"),
+        '<div class="scanner-msg"><p style="margin:0 0 16px">'+ic("check",22)+" "+t("scannerSavedPage")+
+        " ("+scanner.pages+")</p>"+
+        '<div class="scanner-actions" style="margin-top:0">'+
+          '<button type="button" class="btn btn-white" id="scannerAnotherBtn">'+ic("camera")+" "+t("scannerAnother")+"</button>"+
+          '<button type="button" class="btn btn-outline-w" id="scannerDoneBtn">'+t("scannerDone")+"</button>"+
+        "</div></div>");
+      document.getElementById("scannerAnotherBtn").addEventListener("click", scannerCameraStep);
+      document.getElementById("scannerDoneBtn").addEventListener("click", closeScanner);
+    } else {
+      closeScanner();
+      toast(t("scannerSavedPage"));
+    }
+  });
+}
+/* Perspective-warp the corner quad to a rectangle, then filter. */
+function warpAndFilter(src, corners, filter, maxDim){
+  var sw = src.width, sh = src.height;
+  var pts = corners.map(function(c){ return {x: c.x * sw, y: c.y * sh}; });
+  function dist(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); }
+  var outW = Math.max(40, Math.round((dist(pts[0], pts[1]) + dist(pts[3], pts[2])) / 2));
+  var outH = Math.max(40, Math.round((dist(pts[0], pts[3]) + dist(pts[1], pts[2])) / 2));
+  var scale = Math.min(1, maxDim / Math.max(outW, outH));
+  outW = Math.round(outW * scale); outH = Math.round(outH * scale);
+  var H = homography(
+    [{x:0,y:0},{x:outW,y:0},{x:outW,y:outH},{x:0,y:outH}], pts);
+  var srcCtx = src.getContext("2d");
+  var srcData = srcCtx.getImageData(0, 0, sw, sh).data;
+  var out = document.createElement("canvas");
+  out.width = outW; out.height = outH;
+  var outCtx = out.getContext("2d");
+  var img = outCtx.createImageData(outW, outH);
+  var dst = img.data;
+  for(var y = 0; y < outH; y++){
+    for(var x = 0; x < outW; x++){
+      var denom = H[6] * x + H[7] * y + 1;
+      var sx = (H[0] * x + H[1] * y + H[2]) / denom;
+      var sy = (H[3] * x + H[4] * y + H[5]) / denom;
+      var di = (y * outW + x) * 4;
+      if(sx < 0 || sy < 0 || sx > sw - 1 || sy > sh - 1){
+        dst[di] = dst[di+1] = dst[di+2] = 255; dst[di+3] = 255;
+        continue;
+      }
+      var x0 = Math.floor(sx), y0 = Math.floor(sy);
+      var x1 = Math.min(sw - 1, x0 + 1), y1 = Math.min(sh - 1, y0 + 1);
+      var fx = sx - x0, fy = sy - y0;
+      for(var ch = 0; ch < 3; ch++){
+        var top = srcData[(y0*sw+x0)*4+ch] * (1-fx) + srcData[(y0*sw+x1)*4+ch] * fx;
+        var bot = srcData[(y1*sw+x0)*4+ch] * (1-fx) + srcData[(y1*sw+x1)*4+ch] * fx;
+        dst[di+ch] = top * (1-fy) + bot * fy;
+      }
+      dst[di+3] = 255;
+    }
+  }
+  outCtx.putImageData(img, 0, 0);
+  if(filter !== "original") applyDocFilter(out, filter);
+  return out;
+}
+function homography(from, to){
+  var A = [], b = [];
+  for(var i = 0; i < 4; i++){
+    var x = from[i].x, y = from[i].y, u = to[i].x, v = to[i].y;
+    A.push([x, y, 1, 0, 0, 0, -u*x, -u*y]); b.push(u);
+    A.push([0, 0, 0, x, y, 1, -v*x, -v*y]); b.push(v);
+  }
+  var n = 8;
+  for(var col = 0; col < n; col++){
+    var pivot = col;
+    for(var r = col + 1; r < n; r++){
+      if(Math.abs(A[r][col]) > Math.abs(A[pivot][col])) pivot = r;
+    }
+    var tmpA = A[col]; A[col] = A[pivot]; A[pivot] = tmpA;
+    var tmpB = b[col]; b[col] = b[pivot]; b[pivot] = tmpB;
+    var div = A[col][col] || 1e-9;
+    for(var r2 = 0; r2 < n; r2++){
+      if(r2 === col) continue;
+      var factor = A[r2][col] / div;
+      for(var c2 = col; c2 < n; c2++) A[r2][c2] -= factor * A[col][c2];
+      b[r2] -= factor * b[col];
+    }
+  }
+  var h = [];
+  for(var i2 = 0; i2 < n; i2++) h.push(b[i2] / (A[i2][i2] || 1e-9));
+  return h;
+}
+function applyDocFilter(canvas, filter){
+  var w = canvas.width, h = canvas.height;
+  var ctx = canvas.getContext("2d");
+  var img = ctx.getImageData(0, 0, w, h);
+  var d = img.data;
+  if(filter === "bw"){
+    var hist = new Array(256).fill(0);
+    var gray = new Uint8Array(w * h);
+    for(var i = 0; i < w * h; i++){
+      var g = Math.round(d[i*4] * .299 + d[i*4+1] * .587 + d[i*4+2] * .114);
+      gray[i] = g; hist[g]++;
+    }
+    /* Otsu threshold */
+    var total = w * h, sum = 0;
+    for(var t2 = 0; t2 < 256; t2++) sum += t2 * hist[t2];
+    var sumB = 0, wB = 0, maxVar = 0, thresh = 160;
+    for(var t3 = 0; t3 < 256; t3++){
+      wB += hist[t3];
+      if(!wB) continue;
+      var wF = total - wB;
+      if(!wF) break;
+      sumB += t3 * hist[t3];
+      var mB = sumB / wB, mF = (sum - sumB) / wF;
+      var between = wB * wF * (mB - mF) * (mB - mF);
+      if(between > maxVar){ maxVar = between; thresh = t3; }
+    }
+    for(var i2 = 0; i2 < w * h; i2++){
+      var v = gray[i2] > thresh ? 255 : 0;
+      d[i2*4] = d[i2*4+1] = d[i2*4+2] = v;
+    }
+    ctx.putImageData(img, 0, 0);
+    return;
+  }
+  /* enhanced: contrast stretch per channel, then a sharpen pass */
+  var lo = [255,255,255], hi = [0,0,0];
+  for(var i3 = 0; i3 < w * h; i3++){
+    for(var ch = 0; ch < 3; ch++){
+      var val = d[i3*4+ch];
+      if(val < lo[ch]) lo[ch] = val;
+      if(val > hi[ch]) hi[ch] = val;
+    }
+  }
+  for(var i4 = 0; i4 < w * h; i4++){
+    for(var ch2 = 0; ch2 < 3; ch2++){
+      var range = Math.max(1, hi[ch2] - lo[ch2]);
+      var stretched = (d[i4*4+ch2] - lo[ch2]) * 255 / range;
+      /* gentle S-curve for document contrast */
+      var norm = stretched / 255;
+      norm = norm * norm * (3 - 2 * norm);
+      d[i4*4+ch2] = Math.round(norm * 255);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  var srcImg = ctx.getImageData(0, 0, w, h);
+  var s = srcImg.data;
+  var outImg = ctx.createImageData(w, h);
+  var o = outImg.data;
+  var kernel = [0,-1,0,-1,5,-1,0,-1,0];
+  for(var y = 0; y < h; y++){
+    for(var x = 0; x < w; x++){
+      var di = (y * w + x) * 4;
+      for(var ch3 = 0; ch3 < 3; ch3++){
+        var acc = 0;
+        for(var ky = -1; ky <= 1; ky++){
+          for(var kx = -1; kx <= 1; kx++){
+            var px = Math.min(w - 1, Math.max(0, x + kx));
+            var py = Math.min(h - 1, Math.max(0, y + ky));
+            acc += s[(py * w + px) * 4 + ch3] * kernel[(ky+1)*3 + (kx+1)];
+          }
+        }
+        o[di+ch3] = Math.min(255, Math.max(0, acc));
+      }
+      o[di+3] = 255;
+    }
+  }
+  ctx.putImageData(outImg, 0, 0);
+}
+
 /* ---------------- Settings ---------------- */
 function viewSettings(){
   var langs = [["fr","Français"],["wo","Wolof"],["en","English"]];
@@ -1694,6 +3131,21 @@ function viewSettings(){
     '<div class="set-row"><div class="grow"><h3>'+t("setImport")+"</h3><p>"+t("setImportText")+'</p></div>'+
       '<button type="button" class="btn btn-ghost" id="importBtn">'+ic("upload")+" "+t("setImportBtn")+"</button>"+
       '<input type="file" id="importInput" accept="application/json,.json" class="hidden" aria-hidden="true" tabindex="-1"></div>'+
+    '<div class="set-row"><div class="grow"><h3>'+t("pinSetTitle")+"</h3><p>"+t("pinSetText")+
+      (state.pinHash ? "<br><b style=\"color:var(--green)\">"+t("pinIsSet")+"</b>" : "")+"</p>"+
+      '<div class="pin-fields">'+
+        (state.pinHash
+          ? '<input id="pinCurrent" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="'+esc(t("pinCurrentPh"))+'" aria-label="'+esc(t("pinCurrentPh"))+'">'
+          : "")+
+        '<input id="pinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="'+esc(t("pinNewPh"))+'" aria-label="'+esc(t("pinNewPh"))+'">'+
+        '<input id="pinConfirm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="'+esc(t("pinConfirmPh"))+'" aria-label="'+esc(t("pinConfirmPh"))+'">'+
+      "</div>"+
+      '<p id="pinSetError" role="status" style="color:var(--red);font-weight:800;margin:10px 0 0"></p>'+
+    "</div>"+
+    '<div style="display:grid;gap:9px">'+
+      '<button type="button" class="btn btn-primary" id="pinSaveBtn">'+ic("lock")+" "+(state.pinHash ? t("pinChangeBtn") : t("pinSetBtn"))+"</button>"+
+      (state.pinHash ? '<button type="button" class="btn btn-ghost" id="pinRemoveBtn">'+t("pinRemoveBtn")+"</button>" : "")+
+    "</div></div>"+
     '<div class="set-row"><div class="grow"><h3>'+t("setDelete")+"</h3><p>"+t("setDeleteText")+'</p></div>'+
       '<button type="button" class="btn btn-danger" id="deleteAllBtn">'+ic("trash")+" "+t("setDeleteBtn")+"</button></div>"+
   "</section>"+
@@ -1717,10 +3169,36 @@ function bindSettings(){
       toast(t("setInstallText"));
     }
   });
+  document.getElementById("pinSaveBtn").addEventListener("click", function(){
+    var err = document.getElementById("pinSetError");
+    var cur = document.getElementById("pinCurrent");
+    if(state.pinHash && pinHashOf(cur.value.trim()) !== state.pinHash){
+      err.textContent = t("pinErrCurrent"); return;
+    }
+    var pin = document.getElementById("pinNew").value.trim();
+    var confirmPin = document.getElementById("pinConfirm").value.trim();
+    if(!/^\d{4}$/.test(pin)){ err.textContent = t("pinErrFormat"); return; }
+    if(pin !== confirmPin){ err.textContent = t("pinErrMatch"); return; }
+    var wasSet = !!state.pinHash;
+    state.pinHash = pinHashOf(pin);
+    state.docsUnlocked = false;
+    save(); render();
+    toast(t(wasSet ? "pinChangedToast" : "pinSetToast"));
+  });
+  var pinRemove = document.getElementById("pinRemoveBtn");
+  if(pinRemove) pinRemove.addEventListener("click", function(){
+    var err = document.getElementById("pinSetError");
+    var cur = document.getElementById("pinCurrent");
+    if(pinHashOf(cur.value.trim()) !== state.pinHash){
+      err.textContent = t("pinErrCurrent"); return;
+    }
+    state.pinHash = null; state.docsUnlocked = false;
+    save(); render(); toast(t("pinRemovedToast"));
+  });
   document.getElementById("exportBtn").addEventListener("click", function(){
     var data = {
-      app: "Sama Preuve", version: 1, exportedAt: new Date().toISOString(),
-      lang: state.lang, products: state.products
+      app: "Sama Preuve", version: 2, exportedAt: new Date().toISOString(),
+      lang: state.lang, products: state.products, documents: state.documents
     };
     downloadBlob(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}),
       "sama-preuve-export-" + todayISO() + ".json");
@@ -1737,6 +3215,9 @@ function bindSettings(){
         var d = JSON.parse(reader.result);
         if(!d || !Array.isArray(d.products)) throw new Error("bad file");
         state.products = d.products.filter(function(p){ return p && p.name; });
+        state.documents = Array.isArray(d.documents)
+          ? d.documents.filter(function(doc){ return doc && doc.title && Array.isArray(doc.files); })
+          : [];
         save(); render(); toast(t("importedToast"));
       }catch(e){ toast(t("importErr")); }
     };
@@ -1747,7 +3228,9 @@ function bindSettings(){
       title: t("deleteAllTitle"), text: t("deleteAllText"),
       actions: [
         {label: t("confirmDelete"), cls:"btn-danger", fn:function(){
-          state.products = []; save(); closeModal(); toast(t("deletedAllToast")); go("dashboard");
+          state.products = []; state.documents = [];
+          state.pinHash = null; state.docsUnlocked = false;
+          save(); closeModal(); toast(t("deletedAllToast")); go("dashboard");
         }},
         {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
       ]
@@ -1772,6 +3255,16 @@ function showModal(opts){
   });
 }
 function closeModal(){ document.getElementById("overlay").innerHTML = ""; }
+function showAddChoiceModal(){
+  showModal({
+    title: t("addChoiceTitle"), text: "",
+    actions: [
+      {label: ic("box",17)+" "+t("addChoicePurchase"), cls:"btn-primary", fn:function(){ closeModal(); go("add"); }},
+      {label: ic("folder",17)+" "+t("addChoiceDoc"), cls:"btn-dark", fn:function(){ closeModal(); go("docAdd"); }},
+      {label: t("cancel"), cls:"btn-ghost", fn: closeModal}
+    ]
+  });
+}
 function showLimitModal(){
   showModal({
     title: t("limitTitle"), text: t("limitText"),
@@ -1808,7 +3301,7 @@ function viewPlan(){
       "<div><span>Bleu foncé</span><b>#123B70</b></div>"+
       "<div><span>Fond clair</span><b>#F5F8FC</b></div>"+
       "<div><span>Style</span><b>Moderne, professionnel, bleu & blanc</b></div>"+
-      "<div><span>Gratuit</span><b>Jusqu’à 3 produits</b></div>"+
+      "<div><span>Gratuit</span><b>3 produits + 3 documents</b></div>"+
       "<div><span>Premium</span><b>1 000 FCFA / an, illimité</b></div>"+
     "</div></section>"+
 
@@ -1821,7 +3314,8 @@ function viewPlan(){
       check("<b>Détail produit & garantie</b> — statut, jours restants, reçu, modification, suppression.")+
       check("<b>Rappels</b> — garanties qui expirent dans les 30 jours.")+
       check("<b>Dossier de réclamation</b> — lettre générée + export PDF imprimable avec le reçu.")+
-      check("<b>Réglages & confidentialité</b> — langue, export des données, import, tout supprimer, installation PWA.")+
+      check("<b>Documents importants</b> — acte de naissance, acte de vente, titre foncier, passeport… pages multiples, alertes d’expiration à 90 jours, code PIN.")+
+      check("<b>Réglages & confidentialité</b> — langue, code PIN, export des données, import, tout supprimer, installation PWA.")+
     "</ul>"+
     '<p class="sub" style="margin:16px 0 0"><b>Hors v1.0 (volontairement) :</b> paiements en ligne, vérification automatique des garanties, intégrations magasins, lecture IA des reçus, synchronisation cloud, marketplace de réparation, avis juridique, application Android native.</p>'+
   "</section>"+
@@ -1867,7 +3361,7 @@ function viewPlan(){
       check("<b>Stockage :</b> clé <code>samaPreuve.v1</code> en localStorage ; photos compressées (max ~1300 px, JPEG) ; PDF acceptés jusqu’à ~1,5 Mo.")+
       check("<b>PDF de réclamation :</b> généré sur l’appareil, sans bibliothèque externe, reçu photo joint en page 2 ; repli HTML imprimable hors-ligne.")+
       check("<b>PWA :</b> ajouter <code>manifest.webmanifest</code> + <code>sw.js</code> (cache de l’app) + icônes 192/512 pour l’installation Android complète et le mode hors-ligne.")+
-      check("<b>Premium :</b> limite gratuite de 3 produits déjà appliquée ; brancher Wave / Orange Money en v1.1, sans changer le reste.")+
+      check("<b>Premium :</b> limites gratuites de 3 produits et 3 documents déjà appliquées ; brancher Wave / Orange Money en v1.1, sans changer le reste.")+
     "</ul></section>"+
 
   '<section class="card"><h2>7 · Liste de déploiement — samapreuve.com</h2>'+
