@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sama Preuve">
-<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants sur votre téléphone, plus Sama Démarches : passeport, carte d’identité, casier judiciaire en ligne — pièces, prix officiels et où aller, au Sénégal.">
+<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants sur votre téléphone, documents importants chiffrés sur le téléphone par votre code PIN, plus Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne) et Sama Yobbu : estimez le juste prix d’un thiak thiak à Dakar et commandez par WhatsApp avec suivi GPS en direct.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -294,6 +294,15 @@ footer.app-foot{max-width:1180px;margin:0 auto;padding:0 18px 110px;color:var(--
 .viewer-nav{display:flex;gap:10px;justify-content:center;align-items:center;color:#fff;margin-top:12px;font-weight:800}
 .viewer-nav button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:11px;min-height:44px;min-width:52px;display:grid;place-items:center}
 @media (max-width:520px){.pin-fields{grid-template-columns:1fr}.photo-grid{grid-template-columns:1fr 1fr}}
+.enc-warn{background:var(--red-bg);border:1px solid #F3C6C2;border-radius:14px;padding:14px 15px;margin-top:14px}
+.enc-warn p{margin:0;line-height:1.65;font-size:14.5px;color:#7A271A}
+.enc-ack{display:flex;gap:11px;align-items:flex-start;margin-top:13px;font-weight:800;color:var(--blue-dark);line-height:1.5;cursor:pointer;font-size:14.5px}
+.enc-ack input{width:23px;height:23px;accent-color:var(--blue);flex:none;margin-top:1px}
+.enc-banner{display:flex;gap:13px;align-items:center;background:var(--green-bg);border:1px solid #BDE6D5;border-radius:15px;padding:14px 16px;margin-bottom:18px;flex-wrap:wrap}
+.enc-banner p{margin:0;line-height:1.55;font-size:14.5px;color:#0B4F3A;flex:1;min-width:220px}
+.enc-banner .aic{color:var(--green);flex:none}
+.btn[disabled]{opacity:.55;cursor:wait}
+.modal .pin-input{margin-top:6px}
 
 
 /* ---------- In-app document scanner ---------- */
@@ -374,6 +383,74 @@ footer.app-foot{max-width:1180px;margin:0 auto;padding:0 18px 110px;color:var(--
   .bottomnav button{font-size:10px;letter-spacing:-.02em;padding:7px 0}
 }
 @media (max-width:520px){.guide-facts{grid-template-columns:1fr}}
+
+
+/* ---------- Sama Yobbu ---------- */
+.yob-hero{background:linear-gradient(150deg,#07382A 0%,#0B5C43 55%,#12805C 125%);color:#fff;border-radius:22px;padding:26px 24px;box-shadow:var(--shadow);margin-bottom:16px}
+.yob-hero h1{margin:12px 0 8px;font-size:clamp(25px,3.4vw,34px);line-height:1.15}
+.yob-hero p{margin:0;color:#D9F2E6;line-height:1.6;max-width:44em}
+.yob-hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.yob-hero .pill{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.32)}
+.yob-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.yob-step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow-sm)}
+.yob-step .sic{width:40px;height:40px;border-radius:12px;background:var(--green-bg);color:var(--green);display:grid;place-items:center;margin-bottom:9px}
+.yob-step h3{margin:0 0 5px;font-size:15.5px}
+.yob-step p{margin:0;color:var(--muted);line-height:1.55;font-size:13.5px}
+.yob-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.yob-tabs button{border:1.5px solid var(--line);background:#fff;color:var(--blue-dark);border-radius:999px;padding:9px 15px;min-height:42px;font-weight:800;font-size:14px;display:inline-flex;gap:7px;align-items:center}
+.yob-tabs button:hover{border-color:#9CC0F2;background:var(--soft2)}
+.yob-section{scroll-margin-top:84px;margin-bottom:22px}
+.route-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:11px;align-items:end}
+.swap-btn{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--soft2);color:var(--blue);display:grid;place-items:center;margin-bottom:16px}
+.pkg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px}
+.pkg-opt{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 9px;font-weight:800;color:var(--blue-dark);font-size:13.5px;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;min-height:82px;justify-content:center}
+.pkg-opt[aria-pressed=true]{border-color:var(--green);background:var(--green-bg);color:#0B4F3A;box-shadow:0 0 0 2px rgba(18,128,92,.25)}
+.est-result{background:linear-gradient(145deg,#07382A,#0B5C43);color:#fff;border-radius:18px;padding:20px;margin-top:16px}
+.est-result .lbl{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#A9E5CC}
+.est-price{font-family:Sora,sans-serif;font-size:clamp(28px,5vw,40px);font-weight:800;line-height:1.15;margin:5px 0 7px}
+.est-result .meta{color:#D9F2E6;line-height:1.6;font-size:14px;font-weight:600}
+.est-note{margin-top:13px;line-height:1.6;font-size:14.5px;color:var(--blue-dark);background:var(--soft2);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.btn-wa{background:#12805C;color:#fff;box-shadow:0 8px 18px rgba(18,128,92,.3)}
+.btn-wa:hover{background:#0B6B4C}
+.msg-preview{width:100%;border:1.5px solid var(--line);border-radius:14px;background:#F2FBF6;padding:14px;line-height:1.65;font-weight:600;color:var(--ink);min-height:210px;resize:vertical;white-space:pre-wrap}
+.gps-card{background:var(--green-bg);border:1px solid #BDE6D5;border-radius:16px;padding:18px;margin-top:18px}
+.gps-card h3{margin:0 0 7px;color:#0B4F3A;display:flex;gap:9px;align-items:center;font-size:17px}
+.gps-card>p{margin:0 0 10px;line-height:1.65;color:#14532D;font-size:14.5px}
+.gps-card .steps li{border-color:#BDE6D5;font-size:14.5px}
+.gps-card .steps li::before{background:var(--green)}
+.svc-grid,.rider-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.svc-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:6px}
+.svc-card h3{margin:0;font-size:16.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.svc-card p{margin:0;color:var(--muted);line-height:1.55;font-size:14px;flex:1}
+.svc-card .site{font-weight:800;color:var(--blue);font-size:13.5px;word-break:break-all}
+.rider-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow-sm)}
+.rider-head{display:flex;gap:13px;align-items:center;margin-bottom:10px}
+.rider-avatar{width:56px;height:56px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center;font-family:Sora,sans-serif;font-weight:800;font-size:20px;overflow:hidden;flex:none}
+.rider-avatar img{width:100%;height:100%;object-fit:cover}
+.rider-head h3{margin:0;font-size:17px;line-height:1.25}
+.rider-head .meta{color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.45}
+.zone-pills{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+.rider-card .price-note{color:var(--muted);line-height:1.55;font-size:14px;margin:6px 0;white-space:pre-wrap}
+.rider-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.zone-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:9px}
+.zone-check{display:flex;gap:9px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;cursor:pointer;line-height:1.3;background:#fff}
+.zone-check input{width:20px;height:20px;accent-color:var(--green);flex:none}
+.zone-check:has(input:checked){border-color:var(--green);background:var(--green-bg)}
+.photo-pick{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+@media (max-width:900px){
+  .bottomnav{grid-template-columns:repeat(8,1fr);padding-left:2px;padding-right:2px}
+  .bottomnav button{font-size:9.5px;padding:7px 0;min-height:52px}
+  .bottomnav button .ic{width:20px;height:20px}
+  .bottomnav .add-fab{width:44px;height:44px;margin-top:-14px}
+  .yob-steps{grid-template-columns:1fr}
+  .svc-grid,.rider-grid{grid-template-columns:1fr}
+  .pkg-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .route-grid{grid-template-columns:1fr}
+  .swap-btn{margin:-4px auto 12px;transform:rotate(90deg)}
+  .zone-checks{grid-template-columns:1fr 1fr}
+}
 
 @media print{
   .topbar,.sidebar,.bottomnav,footer.app-foot,.no-print{display:none!important}
@@ -464,7 +541,14 @@ function ic(name, size){
     pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
     external:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/>',
     book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
-    wallet:'<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M21 12h-6a2 2 0 0 0 0 4h6z"/>'
+    wallet:'<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M21 12h-6a2 2 0 0 0 0 4h6z"/>',
+    bike:'<circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 9h4l2.5 8M9 9 7.5 5H5M13 9l3-4h2.5M18.5 17 16 9"/>' ,
+    chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',
+    swap:'<path d="M7 4 3.5 7.5 7 11M3.5 7.5H17M17 13l3.5 3.5L17 20M20.5 16.5H7"/>',
+    bag:'<path d="M5 8h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/>',
+    utensils:'<path d="M6 2v7a2 2 0 0 0 2 2v11M6 2v5M10 2v5a2 2 0 0 1-2 2M17 2c-1.7 1.5-2.5 4-2.5 6.5 0 2 1 3.5 2.5 3.5v10"/>',
+    share:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5.5" r="3"/><circle cx="18" cy="18.5" r="3"/><path d="m8.7 10.7 6.6-3.9M8.7 13.3l6.6 3.9"/>',
+    call:'<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>'
   };
   var s = size || 20;
   return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.box)+'</svg>';
@@ -1190,14 +1274,453 @@ Object.assign(I18N.wo, {
   demHomeBtn:"Xool yoon yi", demGuideResults:"Yoon yu méngoo"
 });
 
+
+/* ---- Encryption of Documents: texts (FR / EN / WO) ----
+   Overrides the older "privacy lock, not encryption" wording. */
+Object.assign(I18N.fr, {
+  sideNote:"Reçus et garanties restent sur ce téléphone. Avec un code PIN, vos documents importants y sont chiffrés. Aucun compte, aucun envoi vers un serveur.",
+  heroTrust:"Gratuit jusqu’à 3 produits et 3 documents. Tout reste sur votre téléphone — avec un code PIN, vos documents y sont chiffrés, rien n’est envoyé sur Internet.",
+  feat2T:"2 · Gardez vos documents importants", feat2:"Acte de naissance, acte de vente, titre foncier, passeport, diplômes… Photographiez chaque page : avec un code PIN, ils sont chiffrés (AES-256) sur le téléphone et illisibles sans votre code.",
+  docsSub:"Acte de naissance, acte de vente, passeport… vos papiers importants sur ce téléphone, chiffrés dès que vous définissez un code PIN.",
+  docSavedToast:"Document enregistré sur ce téléphone.",
+  setExportText:"Téléchargez une copie de vos produits, reçus et documents (fichier JSON), à garder en lieu sûr. Le code PIN n’est jamais inclus.",
+  privacyText:"Vos reçus, vos documents et vos données restent uniquement sur ce téléphone : aucun compte, aucun envoi vers un serveur, aucune copie chez Sama Preuve. <b>Documents :</b> dès qu’un code PIN est défini, chaque document (photos, PDF, titre, numéro, notes) est <b>chiffré sur le téléphone</b> avec une clé tirée de votre code (AES-256) ; seul le texte chiffré est gardé, et la clé n’existe qu’en mémoire pendant que la section est ouverte. <b>Limites honnêtes :</b> un code PIN oublié rend les documents chiffrés <b>définitivement illisibles</b> — personne ne peut les récupérer, pas même nous ; un code court (4 chiffres) protège surtout contre une personne qui ouvre l’application, choisissez 6 à 8 chiffres pour mieux résister ; si le téléphone est volé déverrouillé avec la section ouverte, les documents sont visibles ; effacer les données du navigateur supprime tout. <b>Reçus et produits</b> restent sur le téléphone sans chiffrement. Gardez votre téléphone verrouillé et exportez une copie de sauvegarde de temps en temps.",
+  pinBannerText:"<b>Protégez vos documents avec un code PIN — ils seront chiffrés.</b> Un acte de vente ou une carte d’identité sont sensibles : définissez un code PIN (4 à 8 chiffres) et chaque document sera chiffré sur ce téléphone, illisible sans votre code.",
+  pinBannerBtn:"Définir un code PIN et chiffrer",
+  pinLockText:"Entrez votre code PIN pour déchiffrer et ouvrir vos documents. Ils se reverrouillent quand vous quittez la section ou après 5 minutes sans activité.",
+  pinForgot:"Code oublié ? Les documents chiffrés ne peuvent pas être récupérés — par personne, pas même par Sama Preuve. C’est le prix d’un vrai chiffrement. Vous pouvez tout supprimer dans les Réglages, mais les documents seront effacés avec.",
+  pinSetText:"Un code de 4 à 8 chiffres qui chiffre vos documents sur ce téléphone (AES-256) : photos, PDF, titre, numéro et notes deviennent illisibles sans votre code. 6 à 8 chiffres protègent mieux que 4.",
+  pinIsSet:"Vos documents sont chiffrés avec votre code PIN.",
+  pinNewPh:"Nouveau code (4 à 8 chiffres)",
+  pinErrFormat:"Le code PIN doit contenir de 4 à 8 chiffres.",
+  pinSetToast:"Code PIN défini : vos documents sont chiffrés et verrouillés.",
+  pinChangedToast:"Code PIN changé : vos documents ont été re-chiffrés.",
+  pinRemovedToast:"Code PIN retiré : vos documents ne sont plus chiffrés.",
+  encWarnTitle:"Attention — code oublié = documents perdus",
+  encWarnText:"Si vous oubliez ce code PIN, vos documents chiffrés seront <b>définitivement illisibles</b>. Personne ne pourra les récupérer : ni Sama Preuve, ni un réparateur, ni personne. Notez votre code dans un endroit sûr (pas dans le téléphone) et exportez une copie de sauvegarde.",
+  encAck:"J’ai compris : si j’oublie mon code PIN, mes documents chiffrés seront perdus pour toujours.",
+  encErrAck:"Cochez la case « J’ai compris » pour continuer.",
+  encBusy:"Chiffrement en cours…",
+  encDecryptBusy:"Déchiffrement en cours…",
+  encUnavailable:"Le chiffrement n’est pas disponible dans ce navigateur. Ouvrez Sama Preuve via https://samapreuve.com dans un navigateur récent.",
+  encError:"Le chiffrement a échoué sur cet appareil. Rien n’a été modifié ; réessayez.",
+  encActiveText:"<b>Documents chiffrés.</b> Ils sont gardés chiffrés (AES-256) sur ce téléphone et se reverrouillent quand vous quittez cette section ou après 5 minutes sans activité.",
+  encLegacyText:"<b>Vos documents ne sont pas encore chiffrés.</b> Votre ancien code PIN verrouillait seulement l’écran. Verrouillez puis rouvrez avec votre code pour les chiffrer pour de bon.",
+  encLegacyBtn:"Verrouiller et chiffrer",
+  encLegacyTitle:"Chiffrer vos documents maintenant ?",
+  encLegacyModalText:"Votre code est correct. Sama Preuve peut maintenant <b>chiffrer réellement</b> vos documents avec ce code (AES-256), au lieu du simple verrou d’écran d’avant. Ensuite, un code oublié rendra les documents définitivement illisibles.",
+  encLegacyConfirm:"Chiffrer mes documents",
+  encLegacyLater:"Plus tard",
+  encMigratedToast:"Vos documents sont maintenant chiffrés avec votre code PIN.",
+  encRemoveTitle:"Retirer le code PIN et déchiffrer ?",
+  encRemoveText:"Vos documents seront déchiffrés et gardés <b>sans chiffrement</b> sur ce téléphone : toute personne qui ouvre l’application pourra les lire. Continuez seulement si c’est vraiment ce que vous voulez.",
+  encRemoveConfirm:"Oui, déchiffrer et retirer le code",
+  encExportNote:"<b>Vos documents sont chiffrés :</b> la copie exportée reste chiffrée et demandera le même code PIN pour être importée et lue. Gardez le fichier et le code séparément.",
+  encExportToast:"Copie exportée : les documents y restent chiffrés avec votre code PIN.",
+  encImportTitle:"Copie chiffrée — entrez son code PIN",
+  encImportText:"Cette copie contient des documents chiffrés. Entrez le code PIN utilisé lors de l’export pour vérifier et importer. <b>L’import remplace les données actuelles de cet appareil.</b>",
+  encImportBtn:"Vérifier et importer",
+  encImportWrong:"Code PIN incorrect pour cette copie. Rien n’a été importé.",
+  encLockedToast:"Documents reverrouillés."
+});
+Object.assign(I18N.en, {
+  sideNote:"Receipts and warranties stay on this phone. With a PIN code, your important documents are encrypted there. No account, nothing sent to a server.",
+  heroTrust:"Free for up to 3 products and 3 documents. Everything stays on your phone — with a PIN code, your documents are encrypted there, nothing is sent over the Internet.",
+  feat2T:"2 · Keep your important documents", feat2:"Birth certificate, acte de vente, land title, passport, diplomas… Photograph every page: with a PIN code they are encrypted (AES-256) on the phone and unreadable without your code.",
+  docsSub:"Birth certificate, acte de vente, passport… your important papers on this phone, encrypted once you set a PIN code.",
+  docSavedToast:"Document saved on this phone.",
+  setExportText:"Download a copy of your products, receipts and documents (JSON file) and keep it somewhere safe. Your PIN code is never included.",
+  privacyText:"Your receipts, documents and data stay only on this phone: no account, nothing sent to a server, no copy held by Sama Preuve. <b>Documents:</b> once a PIN code is set, every document (photos, PDFs, title, reference number, notes) is <b>encrypted on the phone</b> with a key derived from your code (AES-256); only ciphertext is stored, and the key exists only in memory while the section is open. <b>Honest limits:</b> a forgotten PIN makes encrypted documents <b>permanently unreadable</b> — nobody can recover them, not even us; a short 4-digit code mainly stops someone opening the app, choose 6 to 8 digits for stronger protection; if the phone is stolen unlocked with the section open, documents are visible; clearing browser data deletes everything. <b>Receipts and products</b> stay on the phone unencrypted. Keep your phone locked and export a backup copy from time to time.",
+  pinBannerText:"<b>Protect your documents with a PIN code — they will be encrypted.</b> An acte de vente or ID card is sensitive: set a PIN code (4 to 8 digits) and every document will be encrypted on this phone, unreadable without your code.",
+  pinBannerBtn:"Set a PIN code and encrypt",
+  pinLockText:"Enter your PIN code to decrypt and open your documents. They lock again when you leave the section or after 5 minutes of inactivity.",
+  pinForgot:"Forgot your PIN? Encrypted documents cannot be recovered — by anyone, not even Sama Preuve. That is the price of real encryption. You can delete everything in Settings, but the documents will be erased too.",
+  pinSetText:"A 4-to-8-digit code that encrypts your documents on this phone (AES-256): photos, PDFs, title, reference and notes become unreadable without your code. 6 to 8 digits protect better than 4.",
+  pinIsSet:"Your documents are encrypted with your PIN code.",
+  pinNewPh:"New code (4 to 8 digits)",
+  pinErrFormat:"The PIN code must contain 4 to 8 digits.",
+  pinSetToast:"PIN code set: your documents are encrypted and locked.",
+  pinChangedToast:"PIN code changed: your documents were re-encrypted.",
+  pinRemovedToast:"PIN code removed: your documents are no longer encrypted.",
+  encWarnTitle:"Warning — forgotten PIN = documents lost",
+  encWarnText:"If you forget this PIN code, your encrypted documents will be <b>permanently unreadable</b>. Nobody will be able to recover them: not Sama Preuve, not a repair shop, nobody. Write your code down somewhere safe (not in the phone) and export a backup copy.",
+  encAck:"I understand: if I forget my PIN code, my encrypted documents will be lost forever.",
+  encErrAck:"Tick the “I understand” box to continue.",
+  encBusy:"Encrypting…",
+  encDecryptBusy:"Decrypting…",
+  encUnavailable:"Encryption is not available in this browser. Open Sama Preuve via https://samapreuve.com in a recent browser.",
+  encError:"Encryption failed on this device. Nothing was changed; please try again.",
+  encActiveText:"<b>Documents encrypted.</b> They are stored encrypted (AES-256) on this phone and lock again when you leave this section or after 5 minutes of inactivity.",
+  encLegacyText:"<b>Your documents are not encrypted yet.</b> Your old PIN code only locked the screen. Lock, then reopen with your code to encrypt them for real.",
+  encLegacyBtn:"Lock and encrypt",
+  encLegacyTitle:"Encrypt your documents now?",
+  encLegacyModalText:"Your code is correct. Sama Preuve can now <b>really encrypt</b> your documents with this code (AES-256), instead of the old screen lock. Afterwards, a forgotten code will make the documents permanently unreadable.",
+  encLegacyConfirm:"Encrypt my documents",
+  encLegacyLater:"Later",
+  encMigratedToast:"Your documents are now encrypted with your PIN code.",
+  encRemoveTitle:"Remove the PIN code and decrypt?",
+  encRemoveText:"Your documents will be decrypted and stored <b>without encryption</b> on this phone: anyone who opens the app will be able to read them. Continue only if that is really what you want.",
+  encRemoveConfirm:"Yes, decrypt and remove the code",
+  encExportNote:"<b>Your documents are encrypted:</b> the exported copy stays encrypted and will ask for the same PIN code to be imported and read. Keep the file and the code separately.",
+  encExportToast:"Copy exported: the documents inside stay encrypted with your PIN code.",
+  encImportTitle:"Encrypted copy — enter its PIN code",
+  encImportText:"This copy contains encrypted documents. Enter the PIN code used at export to verify and import. <b>Importing replaces the current data on this device.</b>",
+  encImportBtn:"Verify and import",
+  encImportWrong:"Wrong PIN code for this copy. Nothing was imported.",
+  encLockedToast:"Documents locked again."
+});
+Object.assign(I18N.wo, {
+  sideNote:"Resi yi ak garanti yi ci telefòn bii lañu nekk. Ak code PIN, sa kayit yu am solo dinañu chiffrer fii. Amul kont, dara du dem ci serveur.",
+  heroTrust:"Amul fay ba 3 jënd ak 3 kayit. Lépp ci sa telefòn la nekk — ak code PIN, sa kayit dinañu chiffrer, dara du dem ci internet.",
+  feat2T:"2 · Aar sa kayit yu am solo", feat2:"Acte de naissance, acte de vente, titre foncier, passeport, diplômes… Nataal xët bu nekk : ak code PIN, dinañu chiffrer (AES-256) ci telefòn bi, te kenn manul leen jàng bu amul sa code.",
+  docsSub:"Acte de naissance, acte de vente, passeport… sa kayit yu am solo ci telefòn bii, dinañu chiffrer bu defee code PIN.",
+  docSavedToast:"Kayit bi aar nañu ko ci telefòn bii.",
+  setExportText:"Wàcce copie sa jënd yi, resi yi ak kayit yi (fichier JSON), aar ko ci barab bu wóor. Code PIN bi du ci biir mukk.",
+  privacyText:"Sa resi yi, sa kayit yi ak sa xibaar ci telefòn bii rekk lañu nekk : amul kont, dara du dem ci serveur, Sama Preuve amul copie. <b>Kayit yi :</b> su amee code PIN, kayit bu nekk (nataal, PDF, titre, numéro, notes) dina <b>chiffrer ci telefòn bi</b> ak clé bu ñu génne ci sa code (AES-256) ; texte bu chiffrer rekk lañu aar, te clé bi ci mémoire rekk la nekk bu barab bi ubbeeku. <b>Limites yu wóor :</b> su fàttee sa code PIN, kayit yu chiffrer yi <b>duñu man jàngaat mukk</b> — kenn manul leen dellu, nun itam manunu ; code bu gàtt (4 lim) dafa aar rekk ci ku ubbi application bi, tànnal 6 ba 8 lim ngir aar bu gën a baax ; su ñu sàccee telefòn bi mu ubbeeku ak barab bi, kayit yi dinañu feeñ ; fey données navigateur bi dina fey lépp. <b>Resi yi ak jënd yi</b> ci telefòn bi lañu nekk te chiffrer-uñu leen. Aar sa telefòn, te génne copie saa yu néew.",
+  pinBannerText:"<b>Aaral sa kayit yi ak code PIN — dinañu chiffrer.</b> Acte de vente walla carte d’identité am na solo lool : defal code PIN (4 ba 8 lim) te kayit bu nekk dina chiffrer ci telefòn bii, kenn manul ko jàng bu amul sa code.",
+  pinBannerBtn:"Def code PIN te chiffrer",
+  pinLockText:"Dugal sa code PIN ngir déchiffrer te ubbi sa kayit yi. Dinañu tëjaat su génnee barab bi walla ginnaaw 5 simili yu amul activité.",
+  pinForgot:"Fàtte nga code bi ? Kayit yu chiffrer yi manunu leen dellu — kenn, Sama Preuve itam manul. Mooy prix bu chiffrement bu wóor. Man nga fey lépp ci Tànn yi, waaye kayit yi dinañu fey ak moom.",
+  pinSetText:"Code bu 4 ba 8 lim bu chiffrer sa kayit yi ci telefòn bii (AES-256) : nataal, PDF, titre, numéro ak notes kenn manul leen jàng bu amul sa code. 6 ba 8 lim aar nañu gën 4.",
+  pinIsSet:"Sa code PIN moo chiffrer sa kayit yi.",
+  pinNewPh:"Code bu bees (4 ba 8 lim)",
+  pinErrFormat:"Code PIN bi war na am 4 ba 8 lim.",
+  pinSetToast:"Code PIN def nañu ko : sa kayit yi chiffrer nañu te tëj nañu.",
+  pinChangedToast:"Code PIN soppi nañu ko : sa kayit yi chiffrer nañu leenwaat.",
+  pinRemovedToast:"Code PIN dindi nañu ko : sa kayit yi chiffrer-uñu leenwaat.",
+  encWarnTitle:"Moytul — code bu ñu fàtte = kayit yu réer",
+  encWarnText:"Su fàttee code PIN bii, sa kayit yu chiffrer yi <b>duñu man jàngaat mukk</b>. Kenn manul leen dellu : Sama Preuve manul, réparateur manul, kenn manul. Bindal sa code ci barab bu wóor (du ci telefòn bi) te génne copie bu sauvegarde.",
+  encAck:"Xam naa : su fàttee sama code PIN, samay kayit yu chiffrer dinañu réer ba fàww.",
+  encErrAck:"Coche case « Xam naa » bi ngir wéy.",
+  encBusy:"Chiffrement bi ci yoon la…",
+  encDecryptBusy:"Déchiffrement bi ci yoon la…",
+  encUnavailable:"Chiffrement bi amul ci navigateur bii. Ubbi Sama Preuve ci https://samapreuve.com ak navigateur bu bees.",
+  encError:"Chiffrement bi baaxul ci aparey bii. Dara soppeekul ; jéemaat.",
+  encActiveText:"<b>Kayit yi chiffrer nañu.</b> Ci telefòn bii lañu leen aar yu chiffrer (AES-256), te dinañu tëjaat su génnee barab bii walla ginnaaw 5 simili yu amul activité.",
+  encLegacyText:"<b>Sa kayit yi chiffrer-uñu leen ba tey.</b> Sa code PIN bu yàgg bi écran bi rekk la tëjoon. Tëjal, ubbiwaat ak sa code ngir chiffrer leen bu wóor.",
+  encLegacyBtn:"Tëj te chiffrer",
+  encLegacyTitle:"Chiffrer sa kayit yi léegi ?",
+  encLegacyModalText:"Sa code bi baax na. Sama Preuve man na léegi <b>chiffrer bu wóor</b> sa kayit yi ak code bii (AES-256), ci palaas bu verrou écran bu yàgg bi. Ginnaaw, code bu ñu fàtte dina def kayit yi ñu manul leen jàngaat mukk.",
+  encLegacyConfirm:"Chiffrer samay kayit",
+  encLegacyLater:"Ginnaaw",
+  encMigratedToast:"Sa kayit yi léegi sa code PIN moo leen chiffrer.",
+  encRemoveTitle:"Dindi code PIN bi te déchiffrer ?",
+  encRemoveText:"Sa kayit yi dinañu déchiffrer te aar leen <b>te amul chiffrement</b> ci telefòn bii : ku ubbi application bi man na leen jàng. Wéyal rekk su mooy li bëgg nga bu wóor.",
+  encRemoveConfirm:"Waaw, déchiffrer te dindi code bi",
+  encExportNote:"<b>Sa kayit yi chiffrer nañu :</b> copie bu ñu génne bi dina des bu chiffrer te dina laaj code PIN bu mel ni moom ngir importé te jàng ko. Aaral fichier bi ak code bi ñu séddale.",
+  encExportToast:"Copie bi génne nañu ko : kayit yi ci biir des nañu yu chiffrer ak sa code PIN.",
+  encImportTitle:"Copie bu chiffrer — dugal code PIN bi",
+  encImportText:"Copie bii am na kayit yu chiffrer. Dugal code PIN bu ñu jëfandikoo woon bu ñu génnee ko ngir wóoral te importé. <b>Import bi dina wuut données yu léegi ci aparey bii.</b>",
+  encImportBtn:"Wóoral te importé",
+  encImportWrong:"Code PIN bi baaxul ngir copie bii. Dara importé-uñu.",
+  encLockedToast:"Kayit yi tëjaat nañu."
+});
+
+
+/* ---- Sama Yobbu: texts (FR / EN / WO) ---- */
+Object.assign(I18N.fr, {
+  navYobbu:"Yobbu",
+  yobbuHomeTitle:"Sama Yobbu — envoyez par moto à Dakar",
+  yobbuHomeText:"Documents, colis, courses ou repas : estimez le juste prix d’un thiak thiak, commandez par WhatsApp et suivez la moto avec la localisation en direct.",
+  yobbuHomeBtn:"Estimer une course",
+  yobbuEyebrow:"Sama Yobbu · yóbb = envoyer, porter",
+  yobbuTitle:"Envoyez par moto, au juste prix.",
+  yobbuSub:"Documents, petit colis, courses ou repas : estimez le prix équitable d’un thiak thiak à Dakar, commandez par WhatsApp et suivez la course avec la localisation en direct du livreur.",
+  yobbuPill1:"Estimation gratuite", yobbuPill2:"Suivi GPS par WhatsApp", yobbuPill3:"Sans commission pour l’instant",
+  yobbuStep1T:"1 · Estimez le juste prix", yobbuStep1:"Choisissez le départ et l’arrivée : vous savez quoi payer avant de négocier.",
+  yobbuStep2T:"2 · Commandez sur WhatsApp", yobbuStep2:"Le message de commande est déjà écrit : il ne reste qu’à l’envoyer au livreur.",
+  yobbuStep3T:"3 · Suivez la moto en direct", yobbuStep3:"Le livreur partage sa localisation WhatsApp pendant la course : vous le voyez avancer sur la carte.",
+  yobbuTabEstimate:"Estimer", yobbuTabOrder:"Commander", yobbuTabRiders:"Livreurs", yobbuTabRider:"Je suis livreur", yobbuTabSafety:"Sécurité",
+  estTitle:"Estimer le juste prix", estSub:"Prix indicatifs relevés sur les grilles de coursiers à Dakar (base ≈ 1 000 FCFA, puis selon la distance). Le prix final se convient toujours avec le livreur avant le départ.",
+  estFrom:"Quartier de départ", estTo:"Quartier d’arrivée", estSwap:"Inverser départ et arrivée",
+  estPkg:"Que faut-il envoyer ?",
+  pkg_documents:"Documents / dossier", pkg_parcel:"Petit colis", pkg_errands:"Courses / marché", pkg_food:"Repas",
+  pkgNote_documents:"Enveloppe ou dossier : protégez-le dans un sachet étanche, surtout en saison des pluies.",
+  pkgNote_parcel:"Petit colis léger. Si c’est lourd ou volumineux, prévenez le livreur : un supplément peut s’appliquer.",
+  pkgNote_errands:"Courses au marché ou en boutique : +500 FCFA indicatifs pour l’attente et les achats. Donnez une liste claire et convenez du budget.",
+  pkgNote_food:"Repas : demandez un départ immédiat et un sac isotherme si possible.",
+  estResult:"Prix équitable estimé", estDistance:"Distance approx. {km} km", estTime:"Course approx. {min} min (hors embouteillages)",
+  estModifier:"+{n} FCFA pour les courses / l’attente inclus",
+  estAgree:"Convenez du prix exact <b>avant le départ</b>. Payez en espèces, par Wave ou Orange Money — de préférence à la livraison.",
+  estSame:"Même quartier : course courte, souvent 1 000 à 1 500 FCFA selon la distance exacte.",
+  estOutTown:"Thiès est hors de Dakar : le prix ci-dessus est seulement indicatif pour un long trajet. Convenez du prix, du délai et du point de remise avant de confier le colis — ou passez par un service de livraison inter-villes.",
+  ordTitle:"Commander par WhatsApp", ordSub:"Remplissez, vérifiez le message, puis envoyez-le au livreur. Votre dernière commande est gardée sur ce téléphone pour la prochaine fois.",
+  ordWhat:"Quoi envoyer ? *", ordWhatPh:"Ex. Dossier de passeport dans une enveloppe",
+  ordPickupDetail:"Lieu de récupération précis *", ordPickupPh:"Ex. Devant la pharmacie, rue 10, appeler en arrivant",
+  ordDropDetail:"Lieu de livraison précis *", ordDropPh:"Ex. Bureau au 2e étage, en face de la banque",
+  ordRecipient:"Nom du destinataire", ordRecipientPh:"Ex. Awa Ndiaye",
+  ordRecipientPhone:"Téléphone du destinataire", ordSenderPhone:"Votre téléphone",
+  ordRider:"Envoyer la commande à…", ordRiderChoose:"Choisir le contact dans WhatsApp",
+  ordRiderNote:"Les livreurs enregistrés sur ce téléphone apparaissent ici. Sinon, choisissez le contact directement dans WhatsApp.",
+  ordPreview:"Message prêt à envoyer (en français)", ordSendWa:"Envoyer sur WhatsApp", ordCopy:"Copier le message",
+  ordCopied:"Message copié. Collez-le dans WhatsApp.",
+  ordErrWhat:"Dites ce qu’il faut envoyer.", ordErrPickup:"Précisez le lieu de récupération.", ordErrDrop:"Précisez le lieu de livraison.",
+  gpsTitle:"Suivi GPS : la localisation en direct WhatsApp",
+  gpsText:"Sama Yobbu n’a pas de serveur de suivi : le GPS passe par WhatsApp, gratuitement, comme le font déjà beaucoup de coursiers à Dakar. Le message de commande demande déjà au livreur de la partager.",
+  gpsStep1:"Le livreur ouvre votre conversation WhatsApp.",
+  gpsStep2:"Il touche « + » (ou le trombone) puis « Localisation ».",
+  gpsStep3:"Il choisit « Partager la localisation en direct » pour 1 heure.",
+  gpsStep4:"Vous suivez la moto sur la carte jusqu’à la livraison. Il peut arrêter le partage à tout moment.",
+  gpsNote:"Astuce : demandez aussi une photo du colis au départ et le numéro de plaque de la moto.",
+  dirTitle:"Livreurs & services", dirSub:"Commandez à un livreur que vous connaissez, à un profil enregistré ici, ou via un service de livraison existant à Dakar.",
+  partnerTitle:"Services de livraison existants à Dakar",
+  partnerNote:"Services externes, indépendants de Sama Preuve : leurs prix et conditions s’appliquent sur leurs sites. Sama Yobbu ne prend aucune commission sur ces courses.",
+  externalService:"Service externe", visitSite:"Voir le site",
+  svcTiak:"Livraison par moto à Dakar — commande en ligne.",
+  svcBokk:"Moto-taxi et livraison à Dakar.",
+  svcTerango:"Livraison de colis et de repas à Dakar.",
+  svcWallu:"Livraison express à Dakar.",
+  svcJokkale:"Coursier et logistique à Dakar.",
+  ridersTitle:"Livreurs indépendants", filterZone:"Filtrer par quartier", filterAllZones:"Tous les quartiers",
+  ridersEmptyTitle:"Premiers livreurs bientôt",
+  ridersEmptyText:"Aucun livreur indépendant n’est encore publié ici — nous préférons commencer avec de vrais profils vérifiés plutôt que de faux exemples. Vous avez une moto ? Postez votre service ci-dessous.",
+  noRiderZone:"Aucun livreur enregistré ne couvre ce quartier pour l’instant.",
+  riderLocalPill:"Profil sur ce téléphone · pas encore vérifié",
+  riderFromPrice:"À partir de {n}", riderHours:"Horaires : {h}", riderOrderBtn:"Commander", riderCall:"Appeler",
+  veh_moto:"Moto", veh_scooter:"Scooter", veh_other:"Autre deux-roues",
+  riderCtaTitle:"Vous avez une moto ? Postez votre service",
+  riderCtaText:"Créez votre profil de livreur : quartiers couverts, prix de départ, numéro WhatsApp. Les clients vous commandent directement, sans intermédiaire.",
+  riderCtaBtn:"Je suis livreur — créer mon profil",
+  modelTitle:"Comment Sama Yobbu gagnera sa vie — en toute honnêteté",
+  modelText:"<b>Pendant le lancement, l’inscription des livreurs est gratuite</b> et aucune commission n’est prise sur les courses. Plus tard, un profil <b>vérifié / mis en avant coûtera 1 000 FCFA par mois</b> (aucun paiement demandé aujourd’hui). Une petite commission de 2 à 4 % par course n’arrivera qu’avec une vraie commande dans l’application, avec paiement intégré — pas avant. Ne payez jamais quelqu’un qui réclame de l’argent au nom de Sama Yobbu en dehors de l’application.",
+  rfTitle:"Mon profil de livreur", rfEditTitle:"Modifier mon profil de livreur",
+  rfSub:"Ce profil est gardé sur ce téléphone et apparaît dans l’annuaire ici. Pour être publié et vérifié pour tous les clients, envoyez ensuite la demande de vérification.",
+  rfName:"Votre nom *", rfNamePh:"Ex. Moussa Diop",
+  rfPhone:"Numéro WhatsApp *", rfPhonePh:"Ex. 77 123 45 67",
+  rfVehicle:"Véhicule", rfZones:"Quartiers que vous couvrez *", rfZonesHint:"Cochez les quartiers où vous récupérez et livrez.",
+  rfBasePrice:"Prix de départ (FCFA)", rfBasePricePh:"Ex. 1000",
+  rfPriceNote:"Vos prix par trajet (facultatif)", rfPriceNotePh:"Ex. Grand Yoff → Plateau : 2 500 FCFA. Parcelles : 1 500 FCFA.",
+  rfHours:"Horaires", rfHoursPh:"Ex. Tous les jours, 7 h – 22 h",
+  rfPhoto:"Photo (facultatif)", rfPhotoBtn:"Ajouter ma photo", rfPhotoRemove:"Retirer la photo",
+  rfSave:"Enregistrer mon profil",
+  rfErrName:"Écrivez votre nom.", rfErrPhone:"Écrivez un numéro WhatsApp valide (ex. 77 123 45 67).", rfErrZones:"Cochez au moins un quartier.",
+  rfSavedToast:"Profil de livreur enregistré sur ce téléphone.",
+  shareProfile:"Partager mon profil", requestVerify:"Demander la vérification",
+  verifyTitle:"Demande de publication & vérification",
+  verifyText:"La vérification des livreurs est en cours de mise en place : identité, moto et numéro WhatsApp seront contrôlés avant publication pour tous les clients. Copiez votre demande et gardez-la prête — ou envoyez-la dès que le numéro de l’équipe Sama Preuve sera annoncé dans l’application. <b>Ne payez rien pour l’instant.</b>",
+  verifyCopy:"Copier ma demande", verifySendAdmin:"Envoyer à l’équipe Sama Preuve",
+  summaryCopied:"Copié. Collez-le dans WhatsApp pour le partager.",
+  deleteRiderTitle:"Supprimer ce profil de livreur ?", deleteRiderText:"Le profil de « {name} » sera effacé de ce téléphone.",
+  riderDeleted:"Profil de livreur supprimé.",
+  safetyTitle:"Sécurité & anti-arnaque", safetySub:"Six réflexes simples avant de confier un document ou un colis à une moto.",
+  safety1:"<b>Convenez du prix avant le départ</b>, avec l’estimation Sama Yobbu sous les yeux. Pas de prix « on verra à l’arrivée ».",
+  safety2:"<b>Photographiez le colis et la plaque de la moto</b> au moment de la remise, et gardez le numéro du livreur.",
+  safety3:"<b>Demandez la localisation en direct WhatsApp</b> pendant toute la course, surtout pour les documents importants.",
+  safety4:"<b>Payez à la livraison</b>, ou par Wave / Orange Money uniquement au numéro personnel du livreur — jamais à un intermédiaire inconnu.",
+  safety5:"<b>Ne confiez jamais d’argent liquide ni de code</b> (Wave, Orange Money, banque) à un coursier, et ne payez pas de « frais » réclamés par message par un inconnu.",
+  safety6:"<b>Documents : sachet étanche obligatoire</b> en saison des pluies, et enveloppe fermée avec le nom et le téléphone du destinataire écrits dessus.",
+  demYobbuBtn:"Envoyer ce dossier par moto (Sama Yobbu)",
+  demYobbuCardTitle:"Sama Yobbu — envoyer ce dossier par thiak thiak",
+  demYobbuCardText:"Pas le temps d’aller au guichet ? Estimez le prix d’une moto pour envoyer ou récupérer votre dossier, puis commandez par WhatsApp avec suivi en direct.",
+  demYobbuCardBtn:"Estimer une course"
+});
+Object.assign(I18N.en, {
+  navYobbu:"Yobbu",
+  yobbuHomeTitle:"Sama Yobbu — send by moto in Dakar",
+  yobbuHomeText:"Documents, parcels, errands or food: estimate a fair thiak thiak price, order on WhatsApp and follow the moto with live location.",
+  yobbuHomeBtn:"Estimate a trip",
+  yobbuEyebrow:"Sama Yobbu · yóbb = to send, to carry",
+  yobbuTitle:"Send by moto, at a fair price.",
+  yobbuSub:"Documents, a small parcel, errands or food: estimate a fair thiak thiak price in Dakar, order on WhatsApp and follow the trip with the rider's live location.",
+  yobbuPill1:"Free estimate", yobbuPill2:"GPS tracking via WhatsApp", yobbuPill3:"No commission for now",
+  yobbuStep1T:"1 · Estimate the fair price", yobbuStep1:"Pick departure and arrival: you know what to pay before negotiating.",
+  yobbuStep2T:"2 · Order on WhatsApp", yobbuStep2:"The order message is already written: just send it to the rider.",
+  yobbuStep3T:"3 · Follow the moto live", yobbuStep3:"The rider shares WhatsApp live location during the trip: you watch him move on the map.",
+  yobbuTabEstimate:"Estimate", yobbuTabOrder:"Order", yobbuTabRiders:"Riders", yobbuTabRider:"I'm a rider", yobbuTabSafety:"Safety",
+  estTitle:"Estimate the fair price", estSub:"Indicative prices from Dakar courier price grids (base ≈ 1,000 FCFA, then by distance). The final price is always agreed with the rider before departure.",
+  estFrom:"Departure area", estTo:"Arrival area", estSwap:"Swap departure and arrival",
+  estPkg:"What needs sending?",
+  pkg_documents:"Documents / file", pkg_parcel:"Small parcel", pkg_errands:"Errands / market", pkg_food:"Food",
+  pkgNote_documents:"Envelope or file: protect it in a waterproof bag, especially in the rainy season.",
+  pkgNote_parcel:"Small light parcel. If it is heavy or bulky, tell the rider first: a supplement may apply.",
+  pkgNote_errands:"Market or shop errands: +500 FCFA indicative for waiting and shopping. Give a clear list and agree the budget.",
+  pkgNote_food:"Food: ask for immediate departure and an insulated bag if possible.",
+  estResult:"Estimated fair price", estDistance:"Approx. distance {km} km", estTime:"Approx. trip {min} min (excluding traffic jams)",
+  estModifier:"+{n} FCFA for errands / waiting included",
+  estAgree:"Agree the exact price <b>before departure</b>. Pay cash, Wave or Orange Money — preferably on delivery.",
+  estSame:"Same area: a short trip, often 1,000 to 1,500 FCFA depending on the exact distance.",
+  estOutTown:"Thiès is outside Dakar: the price above is only indicative for a long trip. Agree the price, delay and hand-over point before handing over the parcel — or use an intercity delivery service.",
+  ordTitle:"Order on WhatsApp", ordSub:"Fill in, check the message, then send it to the rider. Your last order is kept on this phone for next time.",
+  ordWhat:"What to send? *", ordWhatPh:"E.g. Passport file in an envelope",
+  ordPickupDetail:"Exact pick-up place *", ordPickupPh:"E.g. In front of the pharmacy, rue 10, call on arrival",
+  ordDropDetail:"Exact delivery place *", ordDropPh:"E.g. Office on the 2nd floor, opposite the bank",
+  ordRecipient:"Recipient's name", ordRecipientPh:"E.g. Awa Ndiaye",
+  ordRecipientPhone:"Recipient's phone", ordSenderPhone:"Your phone",
+  ordRider:"Send the order to…", ordRiderChoose:"Choose the contact in WhatsApp",
+  ordRiderNote:"Riders saved on this phone appear here. Otherwise, pick the contact directly in WhatsApp.",
+  ordPreview:"Message ready to send (in French)", ordSendWa:"Send on WhatsApp", ordCopy:"Copy the message",
+  ordCopied:"Message copied. Paste it into WhatsApp.",
+  ordErrWhat:"Say what needs sending.", ordErrPickup:"Give the exact pick-up place.", ordErrDrop:"Give the exact delivery place.",
+  gpsTitle:"GPS tracking: WhatsApp live location",
+  gpsText:"Sama Yobbu has no tracking server: GPS goes through WhatsApp, free of charge, as many Dakar couriers already do. The order message already asks the rider to share it.",
+  gpsStep1:"The rider opens your WhatsApp chat.",
+  gpsStep2:"He taps “+” (or the paperclip) then “Location”.",
+  gpsStep3:"He chooses “Share live location” for 1 hour.",
+  gpsStep4:"You follow the moto on the map until delivery. He can stop sharing at any time.",
+  gpsNote:"Tip: also ask for a photo of the parcel at pick-up and the moto's plate number.",
+  dirTitle:"Riders & services", dirSub:"Order from a rider you know, a profile saved here, or an existing Dakar delivery service.",
+  partnerTitle:"Existing delivery services in Dakar",
+  partnerNote:"External services, independent from Sama Preuve: their prices and terms apply on their websites. Sama Yobbu takes no commission on these trips.",
+  externalService:"External service", visitSite:"Visit website",
+  svcTiak:"Moto delivery in Dakar — order online.",
+  svcBokk:"Moto-taxi and delivery in Dakar.",
+  svcTerango:"Parcel and food delivery in Dakar.",
+  svcWallu:"Express delivery in Dakar.",
+  svcJokkale:"Courier and logistics in Dakar.",
+  ridersTitle:"Independent riders", filterZone:"Filter by area", filterAllZones:"All areas",
+  ridersEmptyTitle:"First riders coming soon",
+  ridersEmptyText:"No independent rider is published here yet — we would rather start with real, verified profiles than fake examples. Got a moto? Post your service below.",
+  noRiderZone:"No saved rider covers this area yet.",
+  riderLocalPill:"Profile on this phone · not verified yet",
+  riderFromPrice:"From {n}", riderHours:"Hours: {h}", riderOrderBtn:"Order", riderCall:"Call",
+  veh_moto:"Moto", veh_scooter:"Scooter", veh_other:"Other two-wheeler",
+  riderCtaTitle:"Got a moto? Post your service",
+  riderCtaText:"Create your rider profile: areas covered, starting price, WhatsApp number. Customers order directly from you, with no middleman.",
+  riderCtaBtn:"I'm a rider — create my profile",
+  modelTitle:"How Sama Yobbu will earn money — honestly",
+  modelText:"<b>During launch, rider registration is free</b> and no commission is taken on trips. Later, a <b>verified / featured profile will cost 1,000 FCFA per month</b> (no payment asked today). A small 2–4% commission per trip will only come with real in-app ordering and payment — not before. Never pay anyone claiming money in Sama Yobbu's name outside the app.",
+  rfTitle:"My rider profile", rfEditTitle:"Edit my rider profile",
+  rfSub:"This profile is kept on this phone and appears in the directory here. To be published and verified for all customers, then send the verification request.",
+  rfName:"Your name *", rfNamePh:"E.g. Moussa Diop",
+  rfPhone:"WhatsApp number *", rfPhonePh:"E.g. 77 123 45 67",
+  rfVehicle:"Vehicle", rfZones:"Areas you cover *", rfZonesHint:"Tick the areas where you pick up and deliver.",
+  rfBasePrice:"Starting price (FCFA)", rfBasePricePh:"E.g. 1000",
+  rfPriceNote:"Your prices by trip (optional)", rfPriceNotePh:"E.g. Grand Yoff → Plateau: 2,500 FCFA. Parcelles: 1,500 FCFA.",
+  rfHours:"Hours", rfHoursPh:"E.g. Every day, 7 am – 10 pm",
+  rfPhoto:"Photo (optional)", rfPhotoBtn:"Add my photo", rfPhotoRemove:"Remove photo",
+  rfSave:"Save my profile",
+  rfErrName:"Write your name.", rfErrPhone:"Write a valid WhatsApp number (e.g. 77 123 45 67).", rfErrZones:"Tick at least one area.",
+  rfSavedToast:"Rider profile saved on this phone.",
+  shareProfile:"Share my profile", requestVerify:"Request verification",
+  verifyTitle:"Publication & verification request",
+  verifyText:"Rider verification is being set up: identity, moto and WhatsApp number will be checked before publication to all customers. Copy your request and keep it ready — or send it as soon as the Sama Preuve team number is announced in the app. <b>Pay nothing for now.</b>",
+  verifyCopy:"Copy my request", verifySendAdmin:"Send to the Sama Preuve team",
+  summaryCopied:"Copied. Paste it into WhatsApp to share.",
+  deleteRiderTitle:"Delete this rider profile?", deleteRiderText:"The profile of “{name}” will be erased from this phone.",
+  riderDeleted:"Rider profile deleted.",
+  safetyTitle:"Safety & anti-scam", safetySub:"Six simple habits before trusting a moto with a document or parcel.",
+  safety1:"<b>Agree the price before departure</b>, with the Sama Yobbu estimate in front of you. No “we'll see on arrival” pricing.",
+  safety2:"<b>Photograph the parcel and the moto's plate</b> at hand-over, and keep the rider's number.",
+  safety3:"<b>Ask for WhatsApp live location</b> during the whole trip, especially for important documents.",
+  safety4:"<b>Pay on delivery</b>, or by Wave / Orange Money only to the rider's own number — never to an unknown middleman.",
+  safety5:"<b>Never hand over cash or a code</b> (Wave, Orange Money, bank) to a courier, and never pay “fees” demanded by message by a stranger.",
+  safety6:"<b>Documents: waterproof bag required</b> in the rainy season, in a sealed envelope with the recipient's name and phone written on it.",
+  demYobbuBtn:"Send this file by moto (Sama Yobbu)",
+  demYobbuCardTitle:"Sama Yobbu — send this file by thiak thiak",
+  demYobbuCardText:"No time to go to the counter? Estimate a moto price to send or collect your file, then order on WhatsApp with live tracking.",
+  demYobbuCardBtn:"Estimate a trip"
+});
+Object.assign(I18N.wo, {
+  navYobbu:"Yobbu",
+  yobbuHomeTitle:"Sama Yobbu — yónnee ci moto ci Dakar",
+  yobbuHomeText:"Kayit, colis, courses walla ñam : xoolal prix bu baax bu thiak thiak bi, commande ci WhatsApp te topp moto bi ci localisation en direct.",
+  yobbuHomeBtn:"Xoolal prix course bi",
+  yobbuEyebrow:"Sama Yobbu · yóbb = yónnee, yóbb",
+  yobbuTitle:"Yónnee ci moto, ci prix bu baax.",
+  yobbuSub:"Kayit, colis bu ndaw, courses walla ñam : xoolal prix bu baax bu thiak thiak ci Dakar, commande ci WhatsApp te topp course bi ci localisation en direct bu livreur bi.",
+  yobbuPill1:"Estimation bu amul prix", yobbuPill2:"Suivi GPS ci WhatsApp", yobbuPill3:"Amul commission léegi",
+  yobbuStep1T:"1 · Xoolal prix bu baax bi", yobbuStep1:"Tànn départ bi ak arrivée bi : xam nga lan nga wara fay laata négocier.",
+  yobbuStep2T:"2 · Commande ci WhatsApp", yobbuStep2:"Message commande bi pare na : yónnee ko rekk livreur bi.",
+  yobbuStep3T:"3 · Toppal moto bi en direct", yobbuStep3:"Livreur bi séddale na localisation WhatsApp bi ci course bi : gis nga mu dox ci carte bi.",
+  yobbuTabEstimate:"Prix bi", yobbuTabOrder:"Commande", yobbuTabRiders:"Livreur yi", yobbuTabRider:"Man livreur laa", yobbuTabSafety:"Kaaraange",
+  estTitle:"Xoolal prix bu baax bi", estSub:"Prix yu ñu jël ci grille coursier Dakar yi (base ≈ 1 000 FCFA, gannaaw distance bi). Prix bu mujj bi, d'accord ak livreur bi laata départ bi.",
+  estFrom:"Quartier départ bi", estTo:"Quartier arrivée bi", estSwap:"Wuut départ bi ak arrivée bi",
+  estPkg:"Lan lañu wara yónnee ?",
+  pkg_documents:"Kayit / dossier", pkg_parcel:"Colis bu ndaw", pkg_errands:"Courses / marché", pkg_food:"Ñam",
+  pkgNote_documents:"Enveloppe walla dossier : aaral ko ci sachet bu dul dugal ndox, rawatina ci nawet bi.",
+  pkgNote_parcel:"Colis bu ndaw bu woyof. Su diis walla mag, waxal ko livreur bi laata : man na yokk prix bi.",
+  pkgNote_errands:"Courses marché walla boutique : +500 FCFA ngir xaar bi ak jënd yi. Joxal liste bu leer te d'accord ci budget bi.",
+  pkgNote_food:"Ñam : laajal départ bu gaaw ak sac isotherme su manee.",
+  estResult:"Prix bu baax bu ñu xool", estDistance:"Distance bi tollu na {km} km", estTime:"Course bi tollu na {min} min (embouteillage amul ci biir)",
+  estModifier:"+{n} FCFA ngir courses / xaar bi ci biir",
+  estAgree:"D'accord ci prix bi <b>laata départ bi</b>. Fay ci espèces, Wave walla Orange Money — moo gën ci livraison bi.",
+  estSame:"Quartier bu mel ni moom : course bu gatt, lu ëpp 1 000 ba 1 500 FCFA.",
+  estOutTown:"Thiès génn na Dakar : prix bii ngir yoon bu gudd la rekk, xool rekk la. D'accord ci prix bi, délai bi ak fu ñu joxe colis bi laata — walla jëfandikoo service livraison inter-villes.",
+  ordTitle:"Commande ci WhatsApp", ordSub:"Feesal, xoolal message bi, gannaaw yónnee ko livreur bi. Sa commande bu mujj des na ci telefòn bii ngir ëllëg.",
+  ordWhat:"Lan lañu wara yónnee ? *", ordWhatPh:"Ex. Dossier passeport ci enveloppe",
+  ordPickupDetail:"Fu ñu jël colis bi bu leer *", ordPickupPh:"Ex. Kanam pharmacie bi, rue 10, woowal bu ñu ñëwee",
+  ordDropDetail:"Fu ñu yóbb colis bi bu leer *", ordDropPh:"Ex. Bureau 2e étage, kanam banque bi",
+  ordRecipient:"Tur destinataire bi", ordRecipientPh:"Ex. Awa Ndiaye",
+  ordRecipientPhone:"Telefòn destinataire bi", ordSenderPhone:"Sa telefòn",
+  ordRider:"Yónnee commande bi…", ordRiderChoose:"Tànn contact bi ci WhatsApp",
+  ordRiderNote:"Livreur yu ñu aar ci telefòn bii feeñ nañu fii. Su amul, tànn contact bi ci WhatsApp rekk.",
+  ordPreview:"Message bu pare ngir yónnee (ci français)", ordSendWa:"Yónnee ci WhatsApp", ordCopy:"Copie message bi",
+  ordCopied:"Message bi copie nañu ko. Coller ko ci WhatsApp.",
+  ordErrWhat:"Waxal lan lañu wara yónnee.", ordErrPickup:"Waxal fu ñu jël colis bi bu leer.", ordErrDrop:"Waxal fu ñu yóbb colis bi bu leer.",
+  gpsTitle:"Suivi GPS : localisation en direct WhatsApp",
+  gpsText:"Sama Yobbu amul serveur suivi : GPS bi jaar na ci WhatsApp, amul prix, ni coursier Dakar yu bare di def. Message commande bi laaj na livreur bi mu séddale ko.",
+  gpsStep1:"Livreur bi ubbi na sa conversation WhatsApp.",
+  gpsStep2:"Mu bës « + » (walla trombone bi) gannaaw « Localisation ».",
+  gpsStep3:"Mu tànn « Partager la localisation en direct » ngir 1 waxtu.",
+  gpsStep4:"Topp nga moto bi ci carte bi ba livraison bi. Man na taxaw séddale bi saa su ne.",
+  gpsNote:"Conseil : laajal itam foto colis bi ci départ bi ak numéro plaque moto bi.",
+  dirTitle:"Livreur yi ak service yi", dirSub:"Commande ci livreur boo xam, profil bu ñu aar fii, walla service livraison bu am ci Dakar.",
+  partnerTitle:"Service livraison yu am ci Dakar",
+  partnerNote:"Service yu génn, amunu jàpp ak Sama Preuve : seen prix ak seen condition ci seen site lañu. Sama Yobbu jëlul commission ci course yii.",
+  externalService:"Service bu génn", visitSite:"Xool site bi",
+  svcTiak:"Livraison moto ci Dakar — commande en ligne.",
+  svcBokk:"Moto-taxi ak livraison ci Dakar.",
+  svcTerango:"Livraison colis ak ñam ci Dakar.",
+  svcWallu:"Livraison express ci Dakar.",
+  svcJokkale:"Coursier ak logistique ci Dakar.",
+  ridersTitle:"Livreur yu am seen bopp", filterZone:"Séddale ci quartier", filterAllZones:"Quartier yépp",
+  ridersEmptyTitle:"Livreur yu njëkk yi ñëw nañu",
+  ridersEmptyText:"Amul livreur bu ñu publier fii léegi — gën nañu tambali ak profil yu wóor yu ñu vérifié, du ay exemple yu ñu sos. Am nga moto ? Postel sa service ci suuf.",
+  noRiderZone:"Amul livreur bu aar quartier bii léegi.",
+  riderLocalPill:"Profil ci telefòn bii · vérifié-uñu ko léegi",
+  riderFromPrice:"Tambali ci {n}", riderHours:"Waxtu yi : {h}", riderOrderBtn:"Commande", riderCall:"Woowal",
+  veh_moto:"Moto", veh_scooter:"Scooter", veh_other:"Yeneen ñaari roue",
+  riderCtaTitle:"Am nga moto ? Postel sa service",
+  riderCtaText:"Sos sa profil livreur : quartier yi nga couvrir, prix départ bi, numéro WhatsApp bi. Client yi commande nañu ci yaw direct, amul intermédiaire.",
+  riderCtaBtn:"Man livreur laa — sos sama profil",
+  modelTitle:"Nan la Sama Yobbu dina am xaalis — ci dëgg",
+  modelText:"<b>Ci lancement bi, inscription livreur yi amul prix</b> te amul commission ci course yi. Gannaaw, profil <b>bu ñu vérifié / bu ñu yééngal dina 1 000 FCFA weer wu ne</b> (amul paiement léegi). Commission bu ndaw 2 ba 4 % ci course wu ne dina ñëw rekk ak commande bu wóor ci application bi ak paiement ci biir — du laata. Bul fay mukk kenn ku laaj xaalis ci turu Sama Yobbu ci biti application bi.",
+  rfTitle:"Sama profil livreur", rfEditTitle:"Soppi sama profil livreur",
+  rfSub:"Profil bii des na ci telefòn bii te feeñ na ci annuaire bii fii. Ngir ñu publier ko te vérifié ko ngir client yépp, yónnee gannaaw demande vérification bi.",
+  rfName:"Sa tur *", rfNamePh:"Ex. Moussa Diop",
+  rfPhone:"Numéro WhatsApp *", rfPhonePh:"Ex. 77 123 45 67",
+  rfVehicle:"Véhicule", rfZones:"Quartier yi nga couvrir *", rfZonesHint:"Coche quartier yi nga jël te yóbb.",
+  rfBasePrice:"Prix départ (FCFA)", rfBasePricePh:"Ex. 1000",
+  rfPriceNote:"Sa prix ci trajet wu ne (su bëgg nga)", rfPriceNotePh:"Ex. Grand Yoff → Plateau : 2 500 FCFA. Parcelles : 1 500 FCFA.",
+  rfHours:"Waxtu yi", rfHoursPh:"Ex. Bés bu ne, 7 h – 22 h",
+  rfPhoto:"Foto (su bëgg nga)", rfPhotoBtn:"Yokk sama foto", rfPhotoRemove:"Dindi foto bi",
+  rfSave:"Aar sama profil",
+  rfErrName:"Bindal sa tur.", rfErrPhone:"Bindal numéro WhatsApp bu baax (ex. 77 123 45 67).", rfErrZones:"Coche lu néew benn quartier.",
+  rfSavedToast:"Profil livreur bi aar nañu ko ci telefòn bii.",
+  shareProfile:"Séddale sama profil", requestVerify:"Laaj vérification bi",
+  verifyTitle:"Demande publication ak vérification",
+  verifyText:"Vérification livreur yi ñu ngi ko defar : identité, moto ak numéro WhatsApp dinañu leen xool laata publication ngir client yépp. Copie sa demande te aar ko mu pare — walla yónnee ko saa su ñu waxee numéro équipe Sama Preuve bi ci application bi. <b>Bul fay dara léegi.</b>",
+  verifyCopy:"Copie sama demande", verifySendAdmin:"Yónnee équipe Sama Preuve bi",
+  summaryCopied:"Copie nañu ko. Coller ko ci WhatsApp ngir séddale.",
+  deleteRiderTitle:"Dindi profil livreur bii ?", deleteRiderText:"Profil « {name} » dina far ci telefòn bii.",
+  riderDeleted:"Profil livreur bi dindi nañu ko.",
+  safetyTitle:"Kaaraange & anti-arnaque", safetySub:"Juróom-benn jëf yu yomb laata nga jox moto kayit walla colis.",
+  safety1:"<b>D'accord ci prix bi laata départ bi</b>, estimation Sama Yobbu bi ci sa kanam. Amul prix « dinañu xool bu ñu ñëwee ».",
+  safety2:"<b>Foto colis bi ak plaque moto bi</b> saa su nga ko joxee, te aaral numéro livreur bi.",
+  safety3:"<b>Laajal localisation en direct WhatsApp bi</b> ci course bi yépp, rawatina ngir kayit yu am solo.",
+  safety4:"<b>Fay ci livraison bi</b>, walla ci Wave / Orange Money ci numéro livreur bi rekk — mukk ci intermédiaire boo xamul.",
+  safety5:"<b>Bul jox mukk xaalis liquide walla code</b> (Wave, Orange Money, banque) coursier, te bul fay « frais » yu ku xamul laaj ci message.",
+  safety6:"<b>Kayit : sachet bu dul dugal ndox war na am</b> ci nawet bi, ci enveloppe bu tëj ak tur ak telefòn destinataire bi ci kaw.",
+  demYobbuBtn:"Yónnee dossier bii ci moto (Sama Yobbu)",
+  demYobbuCardTitle:"Sama Yobbu — yónnee dossier bii ci thiak thiak",
+  demYobbuCardText:"Amuloo waxtu ngir dem guichet bi ? Xoolal prix moto ngir yónnee walla jël sa dossier, gannaaw commande ci WhatsApp ak suivi en direct.",
+  demYobbuCardBtn:"Xoolal prix course bi"
+});
+
 /* ---------------- State ---------------- */
 var state = {
   lang: "fr", seenWelcome: false, premiumPreview: false,
   products: [], documents: [], pinHash: null, docsUnlocked: false,
+  enc: null, encDocs: [],
   view: "welcome", selectedId: null, editingId: null,
   selectedDocId: null, editingDocId: null, draftDocFiles: undefined,
   search: "", filter: "all", docSearch: "", docFilter: "all",
   demarchesChecks: {}, guideId: null, guideSearch: "", presetDoc: null,
+  yobbuRiders: [], yobbuZoneFilter: "all", editingRiderId: null,
+  riderDraftPhoto: undefined, yobbuScroll: null,
+  yobbuOrder: {from:"plateau", to:"almadies", pkg:"documents", what:"",
+    pickupDetail:"", dropDetail:"", recipientName:"", recipientPhone:"",
+    senderPhone:"", riderId:""},
   draftReceipt: null, complaintFor: null
 };
 var deferredInstall = null;
@@ -1212,9 +1735,24 @@ function load(){
         state.seenWelcome = !!d.seenWelcome;
         state.premiumPreview = !!d.premiumPreview;
         state.products = Array.isArray(d.products) ? d.products : [];
-        state.documents = Array.isArray(d.documents) ? d.documents : [];
+        state.enc = (d.enc && typeof d.enc === "object" && d.enc.salt && d.enc.verifier) ? d.enc : null;
+        state.encDocs = Array.isArray(d.encDocs) ? d.encDocs.filter(function(r){ return r && /^[A-Za-z0-9_-]{1,64}$/.test(r.id || "") && r.iv && r.ct; }) : [];
+        /* When encryption is on, plaintext documents are never read back
+           from storage: they only exist in memory after unlocking. */
+        state.documents = state.enc ? [] : (Array.isArray(d.documents) ? d.documents : []);
         state.demarchesChecks = (d.demarchesChecks && typeof d.demarchesChecks === "object") ? d.demarchesChecks : {};
         state.pinHash = (typeof d.pinHash === "string" && d.pinHash) ? d.pinHash : null;
+        state.yobbuRiders = sanitizeRiders(d.yobbuRiders);
+        if(d.yobbuOrder && typeof d.yobbuOrder === "object"){
+          var yo = d.yobbuOrder;
+          ["from","to","pkg","what","pickupDetail","dropDetail","recipientName",
+           "recipientPhone","senderPhone","riderId"].forEach(function(k){
+            if(typeof yo[k] === "string") state.yobbuOrder[k] = yo[k];
+          });
+          if(!QUARTIERS.some(function(q){ return q.id === state.yobbuOrder.from; })) state.yobbuOrder.from = "plateau";
+          if(!QUARTIERS.some(function(q){ return q.id === state.yobbuOrder.to; })) state.yobbuOrder.to = "almadies";
+          if(["documents","parcel","errands","food"].indexOf(state.yobbuOrder.pkg) === -1) state.yobbuOrder.pkg = "documents";
+        }
       }
     }
   }catch(e){ /* storage unavailable: keep in-memory state for this session */ }
@@ -1225,8 +1763,10 @@ function save(){
     localStorage.setItem(STORE_KEY, JSON.stringify({
       lang: state.lang, seenWelcome: state.seenWelcome,
       premiumPreview: state.premiumPreview, products: state.products,
-      documents: state.documents, pinHash: state.pinHash,
-      demarchesChecks: state.demarchesChecks
+      documents: state.enc ? [] : state.documents, pinHash: state.pinHash,
+      enc: state.enc, encDocs: state.encDocs,
+      demarchesChecks: state.demarchesChecks,
+      yobbuRiders: state.yobbuRiders, yobbuOrder: state.yobbuOrder
     }));
     return true;
   }catch(e){ return false; }
@@ -1337,6 +1877,42 @@ function downloadBlob(blob, filename){
     });
   }
 }
+/* Imported files are untrusted input: only strict base64 data URLs
+   for images/PDFs may ever reach an <img src> or a download. */
+function validFileData(f){
+  if(!f || typeof f.data !== "string") return false;
+  if(f.kind === "image") return /^data:image\/(jpeg|jpg|png|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(f.data);
+  if(f.kind === "pdf") return /^data:application\/pdf;base64,[A-Za-z0-9+/=]+$/.test(f.data);
+  return false;
+}
+function safeId(id){ return typeof id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(id); }
+function sanitizeImported(d){
+  (d.products || []).forEach(function(prod){
+    if(!prod) return;
+    if(!safeId(prod.id)) prod.id = uid();
+    if(prod.receipt && !validFileData(prod.receipt)) prod.receipt = null;
+  });
+  (d.documents || []).forEach(function(doc){
+    if(!doc) return;
+    if(!safeId(doc.id)) doc.id = uid();
+    if(Array.isArray(doc.files)) doc.files = doc.files.filter(validFileData);
+  });
+}
+function sanitizeRiders(list){
+  if(!Array.isArray(list)) return [];
+  return list.filter(function(r){ return r && r.name && r.phone; }).map(function(r){
+    if(!safeId(r.id)) r.id = uid();
+    r.zones = (Array.isArray(r.zones) ? r.zones : []).filter(function(z){
+      return QUARTIERS.some(function(q){ return q.id === z; });
+    });
+    if(["moto","scooter","other"].indexOf(r.vehicle) === -1) r.vehicle = "moto";
+    if(r.photo && !validFileData({kind:"image", data:r.photo})) r.photo = null;
+    ["name","phone","priceNote","hours"].forEach(function(k){
+      if(typeof r[k] !== "string") r[k] = r[k] == null ? "" : String(r[k]);
+    });
+    return r;
+  });
+}
 function dataUrlToBlob(dataUrl){
   var parts = String(dataUrl).split(",");
   var mime = (parts[0].match(/:(.*?);/) || [])[1] || "application/octet-stream";
@@ -1353,6 +1929,7 @@ var NAV = [
   {view:"add", icon:"plus", key:"navAdd"},
   {view:"documents", icon:"folder", key:"navDocuments"},
   {view:"demarches", icon:"compass", key:"navDemarches"},
+  {view:"yobbu", icon:"bike", key:"navYobbu"},
   {view:"alerts", icon:"bell", key:"navAlerts"},
   {view:"settings", icon:"gear", key:"navSettings"}
 ];
@@ -1361,6 +1938,7 @@ function navActive(view){
   if(view === "products" && (state.view === "detail" || state.view === "complaint")) return true;
   if(view === "documents" && ["documents","docAdd","docEdit","docDetail"].indexOf(state.view) !== -1) return true;
   if(view === "demarches" && (state.view === "demarches" || state.view === "guide")) return true;
+  if(view === "yobbu" && (state.view === "yobbu" || state.view === "yobbuRider")) return true;
   return state.view === view;
 }
 function renderNav(){
@@ -1396,9 +1974,10 @@ function go(view, opts){
   if(view === "add" && !state.premiumPreview && state.products.length >= FREE_LIMIT && !opts.force){
     showLimitModal(); return;
   }
-  if(view === "docAdd" && !state.premiumPreview && state.documents.length >= DOC_FREE_LIMIT && !opts.force){
+  if(view === "docAdd" && !state.premiumPreview && docsCount() >= DOC_FREE_LIMIT && !opts.force){
     showLimitModal(); return;
   }
+  if(["documents","docAdd","docEdit","docDetail"].indexOf(view) === -1) lockDocuments();
   if(view === "docAdd" && !opts.preset) state.presetDoc = null;
   if(view === "docAdd") state.draftDocFiles = [];
   if(view !== "docEdit") state.editingDocId = null;
@@ -1427,6 +2006,8 @@ function render(){
   else if(v === "docDetail") app.innerHTML = viewDocDetail(), bindDocDetail();
   else if(v === "demarches") app.innerHTML = viewDemarches(), bindDemarches();
   else if(v === "guide") app.innerHTML = viewGuide(), bindGuide();
+  else if(v === "yobbu") app.innerHTML = viewYobbu(), bindYobbu();
+  else if(v === "yobbuRider") app.innerHTML = viewYobbuRider(), bindYobbuRider();
   else if(v === "settings") app.innerHTML = viewSettings(), bindSettings();
   else app.innerHTML = viewDashboard(), bindProductCards();
 }
@@ -1491,9 +2072,9 @@ function setLang(lang){
 /* ---------------- Dashboard & product cards ---------------- */
 function productCard(p){
   var thumb = (p.receipt && p.receipt.kind === "image")
-    ? '<img src="'+p.receipt.data+'" alt="">'
+    ? '<img src="'+esc(p.receipt.data)+'\" alt="">'
     : ic(catIcon(p.category), 27);
-  return '<button type="button" class="product-card" data-product="'+p.id+'">'+
+  return '<button type="button" class="product-card" data-product="'+esc(p.id)+'">'+
     '<span class="p-thumb">'+thumb+"</span>"+
     "<span style=\"min-width:0\">"+
       "<h3>"+esc(p.name)+(p.demo ? ' <span class="pill pill-blue">'+t("example")+"</span>" : "")+"</h3>"+
@@ -1520,6 +2101,8 @@ function bindProductCards(){
   if(all) all.addEventListener("click", function(){ go("products"); });
   var dem = document.getElementById("dashDemBtn");
   if(dem) dem.addEventListener("click", function(){ go("demarches"); });
+  var yob = document.getElementById("dashYobbuBtn");
+  if(yob) yob.addEventListener("click", function(){ go("yobbu"); });
   document.querySelectorAll("[data-guide]").forEach(function(el){
     el.addEventListener("click", function(){ state.guideId = el.getAttribute("data-guide"); go("guide"); });
   });
@@ -1561,7 +2144,7 @@ function viewDashboard(){
     html += soon.map(function(p){
       var s = warrantyStatus(p);
       var lbl = s.days === 0 ? t("endsToday") : (s.days === 1 ? t("dayLeft") : t("daysLeft",{d:s.days}));
-      return '<button type="button" class="alert-row" data-product="'+p.id+'">'+
+      return '<button type="button" class="alert-row" data-product="'+esc(p.id)+'">'+
         '<span class="aic" style="background:var(--amber-bg);color:var(--amber)">'+ic("clock",21)+"</span>"+
         "<span><b>"+esc(p.name)+"</b><span>"+t("warrantyUntil")+" "+fmtDate(p.warrantyEnd)+" · "+esc(p.shop)+"</span></span>"+
         '<span class="pill pill-amber">'+lbl+"</span></button>";
@@ -1578,8 +2161,8 @@ function viewDashboard(){
     '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">'+
       '<span style="color:var(--blue)">'+ic("folder",28)+"</span>"+
       '<p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600;flex:1;min-width:220px">'+
-        (state.documents.length
-          ? t("dashDocsText",{n:state.documents.length}) +
+        (docsCount()
+          ? t("dashDocsText",{n:docsCount()}) +
             (docSoon.length ? "<br><b style=\"color:var(--amber)\">"+t("dashDocsSoon",{n:docSoon.length})+"</b>" : "")
           : t("dashDocsEmpty"))+
       "</p>"+
@@ -1591,6 +2174,13 @@ function viewDashboard(){
       '<p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600;flex:1;min-width:220px">'+t("demHomeText")+
         '<br><span class="pill pill-green" style="margin-top:7px">'+ic("globe",13)+" "+t("demOnline")+" : casier judiciaire · certificat de nationalité</span></p>"+
       '<button type="button" class="btn btn-primary" id="dashDemBtn">'+ic("compass")+" "+t("demHomeBtn")+"</button>"+
+    "</div>";
+  html += '<h2 class="section-title">'+ic("bike",21)+" "+t("yobbuHomeTitle")+"</h2>"+
+    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--green-bg);border-color:#BDE6D5">'+
+      '<span style="color:var(--green)">'+ic("bike",28)+"</span>"+
+      '<p style="margin:0;line-height:1.6;color:#14532D;font-weight:600;flex:1;min-width:220px">'+t("yobbuHomeText")+
+        '<br><span class="pill pill-green" style="margin-top:7px;background:#fff">'+ic("pin",13)+" "+t("yobbuPill2")+"</span></p>"+
+      '<button type="button" class="btn btn-wa" id="dashYobbuBtn">'+ic("bike")+" "+t("yobbuHomeBtn")+"</button>"+
     "</div>";
   setTimeout(function(){
     var top = document.getElementById("dashAddTop");
@@ -1712,7 +2302,7 @@ function viewForm(){
 function receiptPreviewHtml(receipt){
   if(!receipt) return "";
   var img = receipt.kind === "image"
-    ? '<img src="'+receipt.data+'" alt="" style="max-width:100%;max-height:260px;border-radius:12px;margin-top:14px;box-shadow:var(--shadow-sm)">'
+    ? '<img src="'+esc(receipt.data)+'\" alt="" style="max-width:100%;max-height:260px;border-radius:12px;margin-top:14px;box-shadow:var(--shadow-sm)">'
     : "";
   return img+'<div class="file-chip"><span style="color:var(--green)">'+ic(receipt.kind==="pdf"?"file":"receipt",22)+"</span>"+
     "<span><b>"+esc(receipt.name || t("receiptKept"))+"</b><span>"+t("receiptKept")+"</span></span>"+
@@ -1836,7 +2426,7 @@ function viewDetail(){
   if(!p) return emptyBlock();
   var receiptHtml;
   if(p.receipt && p.receipt.kind === "image"){
-    receiptHtml = '<div class="receipt-box"><img src="'+p.receipt.data+'" alt="'+esc(t("detailReceipt"))+'">'+
+    receiptHtml = '<div class="receipt-box"><img src="'+esc(p.receipt.data)+'\" alt="'+esc(t("detailReceipt"))+'">'+
       '<p>'+esc(p.receipt.name || "")+"</p></div>"+
       '<div class="action-stack"><button type="button" class="btn btn-ghost" id="dlReceipt">'+ic("download")+" "+t("downloadReceipt")+"</button></div>";
   } else if(p.receipt && p.receipt.kind === "pdf"){
@@ -1899,7 +2489,7 @@ function bindDetail(){
 /* ---------------- Alerts ---------------- */
 function viewAlerts(){
   var ps = sortedProducts();
-  var docs = sortedDocuments();
+  var docs = docIndex();
   var docSoon = docs.filter(function(d){ return docStatus(d).kind === "soon"; });
   var docExpired = docs.filter(function(d){ return docStatus(d).kind === "expired"; });
   var soon = ps.filter(function(p){ return warrantyStatus(p).kind === "soon"; });
@@ -1909,7 +2499,7 @@ function viewAlerts(){
     var s = warrantyStatus(p);
     var lbl = s.kind === "expired" ? t("expiredAgo",{d:Math.abs(s.days)})
       : (s.days === 0 ? t("endsToday") : (s.days === 1 ? t("dayLeft") : t("daysLeft",{d:s.days})));
-    return '<button type="button" class="alert-row" data-product="'+p.id+'">'+
+    return '<button type="button" class="alert-row" data-product="'+esc(p.id)+'">'+
       '<span class="aic" style="background:'+bg+";color:"+color+'">'+ic(icon,21)+"</span>"+
       "<span><b>"+esc(p.name)+"</b><span>"+t("warrantyUntil")+" "+fmtDate(p.warrantyEnd)+" · "+esc(p.shop)+"</span></span>"+
       '<span class="pill '+(s.kind==="expired"?"pill-red":(s.kind==="soon"?"pill-amber":"pill-green"))+'">'+lbl+"</span></button>";
@@ -2000,7 +2590,7 @@ function viewComplaint(){
     "</form>"+
     "<section><h2 class=\"section-title\" style=\"margin-top:0\">"+t("cPreview")+'</h2><div class="letter" id="letterPreview"></div>'+
     (p.receipt && p.receipt.kind === "image"
-      ? '<h2 class="section-title">'+t("detailReceipt")+'</h2><div class="receipt-box"><img src="'+p.receipt.data+'" alt="'+esc(t("detailReceipt"))+'"></div>'
+      ? '<h2 class="section-title">'+t("detailReceipt")+'</h2><div class="receipt-box"><img src="'+esc(p.receipt.data)+'\" alt="'+esc(t("detailReceipt"))+'"></div>'
       : "")+
     "</section>"+
   "</div>";
@@ -2034,7 +2624,7 @@ function bindComplaint(){
     if(!v.issue){ document.getElementById("complaintError").textContent = t("cErr"); return; }
     var letter = complaintLetter(p, v.name, v.phone, v.issue, v.want);
     var img = (p.receipt && p.receipt.kind === "image")
-      ? '<h2>'+esc(t("detailReceipt"))+'</h2><img src="'+p.receipt.data+'" style="max-width:100%">' : "";
+      ? '<h2>'+esc(t("detailReceipt"))+'</h2><img src="'+esc(p.receipt.data)+'\" style="max-width:100%">' : "";
     var html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Sama Preuve</title>'+
       '<style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.7;color:#10233F}pre{white-space:pre-wrap;font:inherit}</style></head>'+
       "<body><pre>"+esc(letter)+"</pre>"+img+"</body></html>";
@@ -2283,12 +2873,28 @@ function sortedDocuments(){
     return (b.createdAt || 0) - (a.createdAt || 0);
   });
 }
-function soonDocuments(){
-  return sortedDocuments().filter(function(d){ return docStatus(d).kind === "soon"; });
+function docsCount(){ return state.enc ? state.encDocs.length : state.documents.length; }
+function docIndex(){
+  /* While locked, only id + expiry exist in plain form (for alerts);
+     title, reference, notes and pages stay inside the ciphertext. */
+  if(state.enc && !docKey) return state.encDocs.map(function(r){
+    return {id:r.id, expiryDate:r.expiryDate || "", createdAt:r.createdAt || 0};
+  });
+  return state.documents;
 }
-function docsLocked(){ return !!state.pinHash && !state.docsUnlocked; }
-/* Privacy lock only: a salted, iterated hash so the PIN itself is never
-   stored in plain text. This is NOT encryption of the documents. */
+function soonDocuments(){
+  return docIndex().slice().sort(function(a,b){
+    var da = a.expiryDate || "9999-12-31", db = b.expiryDate || "9999-12-31";
+    return da < db ? -1 : (da > db ? 1 : 0);
+  }).filter(function(d){ return docStatus(d).kind === "soon"; });
+}
+function hasPin(){ return !!(state.enc || state.pinHash); }
+function docsLocked(){
+  if(state.enc) return !docKey;
+  return !!state.pinHash && !state.docsUnlocked;
+}
+/* Legacy (pre-encryption) PIN check, kept only so existing testers can
+   unlock once and be migrated to real encryption. New PINs never use it. */
 function pinHashOf(pin){
   var s = "sama-preuve::documents::" + pin;
   var h1 = 5381, h2 = 52711;
@@ -2302,10 +2908,151 @@ function pinHashOf(pin){
   }
   return "v1$" + h1.toString(16) + "$" + h2.toString(16);
 }
+
+/* ---------------- Encryption of Documents (Web Crypto) ----------------
+   AES-GCM 256-bit key derived from the PIN with PBKDF2-HMAC-SHA-256
+   (200,000 iterations, random 16-byte salt). Each document — title,
+   reference, notes, category, type, dates and every page (photo/PDF
+   data) — is encrypted as one JSON payload with its own random IV;
+   only {id, createdAt, expiryDate, pageCount, iv, ct} is stored, so
+   expiry alerts still work while locked. A verifier ciphertext lets
+   us reject a wrong PIN (GCM authentication) even with no documents.
+   The PIN and the key are never stored: the key lives in memory only
+   while Documents is open, and is dropped on lock, on leaving the
+   section, after 5 minutes of inactivity, and on reload. */
+var ENC_ITERATIONS = 200000;
+var ENC_VERIFIER = "sama-preuve-documents-v1";
+var LOCK_AFTER_MS = 5 * 60 * 1000;
+var docKey = null;
+var lockTimer = null;
+function cryptoReady(){
+  return !!(window.crypto && window.crypto.subtle && window.TextEncoder && window.TextDecoder);
+}
+function bytesToB64(bytes){
+  var out = "";
+  for(var i = 0; i < bytes.length; i += 0x8000){
+    out += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(out);
+}
+function b64ToBytes(b64){
+  var bin = atob(b64);
+  var bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+function deriveDocKey(pin, saltB64, iterations){
+  return window.crypto.subtle.importKey(
+    "raw", new TextEncoder().encode("sama-preuve::documents::" + pin),
+    "PBKDF2", false, ["deriveKey"]
+  ).then(function(base){
+    return window.crypto.subtle.deriveKey(
+      {name:"PBKDF2", salt:b64ToBytes(saltB64), iterations:iterations, hash:"SHA-256"},
+      base, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+  });
+}
+function encryptPayload(key, text, aad){
+  var iv = window.crypto.getRandomValues(new Uint8Array(12));
+  return window.crypto.subtle.encrypt(
+    {name:"AES-GCM", iv:iv, additionalData:new TextEncoder().encode(aad)},
+    key, new TextEncoder().encode(text)
+  ).then(function(ct){
+    return {iv:bytesToB64(iv), ct:bytesToB64(new Uint8Array(ct))};
+  });
+}
+function decryptPayload(key, rec, aad){
+  return window.crypto.subtle.decrypt(
+    {name:"AES-GCM", iv:b64ToBytes(rec.iv), additionalData:new TextEncoder().encode(aad)},
+    key, b64ToBytes(rec.ct)
+  ).then(function(pt){ return new TextDecoder().decode(pt); });
+}
+function encryptDocRecord(key, doc){
+  return encryptPayload(key, JSON.stringify(doc), "doc:" + doc.id).then(function(enc){
+    return {id:doc.id, createdAt:doc.createdAt || 0,
+            expiryDate:doc.expiryDate || "",
+            pageCount:(doc.files || []).length, iv:enc.iv, ct:enc.ct};
+  });
+}
+function decryptDocRecord(key, rec){
+  return decryptPayload(key, rec, "doc:" + rec.id).then(function(text){
+    return JSON.parse(text);
+  });
+}
+function decryptAllDocs(key, records){
+  var docs = [];
+  var chain = Promise.resolve();
+  records.forEach(function(rec){
+    chain = chain.then(function(){
+      return decryptDocRecord(key, rec).then(function(doc){ docs.push(doc); });
+    });
+  });
+  return chain.then(function(){
+    docs.forEach(function(doc){
+      if(doc && Array.isArray(doc.files)) doc.files = doc.files.filter(validFileData);
+    });
+    return docs;
+  });
+}
+/* Build a fresh encrypted store for `docs` under `pin`.
+   Resolves {enc, encDocs, key}; the caller assigns and saves, so a
+   failure here leaves the previous state untouched. */
+function buildEncryptedStore(pin, docs){
+  var salt = bytesToB64(window.crypto.getRandomValues(new Uint8Array(16)));
+  return deriveDocKey(pin, salt, ENC_ITERATIONS).then(function(key){
+    return encryptPayload(key, ENC_VERIFIER, "verifier").then(function(verifier){
+      var records = [];
+      var chain = Promise.resolve();
+      docs.forEach(function(doc){
+        chain = chain.then(function(){
+          return encryptDocRecord(key, doc).then(function(rec){ records.push(rec); });
+        });
+      });
+      return chain.then(function(){
+        return {enc:{v:1, kdf:"PBKDF2-SHA-256", iter:ENC_ITERATIONS, salt:salt, verifier:verifier},
+                encDocs:records, key:key};
+      });
+    });
+  });
+}
+/* Verify `pin` against an enc header; resolves the key or null. */
+function verifyPin(enc, pin){
+  return deriveDocKey(pin, enc.salt, enc.iter || ENC_ITERATIONS).then(function(key){
+    return decryptPayload(key, enc.verifier, "verifier").then(function(text){
+      return text === ENC_VERIFIER ? key : null;
+    }, function(){ return null; });
+  });
+}
+function armLockTimer(){
+  if(lockTimer) clearTimeout(lockTimer);
+  if(!docKey) return;
+  lockTimer = setTimeout(function(){
+    lockDocuments();
+    if(["documents","docAdd","docEdit","docDetail"].indexOf(state.view) !== -1){
+      render(); toast(t("encLockedToast"));
+    }
+  }, LOCK_AFTER_MS);
+}
+function lockDocuments(){
+  docKey = null;
+  state.docsUnlocked = false;
+  if(state.enc) state.documents = [];
+  state.draftDocFiles = undefined;
+  if(lockTimer){ clearTimeout(lockTimer); lockTimer = null; }
+}
+function unlockWithKey(key, docs){
+  docKey = key;
+  state.documents = docs;
+  state.docsUnlocked = true;
+  armLockTimer();
+}
+["pointerdown","keydown"].forEach(function(evt){
+  document.addEventListener(evt, function(){ if(docKey) armLockTimer(); }, {passive:true});
+});
+
 function docCard(d){
   var firstImg = (d.files || []).filter(function(f){ return f.kind === "image"; })[0];
-  var thumb = firstImg ? '<img src="'+firstImg.data+'" alt="">' : ic(docCatIcon(d.category), 27);
-  return '<button type="button" class="product-card" data-doc="'+d.id+'">'+
+  var thumb = firstImg ? '<img src="'+esc(firstImg.data)+'\" alt="">' : ic(docCatIcon(d.category), 27);
+  return '<button type="button" class="product-card" data-doc="'+esc(d.id)+'">'+
     '<span class="p-thumb">'+thumb+"</span>"+
     '<span style="min-width:0">'+
       "<h3>"+esc(d.title)+"</h3>"+
@@ -2335,12 +3082,16 @@ function bindDocCards(){
   if(pinBtn) pinBtn.addEventListener("click", function(){ go("settings"); });
   var lockBtn = document.getElementById("lockDocsBtn");
   if(lockBtn) lockBtn.addEventListener("click", function(){
-    state.docsUnlocked = false; render(); window.scrollTo(0,0);
+    lockDocuments(); render(); window.scrollTo(0,0);
+  });
+  var legacyBtn = document.getElementById("encLegacyBtn");
+  if(legacyBtn) legacyBtn.addEventListener("click", function(){
+    lockDocuments(); render(); window.scrollTo(0,0);
   });
 }
 function docUsageBlock(){
   if(state.premiumPreview) return "";
-  var n = state.documents.length;
+  var n = docsCount();
   var pct = Math.min(100, Math.round(n / DOC_FREE_LIMIT * 100));
   return '<div class="usage"><p>'+t("docUsageFree",{n:n})+
     ' <button type="button" id="docUsageUpgrade" style="background:none;border:0;color:var(--blue);font-weight:800;padding:6px 2px;min-height:36px">'+t("usageUpgrade")+"</button></p>"+
@@ -2355,11 +3106,16 @@ function viewDocuments(){
   });
   var html = '<div class="page-head"><div><h1>'+t("docsTitle")+"</h1><p>"+t("docsSub")+"</p></div>"+
     '<span class="spacer"></span>'+
-    (state.pinHash ? '<button type="button" class="btn btn-ghost" id="lockDocsBtn">'+ic("lock")+" "+t("pinLockNow")+"</button>" : "")+
+    (hasPin() ? '<button type="button" class="btn btn-ghost" id="lockDocsBtn">'+ic("lock")+" "+t("pinLockNow")+"</button>" : "")+
     '<button type="button" class="btn btn-primary" id="addDocBtn">'+ic("plus")+" "+t("addDocument")+"</button></div>";
-  if(!state.pinHash){
+  if(!hasPin()){
     html += '<div class="doc-banner"><span class="aic">'+ic("lock",24)+"</span><p>"+t("pinBannerText")+"</p>"+
       '<button type="button" class="btn btn-dark btn-sm" id="pinBannerBtn">'+t("pinBannerBtn")+"</button></div>";
+  } else if(state.pinHash && !state.enc){
+    html += '<div class="doc-banner"><span class="aic">'+ic("alert",24)+"</span><p>"+t("encLegacyText")+"</p>"+
+      '<button type="button" class="btn btn-dark btn-sm" id="encLegacyBtn">'+t("encLegacyBtn")+"</button></div>";
+  } else if(state.enc){
+    html += '<div class="enc-banner"><span class="aic">'+ic("shield",24)+"</span><p>"+t("encActiveText")+"</p></div>";
   }
   html += docUsageBlock();
   html += '<div class="searchbar"><div class="grow"><span class="sic">'+ic("search",18)+'</span>'+
@@ -2370,7 +3126,7 @@ function viewDocuments(){
         return '<option value="'+c+'"'+(state.docFilter===c?" selected":"")+">"+docCatLabel(c)+"</option>";
       }).join("")+
     "</select></div>";
-  if(!state.documents.length){
+  if(!docsCount()){
     html += '<div class="empty"><div class="eic">'+ic("folder",30)+"</div>"+
       "<h3>"+t("docsEmptyTitle")+"</h3><p>"+t("docsEmptyText")+"</p>"+
       '<div class="cta"><button type="button" class="btn btn-primary" id="addDocBtn2">'+ic("plus")+" "+t("addDocument")+"</button></div></div>";
@@ -2407,9 +3163,9 @@ function viewDocLock(){
   return '<section class="card pin-card"><div class="eic">'+ic("lock",30)+"</div>"+
     "<h1>"+t("pinLockTitle")+"</h1><p>"+t("pinLockText")+"</p>"+
     '<form id="pinForm" novalidate>'+
-      '<input class="pin-input" id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN" placeholder="••••">'+
+      '<input class="pin-input" id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" aria-label="PIN" placeholder="••••">'+
       '<p class="pin-error" id="pinError" role="status"></p>'+
-      '<button type="submit" class="btn btn-primary btn-block">'+ic("lock")+" "+t("pinUnlock")+"</button>"+
+      '<button type="submit" class="btn btn-primary btn-block" id="pinSubmitBtn">'+ic("lock")+" "+t("pinUnlock")+"</button>"+
     "</form>"+
     '<p style="font-size:13.5px;margin:18px 0 0">'+t("pinForgot")+"</p></section>";
 }
@@ -2418,12 +3174,75 @@ function bindDocLock(){
   if(input) setTimeout(function(){ input.focus(); }, 60);
   document.getElementById("pinForm").addEventListener("submit", function(ev){
     ev.preventDefault();
-    if(pinHashOf(input.value.trim()) === state.pinHash){
-      state.docsUnlocked = true; render(); window.scrollTo(0,0);
-    } else {
-      document.getElementById("pinError").textContent = t("pinWrong");
+    var pin = input.value.trim();
+    var errEl = document.getElementById("pinError");
+    var btn = document.getElementById("pinSubmitBtn");
+    function wrong(){
+      errEl.textContent = t("pinWrong");
       input.value = ""; input.focus();
+      btn.disabled = false; btn.innerHTML = ic("lock")+" "+t("pinUnlock");
     }
+    if(state.enc){
+      if(!cryptoReady()){ errEl.textContent = t("encUnavailable"); return; }
+      btn.disabled = true; btn.textContent = t("encDecryptBusy");
+      verifyPin(state.enc, pin).then(function(key){
+        if(!key){ wrong(); return; }
+        return decryptAllDocs(key, state.encDocs).then(function(docs){
+          unlockWithKey(key, docs);
+          render(); window.scrollTo(0,0);
+        });
+      }).catch(function(){ wrong(); });
+      return;
+    }
+    /* Legacy PIN (screen lock only): migrate to real encryption. */
+    if(pinHashOf(pin) !== state.pinHash){ wrong(); return; }
+    if(!cryptoReady()){
+      state.docsUnlocked = true; render(); window.scrollTo(0,0);
+      toast(t("encUnavailable"));
+      return;
+    }
+    showLegacyEncryptModal(pin);
+  });
+}
+function showLegacyEncryptModal(pin){
+  var overlay = document.getElementById("overlay");
+  overlay.innerHTML = '<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(t("encLegacyTitle"))+'">'+
+    "<h2>"+esc(t("encLegacyTitle"))+"</h2><p>"+t("encLegacyModalText")+"</p>"+
+    '<div class="enc-warn"><p><b>'+esc(t("encWarnTitle"))+".</b> "+t("encWarnText")+"</p></div>"+
+    '<label class="enc-ack"><input type="checkbox" id="encAckBox"> <span>'+esc(t("encAck"))+"</span></label>"+
+    '<p id="encModalError" role="status" style="color:var(--red);font-weight:800;margin:12px 0 0"></p>'+
+    '<div class="cta">'+
+      '<button type="button" class="btn btn-primary btn-block" id="encLegacyConfirmBtn">'+ic("lock")+" "+esc(t("encLegacyConfirm"))+"</button>"+
+      '<button type="button" class="btn btn-ghost btn-block" id="encLegacyLaterBtn">'+esc(t("encLegacyLater"))+"</button>"+
+    "</div></div></div>";
+  document.getElementById("encLegacyLaterBtn").addEventListener("click", function(){
+    closeModal();
+    state.docsUnlocked = true; render(); window.scrollTo(0,0);
+  });
+  document.getElementById("encLegacyConfirmBtn").addEventListener("click", function(){
+    var errEl = document.getElementById("encModalError");
+    if(!document.getElementById("encAckBox").checked){
+      errEl.textContent = t("encErrAck"); return;
+    }
+    var btn = this;
+    btn.disabled = true; btn.textContent = t("encBusy");
+    var plainDocs = state.documents;
+    buildEncryptedStore(pin, plainDocs).then(function(store){
+      var oldEnc = state.enc, oldEncDocs = state.encDocs, oldHash = state.pinHash;
+      state.enc = store.enc; state.encDocs = store.encDocs; state.pinHash = null;
+      if(!save()){
+        state.enc = oldEnc; state.encDocs = oldEncDocs; state.pinHash = oldHash;
+        btn.disabled = false; btn.innerHTML = ic("lock")+" "+esc(t("encLegacyConfirm"));
+        errEl.textContent = t("docErrStorage");
+        return;
+      }
+      unlockWithKey(store.key, plainDocs);
+      closeModal(); render(); window.scrollTo(0,0);
+      toast(t("encMigratedToast"));
+    }).catch(function(){
+      btn.disabled = false; btn.innerHTML = ic("lock")+" "+esc(t("encLegacyConfirm"));
+      errEl.textContent = t("encError");
+    });
   });
 }
 function docTypeOptions(cat, selected){
@@ -2483,7 +3302,7 @@ function docDraftListHtml(){
   if(!files.length) return "";
   return '<div class="draft-list">'+files.map(function(f, i){
     var thumb = f.kind === "image"
-      ? '<img src="'+f.data+'" alt="">'
+      ? '<img src="'+esc(f.data)+'\" alt="">'
       : '<span style="color:var(--blue);display:grid;place-items:center;width:46px;height:46px;flex:none">'+ic("file",26)+"</span>";
     return '<div class="draft-row">'+thumb+
       '<span class="grow"><b>'+esc(f.name || t("docPage",{n:i+1}))+"</b><small>"+
@@ -2618,29 +3437,41 @@ function bindDocForm(){
     };
     var existing = editing
       ? state.documents.filter(function(d){ return d.id === state.editingDocId; })[0] : null;
-    if(existing){
-      var backup = {};
-      for(var k in existing) backup[k] = existing[k];
-      for(var k2 in data) existing[k2] = data[k2];
-      if(!save()){
-        for(var k3 in backup) existing[k3] = backup[k3];
-        return fail(t("docErrStorage"));
+    var doc = existing
+      ? Object.assign({}, existing, data)
+      : Object.assign({id: uid(), createdAt: Date.now()}, data);
+    function commit(record){
+      var oldDocs = state.documents, oldEncDocs = state.encDocs;
+      state.documents = existing
+        ? state.documents.map(function(d){ return d.id === doc.id ? doc : d; })
+        : [doc].concat(state.documents);
+      if(record){
+        var replaced = false;
+        state.encDocs = state.encDocs.map(function(r){
+          if(r.id === doc.id){ replaced = true; return record; }
+          return r;
+        });
+        if(!replaced) state.encDocs = [record].concat(state.encDocs);
       }
-      state.draftDocFiles = undefined;
-      state.selectedDocId = existing.id;
-      toast(t("docUpdatedToast"));
-      go("docDetail");
-    } else {
-      var doc = Object.assign({id: uid(), createdAt: Date.now()}, data);
-      state.documents.unshift(doc);
       if(!save()){
-        state.documents.shift();
+        state.documents = oldDocs; state.encDocs = oldEncDocs;
         return fail(t("docErrStorage"));
       }
       state.draftDocFiles = undefined;
       state.selectedDocId = doc.id;
-      toast(t("docSavedToast"));
+      toast(t(existing ? "docUpdatedToast" : "docSavedToast"));
       go("docDetail");
+    }
+    if(state.enc){
+      if(!docKey) return fail(t("pinLockText"));
+      var submitBtn = ev.target.querySelector('button[type="submit"]');
+      if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = t("encBusy"); }
+      encryptDocRecord(docKey, doc).then(commit).catch(function(){
+        if(submitBtn){ submitBtn.disabled = false; submitBtn.innerHTML = ic("check")+" "+t("save"); }
+        fail(t("encError"));
+      });
+    } else {
+      commit(null);
     }
   });
 }
@@ -2652,7 +3483,7 @@ function viewDocDetail(){
   var pagesHtml = "";
   if(images.length){
     pagesHtml += '<div class="photo-grid">'+images.map(function(f, i){
-      return '<button type="button" class="photo-thumb" data-photo="'+i+'"><img src="'+f.data+'" alt="'+esc(t("docPage",{n:i+1}))+'">'+
+      return '<button type="button" class="photo-thumb" data-photo="'+i+'"><img src="'+esc(f.data)+'\" alt="'+esc(t("docPage",{n:i+1}))+'">'+
         "<span>"+t("docPage",{n:i+1})+" / "+images.length+"</span></button>";
     }).join("")+"</div>";
   }
@@ -2712,6 +3543,7 @@ function bindDocDetail(){
       actions: [
         {label: t("confirmDelete"), cls:"btn-danger", fn:function(){
           state.documents = state.documents.filter(function(x){ return x.id !== d.id; });
+          state.encDocs = state.encDocs.filter(function(x){ return x.id !== d.id; });
           save(); closeModal(); toast(t("docDeletedToast")); go("documents");
         }},
         {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
@@ -2727,7 +3559,7 @@ function openPhotoViewer(d, images, index){
       '<div class="viewer-top"><b>'+esc(d.title)+" — "+t("docPage",{n:index+1})+" / "+images.length+"</b>"+
         '<button type="button" id="viewerDl">'+ic("download",16)+" "+t("dlDownload")+"</button>"+
         '<button type="button" id="viewerClose" aria-label="'+esc(t("dlClose"))+'">'+ic("x",18)+"</button></div>"+
-      '<div class="viewer-img"><img src="'+images[index].data+'" alt="'+esc(t("docPage",{n:index+1}))+'"></div>'+
+      '<div class="viewer-img"><img src="'+esc(images[index].data)+'\" alt="'+esc(t("docPage",{n:index+1}))+'"></div>'+
       (images.length > 1
         ? '<div class="viewer-nav"><button type="button" id="viewerPrev" aria-label="←">'+ic("back",20)+"</button>"+
           "<span>"+(index+1)+" / "+images.length+"</span>"+
@@ -2771,7 +3603,7 @@ function docAlertRow(d){
   var lbl = s.kind === "expired" ? t("expiredAgo",{d:Math.abs(s.days)})
     : (s.days === 0 ? t("endsToday") : (s.days === 1 ? t("dayLeft") : t("daysLeft",{d:s.days})));
   var locked = docsLocked();
-  return '<button type="button" class="alert-row" data-doc="'+d.id+'">'+
+  return '<button type="button" class="alert-row" data-doc="'+esc(d.id)+'">'+
     '<span class="aic" style="background:'+(s.kind === "expired" ? "var(--red-bg)" : "var(--amber-bg)")+
       ";color:"+(s.kind === "expired" ? "var(--red)" : "var(--amber)")+'">'+ic(locked ? "lock" : docCatIcon(d.category),21)+"</span>"+
     "<span><b>"+(locked ? t("docLockedAlert") : esc(d.title))+"</b><span>"+
@@ -3498,10 +4330,18 @@ function viewDemarches(){
   html += guides.length
     ? '<div class="guide-grid">'+guides.map(guideCard).join("")+"</div>"
     : '<div class="empty"><div class="eic">'+ic("search",28)+'</div><p style="margin-bottom:0">'+t("demNoResult")+"</p></div>";
+  html += '<h2 class="section-title">'+ic("bike",21)+" "+t("demYobbuCardTitle")+"</h2>"+
+    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--green-bg);border-color:#BDE6D5">'+
+      '<span style="color:var(--green)">'+ic("bike",28)+"</span>"+
+      '<p style="margin:0;line-height:1.6;color:#14532D;font-weight:600;flex:1;min-width:220px">'+t("demYobbuCardText")+"</p>"+
+      '<button type="button" class="btn btn-wa" id="demYobbuBtn">'+ic("bike")+" "+t("demYobbuCardBtn")+"</button>"+
+    "</div>";
   html += '<div class="dem-warn"><span class="aic">'+ic("alert",21)+"</span><p><b>"+t("demVerified")+".</b> "+t("demDisclaimer")+"</p></div>";
   return html;
 }
 function bindDemarches(){
+  var yob = document.getElementById("demYobbuBtn");
+  if(yob) yob.addEventListener("click", function(){ go("yobbu"); });
   document.querySelectorAll("[data-guide]").forEach(function(el){
     el.addEventListener("click", function(){ state.guideId = el.getAttribute("data-guide"); go("guide"); });
   });
@@ -3560,7 +4400,9 @@ function viewGuide(){
       return '<li><span class="cic">'+ic("alert",14)+"</span><span>"+esc(tp)+"</span></li>";
     }).join("")+"</ul>"+
     '<div class="action-stack"><button type="button" class="btn btn-primary btn-block" id="guideAddDocBtn">'+
-      ic("folder")+" "+t("demAddToDocs")+"</button></div>"+
+      ic("folder")+" "+t("demAddToDocs")+"</button>"+
+      '<button type="button" class="btn btn-wa btn-block" id="guideYobbuBtn">'+
+      ic("bike")+" "+t("demYobbuBtn")+"</button></div>"+
   "</section>";
   html += '<div class="dem-warn"><span class="aic">'+ic("alert",21)+"</span><p><b>"+t("demVerified")+".</b> "+t("demDisclaimer")+"</p></div>";
   html += '<p class="dem-sources"><b>'+t("demSources")+" :</b><br>"+
@@ -3591,6 +4433,12 @@ function bindGuide(){
   if(reset) reset.addEventListener("click", function(){
     state.demarchesChecks[g.id] = {}; save(); render();
   });
+  var yob = document.getElementById("guideYobbuBtn");
+  if(yob) yob.addEventListener("click", function(){
+    state.yobbuOrder.pkg = "documents";
+    if(!state.yobbuOrder.what) state.yobbuOrder.what = "Dossier : " + g.title.fr;
+    save(); go("yobbu");
+  });
   var add = document.getElementById("guideAddDocBtn");
   if(add) add.addEventListener("click", function(){
     state.presetDoc = {category:g.docCat, type:g.docType, title:g.title.fr};
@@ -3598,6 +4446,680 @@ function bindGuide(){
   });
 }
 
+
+
+/* ---------------- Sama Yobbu (moto-courier helper, light version) ----------------
+   No dispatch server, no accounts, no in-app payment in this version:
+   fair-price estimate + WhatsApp order + WhatsApp live-location tracking.
+   Rider profiles and the last order live in localStorage on this phone. */
+/* TODO (Aliou): put the Sama Preuve admin WhatsApp number here in
+   international format without "+" (e.g. "22177XXXXXXX") so riders can
+   send their verification request straight to the team. While it is
+   empty, the app asks riders to copy their request and keep it ready. */
+var ADMIN_WHATSAPP = "";
+var QUARTIERS = [
+  {id:"plateau", name:"Plateau", lat:14.672, lon:-17.434},
+  {id:"medina", name:"Médina", lat:14.681, lon:-17.451},
+  {id:"almadies", name:"Almadies / Ngor", lat:14.744, lon:-17.520},
+  {id:"ouakam", name:"Ouakam", lat:14.724, lon:-17.491},
+  {id:"yoff", name:"Yoff", lat:14.753, lon:-17.476},
+  {id:"mermoz", name:"Mermoz / Sacré-Cœur", lat:14.717, lon:-17.464},
+  {id:"pointe", name:"Point E", lat:14.697, lon:-17.463},
+  {id:"sicap", name:"Sicap Liberté", lat:14.707, lon:-17.456},
+  {id:"grandyoff", name:"Grand Yoff", lat:14.731, lon:-17.457},
+  {id:"parcelles", name:"Parcelles Assainies", lat:14.759, lon:-17.434},
+  {id:"guediawaye", name:"Guédiawaye", lat:14.775, lon:-17.405},
+  {id:"pikine", name:"Pikine", lat:14.754, lon:-17.390},
+  {id:"keurmassar", name:"Keur Massar", lat:14.789, lon:-17.315},
+  {id:"rufisque", name:"Rufisque", lat:14.716, lon:-17.266},
+  {id:"diamniadio", name:"Diamniadio", lat:14.728, lon:-17.185},
+  {id:"thies", name:"Thiès (hors Dakar)", lat:14.788, lon:-16.926, out:true}
+];
+/* Reference prices from a Dakar courier price grid (FCFA, either direction). */
+var KNOWN_PRICES = {
+  "grandyoff|mermoz":1400, "guediawaye|parcelles":1800,
+  "almadies|sicap":2100, "ouakam|plateau":2100, "medina|yoff":2500,
+  "parcelles|plateau":2700, "pikine|plateau":2700, "almadies|plateau":2800,
+  "keurmassar|plateau":4400, "plateau|rufisque":5300, "diamniadio|plateau":7300
+};
+var PARTNER_SERVICES = [
+  {name:"Tiak-Tiak", descKey:"svcTiak", site:"tiak-tiak.sn", url:"https://www.tiak-tiak.sn/"},
+  {name:"Bokk Dem", descKey:"svcBokk", site:"bokkdem.sn", url:"https://bokkdem.sn/"},
+  {name:"TeranGO", descKey:"svcTerango", site:"terango.sn", url:"https://terango.sn/"},
+  {name:"Wallu", descKey:"svcWallu", site:"wallu.sn", url:"https://wallu.sn/"},
+  {name:"JOKKALE", descKey:"svcJokkale", site:"logistics.jokkale.com", url:"https://logistics.jokkale.com/coursier/dakar"}
+];
+var YOBBU_PKGS = [
+  {id:"documents", icon:"file"}, {id:"parcel", icon:"box"},
+  {id:"errands", icon:"bag"}, {id:"food", icon:"utensils"}
+];
+function quartierById(id){
+  for(var i = 0; i < QUARTIERS.length; i++) if(QUARTIERS[i].id === id) return QUARTIERS[i];
+  return QUARTIERS[0];
+}
+function quartierName(id){ return quartierById(id).name; }
+function round100(n){ return Math.round(n / 100) * 100; }
+function yobbuEstimate(fromId, toId, pkg){
+  var a = quartierById(fromId), b = quartierById(toId);
+  var same = fromId === toId;
+  var dLat = (b.lat - a.lat) * Math.PI / 180, dLon = (b.lon - a.lon) * Math.PI / 180;
+  var h = Math.sin(dLat/2)*Math.sin(dLat/2) +
+    Math.cos(a.lat*Math.PI/180) * Math.cos(b.lat*Math.PI/180) * Math.sin(dLon/2)*Math.sin(dLon/2);
+  var straightKm = 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1-h));
+  var roadKm = same ? 2 : Math.max(2, straightKm * 1.3);
+  var key = [fromId, toId].sort().join("|");
+  var center;
+  if(same) center = 1200;
+  else if(KNOWN_PRICES[key]) center = KNOWN_PRICES[key];
+  else{
+    /* Base ~1,000 FCFA incl. first kilometres + ~150 FCFA/km,
+       calibrated so unknown pairs land near the reference grid. */
+    center = 900 + 145 * roadKm;
+    if(fromId === "rufisque" || toId === "rufisque") center += 600;
+    if(fromId === "diamniadio" || toId === "diamniadio") center += 1000;
+    if(fromId === "thies" || toId === "thies") center += 1500;
+  }
+  var modifier = pkg === "errands" ? 500 : 0;
+  center = round100(center) + modifier;
+  var low, high;
+  if(same){ low = 1000 + modifier; high = 1500 + modifier; }
+  else{
+    low = Math.max(1000, round100(center * 0.9));
+    high = Math.max(low + 300, round100(center * 1.15));
+  }
+  return {
+    low: low, high: high, center: center, modifier: modifier, same: same,
+    out: !!(a.out || b.out), km: roadKm,
+    minutes: Math.max(10, Math.round(roadKm / 22 * 60 + 8))
+  };
+}
+function fmtKm(km){
+  var s = (Math.round(km * 10) / 10).toFixed(1);
+  return state.lang === "en" ? s : s.replace(".", ",");
+}
+function normPhone(p){
+  var d = String(p || "").replace(/\D/g, "");
+  if(d.indexOf("00") === 0) d = d.slice(2);
+  if(d.length === 9 && d.charAt(0) === "7") d = "221" + d;
+  return (d.length >= 10 && d.length <= 15) ? d : null;
+}
+function waLink(phone, message){
+  var text = encodeURIComponent(message);
+  return phone ? "https://wa.me/" + phone + "?text=" + text
+               : "https://api.whatsapp.com/send?text=" + text;
+}
+function copyText(text, doneMsg){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    ta.remove(); toast(doneMsg);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }, fallback);
+  } else fallback();
+}
+function pkgLabelFr(pkg){
+  return {documents:"Documents / dossier", parcel:"Petit colis",
+    errands:"Courses / marché", food:"Repas"}[pkg] || pkg;
+}
+function yobbuOrderMessage(){
+  var o = state.yobbuOrder;
+  var est = yobbuEstimate(o.from, o.to, o.pkg);
+  var lines = [
+    "Bonjour, je voudrais une course Sama Yobbu (thiak thiak).",
+    "",
+    "À envoyer : " + (o.what || pkgLabelFr(o.pkg)),
+    "Récupération : " + quartierName(o.from) + (o.pickupDetail ? " — " + o.pickupDetail : ""),
+    "Livraison : " + quartierName(o.to) + (o.dropDetail ? " — " + o.dropDetail : "")
+  ];
+  if(o.recipientName || o.recipientPhone){
+    lines.push("Destinataire : " + [o.recipientName, o.recipientPhone].filter(Boolean).join(" · "));
+  }
+  lines.push(
+    "Prix estimé Sama Yobbu : " + fmtFCFA(est.low) + " – " + fmtFCFA(est.high) +
+      " (à confirmer avant le départ).",
+    "",
+    "Merci de partager votre localisation en direct sur WhatsApp pendant la course (1 heure), pour que je puisse suivre la moto.",
+    "Paiement : espèces, Wave ou Orange Money, à la livraison."
+  );
+  if(o.senderPhone) lines.push("Mon numéro : " + o.senderPhone);
+  lines.push("Merci !");
+  return lines.join("\n");
+}
+function riderById(id){
+  for(var i = 0; i < state.yobbuRiders.length; i++)
+    if(state.yobbuRiders[i].id === id) return state.yobbuRiders[i];
+  return null;
+}
+function riderSummary(r, forAdmin){
+  var lines = [];
+  if(forAdmin) lines.push("Bonjour l'équipe Sama Preuve, je suis livreur et je demande la publication / vérification de mon profil Sama Yobbu.", "");
+  lines.push(
+    "Sama Yobbu — livreur : " + r.name,
+    "Véhicule : " + ({moto:"Moto", scooter:"Scooter", other:"Autre deux-roues"}[r.vehicle] || r.vehicle),
+    "Quartiers : " + r.zones.map(quartierName).join(", "),
+    "WhatsApp : " + r.phone
+  );
+  if(r.basePrice) lines.push("Prix de départ : " + fmtFCFA(r.basePrice));
+  if(r.priceNote) lines.push("Mes prix : " + r.priceNote);
+  if(r.hours) lines.push("Horaires : " + r.hours);
+  if(forAdmin) lines.push("", "Je sais que l'inscription est gratuite pendant le lancement et qu'aucun paiement ne m'est demandé maintenant.");
+  else lines.push("", "Commandez-moi par WhatsApp — partage de localisation en direct pendant la course.");
+  return lines.join("\n");
+}
+function quartierOptions(selected){
+  return QUARTIERS.map(function(q){
+    return '<option value="'+q.id+'"'+(q.id === selected ? " selected" : "")+">"+esc(q.name)+"</option>";
+  }).join("");
+}
+function estResultHtml(){
+  var o = state.yobbuOrder;
+  var est = yobbuEstimate(o.from, o.to, o.pkg);
+  return '<div class="lbl">'+t("estResult")+" · "+esc(quartierName(o.from))+" → "+esc(quartierName(o.to))+"</div>"+
+    '<div class="est-price">'+fmtFCFA(est.low)+" – "+fmtFCFA(est.high)+"</div>"+
+    '<div class="meta">'+t("estDistance",{km:fmtKm(est.km)})+" · "+t("estTime",{min:est.minutes})+
+      (est.modifier ? "<br>"+t("estModifier",{n:est.modifier}) : "")+
+      (est.same ? "<br>"+t("estSame") : "")+
+      (est.out ? "<br>"+t("estOutTown") : "")+
+    "</div>";
+}
+function riderCard(r){
+  var initials = r.name.trim().split(/\s+/).slice(0,2).map(function(w){ return w.charAt(0).toUpperCase(); }).join("");
+  var avatar = r.photo ? '<img src="'+esc(r.photo)+'" alt="">' : esc(initials || "?");
+  var phone = normPhone(r.phone);
+  return '<article class="rider-card">'+
+    '<div class="rider-head"><span class="rider-avatar">'+avatar+"</span>"+
+      "<span><h3>"+esc(r.name)+'</h3><span class="meta">'+ic("bike",14)+" "+t("veh_" + r.vehicle)+
+        (r.basePrice ? " · "+t("riderFromPrice",{n:fmtFCFA(r.basePrice)}) : "")+
+        (r.hours ? "<br>"+t("riderHours",{h:esc(r.hours)}) : "")+
+      "</span></span></div>"+
+    '<span class="pill pill-amber">'+ic("shield",13)+" "+t("riderLocalPill")+"</span>"+
+    '<div class="zone-pills">'+r.zones.map(function(z){
+      return '<span class="pill pill-blue">'+ic("pin",12)+" "+esc(quartierName(z))+"</span>";
+    }).join("")+"</div>"+
+    (r.priceNote ? '<p class="price-note">'+esc(r.priceNote)+"</p>" : "")+
+    '<div class="rider-actions">'+
+      '<button type="button" class="btn btn-wa btn-sm" data-rider-order="'+esc(r.id)+'">'+ic("chat",16)+" "+t("riderOrderBtn")+"</button>"+
+      (phone ? '<a class="btn btn-ghost btn-sm" href="tel:+'+phone+'">'+ic("call",16)+" "+t("riderCall")+"</a>" : "")+
+      '<button type="button" class="btn btn-ghost btn-sm" data-rider-share="'+esc(r.id)+'">'+ic("share",16)+" "+t("shareProfile")+"</button>"+
+      '<button type="button" class="btn btn-ghost btn-sm" data-rider-verify="'+esc(r.id)+'">'+ic("shield",16)+" "+t("requestVerify")+"</button>"+
+      '<button type="button" class="btn btn-ghost btn-sm" data-rider-edit="'+esc(r.id)+'">'+ic("edit",16)+" "+t("edit")+"</button>"+
+      '<button type="button" class="btn btn-danger btn-sm" data-rider-delete="'+esc(r.id)+'" aria-label="'+esc(t("deleteRiderTitle"))+'">'+ic("trash",16)+"</button>"+
+    "</div></article>";
+}
+function riderGridHtml(){
+  var zone = state.yobbuZoneFilter;
+  var riders = state.yobbuRiders.filter(function(r){
+    return zone === "all" || r.zones.indexOf(zone) !== -1;
+  });
+  if(!state.yobbuRiders.length){
+    return '<div class="empty"><div class="eic">'+ic("bike",30)+"</div>"+
+      "<h3>"+t("ridersEmptyTitle")+"</h3><p>"+t("ridersEmptyText")+"</p>"+
+      '<div class="cta"><button type="button" class="btn btn-wa" id="emptyRiderBtn">'+ic("bike")+" "+t("riderCtaBtn")+"</button></div></div>";
+  }
+  if(!riders.length){
+    return '<div class="card"><p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600">'+t("noRiderZone")+"</p></div>";
+  }
+  return '<div class="rider-grid">'+riders.map(riderCard).join("")+"</div>";
+}
+function viewYobbu(){
+  var o = state.yobbuOrder;
+  var html = '<section class="yob-hero">'+
+    '<span class="hero-eyebrow">'+ic("bike",15)+" "+t("yobbuEyebrow")+"</span>"+
+    "<h1>"+t("yobbuTitle")+"</h1><p>"+t("yobbuSub")+"</p>"+
+    '<div class="pills">'+
+      '<span class="pill">'+ic("wallet",13)+" "+t("yobbuPill1")+"</span>"+
+      '<span class="pill">'+ic("pin",13)+" "+t("yobbuPill2")+"</span>"+
+      '<span class="pill">'+ic("check",13)+" "+t("yobbuPill3")+"</span>"+
+    "</div></section>";
+  html += '<section class="yob-steps">'+
+    [[ "wallet","yobbuStep1T","yobbuStep1"],["chat","yobbuStep2T","yobbuStep2"],["pin","yobbuStep3T","yobbuStep3"]]
+    .map(function(s){
+      return '<article class="yob-step"><div class="sic">'+ic(s[0],21)+"</div><h3>"+t(s[1])+"</h3><p>"+t(s[2])+"</p></article>";
+    }).join("")+"</section>";
+  html += '<nav class="yob-tabs" aria-label="Sama Yobbu">'+
+    [["yob-estimate","wallet","yobbuTabEstimate"],["yob-order","chat","yobbuTabOrder"],
+     ["yob-riders","users","yobbuTabRiders"],["yob-rider","bike","yobbuTabRider"],
+     ["yob-safety","shield","yobbuTabSafety"]].map(function(tab){
+      return '<button type="button" data-yob-scroll="'+tab[0]+'">'+ic(tab[1],16)+" "+t(tab[2])+"</button>";
+    }).join("")+"</nav>";
+
+  /* --- Estimator --- */
+  html += '<section class="card yob-section" id="yob-estimate"><h2>'+ic("wallet",20)+" "+t("estTitle")+"</h2>"+
+    '<p class="sub">'+t("estSub")+"</p>"+
+    '<div class="route-grid">'+
+      '<div class="field"><label for="estFrom">'+t("estFrom")+'</label><select id="estFrom">'+quartierOptions(o.from)+"</select></div>"+
+      '<button type="button" class="swap-btn" id="estSwap" aria-label="'+esc(t("estSwap"))+'">'+ic("swap",20)+"</button>"+
+      '<div class="field"><label for="estTo">'+t("estTo")+'</label><select id="estTo">'+quartierOptions(o.to)+"</select></div>"+
+    "</div>"+
+    '<div class="field"><label>'+t("estPkg")+'</label><div class="pkg-grid" role="group" aria-label="'+esc(t("estPkg"))+'">'+
+      YOBBU_PKGS.map(function(p){
+        return '<button type="button" class="pkg-opt" data-pkg="'+p.id+'" aria-pressed="'+(o.pkg === p.id)+'">'+
+          ic(p.icon,23)+"<span>"+t("pkg_" + p.id)+"</span></button>";
+      }).join("")+"</div>"+
+      '<p class="hint" id="pkgNote">'+t("pkgNote_" + o.pkg)+"</p></div>"+
+    '<div class="est-result" id="estResult" aria-live="polite">'+estResultHtml()+"</div>"+
+    '<p class="est-note">'+t("estAgree")+"</p></section>";
+
+  /* --- Order --- */
+  var selectedRider = riderById(o.riderId);
+  html += '<section class="card yob-section" id="yob-order"><h2>'+ic("chat",20)+" "+t("ordTitle")+"</h2>"+
+    '<p class="sub">'+t("ordSub")+"</p>"+
+    '<div class="field"><label for="ordWhat">'+t("ordWhat")+'</label>'+
+      '<input id="ordWhat" type="text" value="'+esc(o.what)+'" placeholder="'+esc(t("ordWhatPh"))+'"></div>'+
+    '<div class="grid2">'+
+      '<div class="field"><label for="ordFrom">'+t("estFrom")+'</label><select id="ordFrom">'+quartierOptions(o.from)+"</select></div>"+
+      '<div class="field"><label for="ordTo">'+t("estTo")+'</label><select id="ordTo">'+quartierOptions(o.to)+"</select></div>"+
+    "</div>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="ordPickupDetail">'+t("ordPickupDetail")+'</label>'+
+        '<input id="ordPickupDetail" type="text" value="'+esc(o.pickupDetail)+'" placeholder="'+esc(t("ordPickupPh"))+'"></div>'+
+      '<div class="field"><label for="ordDropDetail">'+t("ordDropDetail")+'</label>'+
+        '<input id="ordDropDetail" type="text" value="'+esc(o.dropDetail)+'" placeholder="'+esc(t("ordDropPh"))+'"></div>'+
+    "</div>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="ordRecipient">'+t("ordRecipient")+'</label>'+
+        '<input id="ordRecipient" type="text" value="'+esc(o.recipientName)+'" placeholder="'+esc(t("ordRecipientPh"))+'"></div>'+
+      '<div class="field"><label for="ordRecipientPhone">'+t("ordRecipientPhone")+'</label>'+
+        '<input id="ordRecipientPhone" type="tel" inputmode="tel" value="'+esc(o.recipientPhone)+'" placeholder="77 123 45 67"></div>'+
+    "</div>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="ordSenderPhone">'+t("ordSenderPhone")+'</label>'+
+        '<input id="ordSenderPhone" type="tel" inputmode="tel" value="'+esc(o.senderPhone)+'" placeholder="77 123 45 67"></div>'+
+      '<div class="field"><label for="ordRider">'+t("ordRider")+'</label><select id="ordRider">'+
+        '<option value="">'+t("ordRiderChoose")+"</option>"+
+        state.yobbuRiders.map(function(r){
+          return '<option value="'+esc(r.id)+'"'+(r.id === o.riderId ? " selected" : "")+">"+esc(r.name)+" · "+esc(r.phone)+"</option>";
+        }).join("")+
+      '</select><p class="hint">'+t("ordRiderNote")+"</p></div>"+
+    "</div>"+
+    '<div class="field"><label for="ordPreview">'+t("ordPreview")+'</label>'+
+      '<textarea class="msg-preview" id="ordPreview" readonly>'+esc(yobbuOrderMessage())+"</textarea></div>"+
+    '<p id="ordError" role="status" style="color:var(--red);font-weight:800;margin:0 0 12px"></p>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+      '<a class="btn btn-wa" id="ordSendWa" target="_blank" rel="noopener noreferrer" href="'+
+        esc(waLink(selectedRider ? normPhone(selectedRider.phone) : null, yobbuOrderMessage()))+'">'+
+        ic("chat")+" "+t("ordSendWa")+"</a>"+
+      '<button type="button" class="btn btn-ghost" id="ordCopy">'+ic("file")+" "+t("ordCopy")+"</button>"+
+    "</div>"+
+    '<div class="gps-card"><h3>'+ic("pin",20)+" "+t("gpsTitle")+"</h3><p>"+t("gpsText")+"</p>"+
+      '<ol class="steps">'+
+        ["gpsStep1","gpsStep2","gpsStep3","gpsStep4"].map(function(k){
+          return "<li><span>"+t(k)+"</span></li>";
+        }).join("")+
+      '</ol><p style="margin:12px 0 0"><b>'+t("gpsNote")+"</b></p></div>"+
+  "</section>";
+
+  /* --- Directory --- */
+  html += '<section class="yob-section" id="yob-riders">'+
+    '<h2 class="section-title" style="margin-top:0">'+ic("users",21)+" "+t("dirTitle")+"</h2>"+
+    '<p style="color:var(--muted);line-height:1.6;margin:-6px 0 16px;font-weight:600">'+t("dirSub")+"</p>"+
+    "<h3 style=\"font-size:17px;margin:0 0 6px;color:var(--blue-dark)\">"+t("partnerTitle")+"</h3>"+
+    '<p style="color:var(--muted);line-height:1.6;margin:0 0 14px;font-size:14px;font-weight:600">'+t("partnerNote")+"</p>"+
+    '<div class="svc-grid">'+PARTNER_SERVICES.map(function(s){
+      return '<article class="svc-card"><h3>'+ic("bike",19)+" "+esc(s.name)+
+        ' <span class="pill pill-grey">'+t("externalService")+"</span></h3>"+
+        "<p>"+t(s.descKey)+'</p><span class="site">'+esc(s.site)+"</span>"+
+        '<a class="btn btn-ghost btn-sm" href="'+s.url+'" target="_blank" rel="noopener noreferrer">'+
+          ic("external",15)+" "+t("visitSite")+"</a></article>";
+    }).join("")+"</div>"+
+    '<div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:24px 0 14px">'+
+      '<h3 style="font-size:17px;margin:0;color:var(--blue-dark);flex:1;min-width:180px">'+t("ridersTitle")+"</h3>"+
+      '<div class="field" style="margin:0;min-width:210px"><label for="riderZoneFilter">'+t("filterZone")+"</label>"+
+        '<select id="riderZoneFilter"><option value="all"'+(state.yobbuZoneFilter === "all" ? " selected" : "")+">"+t("filterAllZones")+"</option>"+
+        QUARTIERS.map(function(q){
+          return '<option value="'+q.id+'"'+(state.yobbuZoneFilter === q.id ? " selected" : "")+">"+esc(q.name)+"</option>";
+        }).join("")+"</select></div></div>"+
+    '<div id="riderGrid">'+riderGridHtml()+"</div></section>";
+
+  /* --- Rider CTA + model --- */
+  html += '<section class="card yob-section" id="yob-rider" style="background:var(--soft2)">'+
+    "<h2>"+ic("bike",20)+" "+t("riderCtaTitle")+"</h2>"+
+    '<p class="sub">'+t("riderCtaText")+"</p>"+
+    '<button type="button" class="btn btn-wa" id="riderCtaBtn">'+ic("plus")+" "+t("riderCtaBtn")+"</button>"+
+    '<div class="est-note" style="margin-top:18px"><b>'+t("modelTitle")+".</b><br>"+t("modelText")+"</div>"+
+  "</section>";
+
+  /* --- Safety --- */
+  html += '<section class="card yob-section" id="yob-safety"><h2>'+ic("shield",20)+" "+t("safetyTitle")+"</h2>"+
+    '<p class="sub">'+t("safetySub")+"</p>"+
+    '<ul class="check-list">'+
+      ["safety1","safety2","safety3","safety4","safety5","safety6"].map(function(k){
+        return '<li><span class="cic">'+ic("check",14)+"</span><span>"+t(k)+"</span></li>";
+      }).join("")+
+    "</ul></section>";
+  return html;
+}
+function refreshYobbuOrder(){
+  var o = state.yobbuOrder;
+  ["estFrom","ordFrom"].forEach(function(id){
+    var el = document.getElementById(id); if(el) el.value = o.from;
+  });
+  ["estTo","ordTo"].forEach(function(id){
+    var el = document.getElementById(id); if(el) el.value = o.to;
+  });
+  document.querySelectorAll("[data-pkg]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-pkg") === o.pkg ? "true" : "false");
+  });
+  var note = document.getElementById("pkgNote");
+  if(note) note.textContent = t("pkgNote_" + o.pkg);
+  var res = document.getElementById("estResult");
+  if(res) res.innerHTML = estResultHtml();
+  var prev = document.getElementById("ordPreview");
+  if(prev) prev.value = yobbuOrderMessage();
+  var rider = riderById(o.riderId);
+  var send = document.getElementById("ordSendWa");
+  if(send) send.href = waLink(rider ? normPhone(rider.phone) : null, yobbuOrderMessage());
+}
+function validateYobbuOrder(){
+  var o = state.yobbuOrder;
+  var err = document.getElementById("ordError");
+  var msg = !o.what.trim() ? t("ordErrWhat")
+    : !o.pickupDetail.trim() ? t("ordErrPickup")
+    : !o.dropDetail.trim() ? t("ordErrDrop") : "";
+  if(err) err.textContent = msg;
+  return !msg;
+}
+function showRiderShareModal(r, verify){
+  var summary = riderSummary(r, !!verify);
+  var overlay = document.getElementById("overlay");
+  overlay.innerHTML = '<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-label="'+
+    esc(verify ? t("verifyTitle") : t("shareProfile"))+'">'+
+    "<h2>"+esc(verify ? t("verifyTitle") : t("shareProfile"))+"</h2>"+
+    (verify ? "<p>"+t("verifyText")+"</p>" : "")+
+    '<textarea class="msg-preview" id="riderSummaryText" readonly style="min-height:170px">'+esc(summary)+"</textarea>"+
+    '<div class="cta">'+
+      (verify && ADMIN_WHATSAPP
+        ? '<a class="btn btn-wa btn-block" target="_blank" rel="noopener noreferrer" href="'+
+            esc(waLink(normPhone(ADMIN_WHATSAPP), summary))+'">'+ic("chat")+" "+esc(t("verifySendAdmin"))+"</a>"
+        : "")+
+      '<button type="button" class="btn btn-primary btn-block" id="riderCopyBtn">'+ic("file")+" "+
+        esc(verify ? t("verifyCopy") : t("shareProfile"))+"</button>"+
+      '<a class="btn btn-ghost btn-block" target="_blank" rel="noopener noreferrer" href="'+
+        esc(waLink(null, summary))+'">'+ic("chat")+" WhatsApp</a>"+
+      '<button type="button" class="btn btn-ghost btn-block" id="riderModalClose">'+esc(t("cancel"))+"</button>"+
+    "</div></div></div>";
+  document.getElementById("riderCopyBtn").addEventListener("click", function(){
+    copyText(summary, t("summaryCopied"));
+  });
+  document.getElementById("riderModalClose").addEventListener("click", closeModal);
+  document.getElementById("modalBack").addEventListener("click", function(ev){
+    if(ev.target === ev.currentTarget) closeModal();
+  });
+}
+function bindRiderCards(){
+  var emptyBtn = document.getElementById("emptyRiderBtn");
+  if(emptyBtn) emptyBtn.addEventListener("click", function(){
+    state.editingRiderId = null; state.riderDraftPhoto = undefined; go("yobbuRider");
+  });
+  document.querySelectorAll("[data-rider-order]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.yobbuOrder.riderId = b.getAttribute("data-rider-order");
+      save();
+      var sel = document.getElementById("ordRider");
+      if(sel) sel.value = state.yobbuOrder.riderId;
+      refreshYobbuOrder();
+      var target = document.getElementById("yob-order");
+      if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+  document.querySelectorAll("[data-rider-share]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var r = riderById(b.getAttribute("data-rider-share"));
+      if(r) showRiderShareModal(r, false);
+    });
+  });
+  document.querySelectorAll("[data-rider-verify]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var r = riderById(b.getAttribute("data-rider-verify"));
+      if(r) showRiderShareModal(r, true);
+    });
+  });
+  document.querySelectorAll("[data-rider-edit]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.editingRiderId = b.getAttribute("data-rider-edit");
+      state.riderDraftPhoto = undefined;
+      go("yobbuRider");
+    });
+  });
+  document.querySelectorAll("[data-rider-delete]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var r = riderById(b.getAttribute("data-rider-delete"));
+      if(!r) return;
+      showModal({
+        title: t("deleteRiderTitle"),
+        text: t("deleteRiderText", {name: esc(r.name)}),
+        actions: [
+          {label: t("confirmDelete"), cls:"btn-danger", fn:function(){
+            state.yobbuRiders = state.yobbuRiders.filter(function(x){ return x.id !== r.id; });
+            if(state.yobbuOrder.riderId === r.id) state.yobbuOrder.riderId = "";
+            save(); closeModal();
+            state.yobbuScroll = "yob-riders"; render();
+            toast(t("riderDeleted"));
+          }},
+          {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
+        ]
+      });
+    });
+  });
+}
+function bindYobbu(){
+  document.querySelectorAll("[data-yob-scroll]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var target = document.getElementById(b.getAttribute("data-yob-scroll"));
+      if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+  function routeChange(){
+    state.yobbuOrder.from = document.getElementById("estFrom").value;
+    state.yobbuOrder.to = document.getElementById("estTo").value;
+    save(); refreshYobbuOrder();
+  }
+  function orderRouteChange(){
+    state.yobbuOrder.from = document.getElementById("ordFrom").value;
+    state.yobbuOrder.to = document.getElementById("ordTo").value;
+    save(); refreshYobbuOrder();
+  }
+  ["estFrom","estTo"].forEach(function(id){
+    document.getElementById(id).addEventListener("change", routeChange);
+  });
+  ["ordFrom","ordTo"].forEach(function(id){
+    document.getElementById(id).addEventListener("change", orderRouteChange);
+  });
+  document.getElementById("estSwap").addEventListener("click", function(){
+    var o = state.yobbuOrder, tmp = o.from; o.from = o.to; o.to = tmp;
+    save(); refreshYobbuOrder();
+  });
+  document.querySelectorAll("[data-pkg]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.yobbuOrder.pkg = b.getAttribute("data-pkg");
+      save(); refreshYobbuOrder();
+    });
+  });
+  [["ordWhat","what"],["ordPickupDetail","pickupDetail"],["ordDropDetail","dropDetail"],
+   ["ordRecipient","recipientName"],["ordRecipientPhone","recipientPhone"],
+   ["ordSenderPhone","senderPhone"]].forEach(function(pair){
+    var el = document.getElementById(pair[0]);
+    el.addEventListener("input", function(){
+      state.yobbuOrder[pair[1]] = el.value;
+      save(); refreshYobbuOrder();
+      var err = document.getElementById("ordError");
+      if(err) err.textContent = "";
+    });
+  });
+  document.getElementById("ordRider").addEventListener("change", function(){
+    state.yobbuOrder.riderId = this.value;
+    save(); refreshYobbuOrder();
+  });
+  document.getElementById("ordSendWa").addEventListener("click", function(ev){
+    if(!validateYobbuOrder()){
+      ev.preventDefault();
+      var err = document.getElementById("ordError");
+      if(err) err.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  });
+  document.getElementById("ordCopy").addEventListener("click", function(){
+    if(validateYobbuOrder()) copyText(yobbuOrderMessage(), t("ordCopied"));
+  });
+  document.getElementById("riderZoneFilter").addEventListener("change", function(){
+    state.yobbuZoneFilter = this.value;
+    var grid = document.getElementById("riderGrid");
+    if(grid){ grid.innerHTML = riderGridHtml(); bindRiderCards(); }
+  });
+  document.getElementById("riderCtaBtn").addEventListener("click", function(){
+    state.editingRiderId = null; state.riderDraftPhoto = undefined; go("yobbuRider");
+  });
+  bindRiderCards();
+  if(state.yobbuScroll){
+    var targetId = state.yobbuScroll;
+    state.yobbuScroll = null;
+    setTimeout(function(){
+      var target = document.getElementById(targetId);
+      if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+    }, 60);
+  }
+}
+function viewYobbuRider(){
+  var editing = riderById(state.editingRiderId);
+  var r = editing || {name:"", phone:"", vehicle:"moto", zones:[], basePrice:"", priceNote:"", hours:"", photo:null};
+  var photo = state.riderDraftPhoto !== undefined ? state.riderDraftPhoto : r.photo;
+  var initials = (r.name || "?").trim().split(/\s+/).slice(0,2).map(function(w){ return w.charAt(0).toUpperCase(); }).join("");
+  return '<button type="button" class="back-btn" id="riderBackBtn">'+ic("back",17)+" "+t("back")+"</button>"+
+  '<div class="page-head"><div><h1>'+t(editing ? "rfEditTitle" : "rfTitle")+"</h1><p>"+t("rfSub")+"</p></div></div>"+
+  '<section class="card"><form id="riderForm" novalidate>'+
+    '<div class="field"><label>'+t("rfPhoto")+'</label><div class="photo-pick">'+
+      '<span class="rider-avatar" id="riderPhotoPreview" style="width:72px;height:72px;font-size:24px">'+
+        (photo ? '<img src="'+esc(photo)+'" alt="">' : esc(initials || "?"))+"</span>"+
+      '<span style="display:flex;gap:8px;flex-wrap:wrap">'+
+        '<button type="button" class="btn btn-ghost btn-sm" id="riderPhotoBtn">'+ic("camera",16)+" "+t("rfPhotoBtn")+"</button>"+
+        (photo ? '<button type="button" class="btn btn-danger btn-sm" id="riderPhotoRemove">'+t("rfPhotoRemove")+"</button>" : "")+
+      "</span>"+
+      '<input type="file" id="riderPhotoInput" accept="image/*" class="hidden" aria-hidden="true" tabindex="-1">'+
+    "</div></div>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="rfName">'+t("rfName")+'</label>'+
+        '<input id="rfName" type="text" value="'+esc(r.name)+'" placeholder="'+esc(t("rfNamePh"))+'" autocomplete="name"></div>'+
+      '<div class="field"><label for="rfPhone">'+t("rfPhone")+'</label>'+
+        '<input id="rfPhone" type="tel" inputmode="tel" value="'+esc(r.phone)+'" placeholder="'+esc(t("rfPhonePh"))+'" autocomplete="tel"></div>'+
+    "</div>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="rfVehicle">'+t("rfVehicle")+'</label><select id="rfVehicle">'+
+        ["moto","scooter","other"].map(function(v){
+          return '<option value="'+v+'"'+(r.vehicle === v ? " selected" : "")+">"+t("veh_" + v)+"</option>";
+        }).join("")+"</select></div>"+
+      '<div class="field"><label for="rfBasePrice">'+t("rfBasePrice")+'</label>'+
+        '<input id="rfBasePrice" type="number" inputmode="numeric" min="0" step="100" value="'+esc(r.basePrice || "")+'" placeholder="'+esc(t("rfBasePricePh"))+'"></div>'+
+    "</div>"+
+    '<div class="field"><label>'+t("rfZones")+'</label><div class="zone-checks">'+
+      QUARTIERS.map(function(q){
+        return '<label class="zone-check"><input type="checkbox" data-zone="'+q.id+'"'+
+          (r.zones.indexOf(q.id) !== -1 ? " checked" : "")+"><span>"+esc(q.name)+"</span></label>";
+      }).join("")+'</div><p class="hint">'+t("rfZonesHint")+"</p></div>"+
+    '<div class="field"><label for="rfPriceNote">'+t("rfPriceNote")+'</label>'+
+      '<textarea id="rfPriceNote" placeholder="'+esc(t("rfPriceNotePh"))+'">'+esc(r.priceNote || "")+"</textarea></div>"+
+    '<div class="field"><label for="rfHours">'+t("rfHours")+'</label>'+
+      '<input id="rfHours" type="text" value="'+esc(r.hours || "")+'" placeholder="'+esc(t("rfHoursPh"))+'"></div>'+
+    '<p id="riderFormError" role="status" style="color:var(--red);font-weight:800;margin:0 0 14px"></p>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+      '<button type="submit" class="btn btn-wa">'+ic("check")+" "+t("rfSave")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="riderCancelBtn">'+t("cancel")+"</button>"+
+    "</div>"+
+    '<div class="est-note" style="margin-top:18px"><b>'+t("modelTitle")+".</b><br>"+t("modelText")+"</div>"+
+  "</form></section>";
+}
+function bindYobbuRider(){
+  function leave(){
+    state.editingRiderId = null; state.riderDraftPhoto = undefined;
+    state.yobbuScroll = "yob-riders"; go("yobbu");
+  }
+  document.getElementById("riderBackBtn").addEventListener("click", leave);
+  document.getElementById("riderCancelBtn").addEventListener("click", leave);
+  var photoInput = document.getElementById("riderPhotoInput");
+  document.getElementById("riderPhotoBtn").addEventListener("click", function(){ photoInput.click(); });
+  function refreshPhotoPreview(){
+    var prev = document.getElementById("riderPhotoPreview");
+    var nameVal = document.getElementById("rfName").value.trim();
+    var ini = nameVal ? nameVal.split(/\s+/).slice(0,2).map(function(w){ return w.charAt(0).toUpperCase(); }).join("") : "?";
+    prev.innerHTML = state.riderDraftPhoto
+      ? '<img src="'+state.riderDraftPhoto+'" alt="">' : esc(ini);
+    var rb = document.getElementById("riderPhotoRemove");
+    if(state.riderDraftPhoto && !rb){
+      rb = document.createElement("button");
+      rb.type = "button"; rb.className = "btn btn-danger btn-sm";
+      rb.id = "riderPhotoRemove"; rb.textContent = t("rfPhotoRemove");
+      document.getElementById("riderPhotoBtn").parentNode.appendChild(rb);
+      rb.addEventListener("click", removePhoto);
+    }
+    if(!state.riderDraftPhoto && rb) rb.remove();
+  }
+  function removePhoto(){
+    state.riderDraftPhoto = null; refreshPhotoPreview();
+  }
+  var removeBtn = document.getElementById("riderPhotoRemove");
+  if(removeBtn) removeBtn.addEventListener("click", removePhoto);
+  photoInput.addEventListener("change", function(){
+    var fileObj = photoInput.files[0]; photoInput.value = "";
+    if(!fileObj) return;
+    var err = document.getElementById("riderFormError");
+    if(!/^image\//.test(fileObj.type)){ err.textContent = t("errFileType"); return; }
+    var url = URL.createObjectURL(fileObj);
+    var img = new Image();
+    img.onload = function(){
+      var max = 600;
+      var scale = Math.min(1, max / Math.max(img.width, img.height));
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      state.riderDraftPhoto = canvas.toDataURL("image/jpeg", 0.82);
+      refreshPhotoPreview();
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); err.textContent = t("errFileType"); };
+    img.src = url;
+  });
+  document.getElementById("riderForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var err = document.getElementById("riderFormError");
+    var name = document.getElementById("rfName").value.trim();
+    var phoneRaw = document.getElementById("rfPhone").value.trim();
+    var zones = [];
+    document.querySelectorAll("[data-zone]").forEach(function(box){
+      if(box.checked) zones.push(box.getAttribute("data-zone"));
+    });
+    function fail(msg){ err.textContent = msg; err.scrollIntoView({behavior:"smooth", block:"center"}); }
+    if(!name){ fail(t("rfErrName")); return; }
+    if(!normPhone(phoneRaw)){ fail(t("rfErrPhone")); return; }
+    if(!zones.length){ fail(t("rfErrZones")); return; }
+    var existing = riderById(state.editingRiderId);
+    var basePrice = parseInt(document.getElementById("rfBasePrice").value, 10);
+    var rider = {
+      id: existing ? existing.id : uid(),
+      name: name, phone: phoneRaw,
+      vehicle: document.getElementById("rfVehicle").value,
+      zones: zones,
+      basePrice: isNaN(basePrice) || basePrice <= 0 ? "" : basePrice,
+      priceNote: document.getElementById("rfPriceNote").value.trim(),
+      hours: document.getElementById("rfHours").value.trim(),
+      photo: state.riderDraftPhoto !== undefined ? state.riderDraftPhoto : (existing ? existing.photo : null),
+      createdAt: existing ? existing.createdAt : Date.now()
+    };
+    if(existing){
+      state.yobbuRiders = state.yobbuRiders.map(function(x){ return x.id === rider.id ? rider : x; });
+    } else {
+      state.yobbuRiders.unshift(rider);
+    }
+    state.yobbuOrder.riderId = rider.id;
+    state.editingRiderId = null; state.riderDraftPhoto = undefined;
+    if(!save()){ fail(t("docErrStorage")); return; }
+    state.yobbuScroll = "yob-riders";
+    go("yobbu");
+    toast(t("rfSavedToast"));
+    setTimeout(function(){ showRiderShareModal(rider, true); }, 350);
+  });
+}
 
 /* ---------------- Settings ---------------- */
 function viewSettings(){
@@ -3613,25 +5135,29 @@ function viewSettings(){
       "</div></div>"+
     '<div class="set-row"><div class="grow"><h3>'+t("setInstall")+"</h3><p>"+t("setInstallText")+'</p></div>'+
       '<button type="button" class="btn btn-primary" id="installBtn">'+ic("download")+" "+t("setInstallBtn")+"</button></div>"+
-    '<div class="set-row"><div class="grow"><h3>'+t("setExport")+"</h3><p>"+t("setExportText")+'</p></div>'+
+    '<div class="set-row"><div class="grow"><h3>'+t("setExport")+"</h3><p>"+t("setExportText")+
+      (state.enc ? "<br>"+t("encExportNote") : "")+'</p></div>'+
       '<button type="button" class="btn btn-ghost" id="exportBtn">'+ic("download")+" "+t("setExportBtn")+"</button></div>"+
     '<div class="set-row"><div class="grow"><h3>'+t("setImport")+"</h3><p>"+t("setImportText")+'</p></div>'+
       '<button type="button" class="btn btn-ghost" id="importBtn">'+ic("upload")+" "+t("setImportBtn")+"</button>"+
       '<input type="file" id="importInput" accept="application/json,.json" class="hidden" aria-hidden="true" tabindex="-1"></div>'+
     '<div class="set-row"><div class="grow"><h3>'+t("pinSetTitle")+"</h3><p>"+t("pinSetText")+
-      (state.pinHash ? "<br><b style=\"color:var(--green)\">"+t("pinIsSet")+"</b>" : "")+"</p>"+
+      (state.enc ? "<br><b style=\"color:var(--green)\">"+t("pinIsSet")+"</b>"
+        : (state.pinHash ? "<br><b style=\"color:var(--amber)\">"+t("encLegacyText")+"</b>" : ""))+"</p>"+
       '<div class="pin-fields">'+
-        (state.pinHash
-          ? '<input id="pinCurrent" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="'+esc(t("pinCurrentPh"))+'" aria-label="'+esc(t("pinCurrentPh"))+'">'
+        (hasPin()
+          ? '<input id="pinCurrent" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="'+esc(t("pinCurrentPh"))+'" aria-label="'+esc(t("pinCurrentPh"))+'">'
           : "")+
-        '<input id="pinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="'+esc(t("pinNewPh"))+'" aria-label="'+esc(t("pinNewPh"))+'">'+
-        '<input id="pinConfirm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="'+esc(t("pinConfirmPh"))+'" aria-label="'+esc(t("pinConfirmPh"))+'">'+
+        '<input id="pinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="'+esc(t("pinNewPh"))+'" aria-label="'+esc(t("pinNewPh"))+'">'+
+        '<input id="pinConfirm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="'+esc(t("pinConfirmPh"))+'" aria-label="'+esc(t("pinConfirmPh"))+'">'+
       "</div>"+
+      '<div class="enc-warn"><p><b>'+esc(t("encWarnTitle"))+".</b> "+t("encWarnText")+"</p></div>"+
+      '<label class="enc-ack"><input type="checkbox" id="pinAckBox"> <span>'+esc(t("encAck"))+"</span></label>"+
       '<p id="pinSetError" role="status" style="color:var(--red);font-weight:800;margin:10px 0 0"></p>'+
     "</div>"+
     '<div style="display:grid;gap:9px">'+
-      '<button type="button" class="btn btn-primary" id="pinSaveBtn">'+ic("lock")+" "+(state.pinHash ? t("pinChangeBtn") : t("pinSetBtn"))+"</button>"+
-      (state.pinHash ? '<button type="button" class="btn btn-ghost" id="pinRemoveBtn">'+t("pinRemoveBtn")+"</button>" : "")+
+      '<button type="button" class="btn btn-primary" id="pinSaveBtn">'+ic("lock")+" "+(hasPin() ? t("pinChangeBtn") : t("pinSetBtn"))+"</button>"+
+      (hasPin() ? '<button type="button" class="btn btn-ghost" id="pinRemoveBtn">'+t("pinRemoveBtn")+"</button>" : "")+
     "</div></div>"+
     '<div class="set-row"><div class="grow"><h3>'+t("setDelete")+"</h3><p>"+t("setDeleteText")+'</p></div>'+
       '<button type="button" class="btn btn-danger" id="deleteAllBtn">'+ic("trash")+" "+t("setDeleteBtn")+"</button></div>"+
@@ -3655,41 +5181,91 @@ function bindSettings(){
       toast(t("setInstallText"));
     }
   });
+  /* Resolve the current plaintext documents, verifying the current
+     PIN first. Resolves null when the current PIN is wrong. */
+  function currentPlainDocs(curPin){
+    if(state.enc){
+      return verifyPin(state.enc, curPin).then(function(key){
+        if(!key) return null;
+        return decryptAllDocs(key, state.encDocs);
+      });
+    }
+    if(state.pinHash && pinHashOf(curPin) !== state.pinHash) return Promise.resolve(null);
+    return Promise.resolve(state.documents);
+  }
   document.getElementById("pinSaveBtn").addEventListener("click", function(){
     var err = document.getElementById("pinSetError");
+    var btn = this;
+    if(!cryptoReady()){ err.textContent = t("encUnavailable"); return; }
     var cur = document.getElementById("pinCurrent");
-    if(state.pinHash && pinHashOf(cur.value.trim()) !== state.pinHash){
-      err.textContent = t("pinErrCurrent"); return;
-    }
     var pin = document.getElementById("pinNew").value.trim();
     var confirmPin = document.getElementById("pinConfirm").value.trim();
-    if(!/^\d{4}$/.test(pin)){ err.textContent = t("pinErrFormat"); return; }
+    if(!/^\d{4,8}$/.test(pin)){ err.textContent = t("pinErrFormat"); return; }
     if(pin !== confirmPin){ err.textContent = t("pinErrMatch"); return; }
-    var wasSet = !!state.pinHash;
-    state.pinHash = pinHashOf(pin);
-    state.docsUnlocked = false;
-    save(); render();
-    toast(t(wasSet ? "pinChangedToast" : "pinSetToast"));
+    if(!document.getElementById("pinAckBox").checked){ err.textContent = t("encErrAck"); return; }
+    var wasSet = hasPin();
+    btn.disabled = true; btn.textContent = t("encBusy");
+    function restoreBtn(){
+      btn.disabled = false;
+      btn.innerHTML = ic("lock")+" "+(wasSet ? t("pinChangeBtn") : t("pinSetBtn"));
+    }
+    currentPlainDocs(cur ? cur.value.trim() : "").then(function(docs){
+      if(docs === null){ restoreBtn(); err.textContent = t("pinErrCurrent"); return; }
+      return buildEncryptedStore(pin, docs).then(function(store){
+        var old = {enc:state.enc, encDocs:state.encDocs, pinHash:state.pinHash};
+        state.enc = store.enc; state.encDocs = store.encDocs; state.pinHash = null;
+        lockDocuments();
+        if(!save()){
+          state.enc = old.enc; state.encDocs = old.encDocs; state.pinHash = old.pinHash;
+          restoreBtn(); err.textContent = t("docErrStorage"); return;
+        }
+        render();
+        toast(t(wasSet ? "pinChangedToast" : "pinSetToast"));
+      });
+    }).catch(function(){ restoreBtn(); err.textContent = t("encError"); });
   });
   var pinRemove = document.getElementById("pinRemoveBtn");
   if(pinRemove) pinRemove.addEventListener("click", function(){
     var err = document.getElementById("pinSetError");
     var cur = document.getElementById("pinCurrent");
-    if(pinHashOf(cur.value.trim()) !== state.pinHash){
-      err.textContent = t("pinErrCurrent"); return;
-    }
-    state.pinHash = null; state.docsUnlocked = false;
-    save(); render(); toast(t("pinRemovedToast"));
+    var curPin = cur ? cur.value.trim() : "";
+    if(state.enc && !cryptoReady()){ err.textContent = t("encUnavailable"); return; }
+    currentPlainDocs(curPin).then(function(docs){
+      if(docs === null){ err.textContent = t("pinErrCurrent"); return; }
+      showModal({
+        title: t("encRemoveTitle"), text: t("encRemoveText"),
+        actions: [
+          {label: t("encRemoveConfirm"), cls:"btn-danger", fn:function(){
+            var old = {enc:state.enc, encDocs:state.encDocs, pinHash:state.pinHash, documents:state.documents};
+            state.enc = null; state.encDocs = []; state.pinHash = null;
+            state.documents = docs; lockDocuments(); state.documents = docs;
+            if(!save()){
+              state.enc = old.enc; state.encDocs = old.encDocs;
+              state.pinHash = old.pinHash; state.documents = old.documents;
+              closeModal(); toast(t("docErrStorage")); render(); return;
+            }
+            closeModal(); render(); toast(t("pinRemovedToast"));
+          }},
+          {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
+        ]
+      });
+    }).catch(function(){ err.textContent = t("encError"); });
   });
   document.getElementById("exportBtn").addEventListener("click", function(){
     var data = {
-      app: "Sama Preuve", version: 2, exportedAt: new Date().toISOString(),
-      lang: state.lang, products: state.products, documents: state.documents,
-      demarchesChecks: state.demarchesChecks
+      app: "Sama Preuve", version: 3, exportedAt: new Date().toISOString(),
+      lang: state.lang, products: state.products,
+      /* Encrypted documents are exported as ciphertext only; the copy
+         asks for the same PIN on import. Plaintext never leaves. */
+      encryptedDocuments: !!state.enc,
+      documents: state.enc ? [] : state.documents,
+      enc: state.enc, encDocs: state.enc ? state.encDocs : [],
+      demarchesChecks: state.demarchesChecks,
+      yobbuRiders: state.yobbuRiders, yobbuOrder: state.yobbuOrder
     };
     downloadBlob(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}),
-      "sama-preuve-export-" + todayISO() + ".json");
-    toast(t("exportedToast"));
+      "sama-preuve-export" + (state.enc ? "-chiffre" : "") + "-" + todayISO() + ".json");
+    toast(t(state.enc ? "encExportToast" : "exportedToast"));
   });
   var importInput = document.getElementById("importInput");
   document.getElementById("importBtn").addEventListener("click", function(){ importInput.click(); });
@@ -3698,16 +5274,42 @@ function bindSettings(){
     if(!f) return;
     var reader = new FileReader();
     reader.onload = function(){
+      var d;
       try{
-        var d = JSON.parse(reader.result);
+        d = JSON.parse(reader.result);
         if(!d || !Array.isArray(d.products)) throw new Error("bad file");
+      }catch(e){ toast(t("importErr")); return; }
+      function applyImport(){
+        sanitizeImported(d);
         state.products = d.products.filter(function(p){ return p && p.name; });
-        state.documents = Array.isArray(d.documents)
-          ? d.documents.filter(function(doc){ return doc && doc.title && Array.isArray(doc.files); })
-          : [];
+        if(d.enc && Array.isArray(d.encDocs)){
+          state.enc = d.enc;
+          state.encDocs = d.encDocs.filter(function(r){ return r && safeId(r.id) && r.iv && r.ct; });
+          state.documents = [];
+        } else {
+          state.enc = null; state.encDocs = [];
+          state.documents = Array.isArray(d.documents)
+            ? d.documents.filter(function(doc){ return doc && doc.title && Array.isArray(doc.files); })
+            : [];
+        }
+        state.pinHash = null;
+        lockDocuments();
         if(d.demarchesChecks && typeof d.demarchesChecks === "object") state.demarchesChecks = d.demarchesChecks;
+        state.yobbuRiders = sanitizeRiders(d.yobbuRiders);
+        if(d.yobbuOrder && typeof d.yobbuOrder === "object"){
+          ["from","to","pkg","what","pickupDetail","dropDetail","recipientName",
+           "recipientPhone","senderPhone","riderId"].forEach(function(k){
+            if(typeof d.yobbuOrder[k] === "string") state.yobbuOrder[k] = d.yobbuOrder[k];
+          });
+        }
         save(); render(); toast(t("importedToast"));
-      }catch(e){ toast(t("importErr")); }
+      }
+      if(d.enc && Array.isArray(d.encDocs)){
+        if(!cryptoReady()){ toast(t("encUnavailable")); return; }
+        showImportPinModal(d, applyImport);
+      } else {
+        applyImport();
+      }
     };
     reader.readAsText(f);
   });
@@ -3717,11 +5319,52 @@ function bindSettings(){
       actions: [
         {label: t("confirmDelete"), cls:"btn-danger", fn:function(){
           state.products = []; state.documents = []; state.demarchesChecks = {};
-          state.pinHash = null; state.docsUnlocked = false;
+          state.yobbuRiders = [];
+          state.yobbuOrder = {from:"plateau", to:"almadies", pkg:"documents", what:"",
+            pickupDetail:"", dropDetail:"", recipientName:"", recipientPhone:"",
+            senderPhone:"", riderId:""};
+          state.pinHash = null; state.enc = null; state.encDocs = [];
+          lockDocuments();
           save(); closeModal(); toast(t("deletedAllToast")); go("dashboard");
         }},
         {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
       ]
+    });
+  });
+}
+
+
+function showImportPinModal(data, applyImport){
+  var overlay = document.getElementById("overlay");
+  overlay.innerHTML = '<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(t("encImportTitle"))+'">'+
+    "<h2>"+esc(t("encImportTitle"))+"</h2><p>"+t("encImportText")+"</p>"+
+    '<input class="pin-input" id="importPinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" aria-label="PIN" placeholder="••••">'+
+    '<p id="importPinError" role="status" style="color:var(--red);font-weight:800;margin:12px 0 0"></p>'+
+    '<div class="cta">'+
+      '<button type="button" class="btn btn-primary btn-block" id="importPinBtn">'+ic("lock")+" "+esc(t("encImportBtn"))+"</button>"+
+      '<button type="button" class="btn btn-ghost btn-block" id="importPinCancel">'+esc(t("cancel"))+"</button>"+
+    "</div></div></div>";
+  var input = document.getElementById("importPinInput");
+  setTimeout(function(){ input.focus(); }, 60);
+  document.getElementById("importPinCancel").addEventListener("click", closeModal);
+  document.getElementById("importPinBtn").addEventListener("click", function(){
+    var btn = this;
+    var errEl = document.getElementById("importPinError");
+    btn.disabled = true; btn.textContent = t("encDecryptBusy");
+    verifyPin(data.enc, input.value.trim()).then(function(key){
+      if(!key){
+        btn.disabled = false;
+        btn.innerHTML = ic("lock")+" "+esc(t("encImportBtn"));
+        errEl.textContent = t("encImportWrong");
+        input.value = ""; input.focus();
+        return;
+      }
+      closeModal();
+      applyImport();
+    }).catch(function(){
+      btn.disabled = false;
+      btn.innerHTML = ic("lock")+" "+esc(t("encImportBtn"));
+      errEl.textContent = t("encImportWrong");
     });
   });
 }
