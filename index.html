@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sama Preuve">
-<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (thiak thiak à Dakar, commande WhatsApp, suivi GPS, livreurs vérifiés par carte d’identité) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money, sachez qui appeler en urgence au Sénégal et préparez votre plainte (lettre formelle en PDF, à déposer en personne), Sama Contrats (cession, dette, quittance de loyer, état des lieux), Sama Tontine (cotisations, tours, cagnotte, reçus de paiement) et preuve QR sur chaque PDF : scannez pour vérifier les données originales et leur empreinte SHA-256.">
+<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (thiak thiak à Dakar, commande WhatsApp, suivi GPS, livreurs vérifiés par carte d’identité) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money, sachez qui appeler en urgence au Sénégal et préparez votre plainte (lettre formelle en PDF, à déposer en personne), Sama Contrats (cession, dette, quittance de loyer, état des lieux), Sama Tontine (cotisations, tours, cagnotte, reçus de paiement), Sama Dépenses Diaspora (envois reçus, dépenses de construction/famille/business avec photos de reçus, rapport de preuve PDF pour la famille à l’étranger) et preuve QR sur chaque PDF : scannez pour vérifier les données originales et leur empreinte SHA-256.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -648,6 +648,50 @@ details.ton-details>summary{font-weight:800;color:var(--blue-dark);cursor:pointe
   .ton-pay-fields,.ton-pay-actions{grid-column:2}
 }
 
+/* ---------- Sama Dépenses (diaspora) ---------- */
+.dep-hero{background:linear-gradient(150deg,#083344 0%,#0B556E 52%,#0E7490 125%);color:#fff;border-radius:22px;padding:26px 24px;box-shadow:var(--shadow);margin-bottom:16px}
+.dep-hero h1{margin:12px 0 8px;font-size:clamp(25px,3.4vw,34px);line-height:1.15}
+.dep-hero p{margin:0;color:#D9F0F7;line-height:1.6;max-width:46em}
+.dep-hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.dep-hero .pill{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.32)}
+.dep-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dep-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow-sm);text-align:left;width:100%;color:var(--ink);display:block}
+.dep-card:hover{border-color:#7FC4D8}
+.dep-card h3{margin:0 0 6px;font-size:18px;line-height:1.3}
+.dep-card .meta{color:var(--muted);font-size:14px;font-weight:600;line-height:1.6;display:block}
+.dep-progress{height:10px;background:#D6EDF4;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.dep-progress i{display:block;height:100%;background:#0E7490;border-radius:99px;transition:width .25s}
+.dep-progress.over i{background:var(--red)}
+.dep-balance{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.dep-balance .stat b{font-size:20px;padding-top:4px;overflow-wrap:anywhere}
+.dep-balance .stat.neg b{color:var(--red)}
+.dep-row{display:flex;gap:13px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:15px;padding:13px 15px;margin-bottom:10px;background:#fff}
+.dep-row .thumb{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;border:1px solid var(--line);background:var(--soft2)}
+.dep-row .hic{width:52px;height:52px;border-radius:12px;background:#E8F6FA;color:#0B556E;display:grid;place-items:center;flex:none}
+.dep-row .main{flex:1;min-width:190px}
+.dep-row .main b{display:block;font-size:15.5px;line-height:1.35}
+.dep-row .main span{color:var(--muted);font-size:13px;font-weight:600;line-height:1.55;display:block}
+.dep-row .amt{font-weight:800;font-size:16px;color:var(--blue-dark);white-space:nowrap}
+.dep-row .amt.in{color:var(--green)}
+.dep-row .acts{display:flex;gap:6px;flex-wrap:wrap}
+.dep-filters{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin-bottom:14px}
+.dep-filters select,.dep-filters input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;font-weight:600;min-height:44px;color:var(--ink)}
+.dep-bar-row{display:grid;grid-template-columns:minmax(110px,1fr) 2fr auto;gap:11px;align-items:center;padding:7px 0;font-size:14.5px}
+.dep-bar-row .lbl{font-weight:700;color:var(--blue-dark)}
+.dep-bar{height:12px;background:#E8F6FA;border-radius:99px;overflow:hidden}
+.dep-bar i{display:block;height:100%;background:#0E7490;border-radius:99px}
+.dep-bar-row .val{font-weight:800;white-space:nowrap}
+.dep-photo-box{border:1.5px dashed #7FC4D8;border-radius:15px;background:#F2FAFC;padding:14px;text-align:center}
+.dep-photo-box img{max-width:100%;max-height:240px;border-radius:11px;display:block;margin:0 auto 10px}
+.dep-photo-box p{margin:0 0 10px;color:var(--muted);font-weight:600;line-height:1.5;font-size:13.5px}
+@media (max-width:900px){.dep-grid{grid-template-columns:1fr}}
+@media (max-width:620px){
+  .dep-balance{grid-template-columns:1fr}
+  .dep-filters{grid-template-columns:1fr}
+  .dep-bar-row{grid-template-columns:1fr auto}
+  .dep-bar-row .dep-bar{grid-column:1/-1;order:3}
+}
+
 /* ---------- QR proof / verification ---------- */
 .proof-card{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--soft2);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
 .proof-qr{width:184px;height:184px;flex:none;background:#fff;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;padding:8px}
@@ -789,6 +833,7 @@ function ic(name, size){
     home2:'<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
     contract:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="m8.5 18.5c1.2-2.2 2.6-2.2 3.5 0 .6 1.5 1.8 1.3 2.5-.5"/>',
     tontine:'<circle cx="12" cy="12" r="3.4"/><path d="M20.6 12a8.6 8.6 0 1 1-2.6-6.1"/><path d="M21.2 2.8v4.4h-4.4"/><path d="M12 10.2v3.6"/>',
+    depenses:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/>',
     qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/>'
   };
   var s = size || 20;
@@ -2018,7 +2063,7 @@ Object.assign(I18N.fr, {
   rvDeleteText:"Les 4 photos d’identité, le consentement, le statut et la référence d’approbation seront effacés de ce téléphone. Votre profil de livreur reste. Le dossier déjà envoyé à l’équipe n’est pas rappelé.",
   rvDeletedToast:"Données de vérification supprimées de ce téléphone.",
   rvBackupNote:"Les photos d’identité des livreurs ne sont jamais incluses dans cette sauvegarde.",
-  deleteAllText:"Tous vos produits, reçus et documents seront effacés de ce téléphone, définitivement, ainsi que le code PIN, vos profils de livreur et leurs photos d’identité. Exportez d’abord une copie si vous voulez les garder.",
+  deleteAllText:"Tous vos produits, reçus et documents seront effacés de ce téléphone, définitivement, ainsi que le code PIN, vos profils de livreur et leurs photos d’identité, vos tontines, vos contrats et vos projets Sama Dépenses (envois, dépenses et photos). Exportez d’abord une copie si vous voulez les garder.",
   rvStorageErr:"Il n’y a plus assez de place sur ce téléphone pour garder cette photo. Retirez une photo ou exportez vos données."
 });
 Object.assign(I18N.en, {
@@ -2090,7 +2135,7 @@ Object.assign(I18N.en, {
   rvDeleteText:"The 4 identity photos, the consent, the status and the approval reference will be erased from this phone. Your rider profile stays. A dossier already sent to the team is not recalled.",
   rvDeletedToast:"Verification data deleted from this phone.",
   rvBackupNote:"Riders' identity photos are never included in this backup.",
-  deleteAllText:"All your products, receipts and documents will be erased from this phone, permanently, along with your PIN code, your rider profiles and their identity photos. Export a copy first if you want to keep them.",
+  deleteAllText:"All your products, receipts and documents will be erased from this phone, permanently, along with your PIN code, your rider profiles and their identity photos, your tontines, contracts and Sama Dépenses projects (transfers, expenses and photos). Export a copy first if you want to keep them.",
   rvStorageErr:"There is not enough space left on this phone to keep this photo. Remove a photo or export your data."
 });
 Object.assign(I18N.wo, {
@@ -2162,7 +2207,7 @@ Object.assign(I18N.wo, {
   rvDeleteText:"4 foto identité yi, consentement bi, statut bi ak référence approbation bi dinañu far ci telefòn bii. Sa profil livreur des na. Dossier bu ñu yónnee équipe bi ba pare du dellu.",
   rvDeletedToast:"Xibaar vérification yi dindi nañu leen ci telefòn bii.",
   rvBackupNote:"Foto identité livreur yi amuñu mukk ci sauvegarde bii.",
-  deleteAllText:"Sa jënd yi, resi yi ak kayit yi lépp dinañu fey ci telefòn bii, ba fàww, ak code PIN bi, sa profil livreur yi ak seen foto identité. Génne copie laata su bëgg nga aar leen.",
+  deleteAllText:"Sa jënd yi, resi yi ak kayit yi lépp dinañu fey ci telefòn bii, ba fàww, ak code PIN bi, sa profil livreur yi ak seen foto identité, sa tontine yi, contrat yi ak projet Sama Dépenses yi (envoi yi, dépense yi ak foto yi). Génne copie laata su bëgg nga aar leen.",
   rvStorageErr:"Amul barab bu doy ci telefòn bii ngir aar foto bii. Dindi ab foto walla génne sa xibaar."
 });
 
@@ -2996,7 +3041,7 @@ Object.assign(I18N.fr, {
   qrProofId:"N° de preuve", qrHash:"Empreinte SHA-256", qrGenerating:"Préparation du QR…",
   qrErr:"Le QR n’a pas pu être préparé sur ce téléphone. Réessayez.",
   verifyTitle:"Vérifier un document", verifyEyebrow:"Preuve QR · Sama Preuve",
-  verifySub:"Scannez le QR code imprimé sur un document Sama Preuve (plainte, cession, dette, quittance, état des lieux, réclamation, tontine, dossier livreur) avec l’appareil photo du téléphone : la vérification s’ouvre ici automatiquement. Vous pouvez aussi coller le lien du QR ci-dessous.",
+  verifySub:"Scannez le QR code imprimé sur un document Sama Preuve (plainte, cession, dette, quittance, état des lieux, réclamation, tontine, dossier livreur, rapport de dépenses diaspora) avec l’appareil photo du téléphone : la vérification s’ouvre ici automatiquement. Vous pouvez aussi coller le lien du QR ci-dessous.",
   verifyHonest:"<b>En toute honnêteté :</b> le QR montre les données originales et leur empreinte SHA-256, calculée à la création. Comparez-les avec le papier ou le PDF qu’on vous présente : <b>si ça diffère, fiez-vous au QR</b>. Pour l’instant, Sama Preuve ne tient pas encore de registre sur serveur : la vérification complète « vérifié par Sama Preuve », avec les comptes utilisateurs, viendra plus tard. Le QR prouve que le document correspond à son QR — il ne prouve pas encore qu’il a été enregistré chez nous.",
   verifyPasteLabel:"Lien ou texte du QR code", verifyPastePh:"Collez ici le lien du QR (https://samapreuve.com/?v=…) ou l’ancien texte du QR (il commence par « SAMA PREUVE »)…",
   verifyBtn:"Vérifier l’empreinte", verifyCameraBtn:"Scanner avec l’appareil photo",
@@ -3028,7 +3073,7 @@ Object.assign(I18N.en, {
   qrProofId:"Proof no.", qrHash:"SHA-256 fingerprint", qrGenerating:"Preparing the QR…",
   qrErr:"The QR could not be prepared on this phone. Please try again.",
   verifyTitle:"Verify a document", verifyEyebrow:"QR proof · Sama Preuve",
-  verifySub:"Scan the QR code printed on a Sama Preuve document (complaint, sale, debt, rent receipt, inventory, claim, tontine) with the phone camera: verification opens here automatically. You can also paste the QR link below.",
+  verifySub:"Scan the QR code printed on a Sama Preuve document (complaint, sale, debt, rent receipt, inventory, claim, tontine, diaspora expense report) with the phone camera: verification opens here automatically. You can also paste the QR link below.",
   verifyHonest:"<b>Honestly:</b> the QR shows the original data and its SHA-256 fingerprint, computed at creation. Compare them with the paper or PDF you are shown: <b>if they differ, trust the QR</b>. For now, Sama Preuve does not yet keep a server registry: full “verified by Sama Preuve” checking, with user accounts, will come later. The QR proves the document matches its QR — it does not yet prove it was registered with us.",
   verifyPasteLabel:"QR code link or text", verifyPastePh:"Paste here the QR link (https://samapreuve.com/?v=…) or the old QR text (it starts with “SAMA PREUVE”)…",
   verifyBtn:"Check the fingerprint", verifyCameraBtn:"Scan with the camera",
@@ -3060,7 +3105,7 @@ Object.assign(I18N.wo, {
   qrProofId:"N° preuve", qrHash:"Empreinte SHA-256", qrGenerating:"QR bi ñu ngi ko waajal…",
   qrErr:"QR bi maneesuñu ko waajal ci telefòn bii. Jéemaat.",
   verifyTitle:"Seetal document", verifyEyebrow:"Preuve QR · Sama Preuve",
-  verifySub:"Scanné QR code bi ñu imprimé ci document Sama Preuve (plainte, cession, dette, quittance, état des lieux, réclamation, tontine) ak appareil photo telefòn bi : seetal bi dina ubbiku fii. Man nga itam coller lien QR bi ci suuf.",
+  verifySub:"Scanné QR code bi ñu imprimé ci document Sama Preuve (plainte, cession, dette, quittance, état des lieux, réclamation, tontine, rapport dépenses diaspora) ak appareil photo telefòn bi : seetal bi dina ubbiku fii. Man nga itam coller lien QR bi ci suuf.",
   verifyHonest:"<b>Ci dëgg :</b> QR bi dafa wone xibaar yu jëkk yi ak seen empreinte SHA-256, bu ñu calculé ci defar bi. Méngale leen ak kayit bi walla PDF bi ñu la wone : <b>su wuutee, wóoral QR bi</b>. Léegi, Sama Preuve amagul registre ci serveur : seetal bu mat bi « vérifié par Sama Preuve », ak compte utilisateur yi, dina ñëw ginnaaw. QR bi dafa wone ne document bi méngoo na ak QR bi — woneewul ba léegi ne enregistre nañu ko ci nun.",
   verifyPasteLabel:"Lien walla texte QR code bi", verifyPastePh:"Coller fii lien QR bi (https://samapreuve.com/?v=…) walla texte QR bu yàgg bi (dafa tambali ak « SAMA PREUVE »)…",
   verifyBtn:"Seetal empreinte bi", verifyCameraBtn:"Scanné ak appareil photo bi",
@@ -3284,6 +3329,294 @@ Object.assign(I18N.wo, {
 });
 
 
+
+/* ---- Sama Dépenses Diaspora: texts (FR / EN / WO) ---- */
+Object.assign(I18N.fr, {
+  navDepenses:"Dépenses", moreDepenses:"La preuve des dépenses pour la famille et la diaspora : envois reçus, dépenses notées, rapport PDF avec QR.",
+  depHomeTitle:"Sama Dépenses — la preuve pour la famille / diaspora",
+  depHomeText:"La famille au Sénégal note chaque dépense (ciment, école, santé…) avec la photo du reçu et de l’avancement. La personne qui envoie l’argent depuis l’étranger reçoit un rapport PDF clair, avec preuve QR : reçu, dépensé, reste.",
+  depHomeBtn:"Ouvrir Sama Dépenses", depHomePill:"Envois · reçus · rapport QR",
+  depEyebrow:"Sama Dépenses · Diaspora", depTitle:"Sama Dépenses",
+  depSub:"Pour l’argent envoyé depuis l’étranger : construction, soutien de la famille, business, terrain. Notez les envois reçus et chaque dépense avec son reçu, puis envoyez le rapport de preuve sur WhatsApp.",
+  depHonest:"<b>En toute honnêteté :</b> Sama Preuve tient le cahier des dépenses, mais <b>ne garde pas l’argent</b> et ne peut pas vérifier les prix. Le rapport montre ce que le gestionnaire déclare, avec les photos de reçus et d’avancement jointes : c’est cette transparence qui crée la confiance.",
+  depPriceNote:"<b>Gratuit pendant le lancement</b>, y compris plusieurs projets et rapports. Plus tard, les projets multiples et l’historique complet feront partie de Premium (1 000 FCFA/an). Aujourd’hui, aucun paiement n’est demandé.",
+  depNewBtn:"Nouveau projet", depEmptyTitle:"Aucun projet pour le moment",
+  depEmptyText:"Créez votre premier projet : construction de la maison, soutien de la famille, business… Vous noterez ensuite les envois reçus et chaque dépense.",
+  depListTitle:"Mes projets", depBack:"Retour aux projets", depBackProject:"Retour au projet",
+  depFormNew:"Créer un projet", depFormEdit:"Modifier le projet",
+  depName:"Nom du projet", depNamePh:"Ex. Construction maison — Thiès",
+  depType:"Type de projet",
+  depType_construction:"Construction", depType_famille:"Soutien famille",
+  depType_business:"Business", depType_terrain:"Terrain", depType_autre:"Autre",
+  depManager:"Gestionnaire sur place (bénéficiaire)", depManagerPh:"Ex. Fatou Ndiaye (sœur, à Thiès)",
+  depManagerHint:"La personne au Sénégal qui reçoit l’argent et fait les dépenses.",
+  depSender:"Envoyeur / diaspora (optionnel)", depSenderPh:"Ex. Aliou Seck (Italie)",
+  depBudget:"Budget total prévu (FCFA, optionnel)", depBudgetPh:"Ex. 2000000",
+  depStartDate:"Date de début", depNotes:"Notes (optionnel)",
+  depNotesPh:"Ex. Maison familiale, 3 chambres. Devis maçon : 850 000 FCFA.",
+  depSave:"Enregistrer le projet", depSaved:"Projet enregistré sur ce téléphone.",
+  depErrProject:"Donnez un nom de projet et le nom du gestionnaire sur place.",
+  depEditBtn:"Modifier", depDeleteBtn:"Supprimer",
+  depDeleteTitle:"Supprimer ce projet ?",
+  depDeleteText:"Le projet, ses envois, ses dépenses et ses photos seront effacés de ce téléphone, définitivement. Exportez d’abord une sauvegarde dans Réglages si vous voulez le garder.",
+  depDeleted:"Projet supprimé.",
+  depReceived:"Reçu", depSpent:"Dépensé", depBalance:"Reste",
+  depBudgetLeft:"Reste du budget : {amount}",
+  depBudgetOf:"{spent} dépensés sur un budget de {budget}",
+  depBudgetOver:"Budget dépassé de {amount}",
+  depExpensesCount:"{n} dépense(s)", depRemitsCount:"{n} envoi(s) reçu(s)",
+  depLastExpense:"Dernière dépense : {date}", depNoExpenseYet:"Aucune dépense notée",
+  depSince:"Depuis le {date}",
+  depManagerLine:"Gestionnaire : {name}", depSenderLine:"Envoyeur : {name}",
+  depBalanceNeg:"Attention : les dépenses dépassent l’argent reçu noté. Ajoutez les envois reçus, ou vérifiez les montants.",
+  depAddExpense:"Ajouter une dépense", depAddRemit:"Noter un envoi reçu",
+  depExpensesTitle:"Dépenses", depRemitsTitle:"Envois reçus de la diaspora",
+  depNoRemit:"Aucun envoi noté pour le moment. Notez chaque envoi reçu (Wave, Orange Money, Ria…) pour voir le reste exact.",
+  depReportTitle:"Rapport de preuve pour la diaspora",
+  depReportHint:"Choisissez la période, puis envoyez le rapport PDF sur WhatsApp : dépenses détaillées, totaux par catégorie, photos des reçus et de l’avancement, preuve QR.",
+  depPeriod:"Période du rapport", depPeriodAll:"Tout le projet",
+  depReportPdf:"Rapport PDF", depReportShare:"Envoyer le rapport (PDF) sur WhatsApp",
+  depReportWa:"Résumé WhatsApp", depReportCopy:"Copier le résumé",
+  depReportCopied:"Résumé copié. Collez-le dans WhatsApp.",
+  depReportEmpty:"Aucune dépense dans cette période : le rapport montrera quand même les envois reçus et le reste.",
+  depCatTitle:"Dépenses par catégorie", depMonthTitle:"Dépenses par mois",
+  depFilterMonth:"Mois", depFilterCat:"Catégorie",
+  depFilterAllMonths:"Tous les mois", depFilterAllCats:"Toutes les catégories",
+  depSearchPh:"Chercher (ciment, école, nom…)",
+  depNoMatch:"Aucune dépense ne correspond à ces filtres.",
+  depExpFormNew:"Ajouter une dépense", depExpFormEdit:"Modifier la dépense",
+  depAmount:"Montant (FCFA)", depDate:"Date",
+  depCat:"Catégorie",
+  depCat_materiaux:"Matériaux", depCat_mainoeuvre:"Main d’œuvre",
+  depCat_transport:"Transport", depCat_ecole:"École", depCat_sante:"Santé",
+  depCat_nourriture:"Nourriture", depCat_loyer:"Loyer",
+  depCat_stock:"Business / stock", depCat_admin:"Administration",
+  depCat_autre:"Autre",
+  depDesc:"Description", depDescPh:"Ex. Ciment x20 sacs — quincaillerie Diop",
+  depPaidBy:"Payé par", depPaidByPh:"Ex. Fatou Ndiaye",
+  depReceivedBy:"Reçu par (optionnel)", depReceivedByPh:"Ex. Quincaillerie Diop",
+  depMethod:"Moyen de paiement",
+  depMethod_especes:"Espèces", depMethod_wave:"Wave",
+  depMethod_orange:"Orange Money", depMethod_virement:"Virement",
+  depMethod_ria:"Ria", depMethod_western:"Western Union",
+  depMethod_banque:"Banque",
+  depReceiptPhoto:"Photo du reçu", depProgressPhoto:"Photo d’avancement (optionnel)",
+  depPhotoCamera:"Appareil photo", depPhotoScan:"Scanner",
+  depPhotoImport:"Importer", depPhotoRemove:"Retirer la photo",
+  depPhotoHint:"La photo sera jointe au rapport PDF. Elle est compressée et reste sur ce téléphone.",
+  depExpSave:"Enregistrer la dépense", depExpSaved:"Dépense enregistrée.",
+  depExpErr:"Donnez un montant supérieur à 0, une date, une description et qui a payé.",
+  depExpDeleteTitle:"Supprimer cette dépense ?",
+  depExpDeleteText:"Cette dépense et ses photos seront effacées de ce téléphone, définitivement.",
+  depExpDeleted:"Dépense supprimée.",
+  depRemFormNew:"Noter un envoi reçu", depRemFormEdit:"Modifier l’envoi",
+  depRemSender:"Envoyé par", depRemSenderPh:"Ex. Aliou Seck (Italie)",
+  depRemNote:"Note (optionnel)", depRemNotePh:"Ex. Pour la dalle, référence Wave…",
+  depRemSave:"Enregistrer l’envoi", depRemSaved:"Envoi enregistré.",
+  depRemErr:"Donnez un montant supérieur à 0, une date et qui a envoyé l’argent.",
+  depRemDeleteTitle:"Supprimer cet envoi ?",
+  depRemDeleteText:"Cet envoi reçu sera effacé de ce téléphone, définitivement. Le reste du projet sera recalculé.",
+  depRemDeleted:"Envoi supprimé.",
+  depPaidByShort:"payé par {name}", depReceivedByShort:"reçu par {name}",
+  depFromShort:"de {name}",
+  depPrivacy:"Les projets, dépenses et photos restent sur ce téléphone uniquement. Ils sont inclus dans la sauvegarde (Réglages → Exporter) et effacés par « Tout supprimer ».",
+  depStorageErr:"Stockage plein : la photo est trop lourde pour ce téléphone. Exportez une sauvegarde, puis supprimez d’anciennes photos.",
+  depBackupLargeTitle:"Sauvegarde volumineuse",
+  depBackupLargeText:"Votre sauvegarde fait environ {size} Mo (photos des reçus et dépenses incluses). Elle peut être lente à envoyer. Continuez si vous avez une bonne connexion, ou gardez-la sur ce téléphone.",
+  depBackupContinue:"Exporter quand même",
+  qrType_depenses:"Rapport de dépenses diaspora"
+});
+Object.assign(I18N.en, {
+  navDepenses:"Expenses", moreDepenses:"Expense proof for family and diaspora: money received, expenses noted, PDF report with QR.",
+  depHomeTitle:"Sama Dépenses — proof for family / diaspora",
+  depHomeText:"Family in Senegal notes every expense (cement, school, health…) with the receipt photo and progress photos. The person sending money from abroad gets a clear PDF report with QR proof: received, spent, remaining.",
+  depHomeBtn:"Open Sama Dépenses", depHomePill:"Transfers · receipts · QR report",
+  depEyebrow:"Sama Dépenses · Diaspora", depTitle:"Sama Dépenses",
+  depSub:"For money sent from abroad: construction, family support, business, land. Note the transfers received and every expense with its receipt, then send the proof report on WhatsApp.",
+  depHonest:"<b>Honestly:</b> Sama Preuve keeps the expense notebook, but <b>does not hold the money</b> and cannot verify prices. The report shows what the manager declares, with receipt and progress photos attached: that transparency is what builds trust.",
+  depPriceNote:"<b>Free during launch</b>, including several projects and reports. Later, multiple projects and full history will be part of Premium (1,000 FCFA/year). No payment is asked today.",
+  depNewBtn:"New project", depEmptyTitle:"No project yet",
+  depEmptyText:"Create your first project: building the house, family support, business… Then note the transfers received and every expense.",
+  depListTitle:"My projects", depBack:"Back to projects", depBackProject:"Back to the project",
+  depFormNew:"Create a project", depFormEdit:"Edit the project",
+  depName:"Project name", depNamePh:"E.g. House construction — Thiès",
+  depType:"Project type",
+  depType_construction:"Construction", depType_famille:"Family support",
+  depType_business:"Business", depType_terrain:"Land", depType_autre:"Other",
+  depManager:"Manager on the ground (beneficiary)", depManagerPh:"E.g. Fatou Ndiaye (sister, in Thiès)",
+  depManagerHint:"The person in Senegal who receives the money and spends it.",
+  depSender:"Sender / diaspora (optional)", depSenderPh:"E.g. Aliou Seck (Italy)",
+  depBudget:"Total planned budget (FCFA, optional)", depBudgetPh:"E.g. 2000000",
+  depStartDate:"Start date", depNotes:"Notes (optional)",
+  depNotesPh:"E.g. Family house, 3 bedrooms. Mason quote: 850,000 FCFA.",
+  depSave:"Save the project", depSaved:"Project saved on this phone.",
+  depErrProject:"Give a project name and the on-the-ground manager's name.",
+  depEditBtn:"Edit", depDeleteBtn:"Delete",
+  depDeleteTitle:"Delete this project?",
+  depDeleteText:"The project, its transfers, expenses and photos will be erased from this phone, permanently. Export a backup in Settings first if you want to keep it.",
+  depDeleted:"Project deleted.",
+  depReceived:"Received", depSpent:"Spent", depBalance:"Remaining",
+  depBudgetLeft:"Budget remaining: {amount}",
+  depBudgetOf:"{spent} spent of a {budget} budget",
+  depBudgetOver:"Budget exceeded by {amount}",
+  depExpensesCount:"{n} expense(s)", depRemitsCount:"{n} transfer(s) received",
+  depLastExpense:"Last expense: {date}", depNoExpenseYet:"No expense noted yet",
+  depSince:"Since {date}",
+  depManagerLine:"Manager: {name}", depSenderLine:"Sender: {name}",
+  depBalanceNeg:"Careful: expenses exceed the received money noted. Add the transfers received, or check the amounts.",
+  depAddExpense:"Add an expense", depAddRemit:"Note a transfer received",
+  depExpensesTitle:"Expenses", depRemitsTitle:"Transfers received from the diaspora",
+  depNoRemit:"No transfer noted yet. Note every transfer received (Wave, Orange Money, Ria…) to see the exact remaining balance.",
+  depReportTitle:"Proof report for the diaspora",
+  depReportHint:"Choose the period, then send the PDF report on WhatsApp: itemized expenses, totals by category, receipt and progress photos, QR proof.",
+  depPeriod:"Report period", depPeriodAll:"Whole project",
+  depReportPdf:"PDF report", depReportShare:"Send the report (PDF) on WhatsApp",
+  depReportWa:"WhatsApp summary", depReportCopy:"Copy the summary",
+  depReportCopied:"Summary copied. Paste it into WhatsApp.",
+  depReportEmpty:"No expense in this period: the report will still show transfers received and the remaining balance.",
+  depCatTitle:"Expenses by category", depMonthTitle:"Expenses by month",
+  depFilterMonth:"Month", depFilterCat:"Category",
+  depFilterAllMonths:"All months", depFilterAllCats:"All categories",
+  depSearchPh:"Search (cement, school, name…)",
+  depNoMatch:"No expense matches these filters.",
+  depExpFormNew:"Add an expense", depExpFormEdit:"Edit the expense",
+  depAmount:"Amount (FCFA)", depDate:"Date",
+  depCat:"Category",
+  depCat_materiaux:"Materials", depCat_mainoeuvre:"Labour",
+  depCat_transport:"Transport", depCat_ecole:"School", depCat_sante:"Health",
+  depCat_nourriture:"Food", depCat_loyer:"Rent",
+  depCat_stock:"Business / stock", depCat_admin:"Administration",
+  depCat_autre:"Other",
+  depDesc:"Description", depDescPh:"E.g. Cement x20 bags — Diop hardware store",
+  depPaidBy:"Paid by", depPaidByPh:"E.g. Fatou Ndiaye",
+  depReceivedBy:"Received by (optional)", depReceivedByPh:"E.g. Diop hardware store",
+  depMethod:"Payment method",
+  depMethod_especes:"Cash", depMethod_wave:"Wave",
+  depMethod_orange:"Orange Money", depMethod_virement:"Bank transfer",
+  depMethod_ria:"Ria", depMethod_western:"Western Union",
+  depMethod_banque:"Bank",
+  depReceiptPhoto:"Receipt photo", depProgressPhoto:"Progress photo (optional)",
+  depPhotoCamera:"Camera", depPhotoScan:"Scan",
+  depPhotoImport:"Import", depPhotoRemove:"Remove photo",
+  depPhotoHint:"The photo will be attached to the PDF report. It is compressed and stays on this phone.",
+  depExpSave:"Save the expense", depExpSaved:"Expense saved.",
+  depExpErr:"Give an amount above 0, a date, a description and who paid.",
+  depExpDeleteTitle:"Delete this expense?",
+  depExpDeleteText:"This expense and its photos will be erased from this phone, permanently.",
+  depExpDeleted:"Expense deleted.",
+  depRemFormNew:"Note a transfer received", depRemFormEdit:"Edit the transfer",
+  depRemSender:"Sent by", depRemSenderPh:"E.g. Aliou Seck (Italy)",
+  depRemNote:"Note (optional)", depRemNotePh:"E.g. For the slab, Wave reference…",
+  depRemSave:"Save the transfer", depRemSaved:"Transfer saved.",
+  depRemErr:"Give an amount above 0, a date and who sent the money.",
+  depRemDeleteTitle:"Delete this transfer?",
+  depRemDeleteText:"This received transfer will be erased from this phone, permanently. The project balance will be recalculated.",
+  depRemDeleted:"Transfer deleted.",
+  depPaidByShort:"paid by {name}", depReceivedByShort:"received by {name}",
+  depFromShort:"from {name}",
+  depPrivacy:"Projects, expenses and photos stay on this phone only. They are included in the backup (Settings → Export) and erased by “Delete everything”.",
+  depStorageErr:"Storage full: the photo is too heavy for this phone. Export a backup, then delete old photos.",
+  depBackupLargeTitle:"Large backup",
+  depBackupLargeText:"Your backup is about {size} MB (receipt and expense photos included). It may be slow to send. Continue if you have a good connection, or keep it on this phone.",
+  depBackupContinue:"Export anyway",
+  qrType_depenses:"Diaspora expense report"
+});
+Object.assign(I18N.wo, {
+  navDepenses:"Dépenses", moreDepenses:"Preuve dépenses yi ngir famille bi ak diaspora bi : envoi yu ñu jot, dépense yu ñu bind, rapport PDF ak QR.",
+  depHomeTitle:"Sama Dépenses — preuve bi ngir famille / diaspora",
+  depHomeText:"Famille bi ci Senegaal dina bind dépense bu nekk (ciment, école, santé…) ak foto reçu bi ak foto avancement bi. Ku yónnee xaalis bi ci biti dina jot rapport PDF bu leer, ak preuve QR : jot nañu, dépensé nañu, des na.",
+  depHomeBtn:"Ubbi Sama Dépenses", depHomePill:"Envoi yi · reçu yi · rapport QR",
+  depEyebrow:"Sama Dépenses · Diaspora", depTitle:"Sama Dépenses",
+  depSub:"Ngir xaalis bu ñu yónnee ci biti : construction, soutien famille, business, terrain. Bindal envoi yu nga jot ak dépense bu nekk ak reçu bi, gannaaw yónnee rapport preuve bi ci WhatsApp.",
+  depHonest:"<b>Ci dëgg :</b> Sama Preuve dafa topp cahier dépenses yi, waaye <b>du aar xaalis bi</b> te manul seet prix yi. Rapport bi dina wone li gestionnaire bi wax, ak foto reçu yi ak avancement bi : transparence boobu mooy defar wóor bi.",
+  depPriceNote:"<b>Gratuit ci tambali bi</b>, projet yu bari ak rapport yi itam. Ginnaaw, projet yu bari ak historique bu mat bi dinañu bokk ci Premium (1 000 FCFA/at). Tey, amul fey bu ñu laaj.",
+  depNewBtn:"Projet bu bees", depEmptyTitle:"Amul projet ba léegi",
+  depEmptyText:"Defar sa projet bu jëkk : construction kër gi, soutien famille, business… Gannaaw bindal envoi yu nga jot ak dépense bu nekk.",
+  depListTitle:"Sama projet yi", depBack:"Dellu ci projet yi", depBackProject:"Dellu ci projet bi",
+  depFormNew:"Defar projet", depFormEdit:"Soppi projet bi",
+  depName:"Turu projet bi", depNamePh:"Ex. Construction kër — Thiès",
+  depType:"Xeetu projet",
+  depType_construction:"Construction", depType_famille:"Soutien famille",
+  depType_business:"Business", depType_terrain:"Terrain", depType_autre:"Yeneen",
+  depManager:"Gestionnaire bi ci Senegaal (bénéficiaire)", depManagerPh:"Ex. Fatou Ndiaye (jigéen, Thiès)",
+  depManagerHint:"Nit ki ci Senegaal ku jot xaalis bi te def dépenses yi.",
+  depSender:"Ku yónnee / diaspora (su la neexee)", depSenderPh:"Ex. Aliou Seck (Italie)",
+  depBudget:"Budget bu mat bu ñu waajal (FCFA, su la neexee)", depBudgetPh:"Ex. 2000000",
+  depStartDate:"Bésu tambali", depNotes:"Notes (su la neexee)",
+  depNotesPh:"Ex. Kër famille, 3 chambre. Devis maçon : 850 000 FCFA.",
+  depSave:"Enregistrer projet bi", depSaved:"Projet bi enregistrer nañu ko ci telefòn bii.",
+  depErrProject:"Joxal turu projet bi ak turu gestionnaire bi ci Senegaal.",
+  depEditBtn:"Soppi", depDeleteBtn:"Fey",
+  depDeleteTitle:"Fey projet bii ?",
+  depDeleteText:"Projet bi, envoi yi, dépense yi ak foto yi dinañu fey ci telefòn bii, ba fàww. Génne copie ci Réglages laata su bëgg nga aar ko.",
+  depDeleted:"Projet bi fey nañu ko.",
+  depReceived:"Jot nañu", depSpent:"Dépensé nañu", depBalance:"Des na",
+  depBudgetLeft:"Li des ci budget bi : {amount}",
+  depBudgetOf:"{spent} dépensé nañu ci budget {budget}",
+  depBudgetOver:"Budget bi ëpp na {amount}",
+  depExpensesCount:"{n} dépense", depRemitsCount:"{n} envoi jot nañu",
+  depLastExpense:"Dépense bu mujj bi : {date}", depNoExpenseYet:"Amul dépense bu ñu bind",
+  depSince:"Dale {date}",
+  depManagerLine:"Gestionnaire : {name}", depSenderLine:"Ku yónnee : {name}",
+  depBalanceNeg:"Moytu : dépense yi ëpp nañu xaalis bu ñu jot bind. Yokkal envoi yu nga jot, walla seetal montant yi.",
+  depAddExpense:"Yokk dépense", depAddRemit:"Bind envoi bu nga jot",
+  depExpensesTitle:"Dépense yi", depRemitsTitle:"Envoi yu ñu jot ci diaspora bi",
+  depNoRemit:"Amul envoi bu ñu bind ba léegi. Bindal envoi bu nekk bu nga jot (Wave, Orange Money, Ria…) ngir xam li des bu baax.",
+  depReportTitle:"Rapport preuve ngir diaspora bi",
+  depReportHint:"Tànnal période bi, gannaaw yónnee rapport PDF bi ci WhatsApp : dépense yu ñu détail, total ci catégorie bu nekk, foto reçu yi ak avancement bi, preuve QR.",
+  depPeriod:"Période rapport bi", depPeriodAll:"Projet bi lépp",
+  depReportPdf:"Rapport PDF", depReportShare:"Yónnee rapport bi (PDF) ci WhatsApp",
+  depReportWa:"Résumé WhatsApp", depReportCopy:"Copier résumé bi",
+  depReportCopied:"Résumé bi copier nañu ko. Coller ko ci WhatsApp.",
+  depReportEmpty:"Amul dépense ci période bii : rapport bi dina wone envoi yu ñu jot ak li des.",
+  depCatTitle:"Dépense yi ci catégorie", depMonthTitle:"Dépense yi ci weer",
+  depFilterMonth:"Weer", depFilterCat:"Catégorie",
+  depFilterAllMonths:"Weer yépp", depFilterAllCats:"Catégorie yépp",
+  depSearchPh:"Wut (ciment, école, tur…)",
+  depNoMatch:"Amul dépense bu méngoo ak filtre yi.",
+  depExpFormNew:"Yokk dépense", depExpFormEdit:"Soppi dépense bi",
+  depAmount:"Montant (FCFA)", depDate:"Bés",
+  depCat:"Catégorie",
+  depCat_materiaux:"Matériaux", depCat_mainoeuvre:"Main d’œuvre",
+  depCat_transport:"Transport", depCat_ecole:"École", depCat_sante:"Santé",
+  depCat_nourriture:"Nourriture", depCat_loyer:"Loyer",
+  depCat_stock:"Business / stock", depCat_admin:"Administration",
+  depCat_autre:"Yeneen",
+  depDesc:"Description", depDescPh:"Ex. Ciment x20 sac — quincaillerie Diop",
+  depPaidBy:"Ku fey", depPaidByPh:"Ex. Fatou Ndiaye",
+  depReceivedBy:"Ku jot (su la neexee)", depReceivedByPh:"Ex. Quincaillerie Diop",
+  depMethod:"Moyen fey bi",
+  depMethod_especes:"Espèces", depMethod_wave:"Wave",
+  depMethod_orange:"Orange Money", depMethod_virement:"Virement",
+  depMethod_ria:"Ria", depMethod_western:"Western Union",
+  depMethod_banque:"Banque",
+  depReceiptPhoto:"Foto reçu bi", depProgressPhoto:"Foto avancement bi (su la neexee)",
+  depPhotoCamera:"Appareil photo", depPhotoScan:"Scanner",
+  depPhotoImport:"Importer", depPhotoRemove:"Dindi foto bi",
+  depPhotoHint:"Foto bi dina bokk ci rapport PDF bi. Ñu compressé nañu ko te ci telefòn bii rekk la nekk.",
+  depExpSave:"Enregistrer dépense bi", depExpSaved:"Dépense bi enregistrer nañu ko.",
+  depExpErr:"Joxal montant bu ëpp 0, bés, description ak ku fey.",
+  depExpDeleteTitle:"Fey dépense bii ?",
+  depExpDeleteText:"Dépense bii ak foto yi dinañu fey ci telefòn bii, ba fàww.",
+  depExpDeleted:"Dépense bi fey nañu ko.",
+  depRemFormNew:"Bind envoi bu nga jot", depRemFormEdit:"Soppi envoi bi",
+  depRemSender:"Ku yónnee", depRemSenderPh:"Ex. Aliou Seck (Italie)",
+  depRemNote:"Note (su la neexee)", depRemNotePh:"Ex. Ngir dalle bi, référence Wave…",
+  depRemSave:"Enregistrer envoi bi", depRemSaved:"Envoi bi enregistrer nañu ko.",
+  depRemErr:"Joxal montant bu ëpp 0, bés ak ku yónnee xaalis bi.",
+  depRemDeleteTitle:"Fey envoi bii ?",
+  depRemDeleteText:"Envoi bii dina fey ci telefòn bii, ba fàww. Li des ci projet bi ñu dinañu ko calculé waat.",
+  depRemDeleted:"Envoi bi fey nañu ko.",
+  depPaidByShort:"fey na {name}", depReceivedByShort:"jot na {name}",
+  depFromShort:"ci {name}",
+  depPrivacy:"Projet yi, dépense yi ak foto yi ci telefòn bii rekk lañu nekk. Bokk nañu ci copie bi (Réglages → Exporter) te « Fey lépp » dina leen fey.",
+  depStorageErr:"Stockage bi fees na : foto bi diis na lool ngir telefòn bii. Génne copie, gannaaw fey foto yu yàgg yi.",
+  depBackupLargeTitle:"Copie bu mag",
+  depBackupLargeText:"Sa copie am na lu tollu {size} Mo (foto reçu yi ak dépense yi bokk nañu). Man na yàgg bu ñu ko yónnee. Kontine su am nga connexion bu baax, walla aar ko ci telefòn bii.",
+  depBackupContinue:"Exporter quand même",
+  qrType_depenses:"Rapport dépenses diaspora"
+});
+
 /* ---------------- State ---------------- */
 /* "Préparer ma plainte" draft. Kept on this phone only; the identity
    document number is deliberately never persisted (see save()). */
@@ -3323,6 +3656,10 @@ var state = {
   ctIdentity: {name:"", phone:"", address:"", place:""},
   /* Sama Tontine: groups + noted payments, on this phone only. */
   tontines: [], tontineId: null, tontineDraft: null,
+  /* Sama Dépenses Diaspora: projects, transfers, expenses + photos. */
+  depenses: [], depId: null, depDraft: null, depExpDraft: null,
+  depRemDraft: null, depPeriod: "all",
+  depFilter: {month:"all", cat:"all", q:""},
   /* QR verification: pasted/scanned payload, memory only. */
   verifyText: "", verifyResult: null
 };
@@ -3359,6 +3696,9 @@ function load(){
         state.yobbuRiders = sanitizeRiders(d.yobbuRiders);
         state.tontines = tnSanitize(d.tontines);
         state.tontineId = null; state.tontineDraft = null;
+        state.depenses = depSanitize(d.depenses);
+        state.depId = null; state.depDraft = null;
+        state.depExpDraft = null; state.depRemDraft = null;
         if(Array.isArray(d.contracts)) state.contracts = ctSanitizeContracts(d.contracts);
         if(d.yobbuOrder && typeof d.yobbuOrder === "object"){
           var yo = d.yobbuOrder;
@@ -3433,7 +3773,8 @@ function save(){
       })(),
       /* Contrats: history + rental profile as saved by the user;
          drafts without ID numbers (same rule as the plainte). */
-      contracts: state.contracts, tontines: state.tontines, ctTab: state.ctTab,
+      contracts: state.contracts, tontines: state.tontines,
+      depenses: state.depenses, ctTab: state.ctTab,
       ctDrafts: ctDraftsForSave(), rentalProfile: state.rentalProfile,
       ctIdentity: state.ctIdentity
     }));
@@ -3709,6 +4050,7 @@ var NAV = [
   {view:"antiarnaque", icon:"shield", key:"navAnti"},
   {view:"contrats", icon:"contract", key:"navContrats"},
   {view:"tontine", icon:"tontine", key:"navTontine"},
+  {view:"depenses", icon:"depenses", key:"navDepenses"},
   {view:"verify", icon:"qr", key:"navVerify"},
   {view:"alerts", icon:"bell", key:"navAlerts"},
   {view:"settings", icon:"gear", key:"navSettings"}
@@ -3722,6 +4064,7 @@ function navActive(view){
   if(view === "antiarnaque" && (state.view === "antiarnaque" || state.view === "scam")) return true;
   if(view === "contrats" && state.view === "contrats") return true;
   if(view === "tontine" && ["tontine","tontineForm","tontineDetail"].indexOf(state.view) !== -1) return true;
+  if(view === "depenses" && ["depenses","depProjetForm","depProjet","depDepenseForm","depEnvoiForm"].indexOf(state.view) !== -1) return true;
   if(view === "verify" && state.view === "verify") return true;
   return state.view === view;
 }
@@ -3735,7 +4078,7 @@ function renderNav(){
   /* Mobile bottom bar: 5 big targets (Home, Products, Add, Docs,
      More). Démarches, Yobbu, Anti-Arnaque, Alerts and Settings live
      in the "More" sheet so nothing is squeezed into tiny columns. */
-  var moreViews = ["demarches","yobbu","antiarnaque","contrats","tontine","verify","alerts","settings"];
+  var moreViews = ["demarches","yobbu","antiarnaque","contrats","tontine","depenses","verify","alerts","settings"];
   var moreActive = moreViews.some(function(v){ return navActive(v); });
   document.getElementById("bottomNav").innerHTML =
     NAV.filter(function(n){ return ["dashboard","products","add","documents"].indexOf(n.view) !== -1; })
@@ -3771,6 +4114,7 @@ function showMoreSheet(){
     {view:"antiarnaque", icon:"shield", key:"navAnti", desc:"moreAnti"},
     {view:"contrats", icon:"contract", key:"navContrats", desc:"moreContrats"},
     {view:"tontine", icon:"tontine", key:"navTontine", desc:"moreTontine"},
+    {view:"depenses", icon:"depenses", key:"navDepenses", desc:"moreDepenses"},
     {view:"verify", icon:"qr", key:"navVerify", desc:"moreVerify"},
     {view:"alerts", icon:"bell", key:"navAlerts", desc:"moreAlerts", badge:soon},
     {view:"settings", icon:"gear", key:"navSettings", desc:"moreSettings"}
@@ -3845,6 +4189,11 @@ function render(){
   else if(v === "tontine") app.innerHTML = viewTontine(), bindTontine();
   else if(v === "tontineForm") app.innerHTML = viewTontineForm(), bindTontineForm();
   else if(v === "tontineDetail") app.innerHTML = viewTontineDetail(), bindTontineDetail();
+  else if(v === "depenses") app.innerHTML = viewDepenses(), bindDepenses();
+  else if(v === "depProjetForm") app.innerHTML = viewDepProjetForm(), bindDepProjetForm();
+  else if(v === "depProjet") app.innerHTML = viewDepProjet(), bindDepProjet();
+  else if(v === "depDepenseForm") app.innerHTML = viewDepDepenseForm(), bindDepDepenseForm();
+  else if(v === "depEnvoiForm") app.innerHTML = viewDepEnvoiForm(), bindDepEnvoiForm();
   else if(v === "verify") app.innerHTML = viewVerify(), bindVerify();
   else if(v === "settings") app.innerHTML = viewSettings(), bindSettings();
   else app.innerHTML = viewDashboard(), bindProductCards();
@@ -3947,6 +4296,8 @@ function bindProductCards(){
   if(ct) ct.addEventListener("click", function(){ go("contrats"); });
   var ton = document.getElementById("dashTonBtn");
   if(ton) ton.addEventListener("click", function(){ go("tontine"); });
+  var dep = document.getElementById("dashDepBtn");
+  if(dep) dep.addEventListener("click", function(){ go("depenses"); });
   document.querySelectorAll("[data-ton-alert]").forEach(function(el){
     el.addEventListener("click", function(){
       state.tontineId = el.getAttribute("data-ton-alert");
@@ -4056,6 +4407,13 @@ function viewDashboard(){
       '<p style="margin:0;line-height:1.6;color:#5F4300;font-weight:600;flex:1;min-width:220px">'+t("tonHomeText")+
         '<br><span class="pill pill-amber" style="margin-top:7px;background:#fff">'+ic("users",13)+" "+t("tonHomePill")+"</span></p>"+
       '<button type="button" class="btn" id="dashTonBtn" style="background:#B7791F;color:#fff;box-shadow:0 8px 18px rgba(183,121,31,.3)">'+ic("tontine")+" "+t("tonHomeBtn")+"</button>"+
+    "</div>";
+  html += '<h2 class="section-title">'+ic("depenses",21)+" "+t("depHomeTitle")+"</h2>"+
+    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#E8F6FA;border-color:#A5D8E6">'+
+      '<span style="color:#0B556E">'+ic("depenses",28)+"</span>"+
+      '<p style="margin:0;line-height:1.6;color:#0B3D4F;font-weight:600;flex:1;min-width:220px">'+t("depHomeText")+
+        '<br><span class="pill" style="margin-top:7px;background:#fff;color:#0B556E">'+ic("receipt",13)+" "+t("depHomePill")+"</span></p>"+
+      '<button type="button" class="btn" id="dashDepBtn" style="background:#0E7490;color:#fff;box-shadow:0 8px 18px rgba(14,116,144,.3)">'+ic("depenses")+" "+t("depHomeBtn")+"</button>"+
     "</div>";
   html += '<h2 class="section-title">'+ic("qr",21)+" "+t("verifyHomeTitle")+"</h2>"+
     '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--green-bg);border-color:#BDE6D5">'+
@@ -4954,7 +5312,8 @@ function proofCanonical(m){
      printed on the document and in the preview card. */
 var PROOF_VERIFY_BASE = "https://samapreuve.com/?v=";
 var PROOF_TYPE_CODES = {plainte:"p", cession:"c", dette:"d", quittance:"q",
-  etat:"e", reclamation:"r", document:"o", tontine:"t", livreur:"l"};
+  etat:"e", reclamation:"r", document:"o", tontine:"t", livreur:"l",
+  depenses:"x"};
 var PROOF_CODE_TYPES = {};
 Object.keys(PROOF_TYPE_CODES).forEach(function(k){
   PROOF_CODE_TYPES[PROOF_TYPE_CODES[k]] = k;
@@ -11576,6 +11935,1087 @@ function bindTontineDetail(){
 }
 
 
+/* ---------------- Sama Dépenses Diaspora ----------------
+   Remittance & project expense proof: the family manager in Senegal
+   notes transfers received and every expense (receipt + progress
+   photos); the diaspora sender gets an itemized PDF report with QR
+   proof. Sama Preuve never holds the money. All on this phone. */
+var DEP_TYPES = ["construction","famille","business","terrain","autre"];
+var DEP_CATS = ["materiaux","mainoeuvre","transport","ecole","sante",
+  "nourriture","loyer","stock","admin","autre"];
+var DEP_EXP_METHODS = ["especes","wave","orange","virement"];
+var DEP_REM_METHODS = ["wave","orange","ria","western","banque","virement","especes"];
+var DEP_MAX_PROJECTS = 30, DEP_MAX_EXPENSES = 500, DEP_MAX_REMITS = 200;
+var DEP_MAX_PHOTO_CHARS = 900000, DEP_MAX_REPORT_IMAGES = 60;
+
+function depCleanPhoto(v){
+  return (typeof v === "string" && v.length <= DEP_MAX_PHOTO_CHARS &&
+    validFileData({kind:"image", data:v})) ? v : null;
+}
+function depCleanAmount(v){
+  var n = Math.round(+String(v == null ? "" : v).replace(/[^\d]/g, ""));
+  return (isFinite(n) && n > 0) ? n : 0;
+}
+/* Untrusted data (storage / import): keep only known fields. */
+function depSanitize(list){
+  if(!Array.isArray(list)) return [];
+  return list.filter(function(p){
+    return p && typeof p === "object";
+  }).slice(0, DEP_MAX_PROJECTS).map(function(p){
+    var seen = {};
+    function cleanId(id){
+      var out = safeId(id) && !seen[id] ? id : uid();
+      seen[out] = true;
+      return out;
+    }
+    var expenses = (Array.isArray(p.expenses) ? p.expenses : [])
+      .filter(function(e){ return e && typeof e === "object"; })
+      .slice(0, DEP_MAX_EXPENSES).map(function(e){
+        return {
+          id: cleanId(e.id),
+          amount: depCleanAmount(e.amount),
+          date: tnCleanDate(e.date),
+          cat: DEP_CATS.indexOf(e.cat) !== -1 ? e.cat : "autre",
+          desc: tnCleanStr(e.desc, 240).trim(),
+          paidBy: tnCleanStr(e.paidBy, 120).trim(),
+          receivedBy: tnCleanStr(e.receivedBy, 120).trim(),
+          method: DEP_EXP_METHODS.indexOf(e.method) !== -1 ? e.method : "especes",
+          receipt: depCleanPhoto(e.receipt),
+          progress: depCleanPhoto(e.progress)
+        };
+      }).filter(function(e){ return e.amount > 0 && e.date && e.desc; });
+    var remittances = (Array.isArray(p.remittances) ? p.remittances : [])
+      .filter(function(r){ return r && typeof r === "object"; })
+      .slice(0, DEP_MAX_REMITS).map(function(r){
+        return {
+          id: cleanId(r.id),
+          amount: depCleanAmount(r.amount),
+          date: tnCleanDate(r.date),
+          sender: tnCleanStr(r.sender, 120).trim(),
+          method: DEP_REM_METHODS.indexOf(r.method) !== -1 ? r.method : "wave",
+          note: tnCleanStr(r.note, 240).trim()
+        };
+      }).filter(function(r){ return r.amount > 0 && r.date; });
+    var reports = {};
+    if(p.reports && typeof p.reports === "object"){
+      Object.keys(p.reports).slice(0, 60).forEach(function(k){
+        if(k !== "all" && !/^\d{4}-\d{2}$/.test(k)) return;
+        var h = p.reports[k];
+        if(!h || typeof h !== "object") return;
+        reports[k] = tnCleanProof({
+          proofCode: tnCleanStr(h.proofCode, 20),
+          proofDate: tnCleanStr(h.proofDate, 10),
+          proofHash: tnCleanStr(h.proofHash, 200),
+          proofCanon: tnCleanStr(h.proofCanon, 500)
+        });
+      });
+    }
+    return {
+      id: safeId(p.id) ? p.id : uid(),
+      name: tnCleanStr(p.name, 160).trim(),
+      type: DEP_TYPES.indexOf(p.type) !== -1 ? p.type : "autre",
+      manager: tnCleanStr(p.manager, 120).trim(),
+      sender: tnCleanStr(p.sender, 120).trim(),
+      budget: depCleanAmount(p.budget),
+      startDate: tnCleanDate(p.startDate),
+      notes: tnCleanStr(p.notes, 600).trim(),
+      expenses: expenses, remittances: remittances, reports: reports,
+      createdAt: typeof p.createdAt === "number" ? p.createdAt : Date.now(),
+      updatedAt: typeof p.updatedAt === "number" ? p.updatedAt : Date.now()
+    };
+  }).filter(function(p){ return p.name && p.manager; });
+}
+function depById(id){
+  return (state.depenses || []).filter(function(p){ return p.id === id; })[0] || null;
+}
+function depTypeLabel(type){ return t("depType_" + type); }
+function depCatLabel(cat){ return t("depCat_" + cat); }
+function depMethodLabel(method){ return t("depMethod_" + method); }
+function depMethodFr(method){
+  return {especes:"en espèces", wave:"par Wave", orange:"par Orange Money",
+    virement:"par virement", ria:"par Ria", western:"par Western Union",
+    banque:"par banque"}[method] || "en espèces";
+}
+function depSum(list){
+  return list.reduce(function(s, x){ return s + (+x.amount || 0); }, 0);
+}
+function depSpent(p){ return depSum(p.expenses); }
+function depReceived(p){ return depSum(p.remittances); }
+function depBalance(p){ return depReceived(p) - depSpent(p); }
+function depSortedExpenses(p){
+  return p.expenses.slice().sort(function(a, b){
+    return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0);
+  });
+}
+function depSortedRemits(p){
+  return p.remittances.slice().sort(function(a, b){
+    return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0);
+  });
+}
+function depLastExpenseDate(p){
+  var dates = p.expenses.map(function(e){ return e.date; }).filter(Boolean).sort();
+  return dates.length ? dates[dates.length - 1] : "";
+}
+function depMonths(p){
+  var seen = {}, out = [];
+  p.expenses.concat(p.remittances).forEach(function(x){
+    var ym = (x.date || "").slice(0, 7);
+    if(/^\d{4}-\d{2}$/.test(ym) && !seen[ym]){ seen[ym] = true; out.push(ym); }
+  });
+  return out.sort().reverse();
+}
+function depMonthLabel(ym){
+  var d = parseDate(ym + "-01"); if(!d) return ym;
+  var loc = state.lang === "en" ? "en-GB" : "fr-FR";
+  try{
+    var s = d.toLocaleDateString(loc, {month:"long", year:"numeric"});
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }catch(e){ return ym; }
+}
+function depMonthLabelFr(ym){
+  var d = parseDate(ym + "-01"); if(!d) return ym;
+  try{
+    var s = d.toLocaleDateString("fr-FR", {month:"long", year:"numeric"});
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }catch(e){ return ym; }
+}
+function depPeriodLabel(period){
+  return period === "all" ? t("depPeriodAll") : depMonthLabel(period);
+}
+function depPeriodLabelFr(period){
+  return period === "all" ? "tout le projet" : depMonthLabelFr(period).toLowerCase();
+}
+function depInPeriod(date, period){
+  return period === "all" || (date || "").slice(0, 7) === period;
+}
+function depPeriodExpenses(p, period){
+  return p.expenses.filter(function(e){ return depInPeriod(e.date, period); })
+    .sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+}
+function depPeriodRemits(p, period){
+  return p.remittances.filter(function(r){ return depInPeriod(r.date, period); })
+    .sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+}
+function depByCategory(expenses){
+  var totals = {};
+  expenses.forEach(function(e){
+    totals[e.cat] = (totals[e.cat] || 0) + (+e.amount || 0);
+  });
+  return DEP_CATS.filter(function(c){ return totals[c] > 0; })
+    .map(function(c){ return {cat:c, total:totals[c]}; })
+    .sort(function(a, b){ return b.total - a.total; });
+}
+function depByMonth(p){
+  var totals = {};
+  p.expenses.forEach(function(e){
+    var ym = (e.date || "").slice(0, 7);
+    if(/^\d{4}-\d{2}$/.test(ym)) totals[ym] = (totals[ym] || 0) + (+e.amount || 0);
+  });
+  return Object.keys(totals).sort().reverse()
+    .map(function(ym){ return {ym:ym, total:totals[ym]}; });
+}
+function depReportHolder(p, period){
+  if(!p.reports || typeof p.reports !== "object") p.reports = {};
+  if(!p.reports[period])
+    p.reports[period] = {proofCode:"", proofDate:"", proofHash:"", proofCanon:""};
+  return p.reports[period];
+}
+function depReportProofMeta(p, period){
+  var holder = depReportHolder(p, period);
+  ensureProofCode(holder);
+  var spent = depSum(depPeriodExpenses(p, period));
+  return {type:"depenses", date:holder.proofDate, a:p.manager,
+    b:p.sender || p.name, amount:spent,
+    ref:["projet " + p.name, "période " + depPeriodLabelFr(period),
+      depPeriodExpenses(p, period).length + " dépense(s)",
+      "reçu " + fmtAmountPlain(depReceived(p)),
+      "reste " + fmtAmountPlain(depBalance(p))].join(" · ")};
+}
+function depReportImages(p, period){
+  var images = [];
+  depPeriodExpenses(p, period).forEach(function(e){
+    if(e.receipt) images.push({data:e.receipt,
+      caption:"Reçu — " + e.desc + " — " + fmtDateFr(e.date) +
+        " — " + fmtAmountPlain(e.amount)});
+    if(e.progress) images.push({data:e.progress,
+      caption:"Photo d’avancement — " + e.desc + " — " + fmtDateFr(e.date)});
+  });
+  return images.slice(0, DEP_MAX_REPORT_IMAGES);
+}
+function depReportLetter(p, period){
+  var holder = depReportHolder(p, period);
+  ensureProofCode(holder);
+  var expenses = depPeriodExpenses(p, period);
+  var remits = depPeriodRemits(p, period);
+  var spentPeriod = depSum(expenses), receivedPeriod = depSum(remits);
+  var images = depReportImages(p, period);
+  var lines = ["RAPPORT DE DÉPENSES — SAMA DÉPENSES DIASPORA", ""];
+  lines.push("Projet : " + p.name + " (" +
+    (I18N.fr["depType_" + p.type] || p.type) + ")");
+  lines.push("Gestionnaire sur place : " + p.manager);
+  if(p.sender) lines.push("Envoyeur (diaspora) : " + p.sender);
+  if(p.startDate) lines.push("Début du projet : " + fmtDateFr(p.startDate));
+  lines.push("Période du rapport : " + depPeriodLabelFr(period));
+  lines.push("Rapport établi le " + fmtDateFr(todayISO()) + ".");
+  if(p.notes){ lines.push(""); lines.push("Notes du projet : " + p.notes); }
+  lines.push("");
+  lines.push("RÉSUMÉ");
+  lines.push("- Envois reçus (période) : " + fmtAmountPlain(receivedPeriod) +
+    " (" + remits.length + " envoi(s))");
+  lines.push("- Dépenses (période) : " + fmtAmountPlain(spentPeriod) +
+    " (" + expenses.length + " dépense(s))");
+  lines.push("- Total reçu depuis le début : " + fmtAmountPlain(depReceived(p)));
+  lines.push("- Total dépensé depuis le début : " + fmtAmountPlain(depSpent(p)));
+  lines.push("- RESTE (reçu - dépensé) : " + fmtAmountPlain(depBalance(p)) +
+    (depBalance(p) < 0 ? " — les dépenses dépassent l’argent reçu noté." : "."));
+  if(p.budget){
+    lines.push("- Budget total prévu : " + fmtAmountPlain(p.budget) +
+      " — reste du budget : " + fmtAmountPlain(p.budget - depSpent(p)) + ".");
+  }
+  lines.push("");
+  lines.push("ENVOIS REÇUS (PÉRIODE)");
+  if(!remits.length) lines.push("- Aucun envoi noté dans cette période.");
+  remits.forEach(function(r){
+    lines.push("- " + fmtDateFr(r.date) + " — " + fmtAmountPlain(r.amount) +
+      " de " + (r.sender || "—") + " " + depMethodFr(r.method) +
+      (r.note ? " (" + r.note + ")" : ""));
+  });
+  lines.push("");
+  lines.push("DÉTAIL DES DÉPENSES (PÉRIODE)");
+  if(!expenses.length) lines.push("- Aucune dépense notée dans cette période.");
+  expenses.forEach(function(e, i){
+    lines.push((i + 1) + ". " + fmtDateFr(e.date) + " — " +
+      (I18N.fr["depCat_" + e.cat] || e.cat) + " — " + fmtAmountPlain(e.amount));
+    lines.push("   " + e.desc + " · payé par " + (e.paidBy || "—") +
+      (e.receivedBy ? " · reçu par " + e.receivedBy : "") +
+      " · " + depMethodFr(e.method) +
+      (e.receipt ? " · reçu en photo joint" : " · sans photo de reçu") +
+      (e.progress ? " · photo d’avancement jointe" : ""));
+  });
+  lines.push("");
+  lines.push("TOTAUX PAR CATÉGORIE (PÉRIODE)");
+  var byCat = depByCategory(expenses);
+  if(!byCat.length) lines.push("- Aucune dépense dans cette période.");
+  byCat.forEach(function(c){
+    lines.push("- " + (I18N.fr["depCat_" + c.cat] || c.cat) + " : " +
+      fmtAmountPlain(c.total));
+  });
+  lines.push("- TOTAL DÉPENSES (PÉRIODE) : " + fmtAmountPlain(spentPeriod));
+  if(images.length){
+    lines.push("");
+    lines.push("PHOTOS JOINTES : " + images.length +
+      " photo(s) de reçus et d’avancement en annexe de ce PDF, avec légendes.");
+  }
+  lines.push("");
+  lines.push("En toute honnêteté : ce rapport est établi à partir des dépenses " +
+    "déclarées par le gestionnaire sur place, avec les photos de reçus et " +
+    "d’avancement jointes quand elles existent. Sama Preuve tient le cahier " +
+    "des dépenses ; l’argent circule directement entre l’envoyeur et le " +
+    "gestionnaire (Wave, Orange Money, Ria, banque…).");
+  lines.push("");
+  lines.push("Signature du gestionnaire :");
+  lines.push("");
+  lines.push("");
+  lines.push(p.manager);
+  lines.push("");
+  lines.push("— Rapport préparé avec Sama Preuve (samapreuve.com).");
+  lines.push("Preuve QR : " + holder.proofCode +
+    " — scannez le QR du PDF pour vérifier les données originales sur samapreuve.com.");
+  return lines.join("\n");
+}
+function depReportSummary(p, period){
+  var holder = depReportHolder(p, period);
+  ensureProofCode(holder);
+  var expenses = depPeriodExpenses(p, period);
+  var top = depByCategory(expenses).slice(0, 3).map(function(c){
+    return (I18N.fr["depCat_" + c.cat] || c.cat) + " " + fmtAmountPlain(c.total);
+  }).join(" · ");
+  var lines = [
+    "RAPPORT DE DÉPENSES — « " + p.name + " »",
+    "Période : " + depPeriodLabelFr(period) + ".",
+    "Gestionnaire : " + p.manager +
+      (p.sender ? " · Envoyeur : " + p.sender : "") + ".",
+    "",
+    "Reçu (total) : " + fmtAmountPlain(depReceived(p)) +
+      " · Dépensé (période) : " + fmtAmountPlain(depSum(expenses)) +
+      " (" + expenses.length + " dépense(s))" +
+      " · Reste : " + fmtAmountPlain(depBalance(p)) + "."
+  ];
+  if(top) lines.push("Principales dépenses : " + top + ".");
+  if(p.budget) lines.push("Budget : " + fmtAmountPlain(p.budget) +
+    " — reste du budget : " + fmtAmountPlain(p.budget - depSpent(p)) + ".");
+  lines.push("", "Le rapport PDF joint détaille chaque dépense, avec les " +
+    "photos des reçus et de l’avancement.");
+  lines.push("Preuve QR : " + holder.proofCode + ".");
+  lines.push(proofUrlLine(holder, depReportProofMeta(p, period)) ||
+    "Scannez le QR du rapport PDF pour vérifier sur samapreuve.com.");
+  lines.push("Merci pour la confiance !");
+  return lines.join("\n");
+}
+function depReportFilename(p, period){
+  return "sama-preuve-depenses-" + (period === "all" ? "projet" : period) + ".pdf";
+}
+/* ---- Views ---- */
+function depHeroHtml(){
+  return '<section class="dep-hero">'+
+    '<span class="hero-eyebrow">'+ic("depenses",15)+" "+t("depEyebrow")+"</span>"+
+    "<h1>"+t("depTitle")+"</h1><p>"+t("depSub")+"</p>"+
+    '<div class="pills"><span class="pill">'+ic("receipt",13)+" "+t("depHomePill")+"</span></div>"+
+  "</section>";
+}
+function depBudgetHtml(p){
+  if(!p.budget) return "";
+  var spent = depSpent(p);
+  var pct = Math.min(100, Math.round(spent / p.budget * 100));
+  var over = spent > p.budget;
+  return '<span class="dep-progress'+(over ? " over" : "")+'" aria-hidden="true">'+
+      '<i style="width:'+pct+'%"></i></span>'+
+    '<span class="meta">'+
+      t("depBudgetOf", {spent:fmtFCFA(spent), budget:fmtFCFA(p.budget)})+"<br>"+
+      (over ? '<b style="color:var(--red)">'+
+          t("depBudgetOver", {amount:fmtFCFA(spent - p.budget)})+"</b>"
+        : t("depBudgetLeft", {amount:fmtFCFA(p.budget - spent)}))+
+    "</span>";
+}
+function viewDepenses(){
+  var html = depHeroHtml()+
+    '<section class="card yob-section"><p class="plainte-note" style="margin-bottom:14px">'+
+      t("depHonest")+"</p>"+
+    '<p class="plainte-price" style="margin-bottom:16px">'+t("depPriceNote")+"</p>"+
+    '<button type="button" class="btn btn-primary" id="depNewBtn">'+ic("plus")+" "+
+      t("depNewBtn")+"</button></section>";
+  if(!state.depenses.length){
+    html += '<div class="empty"><div class="eic">'+ic("depenses",30)+"</div>"+
+      "<h3>"+t("depEmptyTitle")+"</h3><p>"+t("depEmptyText")+"</p>"+
+      '<div class="cta"><button type="button" class="btn btn-primary" id="depNewBtn2">'+
+        ic("plus")+" "+t("depNewBtn")+"</button></div></div>";
+    return html;
+  }
+  html += '<h2 class="section-title">'+ic("depenses",21)+" "+t("depListTitle")+
+    " ("+state.depenses.length+")</h2>"+
+    '<div class="dep-grid">'+state.depenses.map(function(p){
+      var last = depLastExpenseDate(p);
+      return '<button type="button" class="dep-card" data-dep-open="'+esc(p.id)+'">'+
+        "<h3>"+esc(p.name)+"</h3>"+
+        '<span class="meta">'+
+          '<span class="pill pill-blue">'+esc(depTypeLabel(p.type))+"</span> "+
+          esc(t("depManagerLine", {name:p.manager}))+
+          (p.sender ? "<br>"+esc(t("depSenderLine", {name:p.sender})) : "")+"<br>"+
+          "<b>"+t("depReceived")+" : "+fmtFCFA(depReceived(p))+"</b> · "+
+          "<b>"+t("depSpent")+" : "+fmtFCFA(depSpent(p))+"</b> · "+
+          "<b>"+t("depBalance")+" : "+fmtFCFA(depBalance(p))+"</b><br>"+
+          t("depExpensesCount", {n:p.expenses.length})+" · "+
+          (last ? t("depLastExpense", {date:fmtDate(last)}) : t("depNoExpenseYet"))+
+        "</span>"+depBudgetHtml(p)+
+      "</button>";
+    }).join("")+"</div>";
+  return html;
+}
+function depNewDraft(){
+  return {id:null, name:"", type:"construction", manager:"",
+    sender:"", budget:"", startDate:todayISO(), notes:""};
+}
+function viewDepProjetForm(){
+  var d = state.depDraft || depNewDraft();
+  state.depDraft = d;
+  var editing = d.id ? depById(d.id) : null;
+  return '<button type="button" class="back-btn" id="depBackBtn">'+ic("back",17)+" "+
+      t(editing ? "depBackProject" : "depBack")+"</button>"+
+    '<div class="page-head"><div><h1>'+
+      t(editing ? "depFormEdit" : "depFormNew")+"</h1></div></div>"+
+    '<section class="card yob-section">'+
+    '<div class="field"><label for="depName">'+t("depName")+"</label>"+
+      '<input id="depName" type="text" value="'+esc(d.name)+'" placeholder="'+
+      esc(t("depNamePh"))+'"></div>'+
+    '<div class="grid2">'+
+      '<div class="field"><label for="depType">'+t("depType")+"</label>"+
+        '<select id="depType">'+DEP_TYPES.map(function(type){
+          return '<option value="'+type+'"'+(d.type === type ? " selected" : "")+
+            ">"+esc(depTypeLabel(type))+"</option>";
+        }).join("")+"</select></div>"+
+      '<div class="field"><label for="depStart">'+t("depStartDate")+"</label>"+
+        '<input id="depStart" type="date" value="'+esc(d.startDate)+'"></div>'+
+    "</div>"+
+    '<div class="field"><label for="depManager">'+t("depManager")+"</label>"+
+      '<input id="depManager" type="text" autocomplete="name" value="'+
+      esc(d.manager)+'" placeholder="'+esc(t("depManagerPh"))+'">'+
+      '<p class="hint">'+t("depManagerHint")+"</p></div>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="depSender">'+t("depSender")+"</label>"+
+        '<input id="depSender" type="text" value="'+esc(d.sender)+
+        '" placeholder="'+esc(t("depSenderPh"))+'"></div>'+
+      '<div class="field"><label for="depBudget">'+t("depBudget")+"</label>"+
+        '<input id="depBudget" type="number" inputmode="numeric" min="0" value="'+
+        esc(d.budget)+'" placeholder="'+esc(t("depBudgetPh"))+'"></div>'+
+    "</div>"+
+    '<div class="field"><label for="depNotes">'+t("depNotes")+"</label>"+
+      '<textarea id="depNotes" placeholder="'+esc(t("depNotesPh"))+'">'+
+      esc(d.notes)+"</textarea></div>"+
+    '<p id="depFormError" role="status" style="color:var(--red);font-weight:800;margin:14px 0 0"></p>'+
+    '<div class="ct-actions">'+
+      '<button type="button" class="btn btn-primary" id="depSaveBtn">'+ic("check")+" "+
+        t("depSave")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="depCancelBtn">'+t("cancel")+"</button>"+
+    "</div></section>";
+}
+function depFilteredExpenses(p){
+  var f = state.depFilter || {month:"all", cat:"all", q:""};
+  var q = (f.q || "").trim().toLowerCase();
+  return depSortedExpenses(p).filter(function(e){
+    if(f.month !== "all" && (e.date || "").slice(0, 7) !== f.month) return false;
+    if(f.cat !== "all" && e.cat !== f.cat) return false;
+    if(q){
+      var hay = (e.desc + " " + e.paidBy + " " + e.receivedBy + " " +
+        depCatLabel(e.cat) + " " + (I18N.fr["depCat_" + e.cat] || "")).toLowerCase();
+      if(hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+}
+function depExpenseListHtml(p){
+  var list = depFilteredExpenses(p);
+  if(!p.expenses.length)
+    return '<div class="card"><p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600">'+
+      t("depNoExpenseYet")+".</p></div>";
+  if(!list.length)
+    return '<div class="card"><p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600">'+
+      t("depNoMatch")+"</p></div>";
+  return list.map(function(e){
+    var thumb = e.receipt || e.progress;
+    return '<div class="dep-row">'+
+      (thumb ? '<img class="thumb" src="'+thumb+'" alt="">'
+             : '<span class="hic">'+ic("receipt",22)+"</span>")+
+      '<span class="main"><b>'+esc(e.desc)+"</b><span>"+
+        fmtDate(e.date)+" · "+esc(depCatLabel(e.cat))+" · "+
+        esc(depMethodLabel(e.method))+"<br>"+
+        esc(t("depPaidByShort", {name:e.paidBy || "—"}))+
+        (e.receivedBy ? " · "+esc(t("depReceivedByShort", {name:e.receivedBy})) : "")+
+        (e.receipt ? " · "+ic("camera",12)+" "+esc(t("depReceiptPhoto")) : "")+
+        (e.progress ? " · "+ic("camera",12)+" "+esc(t("depProgressPhoto")) : "")+
+      "</span></span>"+
+      '<span class="amt">'+fmtFCFA(e.amount)+"</span>"+
+      '<span class="acts">'+
+        '<button type="button" class="btn btn-ghost btn-sm" data-dep-exp-edit="'+
+          esc(e.id)+'">'+ic("edit",15)+" "+t("depEditBtn")+"</button>"+
+        '<button type="button" class="btn btn-danger btn-sm" data-dep-exp-del="'+
+          esc(e.id)+'">'+ic("trash",15)+" "+t("depDeleteBtn")+"</button>"+
+      "</span></div>";
+  }).join("");
+}
+function viewDepProjet(){
+  var p = depById(state.depId);
+  if(!p) return viewDepenses();
+  var period = state.depPeriod || "all";
+  if(period !== "all" && depMonths(p).indexOf(period) === -1) period = "all";
+  state.depPeriod = period;
+  var holder = depReportHolder(p, period);
+  ensureProofCode(holder);
+  var balance = depBalance(p);
+  var byCat = depByCategory(p.expenses);
+  var maxCat = byCat.length ? byCat[0].total : 0;
+  var byMonth = depByMonth(p);
+  var f = state.depFilter || {month:"all", cat:"all", q:""};
+  var html = '<button type="button" class="back-btn" id="depBackBtn">'+ic("back",17)+" "+
+      t("depBack")+"</button>"+
+    '<section class="dep-hero">'+
+      '<span class="hero-eyebrow">'+ic("depenses",15)+" "+t("depEyebrow")+"</span>"+
+      "<h1>"+esc(p.name)+"</h1>"+
+      "<p>"+esc(t("depManagerLine", {name:p.manager}))+
+        (p.sender ? " · "+esc(t("depSenderLine", {name:p.sender})) : "")+
+        (p.startDate ? " · "+t("depSince", {date:fmtDate(p.startDate)}) : "")+"</p>"+
+      '<div class="pills"><span class="pill">'+esc(depTypeLabel(p.type))+"</span>"+
+        '<span class="pill">'+ic("receipt",13)+" "+
+          t("depExpensesCount", {n:p.expenses.length})+"</span>"+
+        '<span class="pill">'+ic("wallet",13)+" "+
+          t("depRemitsCount", {n:p.remittances.length})+"</span>"+
+      "</div></section>";
+  if(p.notes)
+    html += '<p class="plainte-note">'+esc(p.notes)+"</p>";
+  html += '<section class="dep-balance">'+
+    '<div class="stat"><div class="sic">'+ic("download")+"</div><b>"+
+      fmtFCFA(depReceived(p))+"</b><span>"+t("depReceived")+"</span></div>"+
+    '<div class="stat"><div class="sic">'+ic("receipt")+"</div><b>"+
+      fmtFCFA(depSpent(p))+"</b><span>"+t("depSpent")+"</span></div>"+
+    '<div class="stat'+(balance < 0 ? " neg" : "")+'"><div class="sic">'+
+      ic("wallet")+"</div><b>"+fmtFCFA(balance)+"</b><span>"+
+      t("depBalance")+"</span></div>"+
+  "</section>";
+  if(balance < 0)
+    html += '<p class="plainte-note">'+ic("alert",15)+" "+t("depBalanceNeg")+"</p>";
+  if(p.budget)
+    html += '<section class="card" style="margin-bottom:16px">'+depBudgetHtml(p)+"</section>";
+  html += '<div class="ct-actions" style="margin:0 0 20px">'+
+      '<button type="button" class="btn btn-primary" id="depAddExpBtn">'+ic("plus")+" "+
+        t("depAddExpense")+"</button>"+
+      '<button type="button" class="btn btn-wa" id="depAddRemBtn">'+ic("download")+" "+
+        t("depAddRemit")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="depEditBtn">'+ic("edit")+" "+
+        t("depEditBtn")+"</button>"+
+      '<button type="button" class="btn btn-danger" id="depDeleteBtn">'+ic("trash")+" "+
+        t("depDeleteBtn")+"</button>"+
+    "</div>";
+  /* Proof report */
+  html += '<h2 class="section-title">'+ic("file",21)+" "+t("depReportTitle")+"</h2>"+
+    '<section class="card yob-section">'+
+    '<p style="margin:0 0 14px;line-height:1.6;color:var(--muted);font-weight:600">'+
+      t("depReportHint")+"</p>"+
+    '<div class="field"><label for="depPeriod">'+t("depPeriod")+"</label>"+
+      '<select id="depPeriod">'+
+        '<option value="all"'+(period === "all" ? " selected" : "")+">"+
+          esc(t("depPeriodAll"))+"</option>"+
+        depMonths(p).map(function(ym){
+          return '<option value="'+ym+'"'+(period === ym ? " selected" : "")+
+            ">"+esc(depMonthLabel(ym))+"</option>";
+        }).join("")+
+      "</select></div>"+
+    (depPeriodExpenses(p, period).length ? ""
+      : '<p class="plainte-note">'+t("depReportEmpty")+"</p>")+
+    proofCardHtml("depProofCard", holder, depReportProofMeta(p, period))+
+    '<div class="ct-actions">'+
+      '<button type="button" class="btn btn-wa" id="depReportShareBtn">'+ic("share")+" "+
+        t("depReportShare")+"</button>"+
+      '<button type="button" class="btn btn-primary" id="depReportPdfBtn">'+ic("download")+" "+
+        t("depReportPdf")+"</button>"+
+      '<a class="btn btn-ghost" id="depReportWaBtn" target="_blank" rel="noopener noreferrer" href="'+
+        esc(waLink(null, depReportSummary(p, period)))+'">'+ic("chat")+" "+
+        t("depReportWa")+"</a>"+
+      '<button type="button" class="btn btn-ghost" id="depReportCopyBtn">'+ic("file")+" "+
+        t("depReportCopy")+"</button>"+
+    "</div></section>";
+  /* Breakdowns */
+  if(byCat.length){
+    html += '<h2 class="section-title">'+ic("wallet",21)+" "+t("depCatTitle")+"</h2>"+
+      '<section class="card">'+byCat.map(function(c){
+        var pct = maxCat ? Math.round(c.total / maxCat * 100) : 0;
+        return '<div class="dep-bar-row"><span class="lbl">'+
+          esc(depCatLabel(c.cat))+'</span><span class="dep-bar" aria-hidden="true">'+
+          '<i style="width:'+pct+'%"></i></span><span class="val">'+
+          fmtFCFA(c.total)+"</span></div>";
+      }).join("")+"</section>";
+  }
+  if(byMonth.length){
+    html += '<h2 class="section-title">'+ic("clock",21)+" "+t("depMonthTitle")+"</h2>"+
+      '<section class="card">'+byMonth.map(function(m){
+        return '<div class="dep-bar-row"><span class="lbl">'+
+          esc(depMonthLabel(m.ym))+'</span><span class="dep-bar" aria-hidden="true">'+
+          '<i style="width:'+(byMonth[0].total
+            ? Math.round(m.total / byMonth[0].total * 100) : 0)+'%"></i></span>'+
+          '<span class="val">'+fmtFCFA(m.total)+"</span></div>";
+      }).join("")+"</section>";
+  }
+  /* Remittances */
+  html += '<h2 class="section-title">'+ic("download",21)+" "+t("depRemitsTitle")+
+    " ("+p.remittances.length+")</h2>";
+  if(!p.remittances.length){
+    html += '<div class="card"><p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600">'+
+      t("depNoRemit")+"</p></div>";
+  } else {
+    html += depSortedRemits(p).map(function(r){
+      return '<div class="dep-row"><span class="hic">'+ic("wallet",22)+"</span>"+
+        '<span class="main"><b>'+esc(t("depFromShort", {name:r.sender || "—"}))+
+        "</b><span>"+fmtDate(r.date)+" · "+esc(depMethodLabel(r.method))+
+        (r.note ? "<br>"+esc(r.note) : "")+"</span></span>"+
+        '<span class="amt in">+ '+fmtFCFA(r.amount)+"</span>"+
+        '<span class="acts">'+
+          '<button type="button" class="btn btn-ghost btn-sm" data-dep-rem-edit="'+
+            esc(r.id)+'">'+ic("edit",15)+" "+t("depEditBtn")+"</button>"+
+          '<button type="button" class="btn btn-danger btn-sm" data-dep-rem-del="'+
+            esc(r.id)+'">'+ic("trash",15)+" "+t("depDeleteBtn")+"</button>"+
+        "</span></div>";
+    }).join("");
+  }
+  /* Expenses + filters */
+  html += '<h2 class="section-title">'+ic("receipt",21)+" "+t("depExpensesTitle")+
+    " ("+p.expenses.length+")</h2>"+
+    '<div class="dep-filters">'+
+      '<select id="depFilterMonth" aria-label="'+esc(t("depFilterMonth"))+'">'+
+        '<option value="all"'+(f.month === "all" ? " selected" : "")+">"+
+          esc(t("depFilterAllMonths"))+"</option>"+
+        depMonths(p).map(function(ym){
+          return '<option value="'+ym+'"'+(f.month === ym ? " selected" : "")+
+            ">"+esc(depMonthLabel(ym))+"</option>";
+        }).join("")+"</select>"+
+      '<select id="depFilterCat" aria-label="'+esc(t("depFilterCat"))+'">'+
+        '<option value="all"'+(f.cat === "all" ? " selected" : "")+">"+
+          esc(t("depFilterAllCats"))+"</option>"+
+        DEP_CATS.map(function(c){
+          return '<option value="'+c+'"'+(f.cat === c ? " selected" : "")+
+            ">"+esc(depCatLabel(c))+"</option>";
+        }).join("")+"</select>"+
+      '<input id="depSearch" type="search" value="'+esc(f.q)+'" placeholder="'+
+        esc(t("depSearchPh"))+'" aria-label="'+esc(t("depSearchPh"))+'">'+
+    "</div>"+
+    '<div id="depExpenseList">'+depExpenseListHtml(p)+"</div>"+
+    '<p class="hint" style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:16px 0 0">'+
+      t("depPrivacy")+" "+t("depPriceNote").replace(/<[^>]+>/g, "")+"</p>";
+  return html;
+}
+function depPhotoBoxHtml(kind, data){
+  var label = kind === "receipt" ? t("depReceiptPhoto") : t("depProgressPhoto");
+  return '<div class="field"><label>'+label+"</label>"+
+    '<div class="dep-photo-box" id="depPhotoBox-'+kind+'">'+
+      (data ? '<img src="'+data+'" alt="'+esc(label)+'">'
+            : "<p>"+t("depPhotoHint")+"</p>")+
+      '<div class="ct-actions" style="justify-content:center;margin-top:0">'+
+        '<button type="button" class="btn btn-ghost btn-sm" data-dep-photo-cam="'+kind+'">'+
+          ic("camera",15)+" "+t("depPhotoCamera")+"</button>"+
+        '<button type="button" class="btn btn-ghost btn-sm" data-dep-photo-scan="'+kind+'">'+
+          ic("qr",15)+" "+t("depPhotoScan")+"</button>"+
+        '<button type="button" class="btn btn-ghost btn-sm" data-dep-photo-import="'+kind+'">'+
+          ic("upload",15)+" "+t("depPhotoImport")+"</button>"+
+        (data ? '<button type="button" class="btn btn-danger btn-sm" data-dep-photo-remove="'+
+          kind+'">'+ic("trash",15)+" "+t("depPhotoRemove")+"</button>" : "")+
+      "</div>"+
+      '<input type="file" id="depCam-'+kind+'" accept="image/*" capture="environment" class="hidden" aria-hidden="true" tabindex="-1">'+
+      '<input type="file" id="depFile-'+kind+'" accept="image/*" class="hidden" aria-hidden="true" tabindex="-1">'+
+    "</div></div>";
+}
+function viewDepDepenseForm(){
+  var p = depById(state.depId);
+  if(!p) return viewDepenses();
+  var d = state.depExpDraft;
+  if(!d) return viewDepProjet();
+  var editing = !!d.id;
+  return '<button type="button" class="back-btn" id="depBackBtn">'+ic("back",17)+" "+
+      t("depBackProject")+"</button>"+
+    '<div class="page-head"><div><h1>'+
+      t(editing ? "depExpFormEdit" : "depExpFormNew")+"</h1><p>"+esc(p.name)+"</p></div></div>"+
+    '<section class="card yob-section">'+
+    '<div class="grid2">'+
+      '<div class="field"><label for="depExpAmount">'+t("depAmount")+"</label>"+
+        '<input id="depExpAmount" type="number" inputmode="numeric" min="0" value="'+
+        esc(d.amount)+'" placeholder="Ex. 150000"></div>'+
+      '<div class="field"><label for="depExpDate">'+t("depDate")+"</label>"+
+        '<input id="depExpDate" type="date" value="'+esc(d.date)+'"></div>'+
+    "</div>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="depExpCat">'+t("depCat")+"</label>"+
+        '<select id="depExpCat">'+DEP_CATS.map(function(c){
+          return '<option value="'+c+'"'+(d.cat === c ? " selected" : "")+
+            ">"+esc(depCatLabel(c))+"</option>";
+        }).join("")+"</select></div>"+
+      '<div class="field"><label for="depExpMethod">'+t("depMethod")+"</label>"+
+        '<select id="depExpMethod">'+DEP_EXP_METHODS.map(function(m){
+          return '<option value="'+m+'"'+(d.method === m ? " selected" : "")+
+            ">"+esc(depMethodLabel(m))+"</option>";
+        }).join("")+"</select></div>"+
+    "</div>"+
+    '<div class="field"><label for="depExpDesc">'+t("depDesc")+"</label>"+
+      '<input id="depExpDesc" type="text" value="'+esc(d.desc)+'" placeholder="'+
+      esc(t("depDescPh"))+'"></div>'+
+    '<div class="grid2">'+
+      '<div class="field"><label for="depExpPaidBy">'+t("depPaidBy")+"</label>"+
+        '<input id="depExpPaidBy" type="text" value="'+esc(d.paidBy)+
+        '" placeholder="'+esc(t("depPaidByPh"))+'"></div>'+
+      '<div class="field"><label for="depExpReceivedBy">'+t("depReceivedBy")+"</label>"+
+        '<input id="depExpReceivedBy" type="text" value="'+esc(d.receivedBy)+
+        '" placeholder="'+esc(t("depReceivedByPh"))+'"></div>'+
+    "</div>"+
+    depPhotoBoxHtml("receipt", d.receipt)+
+    depPhotoBoxHtml("progress", d.progress)+
+    '<p id="depExpError" role="status" style="color:var(--red);font-weight:800;margin:14px 0 0"></p>'+
+    '<div class="ct-actions">'+
+      '<button type="button" class="btn btn-primary" id="depExpSaveBtn">'+ic("check")+" "+
+        t("depExpSave")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="depExpCancelBtn">'+t("cancel")+"</button>"+
+    "</div></section>";
+}
+function viewDepEnvoiForm(){
+  var p = depById(state.depId);
+  if(!p) return viewDepenses();
+  var d = state.depRemDraft;
+  if(!d) return viewDepProjet();
+  var editing = !!d.id;
+  return '<button type="button" class="back-btn" id="depBackBtn">'+ic("back",17)+" "+
+      t("depBackProject")+"</button>"+
+    '<div class="page-head"><div><h1>'+
+      t(editing ? "depRemFormEdit" : "depRemFormNew")+"</h1><p>"+esc(p.name)+"</p></div></div>"+
+    '<section class="card yob-section">'+
+    '<div class="grid2">'+
+      '<div class="field"><label for="depRemAmount">'+t("depAmount")+"</label>"+
+        '<input id="depRemAmount" type="number" inputmode="numeric" min="0" value="'+
+        esc(d.amount)+'" placeholder="Ex. 500000"></div>'+
+      '<div class="field"><label for="depRemDate">'+t("depDate")+"</label>"+
+        '<input id="depRemDate" type="date" value="'+esc(d.date)+'"></div>'+
+    "</div>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="depRemSender">'+t("depRemSender")+"</label>"+
+        '<input id="depRemSender" type="text" value="'+esc(d.sender)+
+        '" placeholder="'+esc(t("depRemSenderPh"))+'"></div>'+
+      '<div class="field"><label for="depRemMethod">'+t("depMethod")+"</label>"+
+        '<select id="depRemMethod">'+DEP_REM_METHODS.map(function(m){
+          return '<option value="'+m+'"'+(d.method === m ? " selected" : "")+
+            ">"+esc(depMethodLabel(m))+"</option>";
+        }).join("")+"</select></div>"+
+    "</div>"+
+    '<div class="field"><label for="depRemNote">'+t("depRemNote")+"</label>"+
+      '<input id="depRemNote" type="text" value="'+esc(d.note)+'" placeholder="'+
+      esc(t("depRemNotePh"))+'"></div>'+
+    '<p id="depRemError" role="status" style="color:var(--red);font-weight:800;margin:14px 0 0"></p>'+
+    '<div class="ct-actions">'+
+      '<button type="button" class="btn btn-primary" id="depRemSaveBtn">'+ic("check")+" "+
+        t("depRemSave")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="depRemCancelBtn">'+t("cancel")+"</button>"+
+    "</div></section>";
+}
+
+/* ---- Behaviour ---- */
+function bindDepenses(){
+  ["depNewBtn","depNewBtn2"].forEach(function(id){
+    var b = document.getElementById(id);
+    if(b) b.addEventListener("click", function(){
+      state.depDraft = depNewDraft();
+      go("depProjetForm");
+    });
+  });
+  document.querySelectorAll("[data-dep-open]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.depId = b.getAttribute("data-dep-open");
+      state.depPeriod = "all";
+      state.depFilter = {month:"all", cat:"all", q:""};
+      go("depProjet");
+    });
+  });
+}
+function bindDepProjetForm(){
+  var d = state.depDraft || depNewDraft();
+  state.depDraft = d;
+  var editing = d.id ? depById(d.id) : null;
+  function back(){ go(editing ? "depProjet" : "depenses"); }
+  document.getElementById("depBackBtn").addEventListener("click", back);
+  document.getElementById("depCancelBtn").addEventListener("click", back);
+  document.getElementById("depSaveBtn").addEventListener("click", function(){
+    var name = document.getElementById("depName").value.trim();
+    var manager = document.getElementById("depManager").value.trim();
+    var err = document.getElementById("depFormError");
+    if(!name || !manager){ err.textContent = t("depErrProject"); return; }
+    var data = {
+      name: name.slice(0, 160),
+      type: document.getElementById("depType").value,
+      manager: manager.slice(0, 120),
+      sender: document.getElementById("depSender").value.trim().slice(0, 120),
+      budget: depCleanAmount(document.getElementById("depBudget").value),
+      startDate: tnCleanDate(document.getElementById("depStart").value),
+      notes: document.getElementById("depNotes").value.trim().slice(0, 600)
+    };
+    if(DEP_TYPES.indexOf(data.type) === -1) data.type = "autre";
+    if(editing){
+      Object.keys(data).forEach(function(k){ editing[k] = data[k]; });
+      editing.updatedAt = Date.now();
+      if(!save()){ err.textContent = t("depStorageErr"); return; }
+      state.depDraft = null;
+      toast(t("depSaved"));
+      go("depProjet");
+    } else {
+      var project = Object.assign({id:uid(), expenses:[], remittances:[],
+        reports:{}, createdAt:Date.now(), updatedAt:Date.now()}, data);
+      state.depenses.unshift(project);
+      if(!save()){
+        state.depenses.shift();
+        err.textContent = t("depStorageErr");
+        return;
+      }
+      state.depDraft = null;
+      state.depId = project.id;
+      state.depPeriod = "all";
+      state.depFilter = {month:"all", cat:"all", q:""};
+      toast(t("depSaved"));
+      go("depProjet");
+    }
+  });
+}
+function depPersist(p){
+  p.updatedAt = Date.now();
+  if(!save()) toast(t("depStorageErr"));
+}
+function bindDepExpenseRows(p){
+  document.querySelectorAll("[data-dep-exp-edit]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var e = p.expenses.filter(function(x){
+        return x.id === b.getAttribute("data-dep-exp-edit");
+      })[0];
+      if(!e) return;
+      state.depExpDraft = {id:e.id, amount:String(e.amount), date:e.date,
+        cat:e.cat, desc:e.desc, paidBy:e.paidBy, receivedBy:e.receivedBy,
+        method:e.method, receipt:e.receipt, progress:e.progress};
+      go("depDepenseForm");
+    });
+  });
+  document.querySelectorAll("[data-dep-exp-del]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-dep-exp-del");
+      showModal({
+        title: t("depExpDeleteTitle"), text: t("depExpDeleteText"),
+        actions: [
+          {label: t("depDeleteBtn"), cls:"btn-danger", fn:function(){
+            p.expenses = p.expenses.filter(function(x){ return x.id !== id; });
+            depPersist(p); closeModal(); toast(t("depExpDeleted")); render();
+          }},
+          {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
+        ]
+      });
+    });
+  });
+}
+function bindDepProjet(){
+  var p = depById(state.depId);
+  if(!p) return;
+  var period = state.depPeriod || "all";
+  var holder = depReportHolder(p, period);
+  /* Report proof + WhatsApp summary link, refreshed once computed. */
+  updateProofCard("depProofCard", holder,
+    function(){ return depReportProofMeta(p, period); }, save,
+    function(){
+      var wa = document.getElementById("depReportWaBtn");
+      if(wa) wa.href = waLink(null, depReportSummary(p, period));
+    });
+  document.getElementById("depBackBtn").addEventListener("click", function(){
+    go("depenses");
+  });
+  document.getElementById("depEditBtn").addEventListener("click", function(){
+    state.depDraft = {id:p.id, name:p.name, type:p.type, manager:p.manager,
+      sender:p.sender, budget:p.budget ? String(p.budget) : "",
+      startDate:p.startDate, notes:p.notes};
+    go("depProjetForm");
+  });
+  document.getElementById("depDeleteBtn").addEventListener("click", function(){
+    showModal({
+      title: t("depDeleteTitle"), text: t("depDeleteText"),
+      actions: [
+        {label: t("depDeleteBtn"), cls:"btn-danger", fn:function(){
+          state.depenses = state.depenses.filter(function(x){ return x.id !== p.id; });
+          state.depId = null;
+          save(); closeModal(); toast(t("depDeleted")); go("depenses");
+        }},
+        {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
+      ]
+    });
+  });
+  document.getElementById("depAddExpBtn").addEventListener("click", function(){
+    state.depExpDraft = {id:null, amount:"", date:todayISO(),
+      cat:p.type === "construction" ? "materiaux" : "autre", desc:"",
+      paidBy:p.manager, receivedBy:"", method:"especes",
+      receipt:null, progress:null};
+    go("depDepenseForm");
+  });
+  document.getElementById("depAddRemBtn").addEventListener("click", function(){
+    state.depRemDraft = {id:null, amount:"", date:todayISO(),
+      sender:p.sender, method:"wave", note:""};
+    go("depEnvoiForm");
+  });
+  document.querySelectorAll("[data-dep-rem-edit]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var r = p.remittances.filter(function(x){
+        return x.id === b.getAttribute("data-dep-rem-edit");
+      })[0];
+      if(!r) return;
+      state.depRemDraft = {id:r.id, amount:String(r.amount), date:r.date,
+        sender:r.sender, method:r.method, note:r.note};
+      go("depEnvoiForm");
+    });
+  });
+  document.querySelectorAll("[data-dep-rem-del]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-dep-rem-del");
+      showModal({
+        title: t("depRemDeleteTitle"), text: t("depRemDeleteText"),
+        actions: [
+          {label: t("depDeleteBtn"), cls:"btn-danger", fn:function(){
+            p.remittances = p.remittances.filter(function(x){ return x.id !== id; });
+            depPersist(p); closeModal(); toast(t("depRemDeleted")); render();
+          }},
+          {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
+        ]
+      });
+    });
+  });
+  var periodSel = document.getElementById("depPeriod");
+  if(periodSel) periodSel.addEventListener("change", function(){
+    state.depPeriod = periodSel.value;
+    render();
+  });
+  function buildReportPdf(){
+    return ensureProof(holder, depReportProofMeta(p, period)).then(function(proof){
+      save();
+      var bytes = buildComplaintPdf(depReportLetter(p, period),
+        depReportImages(p, period), "fr", null, proof);
+      return new Blob([bytes], {type:"application/pdf"});
+    });
+  }
+  document.getElementById("depReportPdfBtn").addEventListener("click", function(){
+    buildReportPdf().then(function(blob){
+      downloadBlob(blob, depReportFilename(p, period));
+      render();
+    }).catch(function(){ toast(t("pdfError")); });
+  });
+  document.getElementById("depReportShareBtn").addEventListener("click", function(){
+    buildReportPdf().then(function(blob){
+      var summary = depReportSummary(p, period);
+      render();
+      sharePdfDialog({blob:blob, filename:depReportFilename(p, period),
+        text:summary, phone:null});
+    }).catch(function(){ toast(t("pdfError")); });
+  });
+  document.getElementById("depReportCopyBtn").addEventListener("click", function(){
+    ensureProof(holder, depReportProofMeta(p, period)).then(function(){
+      save();
+      copyText(depReportSummary(p, period), t("depReportCopied"));
+    }).catch(function(){
+      copyText(depReportSummary(p, period), t("depReportCopied"));
+    });
+  });
+  /* Filters re-render only the expense list, keeping search focus. */
+  function refreshList(){
+    var box = document.getElementById("depExpenseList");
+    if(box){ box.innerHTML = depExpenseListHtml(p); bindDepExpenseRows(p); }
+  }
+  var fm = document.getElementById("depFilterMonth");
+  if(fm) fm.addEventListener("change", function(){
+    state.depFilter.month = fm.value; refreshList();
+  });
+  var fc = document.getElementById("depFilterCat");
+  if(fc) fc.addEventListener("change", function(){
+    state.depFilter.cat = fc.value; refreshList();
+  });
+  var search = document.getElementById("depSearch");
+  if(search) search.addEventListener("input", function(){
+    state.depFilter.q = search.value; refreshList();
+  });
+  bindDepExpenseRows(p);
+}
+function bindDepDepenseForm(){
+  var p = depById(state.depId);
+  var d = state.depExpDraft;
+  if(!p || !d) return;
+  document.getElementById("depBackBtn").addEventListener("click", function(){
+    state.depExpDraft = null; go("depProjet");
+  });
+  document.getElementById("depExpCancelBtn").addEventListener("click", function(){
+    state.depExpDraft = null; go("depProjet");
+  });
+  function refreshPhoto(kind){
+    var box = document.getElementById("depPhotoBox-" + kind);
+    if(!box) return;
+    var wrap = box.parentNode;
+    wrap.outerHTML = depPhotoBoxHtml(kind, d[kind]);
+    bindPhoto(kind);
+  }
+  function bindPhoto(kind){
+    var camBtn = document.querySelector('[data-dep-photo-cam="'+kind+'"]');
+    var scanBtn = document.querySelector('[data-dep-photo-scan="'+kind+'"]');
+    var impBtn = document.querySelector('[data-dep-photo-import="'+kind+'"]');
+    var remBtn = document.querySelector('[data-dep-photo-remove="'+kind+'"]');
+    var cam = document.getElementById("depCam-" + kind);
+    var file = document.getElementById("depFile-" + kind);
+    if(camBtn && cam) camBtn.addEventListener("click", function(){ cam.click(); });
+    if(impBtn && file) impBtn.addEventListener("click", function(){ file.click(); });
+    if(scanBtn) scanBtn.addEventListener("click", function(){
+      openScanner({
+        multi: false,
+        onPage: function(dataUrl){
+          d[kind] = depCleanPhoto(dataUrl);
+          refreshPhoto(kind);
+        },
+        onFallback: function(){ if(file) file.click(); }
+      });
+    });
+    [cam, file].forEach(function(input){
+      if(!input) return;
+      input.addEventListener("change", function(){
+        var f = input.files[0]; input.value = "";
+        if(!f) return;
+        ctCompressPhoto(f, 1100, 0.78, function(data){
+          if(data){ d[kind] = depCleanPhoto(data); refreshPhoto(kind); }
+          else toast(t("depStorageErr"));
+        });
+      });
+    });
+    if(remBtn) remBtn.addEventListener("click", function(){
+      d[kind] = null; refreshPhoto(kind);
+    });
+  }
+  bindPhoto("receipt");
+  bindPhoto("progress");
+  document.getElementById("depExpSaveBtn").addEventListener("click", function(){
+    var amount = depCleanAmount(document.getElementById("depExpAmount").value);
+    var date = tnCleanDate(document.getElementById("depExpDate").value);
+    var desc = document.getElementById("depExpDesc").value.trim();
+    var paidBy = document.getElementById("depExpPaidBy").value.trim();
+    var err = document.getElementById("depExpError");
+    if(!amount || !date || !desc || !paidBy){
+      err.textContent = t("depExpErr"); return;
+    }
+    var data = {
+      amount: amount, date: date,
+      cat: document.getElementById("depExpCat").value,
+      desc: desc.slice(0, 240), paidBy: paidBy.slice(0, 120),
+      receivedBy: document.getElementById("depExpReceivedBy").value.trim().slice(0, 120),
+      method: document.getElementById("depExpMethod").value,
+      receipt: d.receipt, progress: d.progress
+    };
+    if(DEP_CATS.indexOf(data.cat) === -1) data.cat = "autre";
+    if(DEP_EXP_METHODS.indexOf(data.method) === -1) data.method = "especes";
+    var existing = d.id ? p.expenses.filter(function(x){ return x.id === d.id; })[0] : null;
+    var backup = existing ? JSON.parse(JSON.stringify(existing)) : null;
+    if(existing){
+      Object.keys(data).forEach(function(k){ existing[k] = data[k]; });
+    } else {
+      existing = Object.assign({id:uid()}, data);
+      p.expenses.push(existing);
+    }
+    p.updatedAt = Date.now();
+    if(!save()){
+      if(backup){
+        Object.keys(backup).forEach(function(k){ existing[k] = backup[k]; });
+      } else {
+        p.expenses = p.expenses.filter(function(x){ return x.id !== existing.id; });
+      }
+      err.textContent = t("depStorageErr");
+      return;
+    }
+    state.depExpDraft = null;
+    toast(t("depExpSaved"));
+    go("depProjet");
+  });
+}
+function bindDepEnvoiForm(){
+  var p = depById(state.depId);
+  var d = state.depRemDraft;
+  if(!p || !d) return;
+  document.getElementById("depBackBtn").addEventListener("click", function(){
+    state.depRemDraft = null; go("depProjet");
+  });
+  document.getElementById("depRemCancelBtn").addEventListener("click", function(){
+    state.depRemDraft = null; go("depProjet");
+  });
+  document.getElementById("depRemSaveBtn").addEventListener("click", function(){
+    var amount = depCleanAmount(document.getElementById("depRemAmount").value);
+    var date = tnCleanDate(document.getElementById("depRemDate").value);
+    var sender = document.getElementById("depRemSender").value.trim();
+    var err = document.getElementById("depRemError");
+    if(!amount || !date || !sender){
+      err.textContent = t("depRemErr"); return;
+    }
+    var data = {
+      amount: amount, date: date, sender: sender.slice(0, 120),
+      method: document.getElementById("depRemMethod").value,
+      note: document.getElementById("depRemNote").value.trim().slice(0, 240)
+    };
+    if(DEP_REM_METHODS.indexOf(data.method) === -1) data.method = "wave";
+    var existing = d.id ? p.remittances.filter(function(x){ return x.id === d.id; })[0] : null;
+    if(existing){
+      Object.keys(data).forEach(function(k){ existing[k] = data[k]; });
+    } else {
+      p.remittances.push(Object.assign({id:uid()}, data));
+    }
+    p.updatedAt = Date.now();
+    if(!save()){ err.textContent = t("depStorageErr"); return; }
+    state.depRemDraft = null;
+    toast(t("depRemSaved"));
+    go("depProjet");
+  });
+}
+
 /* ---------------- Vérifier un document (QR proof) ---------------- */
 function verifyResultHtml(r){
   if(!r) return "";
@@ -11871,12 +13311,31 @@ function bindSettings(){
       demarchesChecks: state.demarchesChecks,
       yobbuRiders: state.yobbuRiders, yobbuOrder: state.yobbuOrder,
       contracts: state.contracts, tontines: state.tontines,
+      depenses: state.depenses,
       rentalProfile: state.rentalProfile,
       ctIdentity: state.ctIdentity
     };
-    downloadBlob(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}),
-      "sama-preuve-export" + (state.enc ? "-chiffre" : "") + "-" + todayISO() + ".json");
-    toast(t(state.enc ? "encExportToast" : "exportedToast"));
+    var json = JSON.stringify(data, null, 2);
+    var filename = "sama-preuve-export" + (state.enc ? "-chiffre" : "") +
+      "-" + todayISO() + ".json";
+    function doExport(){
+      downloadBlob(new Blob([json], {type:"application/json"}), filename);
+      toast(t(state.enc ? "encExportToast" : "exportedToast"));
+    }
+    /* Receipt/expense photos can make the backup heavy: warn first. */
+    if(json.length > 3000000){
+      showModal({
+        title: t("depBackupLargeTitle"),
+        text: t("depBackupLargeText",
+          {size:(json.length / 1048576).toFixed(1).replace(".", ",")}),
+        actions: [
+          {label: t("depBackupContinue"), cls:"btn-primary", fn:function(){
+            closeModal(); doExport();
+          }},
+          {label: t("cancel"), cls:"btn-ghost", fn: closeModal}
+        ]
+      });
+    } else doExport();
   });
   var importInput = document.getElementById("importInput");
   document.getElementById("importBtn").addEventListener("click", function(){ importInput.click(); });
@@ -11917,6 +13376,15 @@ function bindSettings(){
             if(typeof d.yobbuOrder[k] === "string") state.yobbuOrder[k] = d.yobbuOrder[k];
           });
         }
+        if(Array.isArray(d.contracts))
+          state.contracts = ctSanitizeContracts(d.contracts);
+        if(Array.isArray(d.tontines))
+          state.tontines = tnSanitize(d.tontines);
+        if(Array.isArray(d.depenses)){
+          state.depenses = depSanitize(d.depenses);
+          state.depId = null; state.depDraft = null;
+          state.depExpDraft = null; state.depRemDraft = null;
+        }
         save(); render(); toast(t("importedToast"));
       }
       if(d.enc && Array.isArray(d.encDocs)){
@@ -11943,6 +13411,10 @@ function bindSettings(){
           state.antiReport = {number:"", type:"faux-agent", date:"", amount:"", desc:""};
           state.contracts = []; state.tontines = [];
           state.tontineId = null; state.tontineDraft = null;
+          state.depenses = []; state.depId = null; state.depDraft = null;
+          state.depExpDraft = null; state.depRemDraft = null;
+          state.depPeriod = "all";
+          state.depFilter = {month:"all", cat:"all", q:""};
           state.ctDrafts = ctDefaultDrafts();
           state.ctEditingId = null; state.rentalProfile = null;
           state.ctIdentity = {name:"", phone:"", address:"", place:""};
@@ -12090,6 +13562,6 @@ window.addEventListener("hashchange", function(){ openVerifyFromUrl(); });
 load();
 if(!openVerifyFromUrl()) render();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js');});}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>
 </html>
