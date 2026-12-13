@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sama Preuve">
-<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (thiak thiak à Dakar, commande WhatsApp, suivi GPS) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money, sachez qui appeler en urgence au Sénégal et préparez votre plainte (lettre formelle en PDF, à déposer en personne), Sama Contrats (cession, dette, quittance de loyer, état des lieux), Sama Tontine (cotisations, tours, cagnotte, reçus de paiement) et preuve QR sur chaque PDF : scannez pour vérifier les données originales et leur empreinte SHA-256.">
+<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (thiak thiak à Dakar, commande WhatsApp, suivi GPS, livreurs vérifiés par carte d’identité) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money, sachez qui appeler en urgence au Sénégal et préparez votre plainte (lettre formelle en PDF, à déposer en personne), Sama Contrats (cession, dette, quittance de loyer, état des lieux), Sama Tontine (cotisations, tours, cagnotte, reçus de paiement) et preuve QR sur chaque PDF : scannez pour vérifier les données originales et leur empreinte SHA-256.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -26,6 +26,7 @@
 <meta name="twitter:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
 <meta name="twitter:image" content="https://samapreuve.com/og-image.jpg">
 <link rel="canonical" href="https://samapreuve.com/">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -451,6 +452,26 @@ footer.app-foot{max-width:1180px;margin:0 auto;padding:0 18px 110px;color:var(--
 .zone-check input{width:20px;height:20px;accent-color:var(--green);flex:none}
 .zone-check:has(input:checked){border-color:var(--green);background:var(--green-bg)}
 .photo-pick{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.trust-card{background:var(--green-bg);border:1px solid #BDE6D5;border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.trust-card h3{margin:0 0 6px;color:#0B4F3A;display:flex;gap:9px;align-items:center;font-size:16.5px}
+.trust-card p{margin:0;line-height:1.65;color:#14532D;font-size:14.5px;font-weight:600}
+.rv-progress{height:12px;border-radius:999px;background:var(--soft2);border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}
+.rv-progress span{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .3s}
+.rv-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.rv-slot{border:1.5px solid var(--line);border-radius:16px;padding:15px;background:#fff}
+.rv-slot.done{border-color:var(--green);background:var(--green-bg)}
+.rv-slot h3{margin:0 0 6px;font-size:15.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rv-slot p{margin:0 0 11px;color:var(--muted);line-height:1.55;font-size:13.5px;font-weight:600}
+.rv-slot img{width:100%;max-height:220px;object-fit:contain;background:#0B1F3A;border-radius:12px;margin-bottom:11px;display:block}
+.rv-slot .rv-actions{display:flex;gap:8px;flex-wrap:wrap}
+.rv-check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-weight:700;line-height:1.5}
+.rv-check:last-child{border-bottom:0}
+.rv-check .cic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--soft2);color:var(--muted)}
+.rv-check.ok .cic{background:var(--green);color:#fff}
+.rv-consent{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #E8C96A;background:#FFF8E6;border-radius:16px;padding:16px;cursor:pointer;line-height:1.65;font-weight:700;color:#5F4300}
+.rv-consent input{width:24px;height:24px;accent-color:var(--green);flex:none;margin-top:2px}
+.rv-warn{border:1.5px solid #F3C6C2;background:var(--red-bg);border-radius:16px;padding:15px 17px;line-height:1.65;font-weight:700;color:#7A271A;margin-top:14px}
+@media (max-width:720px){.rv-grid{grid-template-columns:1fr}}
 @media (max-width:900px){
   .bottomnav{grid-template-columns:repeat(8,1fr);padding-left:2px;padding-right:2px}
   .bottomnav button{font-size:9.5px;padding:7px 0;min-height:52px}
@@ -1916,6 +1937,224 @@ Object.assign(I18N.wo, {
   demYobbuCardBtn:"Xoolal prix course bi"
 });
 
+/* ---- Sama Yobbu: rider ID verification texts (FR / EN / WO) ---- */
+Object.assign(I18N.fr, {
+  rfSub:"Ce profil est gardé sur ce téléphone et apparaît dans l’annuaire ici. Pour devenir un <b>livreur vérifié</b>, complétez ensuite le dossier de vérification : carte d’identité (CNI), selfie et plaque de la moto, contrôlés par l’équipe Sama Preuve.",
+  riderCtaText:"Créez votre profil de livreur : quartiers couverts, prix de départ, numéro WhatsApp. Pour être <b>vérifié</b>, vous enverrez ensuite votre carte d’identité, un selfie et la plaque de votre moto à l’équipe Sama Preuve. Les clients vous commandent directement, sans intermédiaire.",
+  riderVerifyText:"<b>Ceci concerne votre profil de livreur</b> — pas la vérification d’un document. L’équipe Sama Preuve contrôle votre identité et votre moto avant de vous donner le badge « Livreur vérifié ». Si quelque chose tourne mal pendant une course, l’équipe pourra coopérer avec les autorités grâce à ce dossier. <b>Ne payez rien pour l’instant.</b>",
+  safetySub:"Sept réflexes simples avant de confier un document ou un colis à une moto.",
+  safety7:"<b>Préférez un livreur vérifié ✓</b> (identité et moto contrôlées par Sama Preuve), vérifiez que <b>la plaque de la moto correspond</b> à celle du profil, et demandez-lui de montrer le QR de son dossier de vérification en cas de doute.",
+  qrType_livreur:"Dossier de vérification livreur",
+  rfLegalName:"Nom complet légal (comme sur la CNI) *", rfLegalNamePh:"Ex. Moussa Diop",
+  rfLegalHint:"Exactement comme sur votre carte d’identité : c’est ce nom que l’équipe Sama Preuve contrôlera.",
+  rfDob:"Date de naissance (facultatif)", rfDobHint:"Aide l’équipe à vous distinguer d’un homonyme. Jamais publiée.",
+  rfPlate:"Plaque d’immatriculation de la moto *", rfPlatePh:"Ex. DK-1234-AB",
+  rfPlateHint:"Obligatoire pour la vérification : les clients vérifieront que la plaque correspond. Elle apparaît sur votre profil public.",
+  rfErrDob:"Vérifiez la date de naissance.",
+  riderPlateLine:"Plaque : {p}",
+  riderVerifiedPill:"✓ Livreur vérifié — identité + moto contrôlées",
+  riderSentPill:"Dossier de vérification envoyé le {d} — en attente",
+  riderRefusedPill:"Vérification refusée — voir le dossier",
+  riderVerifyBtnVerified:"Mon dossier de vérification",
+  trustTitle:"Livreurs vérifiés : identité et moto contrôlées",
+  trustText:"Un livreur avec le badge <b>✓ Livreur vérifié</b> a envoyé sa carte d’identité (recto et verso), un selfie tenant sa CNI et une photo de sa moto avec plaque lisible. L’équipe Sama Preuve contrôle le dossier à la main et le garde en sécurité : si un colis disparaît ou en cas d’incident, elle peut coopérer avec les autorités. <b>Avant de confier un colis :</b> vérifiez que la plaque de la moto correspond au profil, gardez le numéro du livreur et demandez la localisation en direct. En cas de doute, le livreur peut vous montrer le QR de son dossier de vérification.",
+  rvIntro:"Pour protéger les clients et vous protéger : l’équipe Sama Preuve doit savoir qui vous êtes vraiment. Complétez les 4 photos, cochez le consentement, puis envoyez le dossier PDF à l’équipe. Elle contrôle : le nom correspond à la CNI, le selfie correspond à la photo de la CNI, la plaque correspond à votre profil. Ensuite seulement, vous recevez le badge <b>✓ Livreur vérifié</b>.",
+  rvStatusTitle:"Votre statut de vérification",
+  rvStatusNone:"Non vérifié", rvStatusSent:"Dossier envoyé — en attente de contrôle",
+  rvStatusVerified:"✓ Livreur vérifié", rvStatusRefused:"Vérification refusée",
+  rvStatusNoneText:"Complétez le dossier ci-dessous et envoyez-le à l’équipe Sama Preuve.",
+  rvSentOn:"Dossier envoyé le {d}. L’équipe contrôle vos photos et vous répond sur WhatsApp.",
+  rvApprovedOn:"Approuvé par l’équipe Sama Preuve le {d}.",
+  rvApprovalRefLine:"Référence d’approbation : {r}",
+  rvRefusedText:"L’équipe n’a pas pu valider ce dossier. Corrigez les photos (nettes, lisibles, même personne, même plaque) puis renvoyez-le.",
+  rvBadgeNote:"En toute honnêteté : le badge est confirmé par l’équipe Sama Preuve après un contrôle manuel de votre dossier. Il est enregistré sur ce téléphone ; un client peut vous demander de montrer le QR de votre dossier pour vérifier votre nom et votre plaque.",
+  rvProfileTitle:"1 · Votre profil",
+  rvLegal:"Nom légal (CNI)", rvPlate:"Plaque de la moto", rvWhatsApp:"WhatsApp", rvZones:"Quartiers",
+  rvMissing:"À compléter", rvEditProfile:"Modifier mon profil",
+  rvPhotosTitle:"2 · Les 4 photos du dossier",
+  rvPhotosSub:"Photos nettes, en pleine lumière, sans reflet. Elles restent sur ce téléphone jusqu’à ce que vous envoyiez le dossier à l’équipe Sama Preuve. Le numéro de CNI n’est jamais demandé dans l’application.",
+  rvProgress:"{n} / {total} étapes terminées",
+  rvPhoto_cniFront:"CNI — recto (devant)", rvPhoto_cniBack:"CNI — verso (derrière)",
+  rvPhoto_selfie:"Selfie tenant votre CNI", rvPhoto_platePhoto:"Moto avec plaque lisible",
+  rvGuide_cniFront:"Posez la carte à plat, photographiez le devant en entier : photo, nom et dates doivent être lisibles. Exemple : carte entière dans le cadre, aucun doigt dessus.",
+  rvGuide_cniBack:"Retournez la carte et photographiez le dos en entier, bien net. Exemple : tout le verso visible, sans reflet de flash.",
+  rvGuide_selfie:"Tenez votre CNI à côté de votre visage, sans lunettes de soleil ni casquette. Exemple : votre visage et la carte visibles ensemble, bien éclairés.",
+  rvGuide_platePhoto:"Photographiez votre moto de façon à lire la plaque d’immatriculation. Exemple : plaque entière et lisible, moto visible derrière.",
+  rvAddPhoto:"Ajouter la photo", rvRetake:"Reprendre", rvRemove:"Retirer", rvScan:"Scanner",
+  rvPhotoDone:"Photo ajoutée", rvPhotoMissing:"Photo manquante",
+  rvConsentTitle:"3 · Votre consentement",
+  rvConsent:"J’accepte que mes photos d’identité (CNI recto et verso, selfie) et la photo de ma moto soient utilisées <b>uniquement</b> pour vérifier mon identité de livreur et, en cas d’incident pendant une course, pour coopérer avec les autorités. Elles ne seront <b>jamais publiées</b> : mon profil public montre seulement mon nom, mes quartiers et ma plaque.",
+  rvPrivacyWarn:"⚠️ <b>Ne partagez jamais ce dossier publiquement</b> (réseaux sociaux, groupes WhatsApp). Envoyez-le uniquement à l’équipe Sama Preuve. Les photos restent sur ce téléphone : elles ne sont pas dans votre profil public, ni dans le résumé partagé, ni dans la sauvegarde exportée.",
+  rvSendTitle:"4 · Envoyer le dossier à l’équipe Sama Preuve",
+  rvSendSub:"Le dossier PDF contient votre profil, votre plaque, les 4 photos, votre consentement et un QR de preuve. Téléchargez-le, puis joignez-le à votre message WhatsApp ou à votre e-mail à l’équipe (le PDF se joint manuellement, l’application ne peut pas le joindre à votre place).",
+  rvDownloadPdf:"Télécharger le dossier PDF", rvCopySummary:"Copier le résumé", rvSendEmail:"Envoyer par e-mail à l’équipe",
+  rvMarkSent:"J’ai envoyé mon dossier", rvMarkedSentToast:"Dossier marqué comme envoyé. L’équipe vous répondra sur WhatsApp.",
+  rvErrProfile:"Complétez d’abord votre nom légal et votre plaque dans le profil.",
+  rvErrPhotos:"Ajoutez les 4 photos du dossier (CNI recto, CNI verso, selfie, moto).",
+  rvErrConsent:"Cochez le consentement pour pouvoir envoyer le dossier.",
+  rvSummaryLabel:"Résumé à envoyer à l’équipe (en français)",
+  rvDecisionTitle:"5 · La réponse de l’équipe",
+  rvDecisionText:"Quand l’équipe Sama Preuve vous répond sur WhatsApp, notez ici sa décision. Pour l’approbation, écrivez la référence qu’elle vous donne : c’est elle qui rend votre badge vérifiable.",
+  rvApprovalDate:"Date d’approbation", rvApprovalRef:"Référence donnée par l’équipe *",
+  rvApprovalRefPh:"Ex. SP-VERIF-2026-001",
+  rvApproveBtn:"L’équipe m’a approuvé — je suis vérifié ✓", rvRefuseBtn:"L’équipe a refusé",
+  rvErrApproval:"Écrivez la référence d’approbation donnée par l’équipe Sama Preuve.",
+  rvVerifiedToast:"✓ Vous êtes un livreur vérifié Sama Preuve.",
+  rvRefusedToast:"Statut enregistré : vérification refusée. Corrigez le dossier et renvoyez-le.",
+  rvResetStatus:"Corriger le statut (revenir à « dossier envoyé »)",
+  rvDeleteData:"Supprimer mes données de vérification",
+  rvDeleteTitle:"Supprimer les données de vérification ?",
+  rvDeleteText:"Les 4 photos d’identité, le consentement, le statut et la référence d’approbation seront effacés de ce téléphone. Votre profil de livreur reste. Le dossier déjà envoyé à l’équipe n’est pas rappelé.",
+  rvDeletedToast:"Données de vérification supprimées de ce téléphone.",
+  rvBackupNote:"Les photos d’identité des livreurs ne sont jamais incluses dans cette sauvegarde.",
+  deleteAllText:"Tous vos produits, reçus et documents seront effacés de ce téléphone, définitivement, ainsi que le code PIN, vos profils de livreur et leurs photos d’identité. Exportez d’abord une copie si vous voulez les garder.",
+  rvStorageErr:"Il n’y a plus assez de place sur ce téléphone pour garder cette photo. Retirez une photo ou exportez vos données."
+});
+Object.assign(I18N.en, {
+  rfSub:"This profile is kept on this phone and appears in the directory here. To become a <b>verified rider</b>, then complete the verification dossier: identity card (CNI), selfie and moto plate, checked by the Sama Preuve team.",
+  riderCtaText:"Create your rider profile: areas covered, starting price, WhatsApp number. To be <b>verified</b>, you will then send your identity card, a selfie and your moto plate to the Sama Preuve team. Customers order directly from you, with no middleman.",
+  riderVerifyText:"<b>This is about your rider profile</b> — not about verifying a document. The Sama Preuve team checks your identity and your moto before giving you the “Verified rider” badge. If something goes wrong during a trip, the team can cooperate with the authorities thanks to this dossier. <b>Pay nothing for now.</b>",
+  safetySub:"Seven simple habits before trusting a moto with a document or parcel.",
+  safety7:"<b>Prefer a verified rider ✓</b> (identity and moto checked by Sama Preuve), check that <b>the moto plate matches</b> the profile, and ask the rider to show the QR of his verification dossier if in doubt.",
+  qrType_livreur:"Rider verification dossier",
+  rfLegalName:"Full legal name (as on the CNI) *", rfLegalNamePh:"E.g. Moussa Diop",
+  rfLegalHint:"Exactly as on your identity card: this is the name the Sama Preuve team will check.",
+  rfDob:"Date of birth (optional)", rfDobHint:"Helps the team tell you apart from a namesake. Never published.",
+  rfPlate:"Moto licence plate *", rfPlatePh:"E.g. DK-1234-AB",
+  rfPlateHint:"Required for verification: customers will check that the plate matches. It appears on your public profile.",
+  rfErrDob:"Check the date of birth.",
+  riderPlateLine:"Plate: {p}",
+  riderVerifiedPill:"✓ Verified rider — identity + moto checked",
+  riderSentPill:"Verification dossier sent on {d} — pending",
+  riderRefusedPill:"Verification refused — see the dossier",
+  riderVerifyBtnVerified:"My verification dossier",
+  trustTitle:"Verified riders: identity and moto checked",
+  trustText:"A rider with the <b>✓ Verified rider</b> badge sent his identity card (front and back), a selfie holding his CNI and a photo of his moto with a readable plate. The Sama Preuve team checks the dossier by hand and keeps it safe: if a parcel disappears or there is an incident, it can cooperate with the authorities. <b>Before handing over a parcel:</b> check that the moto plate matches the profile, keep the rider's number and ask for live location. If in doubt, the rider can show you the QR of his verification dossier.",
+  rvIntro:"To protect customers and to protect you: the Sama Preuve team must know who you really are. Complete the 4 photos, tick the consent, then send the PDF dossier to the team. It checks: the name matches the CNI, the selfie matches the CNI photo, the plate matches your profile. Only then do you get the <b>✓ Verified rider</b> badge.",
+  rvStatusTitle:"Your verification status",
+  rvStatusNone:"Not verified", rvStatusSent:"Dossier sent — waiting for the check",
+  rvStatusVerified:"✓ Verified rider", rvStatusRefused:"Verification refused",
+  rvStatusNoneText:"Complete the dossier below and send it to the Sama Preuve team.",
+  rvSentOn:"Dossier sent on {d}. The team checks your photos and replies on WhatsApp.",
+  rvApprovedOn:"Approved by the Sama Preuve team on {d}.",
+  rvApprovalRefLine:"Approval reference: {r}",
+  rvRefusedText:"The team could not validate this dossier. Fix the photos (sharp, readable, same person, same plate) and send it again.",
+  rvBadgeNote:"Honestly: the badge is confirmed by the Sama Preuve team after a manual check of your dossier. It is recorded on this phone; a customer can ask you to show your dossier QR to check your name and plate.",
+  rvProfileTitle:"1 · Your profile",
+  rvLegal:"Legal name (CNI)", rvPlate:"Moto plate", rvWhatsApp:"WhatsApp", rvZones:"Areas",
+  rvMissing:"To complete", rvEditProfile:"Edit my profile",
+  rvPhotosTitle:"2 · The 4 dossier photos",
+  rvPhotosSub:"Sharp photos, in good light, no glare. They stay on this phone until you send the dossier to the Sama Preuve team. Your CNI number is never asked for in the app.",
+  rvProgress:"{n} / {total} steps done",
+  rvPhoto_cniFront:"CNI — front", rvPhoto_cniBack:"CNI — back",
+  rvPhoto_selfie:"Selfie holding your CNI", rvPhoto_platePhoto:"Moto with readable plate",
+  rvGuide_cniFront:"Lay the card flat and photograph the whole front: photo, name and dates must be readable. Example: the whole card in frame, no finger on it.",
+  rvGuide_cniBack:"Turn the card over and photograph the whole back, sharp. Example: the entire back visible, no flash glare.",
+  rvGuide_selfie:"Hold your CNI next to your face, no sunglasses or cap. Example: your face and the card visible together, well lit.",
+  rvGuide_platePhoto:"Photograph your moto so the licence plate can be read. Example: the whole plate readable, the moto visible behind it.",
+  rvAddPhoto:"Add the photo", rvRetake:"Retake", rvRemove:"Remove", rvScan:"Scan",
+  rvPhotoDone:"Photo added", rvPhotoMissing:"Photo missing",
+  rvConsentTitle:"3 · Your consent",
+  rvConsent:"I agree that my identity photos (CNI front and back, selfie) and my moto photo will be used <b>only</b> to verify my identity as a rider and, if there is an incident during a trip, to cooperate with the authorities. They will <b>never be published</b>: my public profile shows only my name, my areas and my plate.",
+  rvPrivacyWarn:"⚠️ <b>Never share this dossier publicly</b> (social networks, WhatsApp groups). Send it only to the Sama Preuve team. The photos stay on this phone: they are not in your public profile, nor in the shared summary, nor in the exported backup.",
+  rvSendTitle:"4 · Send the dossier to the Sama Preuve team",
+  rvSendSub:"The PDF dossier contains your profile, your plate, the 4 photos, your consent and a proof QR. Download it, then attach it to your WhatsApp message or email to the team (the PDF is attached manually, the app cannot attach it for you).",
+  rvDownloadPdf:"Download the PDF dossier", rvCopySummary:"Copy the summary", rvSendEmail:"Email the team",
+  rvMarkSent:"I have sent my dossier", rvMarkedSentToast:"Dossier marked as sent. The team will reply on WhatsApp.",
+  rvErrProfile:"First complete your legal name and your plate in the profile.",
+  rvErrPhotos:"Add the 4 dossier photos (CNI front, CNI back, selfie, moto).",
+  rvErrConsent:"Tick the consent to be able to send the dossier.",
+  rvSummaryLabel:"Summary to send to the team (in French)",
+  rvDecisionTitle:"5 · The team's answer",
+  rvDecisionText:"When the Sama Preuve team replies on WhatsApp, record its decision here. For approval, write the reference it gives you: that is what makes your badge verifiable.",
+  rvApprovalDate:"Approval date", rvApprovalRef:"Reference given by the team *",
+  rvApprovalRefPh:"E.g. SP-VERIF-2026-001",
+  rvApproveBtn:"The team approved me — I am verified ✓", rvRefuseBtn:"The team refused",
+  rvErrApproval:"Write the approval reference given by the Sama Preuve team.",
+  rvVerifiedToast:"✓ You are a verified Sama Preuve rider.",
+  rvRefusedToast:"Status recorded: verification refused. Fix the dossier and send it again.",
+  rvResetStatus:"Correct the status (back to “dossier sent”)",
+  rvDeleteData:"Delete my verification data",
+  rvDeleteTitle:"Delete the verification data?",
+  rvDeleteText:"The 4 identity photos, the consent, the status and the approval reference will be erased from this phone. Your rider profile stays. A dossier already sent to the team is not recalled.",
+  rvDeletedToast:"Verification data deleted from this phone.",
+  rvBackupNote:"Riders' identity photos are never included in this backup.",
+  deleteAllText:"All your products, receipts and documents will be erased from this phone, permanently, along with your PIN code, your rider profiles and their identity photos. Export a copy first if you want to keep them.",
+  rvStorageErr:"There is not enough space left on this phone to keep this photo. Remove a photo or export your data."
+});
+Object.assign(I18N.wo, {
+  rfSub:"Profil bii des na ci telefòn bii te feeñ na ci annuaire bii fii. Ngir nekk <b>livreur bu ñu vérifié</b>, feesal gannaaw dossier vérification bi : carte d’identité (CNI), selfie ak plaque moto bi, équipe Sama Preuve bi dina leen xool.",
+  riderCtaText:"Sos sa profil livreur : quartier yi nga couvrir, prix départ bi, numéro WhatsApp bi. Ngir ñu <b>vérifié</b> la, dina nga yónnee gannaaw sa carte d’identité, selfie ak plaque sa moto équipe Sama Preuve bi. Client yi commande nañu ci yaw direct, amul intermédiaire.",
+  riderVerifyText:"<b>Bii sa profil livreur la</b> — du seetal document. Équipe Sama Preuve bi dina xool sa identité ak sa moto laata ñu jox la badge « Livreur vérifié » bi. Su dara amee ci course bi, équipe bi man na jàppale autorité yi ak dossier bii. <b>Bul fay dara léegi.</b>",
+  safetySub:"Juróom-ñaar jëf yu yomb laata nga jox moto kayit walla colis.",
+  safety7:"<b>Tànnal livreur bu ñu vérifié ✓</b> (identité ak moto, Sama Preuve xool na leen), xoolal <b>plaque moto bi</b> mu mel ni profil bi, te laajal ko mu wone la QR dossier vérificationam su amee sikki-sakka.",
+  qrType_livreur:"Dossier vérification livreur",
+  rfLegalName:"Tur bu mat bu légal (ni ci CNI bi) *", rfLegalNamePh:"Ex. Moussa Diop",
+  rfLegalHint:"Ni mu bindoo ci sa carte d’identité rekk : tur woowu la équipe Sama Preuve bi dina xool.",
+  rfDob:"Bésu juddu (su bëgg nga)", rfDobHint:"Jàppale na équipe bi ngir xam la ci ku am sa tur. Du feeñ mukk.",
+  rfPlate:"Plaque immatriculation moto bi *", rfPlatePh:"Ex. DK-1234-AB",
+  rfPlateHint:"War na am ngir vérification bi : client yi dinañu xool plaque bi mu mel ni profil bi. Dina feeñ ci sa profil public.",
+  rfErrDob:"Xoolal bésu juddu bi.",
+  riderPlateLine:"Plaque : {p}",
+  riderVerifiedPill:"✓ Livreur vérifié — identité + moto ñu xool na leen",
+  riderSentPill:"Dossier vérification bi yónnee nañu ko {d} — xaar nañu",
+  riderRefusedPill:"Vérification bi bañ nañu ko — xoolal dossier bi",
+  riderVerifyBtnVerified:"Sama dossier vérification",
+  trustTitle:"Livreur yu ñu vérifié : identité ak moto ñu xool na leen",
+  trustText:"Livreur bu am badge <b>✓ Livreur vérifié</b> bi yónnee na carte d’identitéam (kanam ak ginnaaw), selfie bu jàpp CNIam ak foto motoam bu plaque bi manees a jàng. Équipe Sama Preuve bi xool na dossier bi ak loxo te aar ko : su colis réeree walla incident amee, man na jàppale autorité yi. <b>Laata nga jox colis :</b> xoolal plaque moto bi mu mel ni profil bi, aaral numéro livreur bi te laajal localisation en direct bi. Su amee sikki-sakka, livreur bi man na wone la QR dossier vérificationam.",
+  rvIntro:"Ngir aar client yi te aar yaw : équipe Sama Preuve bi war na xam ku nga nekk ci dëgg. Feesal 4 foto yi, coche consentement bi, gannaaw yónnee dossier PDF bi équipe bi. Dinañu xool : tur bi mel na ni CNI bi, selfie bi mel na ni foto CNI bi, plaque bi mel na ni sa profil. Gannaaw rekk nga jot badge <b>✓ Livreur vérifié</b> bi.",
+  rvStatusTitle:"Sa statut vérification",
+  rvStatusNone:"Vérifié-uñu la léegi", rvStatusSent:"Dossier bi yónnee nañu ko — xaar nañu xool bi",
+  rvStatusVerified:"✓ Livreur vérifié", rvStatusRefused:"Vérification bi bañ nañu ko",
+  rvStatusNoneText:"Feesal dossier bi ci suuf te yónnee ko équipe Sama Preuve bi.",
+  rvSentOn:"Dossier bi yónnee nañu ko {d}. Équipe bi dina xool sa foto yi te tontu la ci WhatsApp.",
+  rvApprovedOn:"Équipe Sama Preuve bi nangu na ko {d}.",
+  rvApprovalRefLine:"Référence approbation bi : {r}",
+  rvRefusedText:"Équipe bi manul a valider dossier bii. Soppi foto yi (yu leer, yu manees a jàng, nit ki rekk, plaque bi rekk) gannaaw yónnee koat.",
+  rvBadgeNote:"Ci dëgg : équipe Sama Preuve bi moo wóoral badge bi gannaaw xool dossier bi ak loxo. Bind nañu ko ci telefòn bii ; client man na laaj la nga wone QR dossier bi ngir xool sa tur ak sa plaque.",
+  rvProfileTitle:"1 · Sa profil",
+  rvLegal:"Tur bu légal (CNI)", rvPlate:"Plaque moto bi", rvWhatsApp:"WhatsApp", rvZones:"Quartier yi",
+  rvMissing:"War na feesal", rvEditProfile:"Soppi sama profil",
+  rvPhotosTitle:"2 · 4 foto dossier bi",
+  rvPhotosSub:"Foto yu leer, ci leer bu baax, amul reflet. Des nañu ci telefòn bii ba nga yónnee dossier bi équipe Sama Preuve bi. Numéro CNI bi, duñu ko laaj mukk ci application bi.",
+  rvProgress:"{n} / {total} étape jeex nañu",
+  rvPhoto_cniFront:"CNI — kanam", rvPhoto_cniBack:"CNI — ginnaaw",
+  rvPhoto_selfie:"Selfie bu jàpp sa CNI", rvPhoto_platePhoto:"Moto bu plaque bi manees a jàng",
+  rvGuide_cniFront:"Tegal carte bi mu tëdd, foto kanam bi lépp : foto bi, tur bi ak bés yi war nañu manees a jàng. Exemple : carte bi lépp ci cadre bi, amul baaraam ci kaw.",
+  rvGuide_cniBack:"Wëlbatil carte bi te foto ginnaaw bi lépp, bu leer. Exemple : ginnaaw bi lépp feeñ na, amul reflet flash.",
+  rvGuide_selfie:"Jàppal sa CNI ci wetu sa kanam, amul lunettes soleil walla casquette. Exemple : sa kanam ak carte bi feeñ nañu ëllëg, ci leer bu baax.",
+  rvGuide_platePhoto:"Fotoal sa moto ngir plaque immatriculation bi manees a jàng. Exemple : plaque bi lépp manees na jàng, moto bi feeñ na ginnaaw.",
+  rvAddPhoto:"Yokk foto bi", rvRetake:"Jël koat", rvRemove:"Dindi", rvScan:"Scanner",
+  rvPhotoDone:"Foto bi yokk nañu ko", rvPhotoMissing:"Foto bi amul léegi",
+  rvConsentTitle:"3 · Sa consentement",
+  rvConsent:"Nangu naa samay foto identité (CNI kanam ak ginnaaw, selfie) ak foto sama moto ñu jëfandikoo leen <b>ngir vérifié sama identité livreur rekk</b> te, su incident amee ci course bi, ngir jàppale autorité yi. Duñu leen <b>publier mukk</b> : sama profil public wone na sama tur, samay quartier ak sama plaque rekk.",
+  rvPrivacyWarn:"⚠️ <b>Bul séddale mukk dossier bii ci public</b> (réseaux sociaux, groupe WhatsApp). Yónnee ko équipe Sama Preuve bi rekk. Foto yi des nañu ci telefòn bii : amuñu ci sa profil public, amuñu ci résumé bu ñu séddale, amuñu ci sauvegarde bu ñu génne.",
+  rvSendTitle:"4 · Yónnee dossier bi équipe Sama Preuve bi",
+  rvSendSub:"Dossier PDF bi am na sa profil, sa plaque, 4 foto yi, sa consentement ak QR preuve. Wàcce ko, gannaaw yokk ko ci sa message WhatsApp walla sa e-mail équipe bi (PDF bi yaw nga ko yokk, application bi manul ko yokk ci sa palaas).",
+  rvDownloadPdf:"Wàcce dossier PDF bi", rvCopySummary:"Copie résumé bi", rvSendEmail:"Yónnee e-mail équipe bi",
+  rvMarkSent:"Yónnee naa sama dossier", rvMarkedSentToast:"Dossier bi bind nañu ko ni yónnee nañu ko. Équipe bi dina tontu la ci WhatsApp.",
+  rvErrProfile:"Feesal laata sa tur bu légal ak sa plaque ci profil bi.",
+  rvErrPhotos:"Yokkal 4 foto dossier bi (CNI kanam, CNI ginnaaw, selfie, moto).",
+  rvErrConsent:"Coche consentement bi ngir man a yónnee dossier bi.",
+  rvSummaryLabel:"Résumé bu ñu yónnee équipe bi (ci français)",
+  rvDecisionTitle:"5 · Tontu équipe bi",
+  rvDecisionText:"Bu équipe Sama Preuve bi tontoo la ci WhatsApp, bindal fii seen décision. Ngir approbation bi, bindal référence bi ñu jox la : moo tax badge bi manees na wóoral.",
+  rvApprovalDate:"Bésu approbation bi", rvApprovalRef:"Référence bi équipe bi jox *",
+  rvApprovalRefPh:"Ex. SP-VERIF-2026-001",
+  rvApproveBtn:"Équipe bi nangu na ma — vérifié naa ✓", rvRefuseBtn:"Équipe bi bañ na",
+  rvErrApproval:"Bindal référence approbation bi équipe Sama Preuve bi jox la.",
+  rvVerifiedToast:"✓ Livreur vérifié Sama Preuve nga.",
+  rvRefusedToast:"Statut bi bind nañu ko : vérification bi bañ nañu ko. Soppi dossier bi te yónnee koat.",
+  rvResetStatus:"Soppi statut bi (dellu ci « dossier bi yónnee nañu ko »)",
+  rvDeleteData:"Dindi samay xibaar vérification",
+  rvDeleteTitle:"Dindi xibaar vérification yi ?",
+  rvDeleteText:"4 foto identité yi, consentement bi, statut bi ak référence approbation bi dinañu far ci telefòn bii. Sa profil livreur des na. Dossier bu ñu yónnee équipe bi ba pare du dellu.",
+  rvDeletedToast:"Xibaar vérification yi dindi nañu leen ci telefòn bii.",
+  rvBackupNote:"Foto identité livreur yi amuñu mukk ci sauvegarde bii.",
+  deleteAllText:"Sa jënd yi, resi yi ak kayit yi lépp dinañu fey ci telefòn bii, ba fàww, ak code PIN bi, sa profil livreur yi ak seen foto identité. Génne copie laata su bëgg nga aar leen.",
+  rvStorageErr:"Amul barab bu doy ci telefòn bii ngir aar foto bii. Dindi ab foto walla génne sa xibaar."
+});
+
 /* ---- Anti-Arnaque: texts (FR / EN / WO) ---- */
 Object.assign(I18N.fr, {
   navAnti:"Anti-Arnaque", navMore:"Plus", moreTitle:"Tous les services",
@@ -2674,7 +2913,7 @@ Object.assign(I18N.fr, {
   qrProofId:"N° de preuve", qrHash:"Empreinte SHA-256", qrGenerating:"Préparation du QR…",
   qrErr:"Le QR n’a pas pu être préparé sur ce téléphone. Réessayez.",
   verifyTitle:"Vérifier un document", verifyEyebrow:"Preuve QR · Sama Preuve",
-  verifySub:"Scannez le QR code imprimé sur un document Sama Preuve (plainte, cession, dette, quittance, état des lieux, réclamation, tontine) avec l’appareil photo du téléphone : la vérification s’ouvre ici automatiquement. Vous pouvez aussi coller le lien du QR ci-dessous.",
+  verifySub:"Scannez le QR code imprimé sur un document Sama Preuve (plainte, cession, dette, quittance, état des lieux, réclamation, tontine, dossier livreur) avec l’appareil photo du téléphone : la vérification s’ouvre ici automatiquement. Vous pouvez aussi coller le lien du QR ci-dessous.",
   verifyHonest:"<b>En toute honnêteté :</b> le QR montre les données originales et leur empreinte SHA-256, calculée à la création. Comparez-les avec le papier ou le PDF qu’on vous présente : <b>si ça diffère, fiez-vous au QR</b>. Pour l’instant, Sama Preuve ne tient pas encore de registre sur serveur : la vérification complète « vérifié par Sama Preuve », avec les comptes utilisateurs, viendra plus tard. Le QR prouve que le document correspond à son QR — il ne prouve pas encore qu’il a été enregistré chez nous.",
   verifyPasteLabel:"Lien ou texte du QR code", verifyPastePh:"Collez ici le lien du QR (https://samapreuve.com/?v=…) ou l’ancien texte du QR (il commence par « SAMA PREUVE »)…",
   verifyBtn:"Vérifier l’empreinte", verifyCameraBtn:"Scanner avec l’appareil photo",
@@ -2984,7 +3223,7 @@ var state = {
   search: "", filter: "all", docSearch: "", docFilter: "all",
   demarchesChecks: {}, guideId: null, guideSearch: "", presetDoc: null,
   yobbuRiders: [], yobbuZoneFilter: "all", editingRiderId: null,
-  riderDraftPhoto: undefined, yobbuScroll: null,
+  riderDraftPhoto: undefined, yobbuScroll: null, verifyRiderId: null,
   yobbuOrder: {from:"plateau", to:"almadies", pkg:"documents", what:"",
     pickupDetail:"", dropDetail:"", recipientName:"", recipientPhone:"",
     senderPhone:"", riderId:""},
@@ -3094,7 +3333,15 @@ function save(){
       documents: state.enc ? [] : state.documents, pinHash: state.pinHash,
       enc: state.enc, encDocs: state.encDocs,
       demarchesChecks: state.demarchesChecks,
-      yobbuRiders: state.yobbuRiders, yobbuOrder: state.yobbuOrder,
+      /* Rider ID photos are NEVER exported: status/proof stay so the
+         badge survives a restore, the CNI/selfie photos do not. */
+      riderIdPhotosExcluded: true,
+      yobbuRiders: state.yobbuRiders.map(function(r){
+        var copy = JSON.parse(JSON.stringify(r));
+        if(copy.verify) copy.verify.photos =
+          {cniFront:null, cniBack:null, selfie:null, platePhoto:null};
+        return copy;
+      }), yobbuOrder: state.yobbuOrder,
       /* Plainte draft stays on the phone; the ID number never does. */
       plainte: (function(){
         var p = {}, src = state.plainte || {};
@@ -3246,9 +3493,32 @@ function sanitizeRiders(list){
     });
     if(["moto","scooter","other"].indexOf(r.vehicle) === -1) r.vehicle = "moto";
     if(r.photo && !validFileData({kind:"image", data:r.photo})) r.photo = null;
-    ["name","phone","priceNote","hours"].forEach(function(k){
-      if(typeof r[k] !== "string") r[k] = r[k] == null ? "" : String(r[k]);
+    ["name","phone","priceNote","hours","legalName","plate"].forEach(function(k){
+      r[k] = (typeof r[k] === "string" ? r[k] : (r[k] == null ? "" : String(r[k]))).slice(0, 160);
     });
+    r.plate = r.plate.toUpperCase();
+    r.dob = (typeof r.dob === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.dob)) ? r.dob : "";
+    /* ID verification dossier: photos live only on this phone.
+       Anything malformed is dropped, never rendered. */
+    var v = (r.verify && typeof r.verify === "object") ? r.verify : {};
+    var photos = {};
+    ["cniFront","cniBack","selfie","platePhoto"].forEach(function(k){
+      var d = v.photos && v.photos[k];
+      photos[k] = (d && validFileData({kind:"image", data:d})) ? d : null;
+    });
+    function vDate(x){ return (typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)) ? x : ""; }
+    r.verify = {
+      status: ["none","sent","verified","refused"].indexOf(v.status) !== -1 ? v.status : "none",
+      sentDate: vDate(v.sentDate), approvalDate: vDate(v.approvalDate),
+      approvalRef: (typeof v.approvalRef === "string" ? v.approvalRef : "").slice(0, 80),
+      consent: !!v.consent, consentDate: vDate(v.consentDate),
+      photos: photos,
+      proofCode: /^SP-\d{4}-[A-Z0-9]{6}$/.test(v.proofCode || "") ? v.proofCode : "",
+      proofDate: vDate(v.proofDate),
+      proofHash: (typeof v.proofHash === "string" ? v.proofHash : "").slice(0, 80),
+      proofCanon: (typeof v.proofCanon === "string" ? v.proofCanon : "").slice(0, 600)
+    };
+    if(r.verify.status === "verified" && !r.verify.approvalRef) r.verify.status = "sent";
     return r;
   });
 }
@@ -3281,7 +3551,7 @@ function navActive(view){
   if(view === "products" && (state.view === "detail" || state.view === "complaint")) return true;
   if(view === "documents" && ["documents","docAdd","docEdit","docDetail"].indexOf(state.view) !== -1) return true;
   if(view === "demarches" && (state.view === "demarches" || state.view === "guide")) return true;
-  if(view === "yobbu" && (state.view === "yobbu" || state.view === "yobbuRider")) return true;
+  if(view === "yobbu" && ["yobbu","yobbuRider","yobbuVerify"].indexOf(state.view) !== -1) return true;
   if(view === "antiarnaque" && (state.view === "antiarnaque" || state.view === "scam")) return true;
   if(view === "contrats" && state.view === "contrats") return true;
   if(view === "tontine" && ["tontine","tontineForm","tontineDetail"].indexOf(state.view) !== -1) return true;
@@ -3401,6 +3671,7 @@ function render(){
   else if(v === "guide") app.innerHTML = viewGuide(), bindGuide();
   else if(v === "yobbu") app.innerHTML = viewYobbu(), bindYobbu();
   else if(v === "yobbuRider") app.innerHTML = viewYobbuRider(), bindYobbuRider();
+  else if(v === "yobbuVerify") app.innerHTML = viewYobbuVerify(), bindYobbuVerify();
   else if(v === "antiarnaque") app.innerHTML = viewAnti(), bindAnti();
   else if(v === "scam") app.innerHTML = viewScam(), bindScam();
   else if(v === "contrats") app.innerHTML = viewContrats(), bindContrats();
@@ -4516,7 +4787,7 @@ function proofCanonical(m){
      printed on the document and in the preview card. */
 var PROOF_VERIFY_BASE = "https://samapreuve.com/?v=";
 var PROOF_TYPE_CODES = {plainte:"p", cession:"c", dette:"d", quittance:"q",
-  etat:"e", reclamation:"r", document:"o", tontine:"t"};
+  etat:"e", reclamation:"r", document:"o", tontine:"t", livreur:"l"};
 var PROOF_CODE_TYPES = {};
 Object.keys(PROOF_TYPE_CODES).forEach(function(k){
   PROOF_CODE_TYPES[PROOF_TYPE_CODES[k]] = k;
@@ -6716,11 +6987,12 @@ function bindGuide(){
    No dispatch server, no accounts, no in-app payment in this version:
    fair-price estimate + WhatsApp order + WhatsApp live-location tracking.
    Rider profiles and the last order live in localStorage on this phone. */
-/* TODO (Aliou): put the Sama Preuve admin WhatsApp number here in
-   international format without "+" (e.g. "22177XXXXXXX") so riders can
-   send their verification request straight to the team. While it is
-   empty, the app asks riders to copy their request and keep it ready. */
-var ADMIN_WHATSAPP = "";
+/* Sama Preuve admin contacts (owner-confirmed): rider verification
+   dossiers are sent here. WhatsApp in international format without
+   "+"; the dossier PDF itself is attached manually by the rider in
+   WhatsApp / email — a wa.me or mailto link can only prefill text. */
+var ADMIN_WHATSAPP = "393892327206";
+var ADMIN_EMAIL = "seckaliou2000@gmail.com";
 var QUARTIERS = [
   {id:"plateau", name:"Plateau", lat:14.672, lon:-17.434},
   {id:"medina", name:"Médina", lat:14.681, lon:-17.451},
@@ -6858,20 +7130,433 @@ function riderById(id){
   return null;
 }
 function riderSummary(r, forAdmin){
+  if(forAdmin) return riderAdminSummary(r, null);
   var lines = [];
-  if(forAdmin) lines.push("Bonjour l'équipe Sama Preuve, je suis livreur et je demande la publication / vérification de mon profil Sama Yobbu.", "");
   lines.push(
     "Sama Yobbu — livreur : " + r.name,
-    "Véhicule : " + ({moto:"Moto", scooter:"Scooter", other:"Autre deux-roues"}[r.vehicle] || r.vehicle),
+    "Véhicule : " + ({moto:"Moto", scooter:"Scooter", other:"Autre deux-roues"}[r.vehicle] || r.vehicle)
+  );
+  if(r.plate) lines.push("Plaque de la moto : " + r.plate);
+  if(riderStatus(r) === "verified"){
+    var rv = riderVerify(r);
+    lines.push("✓ Livreur vérifié Sama Preuve (identité + moto contrôlées" +
+      (rv.approvalRef ? ", réf. " + rv.approvalRef : "") + ")");
+  }
+  lines.push(
     "Quartiers : " + r.zones.map(quartierName).join(", "),
     "WhatsApp : " + r.phone
   );
   if(r.basePrice) lines.push("Prix de départ : " + fmtFCFA(r.basePrice));
   if(r.priceNote) lines.push("Mes prix : " + r.priceNote);
   if(r.hours) lines.push("Horaires : " + r.hours);
-  if(forAdmin) lines.push("", "Je sais que l'inscription est gratuite pendant le lancement et qu'aucun paiement ne m'est demandé maintenant.");
-  else lines.push("", "Commandez-moi par WhatsApp — partage de localisation en direct pendant la course.");
+  lines.push("", "Commandez-moi par WhatsApp — partage de localisation en direct pendant la course.");
   return lines.join("\n");
+}
+/* ---- Rider ID verification (CNI dossier) ----
+   A livreur becomes "vérifié" only after the Sama Preuve team has
+   manually checked: CNI front + back, selfie holding the CNI, moto
+   photo with readable plate, legal name and plate matching the
+   profile. The dossier is kept by the team so it can cooperate with
+   the authorities if something goes wrong on a trip. On the phone,
+   ID photos live only in localStorage: never in the public card,
+   the shared summary or the exported backup. */
+var RIDER_PHOTO_KEYS = ["cniFront","cniBack","selfie","platePhoto"];
+function riderVerify(r){
+  if(!r.verify || typeof r.verify !== "object")
+    r.verify = {status:"none", sentDate:"", approvalDate:"", approvalRef:"",
+      consent:false, consentDate:"", photos:{}, proofCode:"", proofDate:"",
+      proofHash:"", proofCanon:""};
+  if(!r.verify.photos) r.verify.photos = {};
+  return r.verify;
+}
+function riderStatus(r){ return riderVerify(r).status || "none"; }
+function riderVerifyProgress(r){
+  var v = riderVerify(r);
+  var profile = !!(r.legalName && r.legalName.trim() && r.plate && r.plate.trim());
+  var photos = RIDER_PHOTO_KEYS.filter(function(k){ return !!v.photos[k]; }).length;
+  var done = (profile ? 1 : 0) + photos + (v.consent ? 1 : 0);
+  return {profile:profile, photos:photos, consent:!!v.consent,
+    done:done, total:6, complete:profile && photos === 4 && !!v.consent};
+}
+function riderProofMeta(r){
+  var v = riderVerify(r);
+  ensureProofCode(v);
+  return {type:"livreur", date:v.proofDate,
+    a:(r.legalName || r.name || "").trim(), b:(r.plate || "").trim(),
+    amount:"",
+    ref:["WhatsApp " + r.phone,
+      r.zones.map(quartierName).join(", ")].filter(Boolean).join(" · ")};
+}
+function riderAdminSummary(r, proof){
+  var v = riderVerify(r);
+  var lines = [
+    "Bonjour l'équipe Sama Preuve, je suis livreur et je demande la vérification de mon identité (dossier Sama Yobbu).",
+    "",
+    "Nom légal (CNI) : " + (r.legalName || r.name),
+    "Nom affiché : " + r.name
+  ];
+  if(r.dob) lines.push("Date de naissance : " + fmtDateFr(r.dob));
+  lines.push(
+    "Plaque de la moto : " + (r.plate || "—"),
+    "Véhicule : " + ({moto:"Moto", scooter:"Scooter", other:"Autre deux-roues"}[r.vehicle] || r.vehicle),
+    "Quartiers : " + r.zones.map(quartierName).join(", "),
+    "WhatsApp : " + r.phone
+  );
+  if(r.basePrice) lines.push("Prix de départ : " + fmtFCFA(r.basePrice));
+  if(r.hours) lines.push("Horaires : " + r.hours);
+  lines.push("",
+    "Je joins à ce message le dossier PDF (CNI recto et verso, selfie tenant ma CNI, photo de ma moto avec plaque).",
+    "J'accepte que ces photos soient utilisées uniquement pour vérifier mon identité et, en cas d'incident, pour coopérer avec les autorités. Elles ne doivent jamais être publiées.",
+    "Je sais que l'inscription est gratuite pendant le lancement et qu'aucun paiement ne m'est demandé maintenant."
+  );
+  if(proof && proof.code){
+    lines.push("", "Preuve QR du dossier : " + proof.code,
+      "Vérifier : " + proof.payload);
+  } else if(v.proofCode){
+    lines.push("", "Preuve QR du dossier : " + v.proofCode);
+  }
+  return lines.join("\n");
+}
+function riderDossierLetter(r){
+  var v = riderVerify(r);
+  var lines = [
+    "Dossier de vérification livreur — Sama Yobbu",
+    "Sama Preuve · samapreuve.com",
+    "",
+    "Date du dossier : " + fmtDateFr(todayISO()),
+    "",
+    "Nom légal (comme sur la carte d'identité) : " + (r.legalName || r.name),
+    "Nom affiché sur le profil : " + r.name
+  ];
+  if(r.dob) lines.push("Date de naissance : " + fmtDateFr(r.dob));
+  lines.push(
+    "Plaque d'immatriculation de la moto : " + (r.plate || "—"),
+    "Véhicule : " + ({moto:"Moto", scooter:"Scooter", other:"Autre deux-roues"}[r.vehicle] || r.vehicle),
+    "Numéro WhatsApp : " + r.phone,
+    "Quartiers couverts : " + r.zones.map(quartierName).join(", ")
+  );
+  if(r.basePrice) lines.push("Prix de départ : " + fmtFCFA(r.basePrice));
+  if(r.priceNote) lines.push("Prix par trajet : " + r.priceNote);
+  if(r.hours) lines.push("Horaires : " + r.hours);
+  lines.push("",
+    "Pièces jointes à ce dossier :",
+    "1. Carte d'identité (CNI) — recto",
+    "2. Carte d'identité (CNI) — verso",
+    "3. Selfie du livreur tenant sa CNI",
+    "4. Photo de la moto avec plaque d'immatriculation lisible",
+    "",
+    "Contrôles demandés à l'équipe Sama Preuve : le nom légal correspond à la CNI ; le selfie correspond à la photo de la CNI ; la plaque photographiée correspond à la plaque déclarée ci-dessus ; le numéro WhatsApp répond.",
+    "",
+    "Consentement du livreur" + (v.consentDate ? " (donné le " + fmtDateFr(v.consentDate) + ")" : "") + " :",
+    "« J'accepte que mes photos d'identité (CNI recto et verso, selfie) et la photo de ma moto soient utilisées uniquement pour vérifier mon identité de livreur et, en cas d'incident pendant une course, pour coopérer avec les autorités. Elles ne seront jamais publiées : mon profil public montre seulement mon nom, mes quartiers et ma plaque. »",
+    "",
+    "Ce dossier est confidentiel : il est destiné uniquement à l'équipe Sama Preuve. Ne le partagez jamais publiquement.",
+    "",
+    "Signature du livreur : ______________________________",
+    "",
+    "Réservé à l'équipe Sama Preuve :  □ Approuvé   □ Refusé",
+    "Référence d'approbation : ______________________________",
+    "Date et signature : ______________________________"
+  );
+  return lines.join("\n");
+}
+function exportRiderDossierPdf(r){
+  var v = riderVerify(r);
+  return ensureProof(v, riderProofMeta(r)).then(function(proof){
+    save();
+    var captions = {
+      cniFront:"1 · Carte d'identité (CNI) — recto",
+      cniBack:"2 · Carte d'identité (CNI) — verso",
+      selfie:"3 · Selfie du livreur tenant sa CNI",
+      platePhoto:"4 · Moto avec plaque d'immatriculation lisible"
+    };
+    var images = RIDER_PHOTO_KEYS.filter(function(k){ return !!v.photos[k]; })
+      .map(function(k){ return {data:v.photos[k], caption:captions[k]}; });
+    var bytes = buildComplaintPdf(riderDossierLetter(r), images, "fr", null, proof);
+    downloadBlob(new Blob([bytes], {type:"application/pdf"}),
+      "sama-preuve-dossier-livreur-" + proof.code + ".pdf");
+    return proof;
+  });
+}
+function riderStatusPill(r){
+  var v = riderVerify(r), st = riderStatus(r);
+  if(st === "verified")
+    return '<span class="pill pill-green">'+ic("shield",13)+" "+t("riderVerifiedPill")+"</span>";
+  if(st === "sent")
+    return '<span class="pill pill-amber">'+ic("clock",13)+" "+
+      t("riderSentPill",{d:esc(fmtDate(v.sentDate || todayISO()))})+"</span>";
+  if(st === "refused")
+    return '<span class="pill pill-red">'+ic("alert",13)+" "+t("riderRefusedPill")+"</span>";
+  return '<span class="pill pill-amber">'+ic("shield",13)+" "+t("riderLocalPill")+"</span>";
+}
+function viewYobbuVerify(){
+  var r = riderById(state.verifyRiderId) || state.yobbuRiders[0];
+  if(!r){
+    return '<button type="button" class="back-btn" id="rvBackBtn">'+ic("back",17)+" "+t("back")+"</button>"+
+      '<section class="card"><p style="margin:0;line-height:1.65;font-weight:700">'+t("ridersEmptyText")+"</p>"+
+      '<div class="cta"><button type="button" class="btn btn-wa" id="rvCreateBtn">'+ic("bike")+" "+t("riderCtaBtn")+"</button></div></section>";
+  }
+  state.verifyRiderId = r.id;
+  var v = riderVerify(r), st = riderStatus(r), prog = riderVerifyProgress(r);
+  var pct = Math.round(prog.done / prog.total * 100);
+  var statusText = st === "verified"
+      ? t("rvApprovedOn",{d:esc(fmtDate(v.approvalDate || todayISO()))}) +
+        (v.approvalRef ? "<br>"+t("rvApprovalRefLine",{r:esc(v.approvalRef)}) : "")
+    : st === "sent" ? t("rvSentOn",{d:esc(fmtDate(v.sentDate || todayISO()))})
+    : st === "refused" ? t("rvRefusedText")
+    : t("rvStatusNoneText");
+  function checkRow(ok, label, value){
+    return '<div class="rv-check'+(ok ? " ok" : "")+'"><span class="cic">'+
+      ic(ok ? "check" : "clock",14)+'</span><span>'+esc(label)+" : <b>"+
+      (value ? esc(value) : esc(t("rvMissing")))+"</b></span></div>";
+  }
+  var html = '<button type="button" class="back-btn" id="rvBackBtn">'+ic("back",17)+" "+t("back")+"</button>"+
+  '<div class="page-head"><div><h1>'+t("riderVerifyTitle")+"</h1><p>"+t("riderVerifyText")+"</p></div></div>"+
+  '<section class="card yob-section"><h2>'+ic("shield",20)+" "+t("rvStatusTitle")+" — "+esc(r.name)+"</h2>"+
+    "<p>"+riderStatusPill(r)+"</p>"+
+    '<p style="line-height:1.65;font-weight:600;color:var(--muted)">'+statusText+"</p>"+
+    '<div class="rv-progress" role="progressbar" aria-valuenow="'+prog.done+'" aria-valuemin="0" aria-valuemax="'+prog.total+'"><span style="width:'+pct+'%"></span></div>'+
+    '<p class="hint" style="margin:0">'+t("rvProgress",{n:prog.done,total:prog.total})+"</p>"+
+    '<p style="line-height:1.65;margin:12px 0 0">'+t("rvIntro")+"</p>"+
+    '<p class="est-note">'+t("rvBadgeNote")+"</p></section>";
+
+  html += '<section class="card yob-section"><h2>'+ic("users",20)+" "+t("rvProfileTitle")+"</h2>"+
+    checkRow(!!(r.legalName && r.legalName.trim()), t("rvLegal"), r.legalName) +
+    checkRow(!!(r.plate && r.plate.trim()), t("rvPlate"), r.plate) +
+    checkRow(!!normPhone(r.phone), t("rvWhatsApp"), r.phone) +
+    checkRow(r.zones.length > 0, t("rvZones"), r.zones.map(quartierName).join(", ")) +
+    '<div style="margin-top:14px"><button type="button" class="btn btn-ghost" id="rvEditProfileBtn">'+
+      ic("edit",16)+" "+t("rvEditProfile")+"</button></div></section>";
+
+  html += '<section class="card yob-section"><h2>'+ic("camera",20)+" "+t("rvPhotosTitle")+"</h2>"+
+    '<p class="sub">'+t("rvPhotosSub")+"</p>"+
+    '<div class="rv-grid">'+RIDER_PHOTO_KEYS.map(function(k){
+      var photo = v.photos[k];
+      return '<article class="rv-slot'+(photo ? " done" : "")+'"><h3>'+ic("camera",17)+" "+
+        t("rvPhoto_" + k)+' <span class="pill '+(photo ? "pill-green" : "pill-amber")+'">'+
+        t(photo ? "rvPhotoDone" : "rvPhotoMissing")+"</span></h3>"+
+        "<p>"+t("rvGuide_" + k)+"</p>"+
+        (photo ? '<img src="'+esc(photo)+'" alt="'+esc(t("rvPhoto_" + k))+'">' : "")+
+        '<div class="rv-actions">'+
+          '<button type="button" class="btn '+(photo ? "btn-ghost" : "btn-wa")+' btn-sm" data-rv-photo="'+k+'">'+
+            ic("camera",15)+" "+t(photo ? "rvRetake" : "rvAddPhoto")+"</button>"+
+          (k === "cniFront" || k === "cniBack"
+            ? '<button type="button" class="btn btn-ghost btn-sm" data-rv-scan="'+k+'">'+ic("scan",15)+" "+t("rvScan")+"</button>" : "")+
+          (photo ? '<button type="button" class="btn btn-danger btn-sm" data-rv-remove="'+k+'">'+t("rvRemove")+"</button>" : "")+
+        "</div>"+
+        '<input type="file" class="hidden" accept="image/*" capture="'+(k === "selfie" ? "user" : "environment")+
+          '" data-rv-input="'+k+'" aria-hidden="true" tabindex="-1">'+
+      "</article>";
+    }).join("")+"</div></section>";
+
+  html += '<section class="card yob-section"><h2>'+ic("shield",20)+" "+t("rvConsentTitle")+"</h2>"+
+    '<label class="rv-consent"><input type="checkbox" id="rvConsentBox" aria-label="'+esc(t("rvConsentTitle"))+'"'+(v.consent ? " checked" : "")+
+      '><span>'+t("rvConsent")+"</span></label>"+
+    '<p class="rv-warn">'+t("rvPrivacyWarn")+"</p></section>";
+
+  html += '<section class="card yob-section"><h2>'+ic("chat",20)+" "+t("rvSendTitle")+"</h2>"+
+    '<p class="sub">'+t("rvSendSub")+"</p>"+
+    '<div class="field"><label for="rvSummaryText">'+t("rvSummaryLabel")+"</label>"+
+      '<textarea class="msg-preview" id="rvSummaryText" readonly style="min-height:190px">'+
+      esc(riderAdminSummary(r, null))+"</textarea></div>"+
+    '<p id="rvError" role="status" style="color:var(--red);font-weight:800;margin:0 0 12px"></p>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+      '<button type="button" class="btn btn-primary" id="rvPdfBtn">'+ic("download")+" "+t("rvDownloadPdf")+"</button>"+
+      '<a class="btn btn-wa" id="rvSendWa" target="_blank" rel="noopener noreferrer" href="'+
+        esc(waLink(normPhone(ADMIN_WHATSAPP), riderAdminSummary(r, null)))+'">'+
+        ic("chat")+" "+t("riderVerifySendAdmin")+"</a>"+
+      '<a class="btn btn-ghost" id="rvSendEmail" href="'+
+        esc("mailto:" + ADMIN_EMAIL + "?subject=" +
+          encodeURIComponent("Sama Yobbu — dossier de vérification livreur : " + (r.legalName || r.name)) +
+          "&body=" + encodeURIComponent(riderAdminSummary(r, null)))+'">'+
+        ic("chat")+" "+t("rvSendEmail")+"</a>"+
+      '<button type="button" class="btn btn-ghost" id="rvCopyBtn">'+ic("file")+" "+t("rvCopySummary")+"</button>"+
+      (st !== "verified"
+        ? '<button type="button" class="btn btn-ghost" id="rvMarkSentBtn">'+ic("check")+" "+t("rvMarkSent")+"</button>" : "")+
+    "</div></section>";
+
+  html += '<section class="card yob-section"><h2>'+ic("check",20)+" "+t("rvDecisionTitle")+"</h2>"+
+    '<p class="sub">'+t("rvDecisionText")+"</p>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="rvApprovalDate">'+t("rvApprovalDate")+"</label>"+
+        '<input id="rvApprovalDate" type="date" aria-label="'+esc(t("rvApprovalDate"))+'" value="'+esc(v.approvalDate || todayISO())+'"></div>'+
+      '<div class="field"><label for="rvApprovalRef">'+t("rvApprovalRef")+"</label>"+
+        '<input id="rvApprovalRef" type="text" aria-label="'+esc(t("rvApprovalRef"))+'" value="'+esc(v.approvalRef)+
+        '" placeholder="'+esc(t("rvApprovalRefPh"))+'"></div>'+
+    "</div>"+
+    '<p id="rvDecisionError" role="status" style="color:var(--red);font-weight:800;margin:0 0 12px"></p>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+      '<button type="button" class="btn btn-wa" id="rvApproveBtn">'+ic("shield")+" "+t("rvApproveBtn")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="rvRefuseBtn">'+t("rvRefuseBtn")+"</button>"+
+      (st === "verified" || st === "refused"
+        ? '<button type="button" class="btn btn-ghost" id="rvResetBtn">'+t("rvResetStatus")+"</button>" : "")+
+    "</div>"+
+    '<div style="margin-top:20px;border-top:1px solid var(--line);padding-top:16px">'+
+      '<button type="button" class="btn btn-danger" id="rvDeleteBtn">'+ic("trash")+" "+t("rvDeleteData")+"</button>"+
+    "</div></section>";
+  return html;
+}
+function bindYobbuVerify(){
+  var r = riderById(state.verifyRiderId) || state.yobbuRiders[0];
+  function leave(){ state.yobbuScroll = "yob-riders"; go("yobbu"); }
+  var back = document.getElementById("rvBackBtn");
+  if(back) back.addEventListener("click", leave);
+  var create = document.getElementById("rvCreateBtn");
+  if(create){
+    create.addEventListener("click", function(){
+      state.editingRiderId = null; state.riderDraftPhoto = undefined; go("yobbuRider");
+    });
+    return;
+  }
+  if(!r) return;
+  var v = riderVerify(r);
+  document.getElementById("rvEditProfileBtn").addEventListener("click", function(){
+    state.editingRiderId = r.id; state.riderDraftPhoto = undefined; go("yobbuRider");
+  });
+  function setPhoto(key, dataUrl){
+    var old = v.photos[key];
+    v.photos[key] = dataUrl;
+    if(!save()){ v.photos[key] = old; toast(t("rvStorageErr")); return; }
+    render();
+  }
+  document.querySelectorAll("[data-rv-photo]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var input = document.querySelector('[data-rv-input="' + b.getAttribute("data-rv-photo") + '"]');
+      if(input) input.click();
+    });
+  });
+  document.querySelectorAll("[data-rv-input]").forEach(function(input){
+    input.addEventListener("change", function(){
+      var key = input.getAttribute("data-rv-input");
+      var fileObj = input.files[0]; input.value = "";
+      if(!fileObj) return;
+      if(!/^image\//.test(fileObj.type)){ toast(t("errFileType")); return; }
+      var url = URL.createObjectURL(fileObj);
+      var img = new Image();
+      img.onload = function(){
+        var max = 1200;
+        var scale = Math.min(1, max / Math.max(img.width, img.height));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        setPhoto(key, canvas.toDataURL("image/jpeg", 0.82));
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); toast(t("errFileType")); };
+      img.src = url;
+    });
+  });
+  document.querySelectorAll("[data-rv-scan]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var key = b.getAttribute("data-rv-scan");
+      openScanner({
+        multi: false,
+        onPage: function(dataUrl){ setPhoto(key, dataUrl); },
+        onFallback: function(){
+          var input = document.querySelector('[data-rv-input="' + key + '"]');
+          if(input) input.click();
+        }
+      });
+    });
+  });
+  document.querySelectorAll("[data-rv-remove]").forEach(function(b){
+    b.addEventListener("click", function(){ setPhoto(b.getAttribute("data-rv-remove"), null); });
+  });
+  document.getElementById("rvConsentBox").addEventListener("change", function(){
+    v.consent = this.checked;
+    v.consentDate = this.checked ? todayISO() : "";
+    if(!save()) toast(t("rvStorageErr"));
+    render();
+  });
+  /* Seal the proof and refresh summary + send links with its QR link. */
+  ensureProof(v, riderProofMeta(r)).then(function(proof){
+    save();
+    var summary = riderAdminSummary(r, proof);
+    var ta = document.getElementById("rvSummaryText");
+    if(ta) ta.value = summary;
+    var wa = document.getElementById("rvSendWa");
+    if(wa) wa.href = waLink(normPhone(ADMIN_WHATSAPP), summary);
+    var em = document.getElementById("rvSendEmail");
+    if(em) em.href = "mailto:" + ADMIN_EMAIL + "?subject=" +
+      encodeURIComponent("Sama Yobbu — dossier de vérification livreur : " +
+        (r.legalName || r.name) + " (" + proof.code + ")") +
+      "&body=" + encodeURIComponent(summary);
+  }).catch(function(){ /* summary without proof link still sends */ });
+  function gate(){
+    var prog = riderVerifyProgress(r);
+    var err = document.getElementById("rvError");
+    var msg = !prog.profile ? t("rvErrProfile")
+      : prog.photos < 4 ? t("rvErrPhotos")
+      : !prog.consent ? t("rvErrConsent") : "";
+    if(err) err.textContent = msg;
+    if(msg && err) err.scrollIntoView({behavior:"smooth", block:"center"});
+    return !msg;
+  }
+  function markSent(){
+    if(riderStatus(r) !== "verified"){
+      v.status = "sent"; v.sentDate = todayISO();
+      save();
+    }
+  }
+  document.getElementById("rvPdfBtn").addEventListener("click", function(){
+    if(!gate()) return;
+    exportRiderDossierPdf(r).catch(function(){ toast(t("pdfError")); });
+  });
+  ["rvSendWa","rvSendEmail"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener("click", function(ev){
+      if(!gate()){ ev.preventDefault(); return; }
+      markSent();
+      setTimeout(render, 400);
+    });
+  });
+  document.getElementById("rvCopyBtn").addEventListener("click", function(){
+    if(!gate()) return;
+    var ta = document.getElementById("rvSummaryText");
+    copyText(ta ? ta.value : riderAdminSummary(r, null), t("summaryCopied"));
+  });
+  var markBtn = document.getElementById("rvMarkSentBtn");
+  if(markBtn) markBtn.addEventListener("click", function(){
+    if(!gate()) return;
+    markSent(); render(); toast(t("rvMarkedSentToast"));
+  });
+  document.getElementById("rvApproveBtn").addEventListener("click", function(){
+    var ref = document.getElementById("rvApprovalRef").value.trim();
+    var date = document.getElementById("rvApprovalDate").value;
+    var err = document.getElementById("rvDecisionError");
+    if(!ref){ err.textContent = t("rvErrApproval"); return; }
+    v.status = "verified"; v.approvalRef = ref;
+    v.approvalDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : todayISO();
+    if(!v.sentDate) v.sentDate = v.approvalDate;
+    if(!save()){ err.textContent = t("rvStorageErr"); return; }
+    render(); toast(t("rvVerifiedToast"));
+  });
+  document.getElementById("rvRefuseBtn").addEventListener("click", function(){
+    v.status = "refused";
+    if(!save()){ toast(t("rvStorageErr")); return; }
+    render(); toast(t("rvRefusedToast"));
+  });
+  var resetBtn = document.getElementById("rvResetBtn");
+  if(resetBtn) resetBtn.addEventListener("click", function(){
+    v.status = "sent"; v.approvalRef = ""; v.approvalDate = "";
+    if(!v.sentDate) v.sentDate = todayISO();
+    save(); render();
+  });
+  document.getElementById("rvDeleteBtn").addEventListener("click", function(){
+    showModal({
+      title: t("rvDeleteTitle"), text: t("rvDeleteText"),
+      actions: [
+        {label: t("confirmDelete"), cls:"btn-danger", fn:function(){
+          r.verify = {status:"none", sentDate:"", approvalDate:"", approvalRef:"",
+            consent:false, consentDate:"", photos:{cniFront:null,cniBack:null,selfie:null,platePhoto:null},
+            proofCode:"", proofDate:"", proofHash:"", proofCanon:""};
+          save(); closeModal(); render(); toast(t("rvDeletedToast"));
+        }},
+        {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
+      ]
+    });
+  });
 }
 function quartierOptions(selected){
   return QUARTIERS.map(function(q){
@@ -6897,9 +7582,10 @@ function riderCard(r){
     '<div class="rider-head"><span class="rider-avatar">'+avatar+"</span>"+
       "<span><h3>"+esc(r.name)+'</h3><span class="meta">'+ic("bike",14)+" "+t("veh_" + r.vehicle)+
         (r.basePrice ? " · "+t("riderFromPrice",{n:fmtFCFA(r.basePrice)}) : "")+
+        (r.plate ? "<br>"+t("riderPlateLine",{p:esc(r.plate)}) : "")+
         (r.hours ? "<br>"+t("riderHours",{h:esc(r.hours)}) : "")+
       "</span></span></div>"+
-    '<span class="pill pill-amber">'+ic("shield",13)+" "+t("riderLocalPill")+"</span>"+
+    riderStatusPill(r)+
     '<div class="zone-pills">'+r.zones.map(function(z){
       return '<span class="pill pill-blue">'+ic("pin",12)+" "+esc(quartierName(z))+"</span>";
     }).join("")+"</div>"+
@@ -6908,7 +7594,8 @@ function riderCard(r){
       '<button type="button" class="btn btn-wa btn-sm" data-rider-order="'+esc(r.id)+'">'+ic("chat",16)+" "+t("riderOrderBtn")+"</button>"+
       (phone ? '<a class="btn btn-ghost btn-sm" href="tel:+'+phone+'">'+ic("call",16)+" "+t("riderCall")+"</a>" : "")+
       '<button type="button" class="btn btn-ghost btn-sm" data-rider-share="'+esc(r.id)+'">'+ic("share",16)+" "+t("shareProfile")+"</button>"+
-      '<button type="button" class="btn btn-ghost btn-sm" data-rider-verify="'+esc(r.id)+'">'+ic("shield",16)+" "+t("requestRiderVerify")+"</button>"+
+      '<button type="button" class="btn btn-ghost btn-sm" data-rider-verify="'+esc(r.id)+'">'+ic("shield",16)+" "+
+        t(riderStatus(r) === "verified" ? "riderVerifyBtnVerified" : "requestRiderVerify")+"</button>"+
       '<button type="button" class="btn btn-ghost btn-sm" data-rider-edit="'+esc(r.id)+'">'+ic("edit",16)+" "+t("edit")+"</button>"+
       '<button type="button" class="btn btn-danger btn-sm" data-rider-delete="'+esc(r.id)+'" aria-label="'+esc(t("deleteRiderTitle"))+'">'+ic("trash",16)+"</button>"+
     "</div></article>";
@@ -6995,7 +7682,9 @@ function viewYobbu(){
       '<div class="field"><label for="ordRider">'+t("ordRider")+'</label><select id="ordRider">'+
         '<option value="">'+t("ordRiderChoose")+"</option>"+
         state.yobbuRiders.map(function(r){
-          return '<option value="'+esc(r.id)+'"'+(r.id === o.riderId ? " selected" : "")+">"+esc(r.name)+" · "+esc(r.phone)+"</option>";
+          return '<option value="'+esc(r.id)+'"'+(r.id === o.riderId ? " selected" : "")+">"+
+            (riderStatus(r) === "verified" ? "✓ " : "")+esc(r.name)+
+            (r.plate ? " · "+esc(r.plate) : "")+" · "+esc(r.phone)+"</option>";
         }).join("")+
       '</select><p class="hint">'+t("ordRiderNote")+"</p></div>"+
     "</div>"+
@@ -7020,6 +7709,7 @@ function viewYobbu(){
   html += '<section class="yob-section" id="yob-riders">'+
     '<h2 class="section-title" style="margin-top:0">'+ic("users",21)+" "+t("dirTitle")+"</h2>"+
     '<p style="color:var(--muted);line-height:1.6;margin:-6px 0 16px;font-weight:600">'+t("dirSub")+"</p>"+
+    '<div class="trust-card"><h3>'+ic("shield",19)+" "+t("trustTitle")+"</h3><p>"+t("trustText")+"</p></div>"+
     "<h3 style=\"font-size:17px;margin:0 0 6px;color:var(--blue-dark)\">"+t("partnerTitle")+"</h3>"+
     '<p style="color:var(--muted);line-height:1.6;margin:0 0 14px;font-size:14px;font-weight:600">'+t("partnerNote")+"</p>"+
     '<div class="svc-grid">'+PARTNER_SERVICES.map(function(s){
@@ -7050,7 +7740,7 @@ function viewYobbu(){
   html += '<section class="card yob-section" id="yob-safety"><h2>'+ic("shield",20)+" "+t("safetyTitle")+"</h2>"+
     '<p class="sub">'+t("safetySub")+"</p>"+
     '<ul class="check-list">'+
-      ["safety1","safety2","safety3","safety4","safety5","safety6"].map(function(k){
+      ["safety7","safety1","safety2","safety3","safety4","safety5","safety6"].map(function(k){
         return '<li><span class="cic">'+ic("check",14)+"</span><span>"+t(k)+"</span></li>";
       }).join("")+
     "</ul>"+
@@ -7089,20 +7779,16 @@ function validateYobbuOrder(){
   return !msg;
 }
 function showRiderShareModal(r, verify){
-  var summary = riderSummary(r, !!verify);
+  if(verify){ state.verifyRiderId = r.id; go("yobbuVerify"); return; }
+  var summary = riderSummary(r, false);
   var overlay = document.getElementById("overlay");
   overlay.innerHTML = '<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-label="'+
-    esc(verify ? t("riderVerifyTitle") : t("shareProfile"))+'">'+
-    "<h2>"+esc(verify ? t("riderVerifyTitle") : t("shareProfile"))+"</h2>"+
-    (verify ? "<p>"+t("riderVerifyText")+"</p>" : "")+
+    esc(t("shareProfile"))+'">'+
+    "<h2>"+esc(t("shareProfile"))+"</h2>"+
     '<textarea class="msg-preview" id="riderSummaryText" readonly style="min-height:170px">'+esc(summary)+"</textarea>"+
     '<div class="cta">'+
-      (verify && ADMIN_WHATSAPP
-        ? '<a class="btn btn-wa btn-block" target="_blank" rel="noopener noreferrer" href="'+
-            esc(waLink(normPhone(ADMIN_WHATSAPP), summary))+'">'+ic("chat")+" "+esc(t("riderVerifySendAdmin"))+"</a>"
-        : "")+
       '<button type="button" class="btn btn-primary btn-block" id="riderCopyBtn">'+ic("file")+" "+
-        esc(verify ? t("riderVerifyCopy") : t("shareProfile"))+"</button>"+
+        esc(t("shareProfile"))+"</button>"+
       '<a class="btn btn-ghost btn-block" target="_blank" rel="noopener noreferrer" href="'+
         esc(waLink(null, summary))+'">'+ic("chat")+" WhatsApp</a>"+
       '<button type="button" class="btn btn-ghost btn-block" id="riderModalClose">'+esc(t("cancel"))+"</button>"+
@@ -7140,7 +7826,7 @@ function bindRiderCards(){
   document.querySelectorAll("[data-rider-verify]").forEach(function(b){
     b.addEventListener("click", function(){
       var r = riderById(b.getAttribute("data-rider-verify"));
-      if(r) showRiderShareModal(r, true);
+      if(r){ state.verifyRiderId = r.id; go("yobbuVerify"); }
     });
   });
   document.querySelectorAll("[data-rider-edit]").forEach(function(b){
@@ -7251,7 +7937,7 @@ function bindYobbu(){
 }
 function viewYobbuRider(){
   var editing = riderById(state.editingRiderId);
-  var r = editing || {name:"", phone:"", vehicle:"moto", zones:[], basePrice:"", priceNote:"", hours:"", photo:null};
+  var r = editing || {name:"", legalName:"", dob:"", plate:"", phone:"", vehicle:"moto", zones:[], basePrice:"", priceNote:"", hours:"", photo:null};
   var photo = state.riderDraftPhoto !== undefined ? state.riderDraftPhoto : r.photo;
   var initials = (r.name || "?").trim().split(/\s+/).slice(0,2).map(function(w){ return w.charAt(0).toUpperCase(); }).join("");
   return '<button type="button" class="back-btn" id="riderBackBtn">'+ic("back",17)+" "+t("back")+"</button>"+
@@ -7272,6 +7958,17 @@ function viewYobbuRider(){
       '<div class="field"><label for="rfPhone">'+t("rfPhone")+'</label>'+
         '<input id="rfPhone" type="tel" inputmode="tel" value="'+esc(r.phone)+'" placeholder="'+esc(t("rfPhonePh"))+'" autocomplete="tel"></div>'+
     "</div>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="rfLegalName">'+t("rfLegalName")+'</label>'+
+        '<input id="rfLegalName" type="text" value="'+esc(r.legalName || "")+'" placeholder="'+esc(t("rfLegalNamePh"))+'" autocomplete="name">'+
+        '<p class="hint">'+t("rfLegalHint")+"</p></div>"+
+      '<div class="field"><label for="rfDob">'+t("rfDob")+'</label>'+
+        '<input id="rfDob" type="date" value="'+esc(r.dob || "")+'">'+
+        '<p class="hint">'+t("rfDobHint")+"</p></div>"+
+    "</div>"+
+    '<div class="field"><label for="rfPlate">'+t("rfPlate")+'</label>'+
+      '<input id="rfPlate" type="text" value="'+esc(r.plate || "")+'" placeholder="'+esc(t("rfPlatePh"))+'" style="text-transform:uppercase" autocomplete="off">'+
+      '<p class="hint">'+t("rfPlateHint")+"</p></div>"+
     '<div class="grid2">'+
       '<div class="field"><label for="rfVehicle">'+t("rfVehicle")+'</label><select id="rfVehicle">'+
         ["moto","scooter","other"].map(function(v){
@@ -7352,6 +8049,9 @@ function bindYobbuRider(){
     ev.preventDefault();
     var err = document.getElementById("riderFormError");
     var name = document.getElementById("rfName").value.trim();
+    var legalName = document.getElementById("rfLegalName").value.trim();
+    var dob = document.getElementById("rfDob").value;
+    var plate = document.getElementById("rfPlate").value.trim().toUpperCase().replace(/\s+/g, " ");
     var phoneRaw = document.getElementById("rfPhone").value.trim();
     var zones = [];
     document.querySelectorAll("[data-zone]").forEach(function(box){
@@ -7359,13 +8059,14 @@ function bindYobbuRider(){
     });
     function fail(msg){ err.textContent = msg; err.scrollIntoView({behavior:"smooth", block:"center"}); }
     if(!name){ fail(t("rfErrName")); return; }
+    if(dob && (!/^\d{4}-\d{2}-\d{2}$/.test(dob) || dob > todayISO())){ fail(t("rfErrDob")); return; }
     if(!normPhone(phoneRaw)){ fail(t("rfErrPhone")); return; }
     if(!zones.length){ fail(t("rfErrZones")); return; }
     var existing = riderById(state.editingRiderId);
     var basePrice = parseInt(document.getElementById("rfBasePrice").value, 10);
-    var rider = {
+    var rider = Object.assign({}, existing || {}, {
       id: existing ? existing.id : uid(),
-      name: name, phone: phoneRaw,
+      name: name, legalName: legalName, dob: dob, plate: plate, phone: phoneRaw,
       vehicle: document.getElementById("rfVehicle").value,
       zones: zones,
       basePrice: isNaN(basePrice) || basePrice <= 0 ? "" : basePrice,
@@ -7373,7 +8074,17 @@ function bindYobbuRider(){
       hours: document.getElementById("rfHours").value.trim(),
       photo: state.riderDraftPhoto !== undefined ? state.riderDraftPhoto : (existing ? existing.photo : null),
       createdAt: existing ? existing.createdAt : Date.now()
-    };
+    });
+    if(!rider.verify) riderVerify(rider);
+    /* Changing the legal name or plate after approval invalidates the
+       badge: the team checked the old identity. Photos/consent stay
+       so the dossier can be resent quickly. */
+    if(existing && (existing.legalName !== legalName || existing.plate !== plate) &&
+       (rider.verify.status === "verified" || rider.verify.status === "sent")){
+      rider.verify.status = "none";
+      rider.verify.approvalRef = ""; rider.verify.approvalDate = "";
+      rider.verify.sentDate = "";
+    }
     if(existing){
       state.yobbuRiders = state.yobbuRiders.map(function(x){ return x.id === rider.id ? rider : x; });
     } else {
@@ -7382,10 +8093,14 @@ function bindYobbuRider(){
     state.yobbuOrder.riderId = rider.id;
     state.editingRiderId = null; state.riderDraftPhoto = undefined;
     if(!save()){ fail(t("docErrStorage")); return; }
-    state.yobbuScroll = "yob-riders";
-    go("yobbu");
     toast(t("rfSavedToast"));
-    setTimeout(function(){ showRiderShareModal(rider, true); }, 350);
+    if(!existing){
+      state.verifyRiderId = rider.id;
+      go("yobbuVerify");
+    } else {
+      state.yobbuScroll = "yob-riders";
+      go("yobbu");
+    }
   });
 }
 
@@ -10787,6 +11502,7 @@ function viewSettings(){
     '<div class="set-row"><div class="grow"><h3>'+t("setInstall")+"</h3><p>"+t("setInstallText")+'</p></div>'+
       '<button type="button" class="btn btn-primary" id="installBtn">'+ic("download")+" "+t("setInstallBtn")+"</button></div>"+
     '<div class="set-row"><div class="grow"><h3>'+t("setExport")+"</h3><p>"+t("setExportText")+
+      "<br>"+t("rvBackupNote")+
       (state.enc ? "<br>"+t("encExportNote") : "")+'</p></div>'+
       '<button type="button" class="btn btn-ghost" id="exportBtn">'+ic("download")+" "+t("setExportBtn")+"</button></div>"+
     '<div class="set-row"><div class="grow"><h3>'+t("setImport")+"</h3><p>"+t("setImportText")+'</p></div>'+
@@ -10950,6 +11666,10 @@ function bindSettings(){
         lockDocuments();
         if(d.demarchesChecks && typeof d.demarchesChecks === "object") state.demarchesChecks = d.demarchesChecks;
         state.yobbuRiders = sanitizeRiders(d.yobbuRiders);
+        state.yobbuRiders.forEach(function(r){
+          if(r.verify) r.verify.photos =
+            {cniFront:null, cniBack:null, selfie:null, platePhoto:null};
+        });
         if(d.yobbuOrder && typeof d.yobbuOrder === "object"){
           ["from","to","pkg","what","pickupDetail","dropDetail","recipientName",
            "recipientPhone","senderPhone","riderId"].forEach(function(k){
@@ -10973,7 +11693,7 @@ function bindSettings(){
       actions: [
         {label: t("confirmDelete"), cls:"btn-danger", fn:function(){
           state.products = []; state.documents = []; state.demarchesChecks = {};
-          state.yobbuRiders = [];
+          state.yobbuRiders = []; state.verifyRiderId = null; state.editingRiderId = null;
           state.yobbuOrder = {from:"plateau", to:"almadies", pkg:"documents", what:"",
             pickupDetail:"", dropDetail:"", recipientName:"", recipientPhone:"",
             senderPhone:"", riderId:""};
@@ -11129,6 +11849,6 @@ window.addEventListener("hashchange", function(){ openVerifyFromUrl(); });
 load();
 if(!openVerifyFromUrl()) render();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
