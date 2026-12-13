@@ -12,21 +12,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Sama Preuve">
-<meta property="og:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
-<meta property="og:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
-<meta property="og:url" content="https://samapreuve.com/">
-<meta property="og:image" content="https://samapreuve.com/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="fr_FR">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
-<meta name="twitter:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
-<meta name="twitter:image" content="https://samapreuve.com/og-image.jpg">
-<link rel="canonical" href="https://samapreuve.com/">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -427,6 +412,18 @@ footer.app-foot{max-width:1180px;margin:0 auto;padding:0 18px 110px;color:var(--
 .est-note{margin-top:13px;line-height:1.6;font-size:14.5px;color:var(--blue-dark);background:var(--soft2);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
 .btn-wa{background:#12805C;color:#fff;box-shadow:0 8px 18px rgba(18,128,92,.3)}
 .btn-wa:hover{background:#0B6B4C}
+.share-guide{background:var(--green-bg);border:1.5px solid #9ED9BE;border-radius:14px;padding:14px 16px;line-height:1.65;font-weight:700;color:#0B4F3A;margin:0 0 14px}
+.modal .share-guide{color:#0B4F3A}
+.share-warn{background:#FFF8E6;border:1.5px solid #E8C96A;border-radius:14px;padding:14px 16px;line-height:1.65;font-weight:700;color:#5F4300;margin:0 0 14px}
+.modal .share-warn{color:#5F4300}
+.share-steps{display:grid;gap:10px;margin-top:12px}
+.share-step{border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;background:#fff}
+.share-step p{margin:0 0 10px;color:var(--ink);line-height:1.6;font-weight:600}
+.share-step p:last-child{margin-bottom:0}
+.share-attached{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #E8C96A;background:#FFF8E6;border-radius:14px;padding:14px 16px;cursor:pointer;line-height:1.6;font-weight:800;color:#5F4300;margin-top:14px}
+.share-attached input{width:24px;height:24px;accent-color:var(--green);flex:none;margin-top:1px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.share-file-name{word-break:break-all}
 .msg-preview{width:100%;border:1.5px solid var(--line);border-radius:14px;background:#F2FBF6;padding:14px;line-height:1.65;font-weight:600;color:var(--ink);min-height:210px;resize:vertical;white-space:pre-wrap}
 .gps-card{background:var(--green-bg);border:1px solid #BDE6D5;border-radius:16px;padding:18px;margin-top:18px}
 .gps-card h3{margin:0 0 7px;color:#0B4F3A;display:flex;gap:9px;align-items:center;font-size:17px}
@@ -679,6 +676,20 @@ details.ton-details>summary{font-weight:800;color:var(--blue-dark);cursor:pointe
   .card,.letter{box-shadow:none;border:0}
 }
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sama Preuve">
+<meta property="og:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
+<meta property="og:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
+<meta property="og:url" content="https://samapreuve.com/">
+<meta property="og:image" content="https://samapreuve.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
+<meta name="twitter:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
+<meta name="twitter:image" content="https://samapreuve.com/og-image.jpg">
+<link rel="canonical" href="https://samapreuve.com/">
 </head>
 <body>
 
@@ -1986,7 +1997,7 @@ Object.assign(I18N.fr, {
   rvConsent:"J’accepte que mes photos d’identité (CNI recto et verso, selfie) et la photo de ma moto soient utilisées <b>uniquement</b> pour vérifier mon identité de livreur et, en cas d’incident pendant une course, pour coopérer avec les autorités. Elles ne seront <b>jamais publiées</b> : mon profil public montre seulement mon nom, mes quartiers et ma plaque.",
   rvPrivacyWarn:"⚠️ <b>Ne partagez jamais ce dossier publiquement</b> (réseaux sociaux, groupes WhatsApp). Envoyez-le uniquement à l’équipe Sama Preuve. Les photos restent sur ce téléphone : elles ne sont pas dans votre profil public, ni dans le résumé partagé, ni dans la sauvegarde exportée.",
   rvSendTitle:"4 · Envoyer le dossier à l’équipe Sama Preuve",
-  rvSendSub:"Le dossier PDF contient votre profil, votre plaque, les 4 photos, votre consentement et un QR de preuve. Téléchargez-le, puis joignez-le à votre message WhatsApp ou à votre e-mail à l’équipe (le PDF se joint manuellement, l’application ne peut pas le joindre à votre place).",
+  rvSendSub:"Le dossier PDF contient votre profil, votre plaque, les 4 photos, votre consentement et un QR de preuve. Touchez le bouton vert ci-dessous : le PDF et le message partent ensemble sur WhatsApp. <b>Sans le PDF, l’équipe ne peut pas contrôler vos photos.</b> Par e-mail, téléchargez d’abord le PDF et joignez-le au message.",
   rvDownloadPdf:"Télécharger le dossier PDF", rvCopySummary:"Copier le résumé", rvSendEmail:"Envoyer par e-mail à l’équipe",
   rvMarkSent:"J’ai envoyé mon dossier", rvMarkedSentToast:"Dossier marqué comme envoyé. L’équipe vous répondra sur WhatsApp.",
   rvErrProfile:"Complétez d’abord votre nom légal et votre plaque dans le profil.",
@@ -2058,7 +2069,7 @@ Object.assign(I18N.en, {
   rvConsent:"I agree that my identity photos (CNI front and back, selfie) and my moto photo will be used <b>only</b> to verify my identity as a rider and, if there is an incident during a trip, to cooperate with the authorities. They will <b>never be published</b>: my public profile shows only my name, my areas and my plate.",
   rvPrivacyWarn:"⚠️ <b>Never share this dossier publicly</b> (social networks, WhatsApp groups). Send it only to the Sama Preuve team. The photos stay on this phone: they are not in your public profile, nor in the shared summary, nor in the exported backup.",
   rvSendTitle:"4 · Send the dossier to the Sama Preuve team",
-  rvSendSub:"The PDF dossier contains your profile, your plate, the 4 photos, your consent and a proof QR. Download it, then attach it to your WhatsApp message or email to the team (the PDF is attached manually, the app cannot attach it for you).",
+  rvSendSub:"The PDF dossier contains your profile, your plate, the 4 photos, your consent and a proof QR. Tap the green button below: the PDF and the message go together on WhatsApp. <b>Without the PDF, the team cannot check your photos.</b> By email, download the PDF first and attach it to the message.",
   rvDownloadPdf:"Download the PDF dossier", rvCopySummary:"Copy the summary", rvSendEmail:"Email the team",
   rvMarkSent:"I have sent my dossier", rvMarkedSentToast:"Dossier marked as sent. The team will reply on WhatsApp.",
   rvErrProfile:"First complete your legal name and your plate in the profile.",
@@ -2130,7 +2141,7 @@ Object.assign(I18N.wo, {
   rvConsent:"Nangu naa samay foto identité (CNI kanam ak ginnaaw, selfie) ak foto sama moto ñu jëfandikoo leen <b>ngir vérifié sama identité livreur rekk</b> te, su incident amee ci course bi, ngir jàppale autorité yi. Duñu leen <b>publier mukk</b> : sama profil public wone na sama tur, samay quartier ak sama plaque rekk.",
   rvPrivacyWarn:"⚠️ <b>Bul séddale mukk dossier bii ci public</b> (réseaux sociaux, groupe WhatsApp). Yónnee ko équipe Sama Preuve bi rekk. Foto yi des nañu ci telefòn bii : amuñu ci sa profil public, amuñu ci résumé bu ñu séddale, amuñu ci sauvegarde bu ñu génne.",
   rvSendTitle:"4 · Yónnee dossier bi équipe Sama Preuve bi",
-  rvSendSub:"Dossier PDF bi am na sa profil, sa plaque, 4 foto yi, sa consentement ak QR preuve. Wàcce ko, gannaaw yokk ko ci sa message WhatsApp walla sa e-mail équipe bi (PDF bi yaw nga ko yokk, application bi manul ko yokk ci sa palaas).",
+  rvSendSub:"Dossier PDF bi am na sa profil, sa plaque, 4 foto yi, sa consentement ak QR preuve. Tànnal bouton bu wert bi ci suuf : PDF bi ak message bi dinañu dem ëllëg ci WhatsApp. <b>Su PDF bi amul, équipe bi manul xool sa foto yi.</b> Ci e-mail, wàcce PDF bi laata te yokk ko ci message bi.",
   rvDownloadPdf:"Wàcce dossier PDF bi", rvCopySummary:"Copie résumé bi", rvSendEmail:"Yónnee e-mail équipe bi",
   rvMarkSent:"Yónnee naa sama dossier", rvMarkedSentToast:"Dossier bi bind nañu ko ni yónnee nañu ko. Équipe bi dina tontu la ci WhatsApp.",
   rvErrProfile:"Feesal laata sa tur bu légal ak sa plaque ci profil bi.",
@@ -2153,6 +2164,78 @@ Object.assign(I18N.wo, {
   rvBackupNote:"Foto identité livreur yi amuñu mukk ci sauvegarde bii.",
   deleteAllText:"Sa jënd yi, resi yi ak kayit yi lépp dinañu fey ci telefòn bii, ba fàww, ak code PIN bi, sa profil livreur yi ak seen foto identité. Génne copie laata su bëgg nga aar leen.",
   rvStorageErr:"Amul barab bu doy ci telefòn bii ngir aar foto bii. Dindi ab foto walla génne sa xibaar."
+});
+
+
+/* ---- Share a PDF + message to WhatsApp (FR / EN / WO) ----
+   A wa.me link can only prefill text, never attach a file: a rider
+   sent the summary but not the dossier PDF. The share dialog sends
+   the real PDF file with the message, or walks the 3 manual steps. */
+Object.assign(I18N.fr, {
+  sharePdfTitle:"Envoyer le PDF sur WhatsApp",
+  sharePdfGuideAdmin:"Touchez le bouton vert, choisissez <b>WhatsApp</b>, puis l’équipe Sama Preuve (<b>+39 389 232 7206</b>). Le PDF et le message partiront ensemble.",
+  sharePdfGuide:"Touchez le bouton vert, choisissez <b>WhatsApp</b>, puis la personne à qui envoyer. Le PDF et le message partiront ensemble.",
+  sharePdfBtn:"Partager le PDF + le message",
+  sharePdfCopiedNote:"Le message est aussi copié : si WhatsApp n’affiche que le PDF, collez le message dans la conversation.",
+  sharePdfNoShare:"Ce téléphone ne peut pas joindre le PDF automatiquement. Suivez les 3 étapes ci-dessous — sans l’étape 3, la personne reçoit le message mais pas le PDF.",
+  sharePdfStepsTitle:"Ou envoyez-le en 3 étapes",
+  sharePdfStep1:"<b>1 · Téléchargez le PDF</b> sur ce téléphone.",
+  sharePdfStep1Btn:"Télécharger le PDF",
+  sharePdfStep2:"<b>2 · Ouvrez WhatsApp</b> : le message est déjà écrit.",
+  sharePdfStep2Btn:"Ouvrir WhatsApp (message prêt)",
+  sharePdfStep3:"<b>3 · Joignez le PDF</b> dans la conversation : touchez le trombone 📎, puis <b>Document</b>, et choisissez le PDF téléchargé. Envoyez le message ET le PDF.",
+  sharePdfAttached:"J’ai joint le PDF au message WhatsApp",
+  sharePdfConfirm:"C’est envoyé ✓",
+  sharePdfCancel:"Pas encore",
+  rvSharePdfBtn:"Envoyer le dossier (PDF) à Sama Preuve",
+  rvShareGuide:"Touchez ce bouton, choisissez <b>WhatsApp</b>, puis l’équipe Sama Preuve (<b>+39 389 232 7206</b>). Le dossier PDF (vos 4 photos) et le message partiront ensemble — c’est ce PDF que l’équipe doit recevoir.",
+  plSharePdfBtn:"Envoyer la plainte (PDF) sur WhatsApp",
+  ctSharePdfBtn:"Envoyer le PDF sur WhatsApp",
+  tonReceiptSharePdf:"Envoyer le reçu (PDF)"
+});
+Object.assign(I18N.en, {
+  sharePdfTitle:"Send the PDF on WhatsApp",
+  sharePdfGuideAdmin:"Tap the green button, choose <b>WhatsApp</b>, then the Sama Preuve team (<b>+39 389 232 7206</b>). The PDF and the message will go together.",
+  sharePdfGuide:"Tap the green button, choose <b>WhatsApp</b>, then the person to send it to. The PDF and the message will go together.",
+  sharePdfBtn:"Share the PDF + the message",
+  sharePdfCopiedNote:"The message is copied too: if WhatsApp shows only the PDF, paste the message into the chat.",
+  sharePdfNoShare:"This phone cannot attach the PDF automatically. Follow the 3 steps below — without step 3, the person gets the message but not the PDF.",
+  sharePdfStepsTitle:"Or send it in 3 steps",
+  sharePdfStep1:"<b>1 · Download the PDF</b> onto this phone.",
+  sharePdfStep1Btn:"Download the PDF",
+  sharePdfStep2:"<b>2 · Open WhatsApp</b>: the message is already written.",
+  sharePdfStep2Btn:"Open WhatsApp (message ready)",
+  sharePdfStep3:"<b>3 · Attach the PDF</b> in the chat: tap the paperclip 📎, then <b>Document</b>, and choose the downloaded PDF. Send the message AND the PDF.",
+  sharePdfAttached:"I attached the PDF to the WhatsApp message",
+  sharePdfConfirm:"It is sent ✓",
+  sharePdfCancel:"Not yet",
+  rvSharePdfBtn:"Send the dossier (PDF) to Sama Preuve",
+  rvShareGuide:"Tap this button, choose <b>WhatsApp</b>, then the Sama Preuve team (<b>+39 389 232 7206</b>). The PDF dossier (your 4 photos) and the message will go together — that PDF is what the team must receive.",
+  plSharePdfBtn:"Send the complaint (PDF) on WhatsApp",
+  ctSharePdfBtn:"Send the PDF on WhatsApp",
+  tonReceiptSharePdf:"Send the receipt (PDF)"
+});
+Object.assign(I18N.wo, {
+  sharePdfTitle:"Yónnee PDF bi ci WhatsApp",
+  sharePdfGuideAdmin:"Tànnal bouton bu wert bi, tànnal <b>WhatsApp</b>, gannaaw équipe Sama Preuve bi (<b>+39 389 232 7206</b>). PDF bi ak message bi dinañu dem ëllëg.",
+  sharePdfGuide:"Tànnal bouton bu wert bi, tànnal <b>WhatsApp</b>, gannaaw nit ki nga bëgg yónnee. PDF bi ak message bi dinañu dem ëllëg.",
+  sharePdfBtn:"Séddale PDF bi + message bi",
+  sharePdfCopiedNote:"Message bi copie nañu ko itam : su WhatsApp wonee PDF bi rekk, coller message bi ci conversation bi.",
+  sharePdfNoShare:"Telefòn bii manul yokk PDF bi automatic. Jëfal 3 étape yi ci suuf — su étape 3 bi amul, nit ki dina jot message bi waaye du jot PDF bi.",
+  sharePdfStepsTitle:"Walla yónnee ko ci 3 étape",
+  sharePdfStep1:"<b>1 · Wàcce PDF bi</b> ci telefòn bii.",
+  sharePdfStep1Btn:"Wàcce PDF bi",
+  sharePdfStep2:"<b>2 · Ubbi WhatsApp</b> : message bi bind nañu ko ba pare.",
+  sharePdfStep2Btn:"Ubbi WhatsApp (message bi pare na)",
+  sharePdfStep3:"<b>3 · Yokkal PDF bi</b> ci conversation bi : tànnal trombone 📎 bi, gannaaw <b>Document</b>, te tànnal PDF bu nga wàcce. Yónnee message bi AK PDF bi.",
+  sharePdfAttached:"Yokk naa PDF bi ci message WhatsApp bi",
+  sharePdfConfirm:"Yónnee naa ko ✓",
+  sharePdfCancel:"Léegi déet",
+  rvSharePdfBtn:"Yónnee dossier (PDF) bi Sama Preuve",
+  rvShareGuide:"Tànnal bouton bii, tànnal <b>WhatsApp</b>, gannaaw équipe Sama Preuve bi (<b>+39 389 232 7206</b>). Dossier PDF bi (sa 4 foto) ak message bi dinañu dem ëllëg — PDF boobu la équipe bi war a jot.",
+  plSharePdfBtn:"Yónnee plainte (PDF) bi ci WhatsApp",
+  ctSharePdfBtn:"Yónnee PDF bi ci WhatsApp",
+  tonReceiptSharePdf:"Yónnee reçu (PDF) bi"
 });
 
 /* ---- Anti-Arnaque: texts (FR / EN / WO) ---- */
@@ -3463,6 +3546,90 @@ function downloadBlob(blob, filename){
     });
   }
 }
+
+/* Send a PDF file WITH its message (WhatsApp & co).
+   A wa.me link can only prefill text — it can never attach a file,
+   which is how a rider's dossier summary reached the admin without
+   the CNI photos. So: share the real File via the phone's share
+   sheet when supported (rider picks WhatsApp, PDF + text go
+   together), and always show the manual 3 steps as fallback:
+   1 download the PDF, 2 open WhatsApp with the text ready,
+   3 attach the PDF (paperclip -> Document) and confirm.
+   opts: {blob, filename, text, phone, admin, onSent} — onSent runs
+   only after a completed share or the "attached" confirmation. */
+function canSharePdfFile(file){
+  try{
+    return !!(navigator.canShare && navigator.share &&
+      navigator.canShare({files:[file]}));
+  }catch(e){ return false; }
+}
+function sharePdfDialog(opts){
+  var url = URL.createObjectURL(opts.blob);
+  var file = null;
+  try{ file = new File([opts.blob], opts.filename, {type:"application/pdf"}); }
+  catch(e){ file = null; }
+  var canShare = file ? canSharePdfFile(file) : false;
+  var wa = waLink(opts.phone || null, opts.text || "");
+  var overlay = document.getElementById("overlay");
+  overlay.innerHTML = '<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(t("sharePdfTitle"))+'">'+
+    "<h2>"+esc(t("sharePdfTitle"))+"</h2>"+
+    '<p class="share-file-name"><b>'+esc(opts.filename)+"</b></p>"+
+    (canShare
+      ? '<p class="share-guide">'+t(opts.admin ? "sharePdfGuideAdmin" : "sharePdfGuide")+"</p>"+
+        '<button type="button" class="btn btn-wa btn-block" id="spShareBtn">'+ic("share")+" "+esc(t("sharePdfBtn"))+"</button>"+
+        '<p style="margin:10px 0 0;font-size:13.5px">'+esc(t("sharePdfCopiedNote"))+"</p>"
+      : '<p class="share-warn">'+esc(t("sharePdfNoShare"))+"</p>")+
+    '<h3 style="margin:20px 0 0;font-size:16.5px;color:var(--blue-dark)">'+esc(t("sharePdfStepsTitle"))+"</h3>"+
+    '<div class="share-steps">'+
+      '<div class="share-step"><p>'+t("sharePdfStep1")+"</p>"+
+        '<a class="btn btn-ghost btn-block" id="spDownloadBtn" href="'+url+'" download="'+esc(opts.filename)+'">'+
+          ic("download")+" "+esc(t("sharePdfStep1Btn"))+"</a></div>"+
+      '<div class="share-step"><p>'+t("sharePdfStep2")+"</p>"+
+        '<a class="btn btn-ghost btn-block" id="spWaBtn" target="_blank" rel="noopener noreferrer" href="'+esc(wa)+'">'+
+          ic("chat")+" "+esc(t("sharePdfStep2Btn"))+"</a></div>"+
+      '<div class="share-step"><p>'+t("sharePdfStep3")+"</p></div>"+
+    "</div>"+
+    '<label class="share-attached"><input type="checkbox" id="spAttachedBox" aria-label="'+esc(t("sharePdfAttached"))+'"><span>'+esc(t("sharePdfAttached"))+"</span></label>"+
+    '<div class="cta">'+
+      '<button type="button" class="btn btn-primary btn-block" id="spConfirmBtn" disabled>'+ic("check")+" "+esc(t("sharePdfConfirm"))+"</button>"+
+      '<button type="button" class="btn btn-ghost btn-block" id="spCloseBtn">'+esc(t("sharePdfCancel"))+"</button>"+
+    "</div></div></div>";
+  function close(){
+    overlay.innerHTML = "";
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+  function sent(){
+    close();
+    if(opts.onSent) opts.onSent();
+  }
+  document.getElementById("spCloseBtn").addEventListener("click", close);
+  document.getElementById("modalBack").addEventListener("click", function(ev){
+    if(ev.target === ev.currentTarget) close();
+  });
+  var attached = document.getElementById("spAttachedBox");
+  var confirm = document.getElementById("spConfirmBtn");
+  attached.addEventListener("change", function(){ confirm.disabled = !attached.checked; });
+  confirm.addEventListener("click", sent);
+  if(canShare){
+    document.getElementById("spShareBtn").addEventListener("click", function(){
+      /* WhatsApp sometimes keeps only the file: copy the message so
+         it can be pasted into the chat right after the PDF. */
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText && opts.text)
+          navigator.clipboard.writeText(opts.text).catch(function(){});
+      }catch(e){}
+      var data = {files:[file], text:opts.text || "", title:opts.filename};
+      try{
+        if(navigator.canShare && !navigator.canShare(data))
+          data = {files:[file], title:opts.filename};
+      }catch(e){ data = {files:[file], title:opts.filename}; }
+      navigator.share(data).then(sent, function(){
+        /* Cancelled or refused: keep the dialog and its 3 steps. */
+      });
+    });
+  }
+}
+
 /* Imported files are untrusted input: only strict base64 data URLs
    for images/PDFs may ever reach an <img src> or a download. */
 function validFileData(f){
@@ -6989,8 +7156,9 @@ function bindGuide(){
    Rider profiles and the last order live in localStorage on this phone. */
 /* Sama Preuve admin contacts (owner-confirmed): rider verification
    dossiers are sent here. WhatsApp in international format without
-   "+"; the dossier PDF itself is attached manually by the rider in
-   WhatsApp / email — a wa.me or mailto link can only prefill text. */
+   "+". A wa.me or mailto link can only prefill text, so the dossier
+   PDF goes through sharePdfDialog (real file share, 3-step manual
+   fallback) — text alone once arrived without the CNI photos. */
 var ADMIN_WHATSAPP = "393892327206";
 var ADMIN_EMAIL = "seckaliou2000@gmail.com";
 var QUARTIERS = [
@@ -7260,7 +7428,7 @@ function riderDossierLetter(r){
   );
   return lines.join("\n");
 }
-function exportRiderDossierPdf(r){
+function buildRiderDossierPdf(r){
   var v = riderVerify(r);
   return ensureProof(v, riderProofMeta(r)).then(function(proof){
     save();
@@ -7273,9 +7441,18 @@ function exportRiderDossierPdf(r){
     var images = RIDER_PHOTO_KEYS.filter(function(k){ return !!v.photos[k]; })
       .map(function(k){ return {data:v.photos[k], caption:captions[k]}; });
     var bytes = buildComplaintPdf(riderDossierLetter(r), images, "fr", null, proof);
-    downloadBlob(new Blob([bytes], {type:"application/pdf"}),
-      "sama-preuve-dossier-livreur-" + proof.code + ".pdf");
-    return proof;
+    return {
+      blob: new Blob([bytes], {type:"application/pdf"}),
+      filename: "sama-preuve-dossier-livreur-" + proof.code + ".pdf",
+      summary: riderAdminSummary(r, proof),
+      proof: proof
+    };
+  });
+}
+function exportRiderDossierPdf(r){
+  return buildRiderDossierPdf(r).then(function(d){
+    downloadBlob(d.blob, d.filename);
+    return d.proof;
   });
 }
 function riderStatusPill(r){
@@ -7360,11 +7537,11 @@ function viewYobbuVerify(){
       '<textarea class="msg-preview" id="rvSummaryText" readonly style="min-height:190px">'+
       esc(riderAdminSummary(r, null))+"</textarea></div>"+
     '<p id="rvError" role="status" style="color:var(--red);font-weight:800;margin:0 0 12px"></p>'+
+    '<p class="share-guide">'+t("rvShareGuide")+"</p>"+
+    '<button type="button" class="btn btn-wa btn-block" id="rvSharePdfBtn" style="margin-bottom:12px">'+
+      ic("share")+" "+t("rvSharePdfBtn")+"</button>"+
     '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
       '<button type="button" class="btn btn-primary" id="rvPdfBtn">'+ic("download")+" "+t("rvDownloadPdf")+"</button>"+
-      '<a class="btn btn-wa" id="rvSendWa" target="_blank" rel="noopener noreferrer" href="'+
-        esc(waLink(normPhone(ADMIN_WHATSAPP), riderAdminSummary(r, null)))+'">'+
-        ic("chat")+" "+t("riderVerifySendAdmin")+"</a>"+
       '<a class="btn btn-ghost" id="rvSendEmail" href="'+
         esc("mailto:" + ADMIN_EMAIL + "?subject=" +
           encodeURIComponent("Sama Yobbu — dossier de vérification livreur : " + (r.legalName || r.name)) +
@@ -7475,8 +7652,6 @@ function bindYobbuVerify(){
     var summary = riderAdminSummary(r, proof);
     var ta = document.getElementById("rvSummaryText");
     if(ta) ta.value = summary;
-    var wa = document.getElementById("rvSendWa");
-    if(wa) wa.href = waLink(normPhone(ADMIN_WHATSAPP), summary);
     var em = document.getElementById("rvSendEmail");
     if(em) em.href = "mailto:" + ADMIN_EMAIL + "?subject=" +
       encodeURIComponent("Sama Yobbu — dossier de vérification livreur : " +
@@ -7503,13 +7678,27 @@ function bindYobbuVerify(){
     if(!gate()) return;
     exportRiderDossierPdf(r).catch(function(){ toast(t("pdfError")); });
   });
-  ["rvSendWa","rvSendEmail"].forEach(function(id){
-    var el = document.getElementById(id);
-    if(el) el.addEventListener("click", function(ev){
-      if(!gate()){ ev.preventDefault(); return; }
-      markSent();
-      setTimeout(render, 400);
-    });
+  /* Primary send: the PDF file itself, with the summary, via the
+     phone share sheet (WhatsApp). "Dossier envoyé" is recorded only
+     after the share completes or the rider confirms the manual
+     attach in the dialog — never on a bare text-only tap. */
+  document.getElementById("rvSharePdfBtn").addEventListener("click", function(){
+    if(!gate()) return;
+    buildRiderDossierPdf(r).then(function(d){
+      sharePdfDialog({
+        blob: d.blob, filename: d.filename, text: d.summary,
+        phone: normPhone(ADMIN_WHATSAPP), admin: true,
+        onSent: function(){
+          markSent(); render(); toast(t("rvMarkedSentToast"));
+        }
+      });
+    }).catch(function(){ toast(t("pdfError")); });
+  });
+  /* Email can only prefill text too: the rider must attach the
+     downloaded PDF, then confirm with "J'ai envoyé mon dossier". */
+  var rvEmail = document.getElementById("rvSendEmail");
+  if(rvEmail) rvEmail.addEventListener("click", function(ev){
+    if(!gate()) ev.preventDefault();
   });
   document.getElementById("rvCopyBtn").addEventListener("click", function(){
     if(!gate()) return;
@@ -8734,7 +8923,8 @@ function plainteSectionHtml(){
     '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'+
       '<button type="button" class="btn" id="plPdfBtn" style="background:var(--red);color:#fff;box-shadow:0 8px 18px rgba(180,35,24,.28)">'+ic("download")+" "+t("plPdfBtn")+"</button>"+
       '<button type="button" class="btn btn-ghost" id="plCopyBtn">'+ic("file")+" "+t("plCopyBtn")+"</button>"+
-      '<a class="btn btn-wa" id="plShareBtn" target="_blank" rel="noopener noreferrer" href="'+
+      '<button type="button" class="btn btn-wa" id="plSharePdfBtn">'+ic("share")+" "+t("plSharePdfBtn")+"</button>"+
+      '<a class="btn btn-ghost" id="plShareBtn" target="_blank" rel="noopener noreferrer" href="'+
         esc(waLink(null, plainteSummaryText()))+'">'+ic("chat")+" "+t("plShareBtn")+"</a>"+
       '<button type="button" class="btn btn-danger" id="plClearBtn">'+ic("trash")+" "+t("plClearBtn")+"</button>"+
     "</div>"+
@@ -9093,6 +9283,20 @@ function bindAnti(){
   var plCopy = document.getElementById("plCopyBtn");
   if(plCopy) plCopy.addEventListener("click", function(){
     if(plainteCheck()) copyText(plainteLetter(), t("plCopied"));
+  });
+  var plSharePdf = document.getElementById("plSharePdfBtn");
+  if(plSharePdf) plSharePdf.addEventListener("click", function(){
+    if(!plainteCheck()) return;
+    ensureProof(state.plainte, plainteProofMeta()).then(function(proof){
+      save();
+      var bytes = buildComplaintPdf(plainteLetter(), null, "fr", null, proof);
+      refreshPlainte();
+      sharePdfDialog({
+        blob: new Blob([bytes], {type:"application/pdf"}),
+        filename: "sama-preuve-plainte.pdf",
+        text: plainteSummaryText(), phone: null
+      });
+    }).catch(function(){ toast(t("pdfError")); });
   });
   var plShare = document.getElementById("plShareBtn");
   if(plShare) plShare.addEventListener("click", function(ev){
@@ -10035,7 +10239,8 @@ function viewContrats(){
       '<button type="button" class="btn btn-primary" id="ctPdfBtn">'+ic("download")+" "+t("ctPdfBtn")+"</button>"+
       '<button type="button" class="btn btn-ghost" id="ctSaveBtn">'+ic("check")+" "+t("ctSaveBtn")+"</button>"+
       '<button type="button" class="btn btn-ghost" id="ctCopyBtn">'+ic("file")+" "+t("ctCopyBtn")+"</button>"+
-      '<a class="btn btn-wa" id="ctShareBtn" target="_blank" rel="noopener noreferrer" href="'+
+      '<button type="button" class="btn btn-wa" id="ctSharePdfBtn">'+ic("share")+" "+t("ctSharePdfBtn")+"</button>"+
+      '<a class="btn btn-ghost" id="ctShareBtn" target="_blank" rel="noopener noreferrer" href="'+
         esc(waLink(null, ctSummaryText(type, d)))+'">'+ic("chat")+" "+t("ctShareBtn")+"</a>"+
       '<button type="button" class="btn btn-ghost" id="ctNewBtn">'+ic("plus")+" "+t("ctNewBtn")+"</button>"+
     "</div>"+
@@ -10267,6 +10472,22 @@ function bindContrats(){
       save();
       copyText(ctLetter(type, draft()), t("ctCopied"));
     }).catch(function(){ copyText(ctLetter(type, draft()), t("ctCopied")); });
+  });
+  var sharePdfBtn = document.getElementById("ctSharePdfBtn");
+  if(sharePdfBtn) sharePdfBtn.addEventListener("click", function(){
+    if(!check()) return;
+    ensureProof(draft(), ctProofMeta(type, draft())).then(function(proof){
+      ctSaveRecord(false);
+      var bytes = buildComplaintPdf(ctLetter(type, draft()),
+        ctPdfImages(type, draft()), "fr",
+        type === "etat" ? "Photos — état des lieux" : "Photo du bien vendu", proof);
+      var summary = ctSummaryText(type, draft());
+      render();
+      sharePdfDialog({
+        blob: new Blob([bytes], {type:"application/pdf"}),
+        filename: ctPdfName(type), text: summary, phone: null
+      });
+    }).catch(function(){ toast(t("pdfError")); });
   });
   var shareBtn = document.getElementById("ctShareBtn");
   if(shareBtn) shareBtn.addEventListener("click", function(ev){
@@ -10925,10 +11146,9 @@ function tnRoundHtml(ton, idx, isCurrent){
             '<span class="ton-pay-actions">'+
               '<button type="button" class="btn btn-ghost btn-sm" data-ton-receipt="'+
                 idx+":"+esc(m.id)+'">'+ic("download",15)+" "+t("tonReceiptPdf")+"</button>"+
-              '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener noreferrer" data-ton-receipt-wa="'+
-                idx+":"+esc(m.id)+'" href="'+
-                esc(waLink(normPhone(m.phone), tnReceiptSummary(ton, idx, m, pay)))+'">'+
-                ic("chat",15)+" "+t("tonReceiptWa")+"</a>"+
+              '<button type="button" class="btn btn-wa btn-sm" data-ton-receipt-share="'+
+                idx+":"+esc(m.id)+'">'+
+                ic("share",15)+" "+t("tonReceiptSharePdf")+"</button>"+
             "</span>"
           : "<span></span><span></span>")+
       "</div>";
@@ -11301,6 +11521,27 @@ function bindTontineDetail(){
           downloadBlob(new Blob([bytes], {type:"application/pdf"}),
             "sama-preuve-tontine-recu-tour-" + (k.idx + 1) + ".pdf");
           render();
+        }).catch(function(){ toast(t("pdfError")); });
+    });
+  });
+  document.querySelectorAll("[data-ton-receipt-share]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = splitKey(b.getAttribute("data-ton-receipt-share"));
+      var member = ton.members.filter(function(m){ return m.id === k.memberId; })[0];
+      var pay = tnRound(ton, k.idx).payments[k.memberId];
+      if(!member || !pay) return;
+      ensureProof(pay, tnReceiptProofMeta(ton, k.idx, member, pay))
+        .then(function(proof){
+          save();
+          var bytes = buildComplaintPdf(
+            tnReceiptLetter(ton, k.idx, member, pay), null, "fr", null, proof);
+          var summary = tnReceiptSummary(ton, k.idx, member, pay);
+          render();
+          sharePdfDialog({
+            blob: new Blob([bytes], {type:"application/pdf"}),
+            filename: "sama-preuve-tontine-recu-tour-" + (k.idx + 1) + ".pdf",
+            text: summary, phone: normPhone(member.phone)
+          });
         }).catch(function(){ toast(t("pdfError")); });
     });
   });
@@ -11849,6 +12090,6 @@ window.addEventListener("hashchange", function(){ openVerifyFromUrl(); });
 load();
 if(!openVerifyFromUrl()) render();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js');});}</script>
 </body>
 </html>
