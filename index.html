@@ -12,6 +12,21 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sama Preuve">
+<meta property="og:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
+<meta property="og:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
+<meta property="og:url" content="https://samapreuve.com/">
+<meta property="og:image" content="https://samapreuve.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
+<meta name="twitter:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
+<meta name="twitter:image" content="https://samapreuve.com/og-image.jpg">
+<link rel="canonical" href="https://samapreuve.com/">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -528,6 +543,43 @@ footer.app-foot{max-width:1180px;margin:0 auto;padding:0 18px 110px;color:var(--
   .aa-cols,.call-grid{grid-template-columns:1fr}
 }
 
+/* ---------- Sama Contrats ---------- */
+.ct-hero{background:linear-gradient(150deg,#0B2A52 0%,#123B70 52%,#1769E0 125%);color:#fff;border-radius:22px;padding:26px 24px;box-shadow:var(--shadow);margin-bottom:16px}
+.ct-hero h1{margin:12px 0 8px;font-size:clamp(25px,3.4vw,34px);line-height:1.15}
+.ct-hero p{margin:0;color:#D8E8FC;line-height:1.6;max-width:46em}
+.ct-hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.ct-hero .pill{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.32)}
+.ct-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.ct-tab{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:16px 10px;font-weight:800;color:var(--blue-dark);font-size:14px;line-height:1.35;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-height:104px;justify-content:center}
+.ct-tab small{font-weight:600;color:var(--muted);font-size:12px;line-height:1.4}
+.ct-tab:hover{border-color:#B9D2F5;background:var(--soft2)}
+.ct-tab[aria-pressed=true]{border-color:var(--blue);background:var(--soft);color:var(--blue-deep);box-shadow:0 0 0 2px rgba(23,105,224,.22)}
+.ct-tab[aria-pressed=true] small{color:var(--blue-dark)}
+.ct-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ct-photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.ct-photo{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.ct-photo img{width:100%;height:110px;object-fit:cover;display:block}
+.ct-photo .ct-photo-body{padding:9px}
+.ct-photo input{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:7px 9px;font-weight:600;font-size:13.5px;min-height:38px}
+.ct-photo .ct-photo-ts{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:6px;line-height:1.4}
+.ct-room{display:grid;grid-template-columns:150px 170px 1fr;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.ct-room:last-child{border-bottom:0}
+.ct-room b{font-size:15px;color:var(--blue-dark)}
+.ct-room select,.ct-room input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:10px 11px;background:#fff;font-weight:600;min-height:44px}
+.ct-history-row{display:flex;gap:13px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:15px;padding:14px 15px;margin-bottom:10px;background:#fff}
+.ct-history-row .hic{width:44px;height:44px;border-radius:13px;background:var(--soft);color:var(--blue);display:grid;place-items:center;flex:none}
+.ct-history-row .hmain{flex:1;min-width:200px}
+.ct-history-row .hmain b{display:block;font-size:15.5px;line-height:1.35}
+.ct-history-row .hmain span{color:var(--muted);font-size:13px;font-weight:600;line-height:1.5;display:block}
+.ct-repay-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.ct-repay-row:last-child{border-bottom:0}
+.ct-balance{background:var(--soft2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;line-height:1.65;font-size:15px;margin:0 0 14px}
+@media (max-width:900px){
+  .ct-tabs{grid-template-columns:1fr 1fr}
+  .ct-room{grid-template-columns:1fr 1fr}
+  .ct-room input{grid-column:1/-1}
+}
+
 @media print{
   .topbar,.sidebar,.bottomnav,footer.app-foot,.no-print{display:none!important}
   body{background:#fff;padding:0}
@@ -631,7 +683,8 @@ function ic(name, size){
     chart:'<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>',
     key:'<circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M17 6l3 3M14.5 8.5l2.5 2.5"/>',
     flag:'<path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/>',
-    home2:'<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>'
+    home2:'<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+    contract:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="m8.5 18.5c1.2-2.2 2.6-2.2 3.5 0 .6 1.5 1.8 1.3 2.5-.5"/>'
   };
   var s = size || 20;
   return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.box)+'</svg>';
@@ -2278,6 +2331,264 @@ Object.assign(I18N.wo, {
   antiSources:"Source yi : Police nationale Senegaal (alerte octobre 2026 ci fausse application yi ak lien yi sàcc code Wave / Orange Money ; plateforme signalementcyber.dgpn.sn ubbeeku février 2026 ; DSC, Médina, Dakar) · Orange Money Senegaal (888) · Wave Senegaal (+221 33 869 02 00, wóoral ko ci application officiel bi) · OQSF (800 880 880). Numéro yi man nañu soppi : su amee seexlu, jaar ci application officiel bi walla agence."
 });
 
+
+/* ---- Sama Contrats: texts (FR / EN / WO) ---- */
+Object.assign(I18N.fr, {
+  navContrats:"Contrats", moreContrats:"Cession, dette, quittance de loyer, état des lieux — en PDF à signer.",
+  ctHomeTitle:"Sama Contrats — mettez l’accord par écrit",
+  ctHomeText:"Vous vendez un téléphone, une moto, une voiture ? Vous prêtez de l’argent, payez un loyer, entrez dans un logement ? Préparez un document propre et formel en quelques minutes : certificat de cession, reconnaissance de dette, quittance de loyer, état des lieux avec photos. À imprimer, signer à deux, et chacun garde sa copie.",
+  ctHomeBtn:"Créer un contrat", ctHomePill:"Gratuit pendant le lancement · 500 FCFA plus tard",
+  ctEyebrow:"Sama Contrats · Sénégal", ctTitle:"Sama Contrats",
+  ctSub:"Des accords écrits, clairs et signés, pour la vie de tous les jours : vente entre particuliers, prêt d’argent, loyer, état des lieux. Remplissez le formulaire, téléchargez le PDF, imprimez-le et signez-le à deux.",
+  ctHonest:"<b>En toute honnêteté :</b> ces documents sont des <b>accords écrits privés</b> préparés par l’application — ce ne sont <b>pas des actes notariés</b>. Lisez-les ensemble, signez-les à la main et gardez chacun un exemplaire. Pour un véhicule ou un terrain, les démarches officielles restent obligatoires (mutation de la carte grise, titre foncier, etc.) : ce papier ne les remplace pas, il prouve ce que vous avez convenu entre vous.",
+  ctPriceNote:"<b>Gratuit pendant le lancement.</b> Plus tard : <b>500 FCFA par document</b> — inclus gratuitement dans Premium (1 000 FCFA/an). Aujourd’hui, aucun paiement n’est demandé.",
+  ctPriceShort:"Gratuit pendant le lancement — aucun paiement demandé pour ce PDF.",
+  ctTabCession:"Certificat de cession", ctTabCessionSub:"Téléphone, moto, voiture…",
+  ctTabDette:"Reconnaissance de dette", ctTabDetteSub:"Prêt d’argent entre personnes",
+  ctTabQuittance:"Quittance de loyer", ctTabQuittanceSub:"Loyer + reçu de caution",
+  ctTabEtat:"État des lieux photo", ctTabEtatSub:"Entrée / sortie de logement",
+  ctDocFrNote:"Le document est rédigé en français, langue des actes et de l’administration au Sénégal. Relisez-le dans l’aperçu, corrigez le formulaire si besoin, puis téléchargez le PDF.",
+  ctPreviewTitle:"Votre document (aperçu)", ctPdfBtn:"Télécharger le PDF", ctCopyBtn:"Copier le texte",
+  ctShareBtn:"Résumé WhatsApp", ctSaveBtn:"Enregistrer dans Mes contrats", ctSaved:"Contrat enregistré sur ce téléphone.",
+  ctNewBtn:"Nouveau document", ctNewConfirmTitle:"Commencer un nouveau document ?",
+  ctNewConfirmText:"Le formulaire actuel sera vidé. Les contrats déjà enregistrés dans « Mes contrats » ne sont pas touchés.",
+  ctCopied:"Document copié. Collez-le où vous voulez (e-mail, document…).",
+  ctPrivacy:"Confidentialité : tout reste sur ce téléphone, rien n’est envoyé à Sama Preuve ni à personne. Le brouillon est gardé pour revenir le terminer, mais <b>les numéros de pièce d’identité ne sont jamais gardés dans le brouillon</b> — ils n’apparaissent que dans le PDF et, si vous enregistrez le contrat, dans votre historique sur ce téléphone. Ne donnez jamais votre code PIN Wave / Orange Money à qui que ce soit, et ne l’écrivez dans aucun contrat.",
+  ctIdLabel:"N° pièce d’identité (optionnel)", ctIdHint:"Optionnel : laissez vide si vous préférez l’écrire à la main sur le papier. Ne donnez jamais de code PIN.",
+  ctName:"Nom complet", ctPhone:"Téléphone", ctAddress:"Adresse / quartier", ctPlace:"Lieu (ville / quartier)", ctDate:"Date",
+  ctPayMethod:"Moyen de paiement", ctPayCash:"Espèces", ctPayVirement:"Virement", ctPayAutre:"Autre",
+  ctAmountFCFA:"Montant (FCFA)",
+  ctSeller:"Le vendeur", ctBuyer:"L’acheteur", ctItem:"Le bien vendu",
+  ctItemType:"Type de bien", ctItemPhone:"Téléphone", ctItemMoto:"Moto / scooter", ctItemCar:"Voiture", ctItemOther:"Autre bien",
+  ctItemDesc:"Description du bien", ctItemDescPh:"Ex. iPhone 12, 128 Go, couleur noire, bon état",
+  ctBrand:"Marque / modèle", ctBrandPh:"Ex. Samsung Galaxy A54",
+  ctSerial:"IMEI / n° de série / immatriculation / châssis", ctSerialPh:"Ex. IMEI 35xxxxxxxxxxxxx — ou plaque + châssis pour un véhicule",
+  ctSerialHint:"C’est le numéro qui prouve de quel bien il s’agit. Pour un téléphone : tapez *#06# pour voir l’IMEI. Pour une moto / voiture : plaque d’immatriculation et numéro de châssis (carte grise).",
+  ctAccessories:"Accessoires remis avec le bien (optionnel)", ctAccessoriesPh:"Ex. chargeur, coque, 2 clés, casque…",
+  ctPrice:"Prix de vente (FCFA)", ctPaidState:"Paiement", ctPaidFull:"Payé intégralement à la remise",
+  ctPaidPartial:"Payé en partie — reste à payer", ctRemaining:"Reste à payer (FCFA)",
+  ctCessionPhoto:"Photo du bien (optionnel)", ctCessionPhotoHint:"Une photo du téléphone / véhicule, jointe au PDF : une preuve de plus de son état au moment de la vente.",
+  ctAddPhoto:"Ajouter une photo", ctRemovePhoto:"Retirer la photo",
+  ctCessionErr:"Écrivez au minimum le nom du vendeur, le nom de l’acheteur, la description du bien et le prix.",
+  ctCreditor:"Celui qui prête (créancier)", ctDebtor:"Celui qui emprunte (débiteur)",
+  ctLoanAmount:"Montant prêté (FCFA)", ctLoanReason:"Motif du prêt (optionnel)", ctLoanReasonPh:"Ex. avance pour le commerce, frais de scolarité…",
+  ctLoanDate:"Date du prêt", ctDueDate:"Date limite de remboursement",
+  ctInstTitle:"Remboursement en plusieurs fois (optionnel)",
+  ctInstCount:"Nombre d’échéances", ctInstAmount:"Montant par échéance (FCFA)", ctInstFirst:"Date de la première échéance",
+  ctLateNote:"En cas de retard (optionnel)", ctLateNotePh:"Ex. prévenir au moins 3 jours avant ; aucun frais supplémentaire sans accord écrit",
+  ctDetteErr:"Écrivez au minimum le nom de celui qui prête, le nom de celui qui emprunte, le montant et la date limite de remboursement.",
+  ctTrackerTitle:"Suivi des remboursements", ctTrackerHint:"Notez chaque remboursement reçu : le reste à payer se calcule tout seul. Enregistrez d’abord la dette pour activer le suivi.",
+  ctRepayAmount:"Remboursement reçu (FCFA)", ctRepayDate:"Date du remboursement", ctRepayNote:"Note (optionnel)", ctRepayNotePh:"Ex. Wave, espèces…",
+  ctRepayAdd:"Ajouter ce remboursement", ctRepayNone:"Aucun remboursement noté pour le moment.",
+  ctBalance:"Reste à rembourser : <b>{reste}</b> sur {total} (déjà remboursé : {paye}).",
+  ctBalanceDone:"<b>Dette entièrement remboursée.</b> Bravo à tous les deux — gardez ce document comme preuve.",
+  ctRepayErr:"Écrivez le montant du remboursement reçu.",
+  ctLandlord:"Le bailleur (propriétaire)", ctTenant:"Le locataire",
+  ctProperty:"Logement (adresse / quartier)", ctPropertyPh:"Ex. Appartement 2 pièces, cité Keur Gorgui, Dakar — 3e étage",
+  ctRent:"Loyer mensuel (FCFA)", ctPeriod:"Période payée (mois)", ctAmountReceived:"Montant reçu (FCFA)",
+  ctCaution:"Caution / dépôt de garantie reçu (FCFA, optionnel)",
+  ctCautionHint:"À remplir surtout à l’entrée dans le logement : le reçu de caution protège le locataire le jour du départ.",
+  ctReceiptNo:"N° de quittance (optionnel)",
+  ctQuittanceErr:"Écrivez au minimum le bailleur, le locataire, le logement, le mois payé et le montant reçu.",
+  ctProfileTitle:"Mon logement enregistré",
+  ctProfileHint:"Enregistrez ce logement une fois : le mois prochain, la quittance se prépare en un toucher, avec le mois suivant déjà rempli.",
+  ctProfileSave:"Enregistrer ce logement", ctProfileSaved:"Logement enregistré sur ce téléphone.",
+  ctProfileNext:"Quittance du mois suivant", ctProfileNone:"Aucun logement enregistré pour le moment.",
+  ctEtatKind:"Type d’état des lieux", ctEtatEntree:"Entrée dans le logement", ctEtatSortie:"Sortie du logement",
+  ctRoomsTitle:"Pièce par pièce", ctRoomsHint:"Pour chaque pièce : l’état général et, si besoin, une précision (fissure, robinet qui fuit, peinture…).",
+  ctRoomSalon:"Salon", ctRoomChambre1:"Chambre 1", ctRoomChambre2:"Chambre 2", ctRoomCuisine:"Cuisine",
+  ctRoomBain:"Salle de bain", ctRoomWc:"Toilettes", ctRoomEntree:"Entrée / couloir", ctRoomBalcon:"Balcon / cour",
+  ctCondBon:"Bon état", ctCondUsure:"Usure normale", ctCondDegrade:"Dégradé", ctCondReparer:"À réparer", ctCondNa:"Non concerné",
+  ctRoomNotePh:"Précision (optionnel)",
+  ctMetersTitle:"Compteurs et clés",
+  ctMeterWater:"Compteur d’eau — relevé (index)", ctMeterElec:"Compteur d’électricité — relevé (index)",
+  ctKeys:"Nombre de clés remises", ctEtatCaution:"Caution versée (FCFA, optionnel)",
+  ctObs:"Observations générales (optionnel)", ctObsPh:"Ex. climatiseur du salon fonctionne ; ampoules à remplacer par le locataire…",
+  ctEtatPhotos:"Photos horodatées", ctEtatPhotosHint:"Photographiez chaque pièce, les compteurs et tout défaut. Les photos sont compressées et jointes au PDF avec la date et l’heure — c’est votre preuve en cas de désaccord sur la caution.",
+  ctPhotoRoom:"Pièce de la photo", ctPhotoLabelPh:"Légende de la photo",
+  ctEtatErr:"Écrivez au minimum le bailleur, le locataire et le logement.",
+  ctPhotoErr:"Cette photo n’a pas pu être lue. Essayez une autre image.",
+  ctErrStorage:"La mémoire du téléphone est pleine : supprimez d’anciennes photos ou contrats, puis réessayez.",
+  ctHistoryTitle:"Mes contrats", ctHistoryEmpty:"Aucun contrat enregistré pour le moment. Créez-en un ci-dessus, puis touchez « Enregistrer dans Mes contrats ».",
+  ctHistoryHint:"Vos contrats restent sur ce téléphone. Rouvrez-en un pour le modifier, le réimprimer ou suivre les remboursements.",
+  ctReopen:"Rouvrir", ctDelete:"Supprimer", ctDeleteTitle:"Supprimer ce contrat ?",
+  ctDeleteText:"Il sera effacé de ce téléphone. Le PDF déjà partagé ou imprimé, lui, reste valable.",
+  ctDeleted:"Contrat supprimé.", ctEditing:"Vous modifiez un contrat enregistré : « Enregistrer » mettra à jour cette copie.",
+  ctCreatedOn:"Créé le {date}", ctBalancePill:"Reste {reste}", ctPaidPill:"Remboursé",
+  ctSignHint:"Après le téléchargement : imprimez le PDF en deux exemplaires, relisez-le ensemble, signez à la main sous chaque nom (avec « Lu et approuvé »), et gardez chacun votre exemplaire. Photographiez aussi le document signé dans la section Documents pour ne jamais le perdre.",
+  ctDocsBtn:"Garder le document signé dans Documents"
+});
+Object.assign(I18N.en, {
+  navContrats:"Contracts", moreContrats:"Sale, debt, rent receipt, move-in photos — as a PDF to sign.",
+  ctHomeTitle:"Sama Contrats — put the agreement in writing",
+  ctHomeText:"Selling a phone, a moto, a car? Lending money, paying rent, moving into a home? Prepare a clean, formal document in a few minutes: certificate of sale, acknowledgement of debt, rent receipt, photo inventory. Print it, sign it together, and each of you keeps a copy.",
+  ctHomeBtn:"Create a contract", ctHomePill:"Free during launch · 500 FCFA later",
+  ctEyebrow:"Sama Contrats · Senegal", ctTitle:"Sama Contrats",
+  ctSub:"Written, clear, signed agreements for everyday life: sales between individuals, money loans, rent, move-in/move-out inventories. Fill in the form, download the PDF, print it and sign it together.",
+  ctHonest:"<b>Honestly:</b> these documents are <b>private written agreements</b> prepared by the app — they are <b>not notarial deeds</b>. Read them together, sign by hand and each keep a copy. For a vehicle or land, the official procedures still apply (carte grise transfer, land title, etc.): this paper does not replace them, it proves what you agreed between yourselves.",
+  ctPriceNote:"<b>Free during launch.</b> Later: <b>500 FCFA per document</b> — included free with Premium (1,000 FCFA/year). No payment is asked today.",
+  ctPriceShort:"Free during launch — no payment asked for this PDF.",
+  ctTabCession:"Certificate of sale", ctTabCessionSub:"Phone, moto, car…",
+  ctTabDette:"Acknowledgement of debt", ctTabDetteSub:"Money loan between people",
+  ctTabQuittance:"Rent receipt", ctTabQuittanceSub:"Rent + deposit receipt",
+  ctTabEtat:"Photo inventory", ctTabEtatSub:"Moving in / moving out",
+  ctDocFrNote:"The document is written in French, the language of deeds and administration in Senegal. Read it in the preview, fix the form if needed, then download the PDF.",
+  ctPreviewTitle:"Your document (preview)", ctPdfBtn:"Download the PDF", ctCopyBtn:"Copy the text",
+  ctShareBtn:"WhatsApp summary", ctSaveBtn:"Save to My contracts", ctSaved:"Contract saved on this phone.",
+  ctNewBtn:"New document", ctNewConfirmTitle:"Start a new document?",
+  ctNewConfirmText:"The current form will be cleared. Contracts already saved in “My contracts” are not affected.",
+  ctCopied:"Document copied. Paste it wherever you like (email, document…).",
+  ctPrivacy:"Privacy: everything stays on this phone; nothing is sent to Sama Preuve or anyone else. The draft is kept so you can finish it later, but <b>identity document numbers are never kept in the draft</b> — they appear only in the PDF and, if you save the contract, in your history on this phone. Never give your Wave / Orange Money PIN code to anyone, and never write it in a contract.",
+  ctIdLabel:"ID document number (optional)", ctIdHint:"Optional: leave empty if you prefer to write it by hand on the paper. Never give a PIN code.",
+  ctName:"Full name", ctPhone:"Phone", ctAddress:"Address / neighbourhood", ctPlace:"Place (town / neighbourhood)", ctDate:"Date",
+  ctPayMethod:"Payment method", ctPayCash:"Cash", ctPayVirement:"Bank transfer", ctPayAutre:"Other",
+  ctAmountFCFA:"Amount (FCFA)",
+  ctSeller:"The seller", ctBuyer:"The buyer", ctItem:"The item sold",
+  ctItemType:"Type of item", ctItemPhone:"Phone", ctItemMoto:"Moto / scooter", ctItemCar:"Car", ctItemOther:"Other item",
+  ctItemDesc:"Description of the item", ctItemDescPh:"E.g. iPhone 12, 128 GB, black, good condition",
+  ctBrand:"Brand / model", ctBrandPh:"E.g. Samsung Galaxy A54",
+  ctSerial:"IMEI / serial no. / plate / chassis", ctSerialPh:"E.g. IMEI 35xxxxxxxxxxxxx — or plate + chassis for a vehicle",
+  ctSerialHint:"This number proves exactly which item it is. For a phone: dial *#06# to see the IMEI. For a moto / car: plate number and chassis number (carte grise).",
+  ctAccessories:"Accessories handed over with the item (optional)", ctAccessoriesPh:"E.g. charger, case, 2 keys, helmet…",
+  ctPrice:"Sale price (FCFA)", ctPaidState:"Payment", ctPaidFull:"Paid in full on handover",
+  ctPaidPartial:"Partly paid — balance remaining", ctRemaining:"Balance still to pay (FCFA)",
+  ctCessionPhoto:"Photo of the item (optional)", ctCessionPhotoHint:"A photo of the phone / vehicle, attached to the PDF: extra proof of its condition at the time of sale.",
+  ctAddPhoto:"Add a photo", ctRemovePhoto:"Remove the photo",
+  ctCessionErr:"Write at least the seller's name, the buyer's name, the item description and the price.",
+  ctCreditor:"The lender (creditor)", ctDebtor:"The borrower (debtor)",
+  ctLoanAmount:"Amount lent (FCFA)", ctLoanReason:"Reason for the loan (optional)", ctLoanReasonPh:"E.g. advance for trade, school fees…",
+  ctLoanDate:"Date of the loan", ctDueDate:"Repayment deadline",
+  ctInstTitle:"Repayment in instalments (optional)",
+  ctInstCount:"Number of instalments", ctInstAmount:"Amount per instalment (FCFA)", ctInstFirst:"Date of the first instalment",
+  ctLateNote:"If repayment is late (optional)", ctLateNotePh:"E.g. warn at least 3 days ahead; no extra fees without a written agreement",
+  ctDetteErr:"Write at least the lender's name, the borrower's name, the amount and the repayment deadline.",
+  ctTrackerTitle:"Repayment tracker", ctTrackerHint:"Record each repayment received: the balance is calculated for you. Save the debt first to enable tracking.",
+  ctRepayAmount:"Repayment received (FCFA)", ctRepayDate:"Repayment date", ctRepayNote:"Note (optional)", ctRepayNotePh:"E.g. Wave, cash…",
+  ctRepayAdd:"Add this repayment", ctRepayNone:"No repayment recorded yet.",
+  ctBalance:"Still to repay: <b>{reste}</b> of {total} (already repaid: {paye}).",
+  ctBalanceDone:"<b>Debt fully repaid.</b> Well done to both of you — keep this document as proof.",
+  ctRepayErr:"Write the amount of the repayment received.",
+  ctLandlord:"The landlord", ctTenant:"The tenant",
+  ctProperty:"Home (address / neighbourhood)", ctPropertyPh:"E.g. 2-room flat, Cité Keur Gorgui, Dakar — 3rd floor",
+  ctRent:"Monthly rent (FCFA)", ctPeriod:"Period paid (month)", ctAmountReceived:"Amount received (FCFA)",
+  ctCaution:"Deposit / caution received (FCFA, optional)",
+  ctCautionHint:"Mainly for moving in: the deposit receipt protects the tenant on the day they leave.",
+  ctReceiptNo:"Receipt number (optional)",
+  ctQuittanceErr:"Write at least the landlord, the tenant, the home, the month paid and the amount received.",
+  ctProfileTitle:"My saved home",
+  ctProfileHint:"Save this home once: next month, the receipt is ready in one tap, with the next month already filled in.",
+  ctProfileSave:"Save this home", ctProfileSaved:"Home saved on this phone.",
+  ctProfileNext:"Next month's receipt", ctProfileNone:"No home saved yet.",
+  ctEtatKind:"Type of inventory", ctEtatEntree:"Moving in", ctEtatSortie:"Moving out",
+  ctRoomsTitle:"Room by room", ctRoomsHint:"For each room: the general condition and, if needed, a detail (crack, leaking tap, paint…).",
+  ctRoomSalon:"Living room", ctRoomChambre1:"Bedroom 1", ctRoomChambre2:"Bedroom 2", ctRoomCuisine:"Kitchen",
+  ctRoomBain:"Bathroom", ctRoomWc:"Toilets", ctRoomEntree:"Entrance / hallway", ctRoomBalcon:"Balcony / yard",
+  ctCondBon:"Good condition", ctCondUsure:"Normal wear", ctCondDegrade:"Damaged", ctCondReparer:"Needs repair", ctCondNa:"Not applicable",
+  ctRoomNotePh:"Detail (optional)",
+  ctMetersTitle:"Meters and keys",
+  ctMeterWater:"Water meter — reading (index)", ctMeterElec:"Electricity meter — reading (index)",
+  ctKeys:"Number of keys handed over", ctEtatCaution:"Deposit paid (FCFA, optional)",
+  ctObs:"General observations (optional)", ctObsPh:"E.g. living-room air conditioner works; bulbs to be replaced by the tenant…",
+  ctEtatPhotos:"Timestamped photos", ctEtatPhotosHint:"Photograph every room, the meters and any defect. Photos are compressed and attached to the PDF with the date and time — your proof if there is a dispute over the deposit.",
+  ctPhotoRoom:"Room in the photo", ctPhotoLabelPh:"Photo caption",
+  ctEtatErr:"Write at least the landlord, the tenant and the home.",
+  ctPhotoErr:"This photo could not be read. Try another image.",
+  ctErrStorage:"The phone's storage is full: delete old photos or contracts, then try again.",
+  ctHistoryTitle:"My contracts", ctHistoryEmpty:"No contract saved yet. Create one above, then tap “Save to My contracts”.",
+  ctHistoryHint:"Your contracts stay on this phone. Reopen one to edit it, reprint it or track repayments.",
+  ctReopen:"Reopen", ctDelete:"Delete", ctDeleteTitle:"Delete this contract?",
+  ctDeleteText:"It will be erased from this phone. A PDF already shared or printed remains valid.",
+  ctDeleted:"Contract deleted.", ctEditing:"You are editing a saved contract: “Save” will update this copy.",
+  ctCreatedOn:"Created on {date}", ctBalancePill:"{reste} left", ctPaidPill:"Repaid",
+  ctSignHint:"After downloading: print the PDF in two copies, read it together, sign by hand under each name (with “Lu et approuvé” / read and approved), and each keep your copy. Also photograph the signed document in the Documents section so you never lose it.",
+  ctDocsBtn:"Keep the signed document in Documents"
+});
+Object.assign(I18N.wo, {
+  navContrats:"Contrat yi", moreContrats:"Jaay, bor, quittance loyer, état des lieux — ci PDF ngir signé.",
+  ctHomeTitle:"Sama Contrats — bindal accord bi",
+  ctHomeText:"Danga jaay telefòn, moto, walla oto ? Danga abal xaalis, fay loyer, walla dugg ci kër ? Waajalal kayit bu set te bu wóor ci ay minute : certificat de cession, reconnaissance de dette, quittance de loyer, état des lieux ak nataal yi. Imprimé ko, signé ko ñaar ñépp, ku nekk aar sa copie.",
+  ctHomeBtn:"Defar contrat", ctHomePill:"Amul fay ci lancement bi · 500 FCFA ci kanam",
+  ctEyebrow:"Sama Contrats · Senegaal", ctTitle:"Sama Contrats",
+  ctSub:"Accord yu ñu bind, yu leer te yu ñu signé, ngir dund gu bés bu nekk : jaay diggante nit ñi, abal xaalis, loyer, état des lieux. Feesal formulaire bi, wàcce PDF bi, imprimé ko te signé ko ñaar ñépp.",
+  ctHonest:"<b>Ci dëgg :</b> kayit yii <b>accord yu ñu bind diggante ñaar ñi</b> lañu, application bi waajal na leen — <b>du acte notaire</b>. Jàngleen ko ñaar ñépp, signéleen ak loxo te ku nekk aar sa exemplaire. Ngir oto walla suuf, démarche officiel yi am nañu solo ba léegi (mutation carte grise, titre foncier…) : kayit bii du leen wuutu, dafa wone li ngeen accordé diggante ngeen.",
+  ctPriceNote:"<b>Amul fay ci lancement bi.</b> Ci kanam : <b>500 FCFA document bu nekk</b> — bokk na ci Premium (1 000 FCFA/at) te amul fay. Tey, dunu laaj fay.",
+  ctPriceShort:"Amul fay ci lancement bi — dunu laaj fay ngir PDF bii.",
+  ctTabCession:"Certificat de cession", ctTabCessionSub:"Telefòn, moto, oto…",
+  ctTabDette:"Reconnaissance de dette", ctTabDetteSub:"Abal xaalis diggante nit ñi",
+  ctTabQuittance:"Quittance de loyer", ctTabQuittanceSub:"Loyer + reçu caution",
+  ctTabEtat:"État des lieux nataal", ctTabEtatSub:"Dugg / génn ci kër gi",
+  ctDocFrNote:"Document bi ci français lañu ko bind, làkku acte yi ak administration ci Senegaal. Jàngal ko ci xool bi, soppi formulaire bi su la neexee, ginnaaw wàcce PDF bi.",
+  ctPreviewTitle:"Sa document (xool)", ctPdfBtn:"Wàcce PDF bi", ctCopyBtn:"Copier texte bi",
+  ctShareBtn:"Résumé WhatsApp", ctSaveBtn:"Aar ci Sama Contrat yi", ctSaved:"Contrat bi aar nañu ko ci telefòn bii.",
+  ctNewBtn:"Document bu bees", ctNewConfirmTitle:"Tambali document bu bees ?",
+  ctNewConfirmText:"Formulaire bi léegi dina fey. Contrat yi ñu aar ba noppi ci « Sama Contrat yi » duñu leen laal.",
+  ctCopied:"Document bi copier nañu ko. Coller ko fu la neex.",
+  ctPrivacy:"Confidentialité : lépp ci telefòn bii la des, dara du dem Sama Preuve walla kenn. Brouillon bi des na fii ngir nga man ko jeexal ginnaaw, waaye <b>numéro pièce d’identité yi duñu leen aar mukk ci brouillon bi</b> — ci PDF bi rekk lañu feeñ, ak, su aaree contrat bi, ci sa historique ci telefòn bii. Bul jox mukk sa code PIN Wave / Orange Money kenn, te bul ko bind ci contrat.",
+  ctIdLabel:"N° pièce d’identité (su la neexee)", ctIdHint:"Su la neexee rekk : bàyyi ko neen su bëggee bind ko ak loxo ci kayit bi. Bul jox mukk code PIN.",
+  ctName:"Tur bu mat", ctPhone:"Telefòn", ctAddress:"Adresse / gox", ctPlace:"Barab (dëkk / gox)", ctDate:"Bés",
+  ctPayMethod:"Anam fay", ctPayCash:"Espèces", ctPayVirement:"Virement", ctPayAutre:"Yeneen",
+  ctAmountFCFA:"Montant (FCFA)",
+  ctSeller:"Jaaykat bi", ctBuyer:"Jëndkat bi", ctItem:"Lëf li ñu jaay",
+  ctItemType:"Xeetu lëf", ctItemPhone:"Telefòn", ctItemMoto:"Moto / scooter", ctItemCar:"Oto", ctItemOther:"Yeneen lëf",
+  ctItemDesc:"Nettali lëf li", ctItemDescPh:"Ex. iPhone 12, 128 Go, ñuul, baax na",
+  ctBrand:"Marque / modèle", ctBrandPh:"Ex. Samsung Galaxy A54",
+  ctSerial:"IMEI / n° série / immatriculation / châssis", ctSerialPh:"Ex. IMEI 35xxxxxxxxxxxxx — walla plaque + châssis ngir oto/moto",
+  ctSerialHint:"Numéro boobu mooy wone lëf li dëgg. Ngir telefòn : compose *#06# ngir gis IMEI bi. Ngir moto / oto : plaque bi ak numéro châssis bi (carte grise).",
+  ctAccessories:"Accessoire yi ñu jox ak lëf li (su amee)", ctAccessoriesPh:"Ex. chargeur, coque, 2 clé, casque…",
+  ctPrice:"Prix jaay bi (FCFA)", ctPaidState:"Fay bi", ctPaidFull:"Fay nañu lépp ci jox bi",
+  ctPaidPartial:"Fay nañu tuuti — des na lu ñu fay", ctRemaining:"Lu des ngir fay (FCFA)",
+  ctCessionPhoto:"Nataalu lëf li (su la neexee)", ctCessionPhotoHint:"Nataalu telefòn / oto bi, yokk ko ci PDF bi : preuve bu yokk ci anam lëf li ci waxtu jaay bi.",
+  ctAddPhoto:"Yokk nataal", ctRemovePhoto:"Fey nataal bi",
+  ctCessionErr:"Bindal turu jaaykat bi, turu jëndkat bi, nettali lëf li ak prix bi.",
+  ctCreditor:"Ki abal (créancier)", ctDebtor:"Ki jël bor bi (débiteur)",
+  ctLoanAmount:"Montant bu ñu abal (FCFA)", ctLoanReason:"Taxawu bor bi (su la neexee)", ctLoanReasonPh:"Ex. avance ngir commerce, frais école…",
+  ctLoanDate:"Bésu bor bi", ctDueDate:"Bés bu mujj ngir delloo",
+  ctInstTitle:"Delloo ci ay yoon (su la neexee)",
+  ctInstCount:"Limbu échéance yi", ctInstAmount:"Montant échéance bu nekk (FCFA)", ctInstFirst:"Bésu échéance bu jëkk bi",
+  ctLateNote:"Su delloo bi yeexee (su la neexee)", ctLateNotePh:"Ex. wax ko lu néew 3 bés laata ; amul frais bu yokk te amul accord bu ñu bind",
+  ctDetteErr:"Bindal turu ki abal, turu ki jël bor bi, montant bi ak bés bu mujj ngir delloo bi.",
+  ctTrackerTitle:"Topp delloo yi", ctTrackerHint:"Bindal delloo bu nekk bu ñu jot : lu des bi dina calculé boppam. Aaral bor bi laata ngir tambali topp bi.",
+  ctRepayAmount:"Delloo bu ñu jot (FCFA)", ctRepayDate:"Bésu delloo bi", ctRepayNote:"Note (su la neexee)", ctRepayNotePh:"Ex. Wave, espèces…",
+  ctRepayAdd:"Yokk delloo bii", ctRepayNone:"Amul delloo bu ñu bind ba léegi.",
+  ctBalance:"Lu des ngir delloo : <b>{reste}</b> ci {total} (delloo nañu ba noppi : {paye}).",
+  ctBalanceDone:"<b>Bor bi delloo nañu ko lépp.</b> Jërejëf ñaar ñépp — aaraleen document bii niki preuve.",
+  ctRepayErr:"Bindal montant delloo bi ñu jot.",
+  ctLandlord:"Boroom kër gi (bailleur)", ctTenant:"Locataire bi",
+  ctProperty:"Kër gi (adresse / gox)", ctPropertyPh:"Ex. Appartement 2 néeg, cité Keur Gorgui, Dakar — 3e étage",
+  ctRent:"Loyer weer bu nekk (FCFA)", ctPeriod:"Weer wi ñu fay", ctAmountReceived:"Montant bu ñu jot (FCFA)",
+  ctCaution:"Caution bu ñu jot (FCFA, su amee)",
+  ctCautionHint:"Ngir dugg ci kër gi la gën a am solo : reçu caution bi dafa aar locataire bi bésu génn bi.",
+  ctReceiptNo:"N° quittance (su amee)",
+  ctQuittanceErr:"Bindal boroom kër gi, locataire bi, kër gi, weer wi ñu fay ak montant bu ñu jot.",
+  ctProfileTitle:"Sama kër bu ñu aar",
+  ctProfileHint:"Aaral kër gi benn yoon : weer wi ñëw, quittance bi dina waajal ci benn laal, weer wi ñëw fees na ba noppi.",
+  ctProfileSave:"Aar kër gi", ctProfileSaved:"Kër gi aar nañu ko ci telefòn bii.",
+  ctProfileNext:"Quittance weer wi ñëw", ctProfileNone:"Amul kër bu ñu aar ba léegi.",
+  ctEtatKind:"Xeetu état des lieux", ctEtatEntree:"Dugg ci kër gi", ctEtatSortie:"Génn ci kër gi",
+  ctRoomsTitle:"Néeg bu nekk", ctRoomsHint:"Néeg bu nekk : anam bi lépp ak, su amee, nettali (fissure, robinet bu tuur, peinture…).",
+  ctRoomSalon:"Salon", ctRoomChambre1:"Néeg 1", ctRoomChambre2:"Néeg 2", ctRoomCuisine:"Waaj",
+  ctRoomBain:"Salle de bain", ctRoomWc:"Toilette yi", ctRoomEntree:"Dugg / couloir", ctRoomBalcon:"Balcon / ëtt",
+  ctCondBon:"Baax na", ctCondUsure:"Usure bu normal", ctCondDegrade:"Yàqu na", ctCondReparer:"War nañu ko defar", ctCondNa:"Du laal",
+  ctRoomNotePh:"Nettali (su amee)",
+  ctMetersTitle:"Compteur yi ak clé yi",
+  ctMeterWater:"Compteur ndox — relevé (index)", ctMeterElec:"Compteur courant — relevé (index)",
+  ctKeys:"Limbu clé yi ñu jox", ctEtatCaution:"Caution bu ñu fay (FCFA, su amee)",
+  ctObs:"Xool bu lépp (su la neexee)", ctObsPh:"Ex. climatiseur salon bi dox na ; ampoule yi locataire bi war na leen soppi…",
+  ctEtatPhotos:"Nataal yu am waxtu", ctEtatPhotosHint:"Nataalal néeg bu nekk, compteur yi ak défaut bu nekk. Nataal yi compressé nañu leen te yokk leen ci PDF bi ak bés ak waxtu — mooy sa preuve su amee xuloo ci caution bi.",
+  ctPhotoRoom:"Néegu nataal bi", ctPhotoLabelPh:"Légende nataal bi",
+  ctEtatErr:"Bindal boroom kër gi, locataire bi ak kër gi.",
+  ctPhotoErr:"Nataal bii maneesuñu ko jàng. Jéemal yeneen nataal.",
+  ctErrStorage:"Mémoire telefòn bi fees na : feyal nataal walla contrat yu yàgg, ginnaaw jéemaat.",
+  ctHistoryTitle:"Sama Contrat yi", ctHistoryEmpty:"Amul contrat bu ñu aar ba léegi. Defaral benn ci kaw, ginnaaw laal « Aar ci Sama Contrat yi ».",
+  ctHistoryHint:"Sa contrat yi ci telefòn bii lañu des. Ubbil benn ngir soppi ko, imprimé ko walla topp delloo yi.",
+  ctReopen:"Ubbiwaat", ctDelete:"Fey", ctDeleteTitle:"Fey contrat bii ?",
+  ctDeleteText:"Dina fey ci telefòn bii. PDF bi ñu séddale walla imprimé ba noppi, moom am na solo ba léegi.",
+  ctDeleted:"Contrat bi fey nañu ko.", ctEditing:"Danga soppi contrat bu ñu aar : « Aar » dina soppi copie bii.",
+  ctCreatedOn:"Defar nañu ko {date}", ctBalancePill:"Des na {reste}", ctPaidPill:"Delloo nañu",
+  ctSignHint:"Ginnaaw wàcce bi : imprimé PDF bi ñaar exemplaire, jàngleen ko ñaar ñépp, signéleen ak loxo ci suufu tur bu nekk (ak « Lu et approuvé »), te ku nekk aar sa exemplaire. Nataalal itam document bu ñu signé ci barab Kayit yi ngir bañ ko ñàkk mukk.",
+  ctDocsBtn:"Aar document bu ñu signé ci Kayit yi"
+});
+
 /* ---------------- State ---------------- */
 /* "Préparer ma plainte" draft. Kept on this phone only; the identity
    document number is deliberately never persisted (see save()). */
@@ -2308,7 +2619,12 @@ var state = {
   scamId: null, antiScroll: null,
   anti: {type:null, answers:{}, message:"", result:null},
   antiReport: {number:"", type:"faux-agent", date:"", amount:"", desc:""},
-  plainte: defaultPlainte()
+  plainte: defaultPlainte(),
+  /* Sama Contrats: drafts + saved history, rental profile, and the
+     last-used identity for prefill. All on this phone only. */
+  ctTab: "cession", ctEditingId: null, ctDrafts: null,
+  contracts: [], rentalProfile: null,
+  ctIdentity: {name:"", phone:"", address:"", place:""}
 };
 var deferredInstall = null;
 
@@ -2329,6 +2645,16 @@ function load(){
         state.documents = state.enc ? [] : (Array.isArray(d.documents) ? d.documents : []);
         state.demarchesChecks = (d.demarchesChecks && typeof d.demarchesChecks === "object") ? d.demarchesChecks : {};
         state.pinHash = (typeof d.pinHash === "string" && d.pinHash) ? d.pinHash : null;
+        state.contracts = ctSanitizeContracts(d.contracts);
+        state.ctEditingId = null;
+        state.rentalProfile = (d.rentalProfile && typeof d.rentalProfile === "object")
+          ? ctSanitizeDraft("quittance", d.rentalProfile) : null;
+        if(d.ctIdentity && typeof d.ctIdentity === "object"){
+          ["name","phone","address","place"].forEach(function(k){
+            if(typeof d.ctIdentity[k] === "string")
+              state.ctIdentity[k] = d.ctIdentity[k].slice(0, 300);
+          });
+        }
         state.yobbuRiders = sanitizeRiders(d.yobbuRiders);
         if(d.yobbuOrder && typeof d.yobbuOrder === "object"){
           var yo = d.yobbuOrder;
@@ -2354,9 +2680,26 @@ function load(){
           if(!SCAMS.some(function(s){ return s.id === pl.scamType; })) pl.scamType = "faux-agent";
           state.plainte = pl;
         }
+        state.contracts = ctSanitizeContracts(d.contracts);
+        state.ctDrafts = ctDefaultDrafts();
+        if(d.ctDrafts && typeof d.ctDrafts === "object"){
+          CT_TYPES.forEach(function(type){
+            state.ctDrafts[type] = ctSanitizeDraft(type, d.ctDrafts[type]);
+          });
+        }
+        if(CT_TYPES.indexOf(d.ctTab) !== -1) state.ctTab = d.ctTab;
+        state.rentalProfile = (d.rentalProfile && typeof d.rentalProfile === "object")
+          ? ctSanitizeDraft("quittance", d.rentalProfile) : null;
+        if(d.ctIdentity && typeof d.ctIdentity === "object"){
+          ["name","phone","address","place"].forEach(function(k){
+            if(typeof d.ctIdentity[k] === "string")
+              state.ctIdentity[k] = d.ctIdentity[k].slice(0, 300);
+          });
+        }
       }
     }
   }catch(e){ /* storage unavailable: keep in-memory state for this session */ }
+  if(!state.ctDrafts) state.ctDrafts = ctDefaultDrafts();
   state.view = state.seenWelcome ? "dashboard" : "welcome";
 }
 function save(){
@@ -2373,7 +2716,12 @@ function save(){
         var p = {}, src = state.plainte || {};
         Object.keys(src).forEach(function(k){ if(k !== "idNumber") p[k] = src[k]; });
         return p;
-      })()
+      })(),
+      /* Contrats: history + rental profile as saved by the user;
+         drafts without ID numbers (same rule as the plainte). */
+      contracts: state.contracts, ctTab: state.ctTab,
+      ctDrafts: ctDraftsForSave(), rentalProfile: state.rentalProfile,
+      ctIdentity: state.ctIdentity
     }));
     return true;
   }catch(e){ return false; }
@@ -2538,6 +2886,7 @@ var NAV = [
   {view:"demarches", icon:"compass", key:"navDemarches"},
   {view:"yobbu", icon:"bike", key:"navYobbu"},
   {view:"antiarnaque", icon:"shield", key:"navAnti"},
+  {view:"contrats", icon:"contract", key:"navContrats"},
   {view:"alerts", icon:"bell", key:"navAlerts"},
   {view:"settings", icon:"gear", key:"navSettings"}
 ];
@@ -2548,6 +2897,7 @@ function navActive(view){
   if(view === "demarches" && (state.view === "demarches" || state.view === "guide")) return true;
   if(view === "yobbu" && (state.view === "yobbu" || state.view === "yobbuRider")) return true;
   if(view === "antiarnaque" && (state.view === "antiarnaque" || state.view === "scam")) return true;
+  if(view === "contrats" && state.view === "contrats") return true;
   return state.view === view;
 }
 function renderNav(){
@@ -2560,7 +2910,7 @@ function renderNav(){
   /* Mobile bottom bar: 5 big targets (Home, Products, Add, Docs,
      More). Démarches, Yobbu, Anti-Arnaque, Alerts and Settings live
      in the "More" sheet so nothing is squeezed into tiny columns. */
-  var moreViews = ["demarches","yobbu","antiarnaque","alerts","settings"];
+  var moreViews = ["demarches","yobbu","antiarnaque","contrats","alerts","settings"];
   var moreActive = moreViews.some(function(v){ return navActive(v); });
   document.getElementById("bottomNav").innerHTML =
     NAV.filter(function(n){ return ["dashboard","products","add","documents"].indexOf(n.view) !== -1; })
@@ -2594,6 +2944,7 @@ function showMoreSheet(){
     {view:"demarches", icon:"compass", key:"navDemarches", desc:"moreDem"},
     {view:"yobbu", icon:"bike", key:"navYobbu", desc:"moreYob"},
     {view:"antiarnaque", icon:"shield", key:"navAnti", desc:"moreAnti"},
+    {view:"contrats", icon:"contract", key:"navContrats", desc:"moreContrats"},
     {view:"alerts", icon:"bell", key:"navAlerts", desc:"moreAlerts", badge:soon},
     {view:"settings", icon:"gear", key:"navSettings", desc:"moreSettings"}
   ];
@@ -2629,6 +2980,7 @@ function go(view, opts){
   if(["documents","docAdd","docEdit","docDetail"].indexOf(view) === -1) lockDocuments();
   if(view === "docAdd" && !opts.preset) state.presetDoc = null;
   if(view === "docAdd") state.draftDocFiles = [];
+  if(view === "contrats") ctPrefill(state.ctTab);
   if(view !== "docEdit") state.editingDocId = null;
   state.view = view;
   if(opts.id !== undefined) state.selectedId = opts.id;
@@ -2659,6 +3011,7 @@ function render(){
   else if(v === "yobbuRider") app.innerHTML = viewYobbuRider(), bindYobbuRider();
   else if(v === "antiarnaque") app.innerHTML = viewAnti(), bindAnti();
   else if(v === "scam") app.innerHTML = viewScam(), bindScam();
+  else if(v === "contrats") app.innerHTML = viewContrats(), bindContrats();
   else if(v === "settings") app.innerHTML = viewSettings(), bindSettings();
   else app.innerHTML = viewDashboard(), bindProductCards();
 }
@@ -2756,6 +3109,8 @@ function bindProductCards(){
   if(yob) yob.addEventListener("click", function(){ go("yobbu"); });
   var anti = document.getElementById("dashAntiBtn");
   if(anti) anti.addEventListener("click", function(){ go("antiarnaque"); });
+  var ct = document.getElementById("dashCtBtn");
+  if(ct) ct.addEventListener("click", function(){ go("contrats"); });
   document.querySelectorAll("[data-guide]").forEach(function(el){
     el.addEventListener("click", function(){ state.guideId = el.getAttribute("data-guide"); go("guide"); });
   });
@@ -2841,6 +3196,13 @@ function viewDashboard(){
       '<p style="margin:0;line-height:1.6;color:#7A271A;font-weight:600;flex:1;min-width:220px">'+t("antiHomeText")+
         '<br><span class="pill pill-red" style="margin-top:7px;background:#fff">'+ic("alert",13)+" "+t("antiPill1")+"</span></p>"+
       '<button type="button" class="btn" id="dashAntiBtn" style="background:var(--red);color:#fff;box-shadow:0 8px 18px rgba(180,35,24,.28)">'+ic("shield")+" "+t("antiHomeBtn")+"</button>"+
+    "</div>";
+  html += '<h2 class="section-title">'+ic("contract",21)+" "+t("ctHomeTitle")+"</h2>"+
+    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--soft2)">'+
+      '<span style="color:var(--blue)">'+ic("contract",28)+"</span>"+
+      '<p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600;flex:1;min-width:220px">'+t("ctHomeText")+
+        '<br><span class="pill pill-blue" style="margin-top:7px;background:#fff">'+ic("file",13)+" "+t("ctHomePill")+"</span></p>"+
+      '<button type="button" class="btn btn-primary" id="dashCtBtn">'+ic("contract")+" "+t("ctHomeBtn")+"</button>"+
     "</div>";
   setTimeout(function(){
     var top = document.getElementById("dashAddTop");
@@ -3398,13 +3760,16 @@ function buildComplaintPdf(letter, receiptData, lang, imageHeading){
     });
   });
   var imageList = !receiptData ? [] : (Array.isArray(receiptData) ? receiptData : [receiptData]);
-  imageList.forEach(function(data, idx){
+  imageList.forEach(function(item, idx){
     try{
+      var data = (item && typeof item === "object") ? item.data : item;
       var img = jpegInfo(data);
       pg = newPage();
       pg.image = img;
-      var heading = imageHeading || (lang === "en" ? "Purchase receipt" : "Reçu d’achat");
-      if(imageList.length > 1) heading += " — " + (idx + 1) + " / " + imageList.length;
+      var heading = (item && item.caption) || imageHeading ||
+        (lang === "en" ? "Purchase receipt" : "Reçu d’achat");
+      if(!(item && item.caption) && imageList.length > 1)
+        heading += " — " + (idx + 1) + " / " + imageList.length;
       text(pg, heading, M, 57, 14, true, "0.07 0.23 0.44");
       var w = W, h = w * img.height / img.width, maxH = PH - 130;
       if(h > maxH){ h = maxH; w = h * img.width / img.height; }
@@ -6848,6 +7213,1177 @@ function bindScam(){
   if(dem) dem.addEventListener("click", function(){ go("demarches"); });
 }
 
+
+/* ---------------- Sama Contrats ----------------
+   Private written agreements (cession, dette, quittance de loyer,
+   état des lieux photo): guided form -> formal French document ->
+   PDF / copy / WhatsApp summary, same recipe as "Préparer ma
+   plainte". Everything stays on this phone. ID numbers are never
+   kept in the auto-saved draft (only in the PDF and, when the user
+   explicitly saves, in the on-device history). */
+var CT_TYPES = ["cession", "dette", "quittance", "etat"];
+var CT_ROOMS = ["salon", "chambre1", "chambre2", "cuisine", "bain", "wc", "entree", "balcon"];
+var CT_ROOM_FR = {salon:"Salon", chambre1:"Chambre 1", chambre2:"Chambre 2", cuisine:"Cuisine",
+  bain:"Salle de bain", wc:"Toilettes", entree:"Entrée / couloir", balcon:"Balcon / cour"};
+var CT_COND_FR = {bon:"Bon état", usure:"Usure normale", degrade:"Dégradé",
+  reparer:"À réparer", na:"Non concerné"};
+var CT_MAX_PHOTOS = 12;
+
+function ctDefaultRooms(){
+  var rooms = {};
+  CT_ROOMS.forEach(function(r){ rooms[r] = {cond:"bon", note:""}; });
+  return rooms;
+}
+function ctDefaultDraft(type){
+  var today = todayISO();
+  if(type === "cession") return {sellerName:"", sellerPhone:"", sellerAddress:"", sellerId:"",
+    buyerName:"", buyerPhone:"", buyerAddress:"", buyerId:"",
+    itemType:"telephone", itemDesc:"", brand:"", serial:"", accessories:"",
+    price:"", payMethod:"especes", paid:"full", remaining:"",
+    date:today, place:"", photo:null};
+  if(type === "dette") return {creditorName:"", creditorPhone:"", creditorId:"",
+    debtorName:"", debtorPhone:"", debtorAddress:"", debtorId:"",
+    amount:"", reason:"", loanDate:today, dueDate:"",
+    instCount:"", instAmount:"", instFirst:"", lateNote:"", date:today, place:""};
+  if(type === "quittance") return {landlordName:"", landlordPhone:"",
+    tenantName:"", tenantPhone:"", property:"", rent:"",
+    period:today.slice(0, 7), amount:"", payMethod:"especes",
+    caution:"", receiptNo:"", date:today, place:""};
+  return {kind:"entree", landlordName:"", landlordPhone:"", tenantName:"", tenantPhone:"",
+    property:"", date:today, place:"", keys:"", caution:"",
+    meterWater:"", meterElec:"", rooms:ctDefaultRooms(), obs:"", photos:[]};
+}
+function ctDefaultDrafts(){
+  var d = {};
+  CT_TYPES.forEach(function(type){ d[type] = ctDefaultDraft(type); });
+  return d;
+}
+/* Untrusted data (storage / import): keep only known string fields,
+   strict image data URLs, numeric repayments. */
+function ctSanitizeDraft(type, src){
+  var out = ctDefaultDraft(type);
+  if(!src || typeof src !== "object") return out;
+  Object.keys(out).forEach(function(k){
+    if(k === "photo" || k === "photos" || k === "rooms") return;
+    if(typeof src[k] === "string") out[k] = src[k].slice(0, 2000);
+  });
+  if(type === "cession"){
+    if(["telephone","moto","voiture","autre"].indexOf(out.itemType) === -1) out.itemType = "telephone";
+    if(["especes","wave","orange","virement","autre"].indexOf(out.payMethod) === -1) out.payMethod = "especes";
+    if(["full","partial"].indexOf(out.paid) === -1) out.paid = "full";
+    out.photo = (src.photo && validFileData({kind:"image", data:src.photo})) ? src.photo : null;
+  }
+  if(type === "quittance" &&
+     ["especes","wave","orange","virement","autre"].indexOf(out.payMethod) === -1) out.payMethod = "especes";
+  if(type === "etat"){
+    if(["entree","sortie"].indexOf(out.kind) === -1) out.kind = "entree";
+    if(src.rooms && typeof src.rooms === "object"){
+      CT_ROOMS.forEach(function(r){
+        var room = src.rooms[r];
+        if(room && typeof room === "object"){
+          if(CT_COND_FR[room.cond]) out.rooms[r].cond = room.cond;
+          if(typeof room.note === "string") out.rooms[r].note = room.note.slice(0, 500);
+        }
+      });
+    }
+    out.photos = (Array.isArray(src.photos) ? src.photos : [])
+      .filter(function(p){ return p && validFileData({kind:"image", data:p.data}); })
+      .slice(0, CT_MAX_PHOTOS)
+      .map(function(p){
+        return {data:p.data,
+          label: typeof p.label === "string" ? p.label.slice(0, 120) : "",
+          ts: typeof p.ts === "number" ? p.ts : Date.now()};
+      });
+  }
+  return out;
+}
+function ctSanitizeContracts(list){
+  if(!Array.isArray(list)) return [];
+  return list.filter(function(c){
+    return c && CT_TYPES.indexOf(c.type) !== -1 && c.data && typeof c.data === "object";
+  }).slice(0, 200).map(function(c){
+    return {
+      id: safeId(c.id) ? c.id : uid(),
+      type: c.type,
+      createdAt: typeof c.createdAt === "number" ? c.createdAt : Date.now(),
+      updatedAt: typeof c.updatedAt === "number" ? c.updatedAt : Date.now(),
+      data: ctSanitizeDraft(c.type, c.data),
+      repayments: (Array.isArray(c.repayments) ? c.repayments : [])
+        .filter(function(r){ return r && +r.amount > 0; })
+        .slice(0, 200)
+        .map(function(r){
+          return {id: safeId(r.id) ? r.id : uid(), amount: +r.amount,
+            date: typeof r.date === "string" ? r.date.slice(0, 10) : "",
+            note: typeof r.note === "string" ? r.note.slice(0, 200) : ""};
+        })
+    };
+  });
+}
+function ctStripIds(draft){
+  var out = {};
+  Object.keys(draft).forEach(function(k){ if(!/Id$/.test(k)) out[k] = draft[k]; });
+  return out;
+}
+function ctDraftsForSave(){
+  var out = {};
+  CT_TYPES.forEach(function(type){ out[type] = ctStripIds(state.ctDrafts[type]); });
+  return out;
+}
+
+/* Amount in French words (for the formal documents). */
+function ctWordsUnder1000(n){
+  var units = ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf",
+    "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize",
+    "dix-sept", "dix-huit", "dix-neuf"];
+  var tens = ["", "dix", "vingt", "trente", "quarante", "cinquante", "soixante"];
+  function under100(x){
+    if(x < 20) return units[x];
+    if(x < 70){
+      var t = Math.floor(x / 10), u = x % 10;
+      if(u === 0) return tens[t];
+      if(u === 1) return tens[t] + " et un";
+      return tens[t] + "-" + units[u];
+    }
+    if(x < 80){
+      var r = x - 60;
+      if(r === 11) return "soixante et onze";
+      return "soixante-" + units[r];
+    }
+    if(x === 80) return "quatre-vingts";
+    return "quatre-vingt-" + units[x - 80];
+  }
+  var h = Math.floor(n / 100), rest = n % 100, parts = [];
+  if(h === 1) parts.push("cent");
+  else if(h > 1) parts.push(units[h] + " cent" + (rest === 0 ? "s" : ""));
+  if(rest) parts.push(under100(rest));
+  return parts.join(" ");
+}
+function montantEnLettres(n){
+  n = Math.round(+n || 0);
+  if(n <= 0) return "";
+  if(n >= 1000000000000) return "";
+  var parts = [];
+  var milliards = Math.floor(n / 1000000000);
+  var millions = Math.floor(n % 1000000000 / 1000000);
+  var mille = Math.floor(n % 1000000 / 1000);
+  var rest = n % 1000;
+  /* "cent" and "quatre-vingt" lose their s before mille/million. */
+  function mult(x){ return ctWordsUnder1000(x).replace(/(cents|vingts)$/,
+    function(m){ return m.slice(0, -1); }); }
+  if(milliards) parts.push((milliards === 1 ? "un" : mult(milliards)) +
+    " milliard" + (milliards > 1 ? "s" : ""));
+  if(millions) parts.push((millions === 1 ? "un" : mult(millions)) +
+    " million" + (millions > 1 ? "s" : ""));
+  if(mille) parts.push(mille === 1 ? "mille" : mult(mille) + " mille");
+  if(rest) parts.push(ctWordsUnder1000(rest));
+  return parts.join(" ");
+}
+function ctAmountFr(v){
+  var digits = String(v == null ? "" : v).replace(/[^\d]/g, "");
+  if(!digits) return "";
+  var n = +digits;
+  var words = montantEnLettres(n);
+  return fmtAmountPlain(digits) + (words ? " (" + words + " francs CFA)" : "");
+}
+function ctPayFr(m){
+  return {especes:"en espèces", wave:"par Wave", orange:"par Orange Money",
+    virement:"par virement", autre:"par un moyen convenu entre les parties"}[m] || "en espèces";
+}
+function ctPersonLines(label, name, phone, address, idNumber){
+  var lines = [label + " : " + (name.trim() || "[nom complet]")];
+  if(address && address.trim()) lines.push("Adresse : " + address.trim());
+  if(phone && phone.trim()) lines.push("Tél. : " + phone.trim());
+  if(idNumber !== undefined){
+    lines.push("Pièce d’identité : " +
+      (idNumber.trim() ? "n° " + idNumber.trim() : "n° ____________________ (à compléter à la main)"));
+  }
+  return lines;
+}
+function ctSignBlock(role, name){
+  return ["Signature " + role + ", précédée de la mention manuscrite « Lu et approuvé » :",
+    "", "", (name.trim() || "[nom complet]")];
+}
+function ctFooter(){
+  return "— Document préparé avec Sama Preuve (samapreuve.com). Accord écrit privé entre les parties, à relire et signer à la main ; chacun garde un exemplaire.";
+}
+function ctPlaceDate(place, dateIso){
+  var p = (place || "").trim();
+  return "Fait à " + (p || "____________________") + ", le " +
+    (dateIso ? fmtDateFr(dateIso) : "____________________") +
+    ", en deux exemplaires originaux, un pour chaque partie.";
+}
+
+function ctLetterCession(d){
+  var itemFr = {telephone:"un téléphone", moto:"une moto / un scooter",
+    voiture:"une voiture", autre:"le bien décrit ci-dessous"}[d.itemType] || "le bien décrit ci-dessous";
+  var lines = ["CERTIFICAT DE CESSION", "(vente entre particuliers)", ""];
+  lines.push("ENTRE LES SOUSSIGNÉS :");
+  lines.push("");
+  ctPersonLines("Le vendeur", d.sellerName, d.sellerPhone, d.sellerAddress, d.sellerId)
+    .forEach(function(l){ lines.push(l); });
+  lines.push("");
+  ctPersonLines("L’acheteur", d.buyerName, d.buyerPhone, d.buyerAddress, d.buyerId)
+    .forEach(function(l){ lines.push(l); });
+  lines.push("");
+  lines.push("IL A ÉTÉ CONVENU CE QUI SUIT :");
+  lines.push("");
+  lines.push("1. OBJET DE LA VENTE");
+  lines.push("Le vendeur cède à l’acheteur, qui l’accepte, " + itemFr + " :");
+  if(d.itemDesc.trim()) lines.push("- Description : " + d.itemDesc.trim());
+  if(d.brand.trim()) lines.push("- Marque / modèle : " + d.brand.trim());
+  if(d.serial.trim()){
+    var serialLabel = d.itemType === "telephone" ? "IMEI / n° de série"
+      : (d.itemType === "autre" ? "N° de série" : "Immatriculation / n° de châssis");
+    lines.push("- " + serialLabel + " : " + d.serial.trim());
+  }
+  if(d.accessories.trim()) lines.push("- Accessoires remis avec le bien : " + d.accessories.trim());
+  if(d.photo) lines.push("- Une photo du bien est jointe au présent document.");
+  lines.push("");
+  lines.push("2. PRIX ET PAIEMENT");
+  lines.push("La vente est conclue au prix de " + (ctAmountFr(d.price) || "____________________ FCFA") + ".");
+  if(d.paid === "partial"){
+    lines.push("L’acheteur a payé une partie du prix " + ctPayFr(d.payMethod) +
+      " à la remise du bien. Il reste à payer : " +
+      (ctAmountFr(d.remaining) || "____________________ FCFA") +
+      ", que l’acheteur s’engage à régler au vendeur. Le vendeur reconnaît avoir reçu la somme déjà versée.");
+  } else {
+    lines.push("L’acheteur a payé l’intégralité du prix " + ctPayFr(d.payMethod) +
+      " à la remise du bien. Le vendeur reconnaît avoir reçu cette somme et en donne quittance à l’acheteur.");
+  }
+  lines.push("");
+  lines.push("3. DÉCLARATIONS DU VENDEUR");
+  lines.push("Le vendeur déclare être le propriétaire légitime du bien vendu, que ce bien n’est ni volé, ni mis en gage, ni l’objet d’un litige à sa connaissance, et qu’il a le droit de le vendre.");
+  lines.push("");
+  lines.push("4. ÉTAT DU BIEN");
+  lines.push("L’acheteur déclare avoir vu et examiné le bien, et l’accepter en l’état au moment de la remise. À compter de la signature du présent document, le bien est sous la responsabilité de l’acheteur.");
+  if(d.itemType === "moto" || d.itemType === "voiture"){
+    lines.push("");
+    lines.push("5. DÉMARCHES OFFICIELLES");
+    lines.push("Les parties savent que la mutation de la carte grise auprès de l’administration reste obligatoire et que le présent certificat ne la remplace pas. Elles s’engagent à accomplir cette démarche dans les meilleurs délais.");
+  }
+  lines.push("");
+  lines.push(ctPlaceDate(d.place, d.date));
+  lines.push("");
+  ctSignBlock("du vendeur", d.sellerName).forEach(function(l){ lines.push(l); });
+  lines.push("");
+  ctSignBlock("de l’acheteur", d.buyerName).forEach(function(l){ lines.push(l); });
+  lines.push("");
+  lines.push(ctFooter());
+  return lines.join("\n");
+}
+
+function ctDetteRecord(){
+  if(state.ctTab !== "dette" || !state.ctEditingId) return null;
+  return state.contracts.filter(function(c){ return c.id === state.ctEditingId; })[0] || null;
+}
+function ctRepaidTotal(record){
+  return (record.repayments || []).reduce(function(s, r){ return s + (+r.amount || 0); }, 0);
+}
+function ctLetterDette(d, record){
+  var lines = ["RECONNAISSANCE DE DETTE", ""];
+  lines.push("ENTRE LES SOUSSIGNÉS :");
+  lines.push("");
+  ctPersonLines("Le créancier (celui qui prête)", d.creditorName, d.creditorPhone, "", d.creditorId)
+    .forEach(function(l){ lines.push(l); });
+  lines.push("");
+  ctPersonLines("Le débiteur (celui qui emprunte)", d.debtorName, d.debtorPhone, d.debtorAddress, d.debtorId)
+    .forEach(function(l){ lines.push(l); });
+  lines.push("");
+  lines.push("IL A ÉTÉ CONVENU CE QUI SUIT :");
+  lines.push("");
+  lines.push("1. LE PRÊT");
+  lines.push("Le débiteur reconnaît avoir reçu du créancier, le " +
+    (d.loanDate ? fmtDateFr(d.loanDate) : "____________________") + ", la somme de " +
+    (ctAmountFr(d.amount) || "____________________ FCFA") + ", à titre de prêt" +
+    (d.reason.trim() ? ", pour le motif suivant : " + d.reason.trim() : "") + ".");
+  lines.push("");
+  lines.push("2. LE REMBOURSEMENT");
+  lines.push("Le débiteur s’engage à rembourser l’intégralité de cette somme au plus tard le " +
+    (d.dueDate ? fmtDateFr(d.dueDate) : "____________________") + ".");
+  var instCount = parseInt(d.instCount, 10) || 0;
+  if(instCount > 1 && d.instAmount){
+    lines.push("Le remboursement se fera en " + instCount + " échéances de " +
+      ctAmountFr(d.instAmount) + " chacune" +
+      (d.instFirst ? ", la première le " + fmtDateFr(d.instFirst) : "") + ".");
+  }
+  lines.push("Chaque remboursement sera noté et signé par les deux parties, ou prouvé par le reçu de l’opérateur (Wave / Orange Money) conservé par le débiteur.");
+  if(d.lateNote.trim()){
+    lines.push("");
+    lines.push("3. EN CAS DE RETARD");
+    lines.push(d.lateNote.trim());
+  }
+  lines.push("");
+  lines.push("Le présent document vaut reconnaissance de dette entre les parties. Aucun intérêt n’est dû, sauf accord écrit séparé signé par les deux parties.");
+  if(record && record.repayments && record.repayments.length){
+    var total = +String(d.amount).replace(/[^\d]/g, "") || 0;
+    var repaid = ctRepaidTotal(record);
+    lines.push("");
+    lines.push("SUIVI DES REMBOURSEMENTS (notés dans Sama Preuve)");
+    record.repayments.slice().sort(function(a, b){ return (a.date || "") < (b.date || "") ? -1 : 1; })
+      .forEach(function(r){
+        lines.push("- " + (r.date ? fmtDateFr(r.date) : "date non notée") + " : " +
+          fmtAmountPlain(r.amount) + (r.note ? " (" + r.note + ")" : ""));
+      });
+    lines.push("Total déjà remboursé : " + fmtAmountPlain(repaid) +
+      " — Reste à rembourser : " + fmtAmountPlain(Math.max(0, total - repaid)) + ".");
+  }
+  lines.push("");
+  lines.push(ctPlaceDate(d.place, d.date));
+  lines.push("");
+  ctSignBlock("du débiteur", d.debtorName).forEach(function(l){ lines.push(l); });
+  lines.push("");
+  ctSignBlock("du créancier", d.creditorName).forEach(function(l){ lines.push(l); });
+  lines.push("");
+  lines.push(ctFooter());
+  return lines.join("\n");
+}
+
+function ctPeriodFr(period){
+  var p = String(period || "").split("-");
+  if(p.length !== 2) return period || "";
+  var months = ["janvier","février","mars","avril","mai","juin","juillet",
+    "août","septembre","octobre","novembre","décembre"];
+  var m = months[(+p[1]) - 1];
+  return m ? m + " " + p[0] : period;
+}
+function ctLetterQuittance(d){
+  var lines = ["QUITTANCE DE LOYER", ""];
+  if(d.receiptNo.trim()){ lines.push("N° de quittance : " + d.receiptNo.trim()); lines.push(""); }
+  lines.push("Je soussigné(e), " + (d.landlordName.trim() || "[nom du bailleur]") +
+    ", bailleur" + (d.landlordPhone.trim() ? " (tél. : " + d.landlordPhone.trim() + ")" : "") + ",");
+  lines.push("");
+  lines.push("reconnais avoir reçu de " + (d.tenantName.trim() || "[nom du locataire]") +
+    ", locataire" + (d.tenantPhone.trim() ? " (tél. : " + d.tenantPhone.trim() + ")" : "") + ",");
+  lines.push("");
+  lines.push("la somme de " + (ctAmountFr(d.amount) || "____________________ FCFA") +
+    ", payée " + ctPayFr(d.payMethod) + ",");
+  lines.push("");
+  lines.push("en paiement du loyer du mois de " + (ctPeriodFr(d.period) || "____________________") +
+    " pour le logement situé : " + (d.property.trim() || "[adresse du logement]") + ".");
+  if(d.rent){
+    lines.push("");
+    lines.push("Loyer mensuel convenu : " + ctAmountFr(d.rent) + ".");
+  }
+  if(d.caution){
+    lines.push("");
+    lines.push("REÇU DE CAUTION");
+    lines.push("Je reconnais également avoir reçu, à titre de caution / dépôt de garantie, la somme de " +
+      ctAmountFr(d.caution) + ". Cette caution sera restituée au locataire à son départ, déduction faite, le cas échéant, des loyers restant dus et des dégradations constatées à l’état des lieux de sortie, justificatifs à l’appui.");
+  }
+  lines.push("");
+  lines.push("En foi de quoi, je délivre la présente quittance pour servir et valoir ce que de droit.");
+  lines.push("");
+  lines.push("Fait à " + ((d.place || "").trim() || "____________________") + ", le " +
+    (d.date ? fmtDateFr(d.date) : "____________________") + ".");
+  lines.push("");
+  ctSignBlock("du bailleur", d.landlordName).forEach(function(l){ lines.push(l); });
+  lines.push("");
+  lines.push("Reçu par le locataire (signature) :");
+  lines.push("");
+  lines.push("");
+  lines.push(d.tenantName.trim() || "[nom du locataire]");
+  lines.push("");
+  lines.push(ctFooter());
+  return lines.join("\n");
+}
+
+function ctLetterEtat(d){
+  var entree = d.kind !== "sortie";
+  var lines = ["ÉTAT DES LIEUX " + (entree ? "D’ENTRÉE" : "DE SORTIE"), ""];
+  lines.push("Logement : " + (d.property.trim() || "[adresse du logement]"));
+  lines.push("Date : " + (d.date ? fmtDateFr(d.date) : "____________________") +
+    ((d.place || "").trim() ? " — à " + d.place.trim() : ""));
+  lines.push("");
+  ctPersonLines("Le bailleur", d.landlordName, d.landlordPhone, "", undefined)
+    .forEach(function(l){ lines.push(l); });
+  lines.push("");
+  ctPersonLines("Le locataire", d.tenantName, d.tenantPhone, "", undefined)
+    .forEach(function(l){ lines.push(l); });
+  lines.push("");
+  lines.push("Les parties ont visité ensemble le logement et constatent l’état suivant, pièce par pièce :");
+  lines.push("");
+  CT_ROOMS.forEach(function(r){
+    var room = d.rooms[r] || {cond:"bon", note:""};
+    lines.push("- " + CT_ROOM_FR[r] + " : " + (CT_COND_FR[room.cond] || room.cond) +
+      (room.note.trim() ? " — " + room.note.trim() : ""));
+  });
+  lines.push("");
+  lines.push("COMPTEURS ET CLÉS");
+  if(d.meterWater.trim()) lines.push("- Compteur d’eau, relevé (index) : " + d.meterWater.trim());
+  if(d.meterElec.trim()) lines.push("- Compteur d’électricité, relevé (index) : " + d.meterElec.trim());
+  if(d.keys.trim()) lines.push("- Clés " + (entree ? "remises au locataire" : "restituées au bailleur") +
+    " : " + d.keys.trim());
+  if(d.caution){
+    lines.push("- Caution " + (entree ? "versée par le locataire" : "concernée") + " : " +
+      ctAmountFr(d.caution));
+  }
+  if(d.obs.trim()){
+    lines.push("");
+    lines.push("OBSERVATIONS");
+    lines.push(d.obs.trim());
+  }
+  if(d.photos && d.photos.length){
+    lines.push("");
+    lines.push("PHOTOS JOINTES (" + d.photos.length + ")");
+    d.photos.forEach(function(p, i){
+      lines.push("- Photo " + (i + 1) + " : " + (p.label.trim() || "sans légende") +
+        " — prise le " + new Date(p.ts).toLocaleString("fr-FR"));
+    });
+  }
+  lines.push("");
+  lines.push(entree
+    ? "Le locataire reconnaît recevoir le logement dans l’état décrit ci-dessus et s’engage à le rendre dans le même état, compte tenu de l’usure normale."
+    : "Les parties reconnaissent l’état du logement à la sortie, tel que décrit ci-dessus. La restitution de la caution tiendra compte de cet état, comparé à l’état des lieux d’entrée.");
+  lines.push("");
+  lines.push(ctPlaceDate(d.place, d.date));
+  lines.push("");
+  ctSignBlock("du bailleur", d.landlordName).forEach(function(l){ lines.push(l); });
+  lines.push("");
+  ctSignBlock("du locataire", d.tenantName).forEach(function(l){ lines.push(l); });
+  lines.push("");
+  lines.push(ctFooter());
+  return lines.join("\n");
+}
+
+function ctLetter(type, d){
+  if(type === "cession") return ctLetterCession(d);
+  if(type === "dette") return ctLetterDette(d, ctDetteRecord());
+  if(type === "quittance") return ctLetterQuittance(d);
+  return ctLetterEtat(d);
+}
+function ctTitle(type, d){
+  if(type === "cession") return (d.itemDesc.trim() || d.brand.trim() || "Cession") +
+    (d.buyerName.trim() ? " → " + d.buyerName.trim() : "");
+  if(type === "dette") return (d.debtorName.trim() || "Dette") +
+    (d.amount ? " · " + fmtAmountPlain(d.amount) : "");
+  if(type === "quittance") return "Loyer " + ctPeriodFr(d.period) +
+    (d.tenantName.trim() ? " · " + d.tenantName.trim() : "");
+  return (d.kind === "sortie" ? "Sortie · " : "Entrée · ") + (d.property.trim() || "Logement");
+}
+function ctSummaryText(type, d){
+  var heads = {cession:"CERTIFICAT DE CESSION", dette:"RECONNAISSANCE DE DETTE",
+    quittance:"QUITTANCE DE LOYER", etat:"ÉTAT DES LIEUX"};
+  var lines = [heads[type] + " (préparé avec Sama Preuve)", ""];
+  if(type === "cession"){
+    lines.push("Vendeur : " + d.sellerName.trim());
+    lines.push("Acheteur : " + d.buyerName.trim());
+    lines.push("Bien : " + (d.itemDesc.trim() || d.brand.trim()));
+    if(d.serial.trim()) lines.push("IMEI / série / plaque : " + d.serial.trim());
+    lines.push("Prix : " + fmtAmountPlain(d.price));
+  } else if(type === "dette"){
+    lines.push("Créancier : " + d.creditorName.trim());
+    lines.push("Débiteur : " + d.debtorName.trim());
+    lines.push("Montant : " + fmtAmountPlain(d.amount));
+    if(d.dueDate) lines.push("À rembourser avant le : " + fmtDateFr(d.dueDate));
+    var rec = ctDetteRecord();
+    if(rec && rec.repayments.length){
+      var total = +String(d.amount).replace(/[^\d]/g, "") || 0;
+      lines.push("Déjà remboursé : " + fmtAmountPlain(ctRepaidTotal(rec)) +
+        " — reste : " + fmtAmountPlain(Math.max(0, total - ctRepaidTotal(rec))));
+    }
+  } else if(type === "quittance"){
+    lines.push("Bailleur : " + d.landlordName.trim());
+    lines.push("Locataire : " + d.tenantName.trim());
+    lines.push("Logement : " + d.property.trim());
+    lines.push("Loyer " + ctPeriodFr(d.period) + " : " + fmtAmountPlain(d.amount) + " reçu.");
+    if(d.caution) lines.push("Caution reçue : " + fmtAmountPlain(d.caution));
+  } else {
+    lines.push((d.kind === "sortie" ? "Sortie" : "Entrée") + " — " + d.property.trim());
+    lines.push("Bailleur : " + d.landlordName.trim());
+    lines.push("Locataire : " + d.tenantName.trim());
+    lines.push("Date : " + fmtDateFr(d.date) + " · " + (d.photos ? d.photos.length : 0) + " photo(s) horodatée(s).");
+  }
+  lines.push("");
+  lines.push("Document complet en PDF à imprimer et signer à deux ; chacun garde un exemplaire.");
+  return lines.join("\n");
+}
+function ctValid(type, d){
+  function has(v){ return !!(v && String(v).trim()); }
+  function money(v){ return +String(v || "").replace(/[^\d]/g, "") > 0; }
+  if(type === "cession") return has(d.sellerName) && has(d.buyerName) &&
+    (has(d.itemDesc) || has(d.brand)) && money(d.price);
+  if(type === "dette") return has(d.creditorName) && has(d.debtorName) &&
+    money(d.amount) && has(d.dueDate);
+  if(type === "quittance") return has(d.landlordName) && has(d.tenantName) &&
+    has(d.property) && has(d.period) && money(d.amount);
+  return has(d.landlordName) && has(d.tenantName) && has(d.property);
+}
+function ctErrKey(type){
+  return {cession:"ctCessionErr", dette:"ctDetteErr",
+    quittance:"ctQuittanceErr", etat:"ctEtatErr"}[type];
+}
+function ctPdfName(type){
+  return {cession:"sama-preuve-cession.pdf", dette:"sama-preuve-dette.pdf",
+    quittance:"sama-preuve-quittance-loyer.pdf", etat:"sama-preuve-etat-des-lieux.pdf"}[type];
+}
+function ctPdfImages(type, d){
+  if(type === "cession" && d.photo)
+    return [{data:d.photo, caption:"Photo du bien vendu"}];
+  if(type === "etat" && d.photos && d.photos.length)
+    return d.photos.map(function(p, i){
+      return {data:p.data, caption:"Photo " + (i + 1) + " — " +
+        (p.label.trim() || "État des lieux") + " (" +
+        new Date(p.ts).toLocaleString("fr-FR") + ")"};
+    });
+  return null;
+}
+
+/* ---- Contrats: view ---- */
+function ctField(id, labelKey, inputHtml, hintKey){
+  return '<div class="field"><label for="'+id+'">'+t(labelKey)+"</label>"+inputHtml+
+    (hintKey ? '<p class="hint">'+t(hintKey)+"</p>" : "")+"</div>";
+}
+function ctText(d, id, key, labelKey, opts){
+  opts = opts || {};
+  return ctField(id, labelKey,
+    '<input id="'+id+'" data-ct-field="'+key+'" type="'+(opts.type || "text")+'" value="'+
+    esc(d[key])+'"'+(opts.ph ? ' placeholder="'+esc(opts.ph)+'"' : "")+
+    (opts.extra ? " "+opts.extra : "")+">", opts.hint);
+}
+function ctSelect(d, id, key, labelKey, options, hintKey){
+  return ctField(id, labelKey, '<select id="'+id+'" data-ct-field="'+key+'">'+
+    options.map(function(o){
+      return '<option value="'+o[0]+'"'+(d[key] === o[0] ? " selected" : "")+">"+
+        esc(o[1])+"</option>";
+    }).join("")+"</select>", hintKey);
+}
+function ctPayOptions(){
+  return [["especes", t("ctPayCash")], ["wave", "Wave"], ["orange", "Orange Money"],
+    ["virement", t("ctPayVirement")], ["autre", t("ctPayAutre")]];
+}
+function ctPersonFields(d, prefix, nameKey, phoneKey, addressKey, idKey){
+  var html = '<div class="grid2">'+
+    ctText(d, prefix+"Name", nameKey, "ctName", {extra:'autocomplete="name"'})+
+    ctText(d, prefix+"Phone", phoneKey, "ctPhone", {type:"tel", extra:'autocomplete="tel" inputmode="tel"', ph:"77 000 00 00"})+
+  "</div>";
+  if(addressKey || idKey){
+    html += '<div class="grid2">'+
+      (addressKey ? ctText(d, prefix+"Address", addressKey, "ctAddress", {}) : "")+
+      (idKey ? ctText(d, prefix+"Id", idKey, "ctIdLabel", {extra:'autocomplete="off"', hint:"ctIdHint"}) : "")+
+    "</div>";
+  }
+  return html;
+}
+function ctPlaceDateFields(d, prefix){
+  return '<div class="grid2">'+
+    ctText(d, prefix+"Place", "place", "ctPlace", {ph:"Dakar"})+
+    ctField(prefix+"Date", "ctDate",
+      '<input id="'+prefix+'Date" data-ct-field="date" type="date" value="'+esc(d.date)+'">')+
+  "</div>";
+}
+
+function ctFormCession(d){
+  return '<h3 class="plainte-h">'+ic("users",18)+" "+t("ctSeller")+"</h3>"+
+    ctPersonFields(d, "ctSeller", "sellerName", "sellerPhone", "sellerAddress", "sellerId")+
+    '<h3 class="plainte-h">'+ic("users",18)+" "+t("ctBuyer")+"</h3>"+
+    ctPersonFields(d, "ctBuyer", "buyerName", "buyerPhone", "buyerAddress", "buyerId")+
+    '<h3 class="plainte-h">'+ic("box",18)+" "+t("ctItem")+"</h3>"+
+    '<div class="grid2">'+
+      ctSelect(d, "ctItemType", "itemType", "ctItemType",
+        [["telephone", t("ctItemPhone")], ["moto", t("ctItemMoto")],
+         ["voiture", t("ctItemCar")], ["autre", t("ctItemOther")]])+
+      ctText(d, "ctBrand", "brand", "ctBrand", {ph:t("ctBrandPh")})+
+    "</div>"+
+    ctText(d, "ctItemDesc", "itemDesc", "ctItemDesc", {ph:t("ctItemDescPh")})+
+    ctText(d, "ctSerial", "serial", "ctSerial", {ph:t("ctSerialPh"), hint:"ctSerialHint", extra:'autocomplete="off"'})+
+    ctText(d, "ctAccessories", "accessories", "ctAccessories", {ph:t("ctAccessoriesPh")})+
+    '<div class="grid2">'+
+      ctText(d, "ctPrice", "price", "ctPrice", {type:"number", extra:'inputmode="numeric" min="0"', ph:"Ex. 85000"})+
+      ctSelect(d, "ctPayMethod", "payMethod", "ctPayMethod", ctPayOptions())+
+    "</div>"+
+    '<div class="grid2">'+
+      ctSelect(d, "ctPaid", "paid", "ctPaidState",
+        [["full", t("ctPaidFull")], ["partial", t("ctPaidPartial")]])+
+      ctText(d, "ctRemaining", "remaining", "ctRemaining", {type:"number", extra:'inputmode="numeric" min="0"', ph:"Ex. 20000"})+
+    "</div>"+
+    ctPlaceDateFields(d, "ctCession")+
+    '<h3 class="plainte-h">'+ic("camera",18)+" "+t("ctCessionPhoto")+"</h3>"+
+    '<p class="sub" style="margin-bottom:10px">'+t("ctCessionPhotoHint")+"</p>"+
+    (d.photo
+      ? '<div class="ct-photo-grid" style="max-width:260px"><div class="ct-photo"><img src="'+d.photo+
+        '" alt=""><div class="ct-photo-body"><button type="button" class="btn btn-danger btn-sm btn-block" id="ctPhotoRemove">'+
+        ic("trash",15)+" "+t("ctRemovePhoto")+"</button></div></div></div>"
+      : '<label class="btn btn-ghost" for="ctPhotoInput">'+ic("camera")+" "+t("ctAddPhoto")+"</label>")+
+    '<input id="ctPhotoInput" type="file" accept="image/*" class="hidden">';
+}
+
+function ctFormDette(d){
+  var rec = ctDetteRecord();
+  var html = '<h3 class="plainte-h">'+ic("users",18)+" "+t("ctCreditor")+"</h3>"+
+    ctPersonFields(d, "ctCreditor", "creditorName", "creditorPhone", null, "creditorId")+
+    '<h3 class="plainte-h">'+ic("users",18)+" "+t("ctDebtor")+"</h3>"+
+    ctPersonFields(d, "ctDebtor", "debtorName", "debtorPhone", "debtorAddress", "debtorId")+
+    '<div class="grid2">'+
+      ctText(d, "ctLoanAmount", "amount", "ctLoanAmount", {type:"number", extra:'inputmode="numeric" min="0"', ph:"Ex. 100000"})+
+      ctText(d, "ctLoanReason", "reason", "ctLoanReason", {ph:t("ctLoanReasonPh")})+
+    "</div>"+
+    '<div class="grid2">'+
+      ctField("ctLoanDate", "ctLoanDate",
+        '<input id="ctLoanDate" data-ct-field="loanDate" type="date" value="'+esc(d.loanDate)+'">')+
+      ctField("ctDueDate", "ctDueDate",
+        '<input id="ctDueDate" data-ct-field="dueDate" type="date" value="'+esc(d.dueDate)+'">')+
+    "</div>"+
+    '<h3 class="plainte-h">'+ic("calendar",18)+" "+t("ctInstTitle")+"</h3>"+
+    '<div class="grid2">'+
+      ctText(d, "ctInstCount", "instCount", "ctInstCount", {type:"number", extra:'inputmode="numeric" min="0" max="60"', ph:"Ex. 4"})+
+      ctText(d, "ctInstAmount", "instAmount", "ctInstAmount", {type:"number", extra:'inputmode="numeric" min="0"', ph:"Ex. 25000"})+
+    "</div>"+
+    '<div class="grid2">'+
+      ctField("ctInstFirst", "ctInstFirst",
+        '<input id="ctInstFirst" data-ct-field="instFirst" type="date" value="'+esc(d.instFirst)+'">')+
+      ctText(d, "ctLateNote", "lateNote", "ctLateNote", {ph:t("ctLateNotePh")})+
+    "</div>"+
+    ctPlaceDateFields(d, "ctDette");
+  /* Repayment tracker (needs a saved record). */
+  html += '<h3 class="plainte-h">'+ic("wallet",18)+" "+t("ctTrackerTitle")+"</h3>"+
+    '<p class="sub" style="margin-bottom:12px">'+t("ctTrackerHint")+"</p>";
+  if(rec){
+    var total = +String(d.amount).replace(/[^\d]/g, "") || 0;
+    var repaid = ctRepaidTotal(rec);
+    var reste = Math.max(0, total - repaid);
+    html += reste <= 0 && total > 0
+      ? '<p class="plainte-price">'+t("ctBalanceDone")+"</p>"
+      : '<p class="ct-balance">'+t("ctBalance", {reste:fmtFCFA(reste),
+          total:fmtFCFA(total), paye:fmtFCFA(repaid)})+"</p>";
+    html += rec.repayments.length
+      ? rec.repayments.slice().sort(function(a, b){ return (a.date || "") < (b.date || "") ? -1 : 1; })
+          .map(function(r){
+            return '<div class="ct-repay-row"><span style="flex:1;min-width:170px"><b>'+
+              fmtFCFA(r.amount)+"</b> · "+(r.date ? fmtDate(r.date) : "—")+
+              (r.note ? " · "+esc(r.note) : "")+'</span>'+
+              '<button type="button" class="btn btn-danger btn-sm" data-ct-repay-del="'+esc(r.id)+'">'+
+              ic("trash",15)+" "+t("ctDelete")+"</button></div>";
+          }).join("")
+      : '<p class="sub">'+t("ctRepayNone")+"</p>";
+    html += '<div class="grid2" style="margin-top:14px">'+
+      '<div class="field"><label for="ctRepayAmount">'+t("ctRepayAmount")+"</label>"+
+        '<input id="ctRepayAmount" type="number" inputmode="numeric" min="0" placeholder="Ex. 25000"></div>'+
+      '<div class="field"><label for="ctRepayDate">'+t("ctRepayDate")+"</label>"+
+        '<input id="ctRepayDate" type="date" value="'+todayISO()+'"></div>'+
+    "</div>"+
+    '<div class="field"><label for="ctRepayNote">'+t("ctRepayNote")+"</label>"+
+      '<input id="ctRepayNote" type="text" placeholder="'+esc(t("ctRepayNotePh"))+'"></div>'+
+    '<p id="ctRepayError" role="status" style="color:var(--red);font-weight:800;margin:0 0 10px"></p>'+
+    '<button type="button" class="btn btn-ghost" id="ctRepayAdd">'+ic("plus")+" "+t("ctRepayAdd")+"</button>";
+  }
+  return html;
+}
+
+function ctFormQuittance(d){
+  var profile = state.rentalProfile;
+  var html = '<h3 class="plainte-h">'+ic("users",18)+" "+t("ctLandlord")+"</h3>"+
+    ctPersonFields(d, "ctLandlord", "landlordName", "landlordPhone", null, null)+
+    '<h3 class="plainte-h">'+ic("users",18)+" "+t("ctTenant")+"</h3>"+
+    ctPersonFields(d, "ctTenant", "tenantName", "tenantPhone", null, null)+
+    ctText(d, "ctProperty", "property", "ctProperty", {ph:t("ctPropertyPh")})+
+    '<div class="grid2">'+
+      ctText(d, "ctRent", "rent", "ctRent", {type:"number", extra:'inputmode="numeric" min="0"', ph:"Ex. 75000"})+
+      ctField("ctPeriod", "ctPeriod",
+        '<input id="ctPeriod" data-ct-field="period" type="month" value="'+esc(d.period)+'">')+
+    "</div>"+
+    '<div class="grid2">'+
+      ctText(d, "ctAmountReceived", "amount", "ctAmountReceived", {type:"number", extra:'inputmode="numeric" min="0"', ph:"Ex. 75000"})+
+      ctSelect(d, "ctQPayMethod", "payMethod", "ctPayMethod", ctPayOptions())+
+    "</div>"+
+    '<div class="grid2">'+
+      ctText(d, "ctCaution", "caution", "ctCaution", {type:"number", extra:'inputmode="numeric" min="0"', ph:"Ex. 150000", hint:"ctCautionHint"})+
+      ctText(d, "ctReceiptNo", "receiptNo", "ctReceiptNo", {ph:"Ex. 2026-01"})+
+    "</div>"+
+    ctPlaceDateFields(d, "ctQuittance")+
+    '<h3 class="plainte-h">'+ic("home",18)+" "+t("ctProfileTitle")+"</h3>"+
+    '<p class="sub" style="margin-bottom:12px">'+t("ctProfileHint")+
+      (profile ? "" : " "+t("ctProfileNone"))+"</p>"+
+    '<div class="ct-actions" style="margin-top:0">'+
+      '<button type="button" class="btn btn-ghost" id="ctProfileSave">'+ic("check")+" "+t("ctProfileSave")+"</button>"+
+      (profile ? '<button type="button" class="btn btn-primary" id="ctProfileNext">'+
+        ic("calendar")+" "+t("ctProfileNext")+"</button>" : "")+
+    "</div>";
+  return html;
+}
+
+function ctFormEtat(d){
+  var html = '<h3 class="plainte-h">'+ic("home",18)+" "+t("ctEtatKind")+"</h3>"+
+    ctSelect(d, "ctEtatKind", "kind", "ctEtatKind",
+      [["entree", t("ctEtatEntree")], ["sortie", t("ctEtatSortie")]])+
+    '<h3 class="plainte-h">'+ic("users",18)+" "+t("ctLandlord")+"</h3>"+
+    ctPersonFields(d, "ctELandlord", "landlordName", "landlordPhone", null, null)+
+    '<h3 class="plainte-h">'+ic("users",18)+" "+t("ctTenant")+"</h3>"+
+    ctPersonFields(d, "ctETenant", "tenantName", "tenantPhone", null, null)+
+    ctText(d, "ctEProperty", "property", "ctProperty", {ph:t("ctPropertyPh")})+
+    ctPlaceDateFields(d, "ctEtat")+
+    '<h3 class="plainte-h">'+ic("check",18)+" "+t("ctRoomsTitle")+"</h3>"+
+    '<p class="sub" style="margin-bottom:6px">'+t("ctRoomsHint")+"</p>"+
+    CT_ROOMS.map(function(r){
+      var room = d.rooms[r] || {cond:"bon", note:""};
+      var labelKey = "ctRoom" + r.charAt(0).toUpperCase() + r.slice(1);
+      return '<div class="ct-room"><b>'+t(labelKey)+"</b>"+
+        '<select data-ct-room-cond="'+r+'" aria-label="'+esc(t(labelKey))+'">'+
+          [["bon","ctCondBon"],["usure","ctCondUsure"],["degrade","ctCondDegrade"],
+           ["reparer","ctCondReparer"],["na","ctCondNa"]].map(function(o){
+            return '<option value="'+o[0]+'"'+(room.cond === o[0] ? " selected" : "")+">"+
+              t(o[1])+"</option>";
+          }).join("")+"</select>"+
+        '<input type="text" data-ct-room-note="'+r+'" value="'+esc(room.note)+
+          '" placeholder="'+esc(t("ctRoomNotePh"))+'" aria-label="'+esc(t(labelKey))+" — "+esc(t("ctRoomNotePh"))+'">'+
+      "</div>";
+    }).join("")+
+    '<h3 class="plainte-h">'+ic("key",18)+" "+t("ctMetersTitle")+"</h3>"+
+    '<div class="grid2">'+
+      ctText(d, "ctMeterWater", "meterWater", "ctMeterWater", {extra:'inputmode="numeric"', ph:"Ex. 012345"})+
+      ctText(d, "ctMeterElec", "meterElec", "ctMeterElec", {extra:'inputmode="numeric"', ph:"Ex. 045678"})+
+    "</div>"+
+    '<div class="grid2">'+
+      ctText(d, "ctKeys", "keys", "ctKeys", {type:"number", extra:'inputmode="numeric" min="0"', ph:"Ex. 3"})+
+      ctText(d, "ctECaution", "caution", "ctEtatCaution", {type:"number", extra:'inputmode="numeric" min="0"', ph:"Ex. 150000"})+
+    "</div>"+
+    ctField("ctObs", "ctObs",
+      '<textarea id="ctObs" data-ct-field="obs" placeholder="'+esc(t("ctObsPh"))+'">'+
+      esc(d.obs)+"</textarea>")+
+    '<h3 class="plainte-h">'+ic("camera",18)+" "+t("ctEtatPhotos")+" ("+d.photos.length+" / "+CT_MAX_PHOTOS+")</h3>"+
+    '<p class="sub" style="margin-bottom:12px">'+t("ctEtatPhotosHint")+"</p>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="ctPhotoRoom">'+t("ctPhotoRoom")+"</label>"+
+        '<select id="ctPhotoRoom">'+CT_ROOMS.map(function(r){
+          var labelKey = "ctRoom" + r.charAt(0).toUpperCase() + r.slice(1);
+          return '<option value="'+r+'">'+t(labelKey)+"</option>";
+        }).join("")+
+        '<option value="compteurs">'+t("ctMetersTitle")+"</option></select></div>"+
+      '<div class="field"><label aria-hidden="true">&nbsp;</label>'+
+        '<label class="btn btn-ghost btn-block" for="ctEtatPhotoInput">'+ic("camera")+" "+t("ctAddPhoto")+"</label></div>"+
+    "</div>"+
+    '<input id="ctEtatPhotoInput" type="file" accept="image/*" multiple class="hidden">'+
+    (d.photos.length
+      ? '<div class="ct-photo-grid">'+d.photos.map(function(p, i){
+          return '<div class="ct-photo"><img src="'+p.data+'" alt="">'+
+            '<div class="ct-photo-body">'+
+              '<input type="text" data-ct-photo-label="'+i+'" value="'+esc(p.label)+
+                '" placeholder="'+esc(t("ctPhotoLabelPh"))+'" aria-label="'+esc(t("ctPhotoLabelPh"))+'">'+
+              '<div class="ct-photo-ts">'+esc(new Date(p.ts).toLocaleString(
+                state.lang === "en" ? "en-GB" : "fr-FR"))+"</div>"+
+              '<button type="button" class="btn btn-danger btn-sm btn-block" style="margin-top:8px" data-ct-photo-del="'+i+'">'+
+                ic("trash",15)+" "+t("ctDelete")+"</button>"+
+            "</div></div>";
+        }).join("")+"</div>"
+      : "");
+  return html;
+}
+
+function ctHistoryHtml(){
+  var icons = {cession:"swap", dette:"wallet", quittance:"receipt", etat:"camera"};
+  var tabKeys = {cession:"ctTabCession", dette:"ctTabDette",
+    quittance:"ctTabQuittance", etat:"ctTabEtat"};
+  var html = '<section class="card yob-section" id="ct-history"><h2>'+
+    ic("folder",20)+" "+t("ctHistoryTitle")+" ("+state.contracts.length+")</h2>"+
+    '<p class="sub">'+t("ctHistoryHint")+"</p>";
+  if(!state.contracts.length){
+    html += '<p class="sub" style="margin:0">'+t("ctHistoryEmpty")+"</p>";
+  } else {
+    html += state.contracts.slice()
+      .sort(function(a, b){ return b.updatedAt - a.updatedAt; })
+      .map(function(c){
+        var extra = "";
+        if(c.type === "dette"){
+          var total = +String(c.data.amount).replace(/[^\d]/g, "") || 0;
+          var reste = Math.max(0, total - ctRepaidTotal(c));
+          extra = reste <= 0 && total > 0
+            ? ' <span class="pill pill-green">'+t("ctPaidPill")+"</span>"
+            : ' <span class="pill pill-amber">'+t("ctBalancePill", {reste:fmtFCFA(reste)})+"</span>";
+        }
+        return '<div class="ct-history-row"><span class="hic">'+ic(icons[c.type],22)+"</span>"+
+          '<span class="hmain"><b>'+esc(t(tabKeys[c.type]))+" — "+esc(ctTitle(c.type, c.data))+extra+"</b>"+
+          "<span>"+t("ctCreatedOn", {date:fmtDate(new Date(c.createdAt).toISOString().slice(0, 10))})+"</span></span>"+
+          '<button type="button" class="btn btn-ghost btn-sm" data-ct-open="'+esc(c.id)+'">'+
+            ic("edit",15)+" "+t("ctReopen")+"</button>"+
+          '<button type="button" class="btn btn-ghost btn-sm" data-ct-pdf="'+esc(c.id)+'">'+
+            ic("download",15)+" PDF</button>"+
+          '<button type="button" class="btn btn-danger btn-sm" data-ct-del="'+esc(c.id)+'">'+
+            ic("trash",15)+" "+t("ctDelete")+"</button>"+
+        "</div>";
+      }).join("");
+  }
+  return html + "</section>";
+}
+
+function viewContrats(){
+  var type = state.ctTab;
+  var d = state.ctDrafts[type];
+  var tabs = [
+    {id:"cession", icon:"swap", key:"ctTabCession", sub:"ctTabCessionSub"},
+    {id:"dette", icon:"wallet", key:"ctTabDette", sub:"ctTabDetteSub"},
+    {id:"quittance", icon:"receipt", key:"ctTabQuittance", sub:"ctTabQuittanceSub"},
+    {id:"etat", icon:"camera", key:"ctTabEtat", sub:"ctTabEtatSub"}
+  ];
+  var form = type === "cession" ? ctFormCession(d)
+    : type === "dette" ? ctFormDette(d)
+    : type === "quittance" ? ctFormQuittance(d)
+    : ctFormEtat(d);
+  var html = '<section class="ct-hero">'+
+    '<span class="hero-eyebrow">'+ic("file",15)+" "+t("ctEyebrow")+"</span>"+
+    "<h1>"+t("ctTitle")+"</h1><p>"+t("ctSub")+"</p>"+
+    '<div class="pills"><span class="pill">'+ic("check",13)+" "+t("ctHomePill")+"</span></div>"+
+  "</section>"+
+  '<div class="ct-tabs" role="group" aria-label="'+esc(t("ctTitle"))+'">'+
+    tabs.map(function(tab){
+      return '<button type="button" class="ct-tab" data-ct-tab="'+tab.id+
+        '" aria-pressed="'+(type === tab.id ? "true" : "false")+'">'+
+        ic(tab.icon,26)+"<span>"+t(tab.key)+"</span><small>"+t(tab.sub)+"</small></button>";
+    }).join("")+
+  "</div>"+
+  '<section class="card yob-section" id="ct-form"><h2>'+ic("file",20)+" "+
+    t(tabs.filter(function(x){ return x.id === type; })[0].key)+"</h2>"+
+    '<p class="plainte-note">'+t("ctHonest")+"</p>"+
+    '<p class="plainte-price">'+t("ctPriceNote")+"</p>"+
+    (state.ctEditingId ? '<p class="ct-balance">'+t("ctEditing")+"</p>" : "")+
+    form+
+    '<h3 class="plainte-h">'+ic("file",18)+" "+t("ctPreviewTitle")+"</h3>"+
+    '<p class="sub" style="margin-bottom:10px">'+t("ctDocFrNote")+"</p>"+
+    '<div class="letter plainte-letter" id="ctLetterPreview">'+esc(ctLetter(type, d))+"</div>"+
+    '<p id="ctError" role="status" style="color:var(--red);font-weight:800;margin:14px 0 0"></p>'+
+    '<div class="ct-actions">'+
+      '<button type="button" class="btn btn-primary" id="ctPdfBtn">'+ic("download")+" "+t("ctPdfBtn")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="ctSaveBtn">'+ic("check")+" "+t("ctSaveBtn")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="ctCopyBtn">'+ic("file")+" "+t("ctCopyBtn")+"</button>"+
+      '<a class="btn btn-wa" id="ctShareBtn" target="_blank" rel="noopener noreferrer" href="'+
+        esc(waLink(null, ctSummaryText(type, d)))+'">'+ic("chat")+" "+t("ctShareBtn")+"</a>"+
+      '<button type="button" class="btn btn-ghost" id="ctNewBtn">'+ic("plus")+" "+t("ctNewBtn")+"</button>"+
+    "</div>"+
+    '<p class="hint" style="color:#14532D;font-weight:700;font-size:13.5px;line-height:1.55;margin:14px 0 0">'+t("ctPriceShort")+"</p>"+
+    '<p class="hint" style="color:var(--muted);font-size:13px;line-height:1.55;margin:8px 0 0">'+t("ctPrivacy")+"</p>"+
+    '<p class="hint" style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:12px 0 0">'+t("ctSignHint")+"</p>"+
+    '<div class="ct-actions"><button type="button" class="btn btn-ghost" id="ctDocsBtn">'+
+      ic("folder")+" "+t("ctDocsBtn")+"</button></div>"+
+  "</section>"+
+  ctHistoryHtml();
+  return html;
+}
+
+/* ---- Contrats: behaviour ---- */
+function ctIdentity(){
+  var id = state.ctIdentity || {};
+  if(!id.name && state.plainte && state.plainte.name.trim()){
+    id = {name:state.plainte.name.trim(), phone:state.plainte.phone.trim(),
+      address:state.plainte.address.trim(), place:state.plainte.city.trim()};
+  }
+  return id;
+}
+/* Prefill the first party (seller / creditor / landlord) from the
+   last document or the plainte form, only into empty fields. */
+function ctPrefill(type){
+  var d = state.ctDrafts[type], id = ctIdentity();
+  if(!id.name) return;
+  var map = {cession:["sellerName","sellerPhone","sellerAddress"],
+    dette:["creditorName","creditorPhone",null],
+    quittance:["landlordName","landlordPhone",null],
+    etat:["landlordName","landlordPhone",null]}[type];
+  if(!d[map[0]].trim()) d[map[0]] = id.name;
+  if(map[1] && !d[map[1]].trim() && id.phone) d[map[1]] = id.phone;
+  if(map[2] && !d[map[2]].trim() && id.address) d[map[2]] = id.address;
+  if(!d.place.trim() && id.place) d.place = id.place;
+}
+function ctRememberIdentity(type, d){
+  var map = {cession:["sellerName","sellerPhone","sellerAddress"],
+    dette:["creditorName","creditorPhone",null],
+    quittance:["landlordName","landlordPhone",null],
+    etat:["landlordName","landlordPhone",null]}[type];
+  if(d[map[0]].trim()){
+    state.ctIdentity = {name:d[map[0]].trim(),
+      phone:map[1] ? d[map[1]].trim() : "",
+      address:map[2] ? d[map[2]].trim() : (state.ctIdentity.address || ""),
+      place:d.place.trim() || state.ctIdentity.place || ""};
+  }
+}
+function ctSaveRecord(showToast){
+  var type = state.ctTab, d = state.ctDrafts[type];
+  ctRememberIdentity(type, d);
+  var existing = state.ctEditingId
+    ? state.contracts.filter(function(c){ return c.id === state.ctEditingId; })[0]
+    : null;
+  if(existing && existing.type === type){
+    existing.data = JSON.parse(JSON.stringify(d));
+    existing.updatedAt = Date.now();
+  } else {
+    existing = {id:uid(), type:type, createdAt:Date.now(), updatedAt:Date.now(),
+      data:JSON.parse(JSON.stringify(d)), repayments:[]};
+    state.contracts.unshift(existing);
+    state.ctEditingId = existing.id;
+  }
+  if(!save()){
+    toast(t("ctErrStorage"));
+    return null;
+  }
+  if(showToast) toast(t("ctSaved"));
+  return existing;
+}
+function ctCompressPhoto(fileObj, max, quality, done){
+  if(!fileObj || !/^image\//.test(fileObj.type)){ done(null); return; }
+  var url = URL.createObjectURL(fileObj);
+  var img = new Image();
+  img.onload = function(){
+    var scale = Math.min(1, max / Math.max(img.width, img.height));
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(img.width * scale));
+    canvas.height = Math.max(1, Math.round(img.height * scale));
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    done(canvas.toDataURL("image/jpeg", quality));
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); done(null); };
+  img.src = url;
+}
+function bindContrats(){
+  var type = state.ctTab;
+  function draft(){ return state.ctDrafts[type]; }
+  function refresh(){
+    var prev = document.getElementById("ctLetterPreview");
+    if(prev) prev.textContent = ctLetter(type, draft());
+    var share = document.getElementById("ctShareBtn");
+    if(share) share.href = waLink(null, ctSummaryText(type, draft()));
+    var err = document.getElementById("ctError");
+    if(err && ctValid(type, draft())) err.textContent = "";
+  }
+  function check(){
+    var ok = ctValid(type, draft());
+    var err = document.getElementById("ctError");
+    if(err) err.textContent = ok ? "" : t(ctErrKey(type));
+    if(!ok && err) err.scrollIntoView({behavior:"smooth", block:"center"});
+    return ok;
+  }
+  document.querySelectorAll("[data-ct-tab]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var next = b.getAttribute("data-ct-tab");
+      if(next === type) return;
+      state.ctTab = next;
+      state.ctEditingId = null;
+      ctPrefill(next);
+      save(); render();
+      var form = document.getElementById("ct-form");
+      if(form) form.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+  document.querySelectorAll("[data-ct-field]").forEach(function(el){
+    function onInput(){
+      draft()[el.getAttribute("data-ct-field")] = el.value;
+      save(); refresh();
+    }
+    el.addEventListener("input", onInput);
+    el.addEventListener("change", onInput);
+  });
+  document.querySelectorAll("[data-ct-room-cond]").forEach(function(el){
+    el.addEventListener("change", function(){
+      draft().rooms[el.getAttribute("data-ct-room-cond")].cond = el.value;
+      save(); refresh();
+    });
+  });
+  document.querySelectorAll("[data-ct-room-note]").forEach(function(el){
+    el.addEventListener("input", function(){
+      draft().rooms[el.getAttribute("data-ct-room-note")].note = el.value;
+      save(); refresh();
+    });
+  });
+  document.querySelectorAll("[data-ct-photo-label]").forEach(function(el){
+    el.addEventListener("input", function(){
+      var p = draft().photos[+el.getAttribute("data-ct-photo-label")];
+      if(p){ p.label = el.value; save(); refresh(); }
+    });
+  });
+  document.querySelectorAll("[data-ct-photo-del]").forEach(function(b){
+    b.addEventListener("click", function(){
+      draft().photos.splice(+b.getAttribute("data-ct-photo-del"), 1);
+      save(); render();
+    });
+  });
+  var photoInput = document.getElementById("ctPhotoInput");
+  if(photoInput) photoInput.addEventListener("change", function(){
+    var f = photoInput.files[0]; photoInput.value = "";
+    if(!f) return;
+    ctCompressPhoto(f, 1100, 0.78, function(data){
+      if(!data){ toast(t("ctPhotoErr")); return; }
+      draft().photo = data;
+      if(!save()){ draft().photo = null; toast(t("ctErrStorage")); return; }
+      render();
+    });
+  });
+  var photoRemove = document.getElementById("ctPhotoRemove");
+  if(photoRemove) photoRemove.addEventListener("click", function(){
+    draft().photo = null; save(); render();
+  });
+  var etatInput = document.getElementById("ctEtatPhotoInput");
+  if(etatInput) etatInput.addEventListener("change", function(){
+    var files = Array.prototype.slice.call(etatInput.files || []);
+    etatInput.value = "";
+    var roomSel = document.getElementById("ctPhotoRoom");
+    var room = roomSel ? roomSel.value : "salon";
+    var label = room === "compteurs" ? "Compteurs"
+      : (CT_ROOM_FR[room] || room);
+    function next(i){
+      if(i >= files.length){ save(); render(); return; }
+      if(draft().photos.length >= CT_MAX_PHOTOS){ save(); render(); return; }
+      ctCompressPhoto(files[i], 1000, 0.72, function(data){
+        if(data){
+          draft().photos.push({data:data, label:label, ts:Date.now()});
+          if(!save()){
+            draft().photos.pop();
+            toast(t("ctErrStorage"));
+            render(); return;
+          }
+        } else {
+          toast(t("ctPhotoErr"));
+        }
+        next(i + 1);
+      });
+    }
+    next(0);
+  });
+
+  var pdfBtn = document.getElementById("ctPdfBtn");
+  if(pdfBtn) pdfBtn.addEventListener("click", function(){
+    if(!check()) return;
+    ctSaveRecord(false);
+    try{
+      var bytes = buildComplaintPdf(ctLetter(type, draft()),
+        ctPdfImages(type, draft()), "fr",
+        type === "etat" ? "Photos — état des lieux" : "Photo du bien vendu");
+      downloadBlob(new Blob([bytes], {type:"application/pdf"}), ctPdfName(type));
+      render();
+    }catch(e){ toast(t("pdfError")); }
+  });
+  var saveBtn = document.getElementById("ctSaveBtn");
+  if(saveBtn) saveBtn.addEventListener("click", function(){
+    if(!check()) return;
+    if(ctSaveRecord(true)) render();
+  });
+  var copyBtn = document.getElementById("ctCopyBtn");
+  if(copyBtn) copyBtn.addEventListener("click", function(){
+    if(check()) copyText(ctLetter(type, draft()), t("ctCopied"));
+  });
+  var shareBtn = document.getElementById("ctShareBtn");
+  if(shareBtn) shareBtn.addEventListener("click", function(ev){
+    if(!check()) ev.preventDefault();
+  });
+  var newBtn = document.getElementById("ctNewBtn");
+  if(newBtn) newBtn.addEventListener("click", function(){
+    showModal({
+      title: t("ctNewConfirmTitle"), text: t("ctNewConfirmText"),
+      actions: [
+        {label: t("ctNewBtn"), cls:"btn-primary", fn:function(){
+          state.ctDrafts[type] = ctDefaultDraft(type);
+          state.ctEditingId = null;
+          ctPrefill(type);
+          save(); closeModal(); render();
+        }},
+        {label: t("cancel"), cls:"btn-ghost", fn: closeModal}
+      ]
+    });
+  });
+  var docsBtn = document.getElementById("ctDocsBtn");
+  if(docsBtn) docsBtn.addEventListener("click", function(){ save(); go("documents"); });
+
+  /* Dette: repayment tracker */
+  var repayAdd = document.getElementById("ctRepayAdd");
+  if(repayAdd) repayAdd.addEventListener("click", function(){
+    var rec = ctDetteRecord();
+    if(!rec) return;
+    var amount = +String(document.getElementById("ctRepayAmount").value).replace(/[^\d]/g, "");
+    var err = document.getElementById("ctRepayError");
+    if(!amount){ if(err) err.textContent = t("ctRepayErr"); return; }
+    rec.repayments.push({id:uid(), amount:amount,
+      date:document.getElementById("ctRepayDate").value || todayISO(),
+      note:document.getElementById("ctRepayNote").value.trim()});
+    rec.updatedAt = Date.now();
+    if(!save()){ rec.repayments.pop(); toast(t("ctErrStorage")); return; }
+    render();
+  });
+  document.querySelectorAll("[data-ct-repay-del]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var rec = ctDetteRecord();
+      if(!rec) return;
+      rec.repayments = rec.repayments.filter(function(r){
+        return r.id !== b.getAttribute("data-ct-repay-del");
+      });
+      rec.updatedAt = Date.now();
+      save(); render();
+    });
+  });
+
+  /* Quittance: rental profile + next month in one tap */
+  var profileSave = document.getElementById("ctProfileSave");
+  if(profileSave) profileSave.addEventListener("click", function(){
+    if(!check()) return;
+    state.rentalProfile = JSON.parse(JSON.stringify(draft()));
+    if(save()){ toast(t("ctProfileSaved")); render(); }
+    else toast(t("ctErrStorage"));
+  });
+  var profileNext = document.getElementById("ctProfileNext");
+  if(profileNext) profileNext.addEventListener("click", function(){
+    var p = state.rentalProfile;
+    if(!p) return;
+    var d = ctSanitizeDraft("quittance", JSON.parse(JSON.stringify(p)));
+    var parts = String(d.period || todayISO().slice(0, 7)).split("-");
+    var y = +parts[0], m = +parts[1] + 1;
+    if(m > 12){ m = 1; y++; }
+    d.period = y + "-" + String(m).padStart(2, "0");
+    d.amount = d.rent || d.amount;
+    d.caution = "";
+    d.receiptNo = "";
+    d.date = todayISO();
+    state.ctDrafts.quittance = d;
+    state.ctEditingId = null;
+    save(); render();
+    var form = document.getElementById("ct-form");
+    if(form) form.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  /* History */
+  document.querySelectorAll("[data-ct-open]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var rec = state.contracts.filter(function(c){
+        return c.id === b.getAttribute("data-ct-open");
+      })[0];
+      if(!rec) return;
+      state.ctTab = rec.type;
+      state.ctDrafts[rec.type] = ctSanitizeDraft(rec.type,
+        JSON.parse(JSON.stringify(rec.data)));
+      state.ctEditingId = rec.id;
+      save(); render();
+      var form = document.getElementById("ct-form");
+      if(form) form.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+  document.querySelectorAll("[data-ct-pdf]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var rec = state.contracts.filter(function(c){
+        return c.id === b.getAttribute("data-ct-pdf");
+      })[0];
+      if(!rec) return;
+      var prevTab = state.ctTab, prevEditing = state.ctEditingId;
+      state.ctTab = rec.type; state.ctEditingId = rec.id;
+      try{
+        var bytes = buildComplaintPdf(ctLetter(rec.type, rec.data),
+          ctPdfImages(rec.type, rec.data), "fr",
+          rec.type === "etat" ? "Photos — état des lieux" : "Photo du bien vendu");
+        downloadBlob(new Blob([bytes], {type:"application/pdf"}), ctPdfName(rec.type));
+      }catch(e){ toast(t("pdfError")); }
+      state.ctTab = prevTab; state.ctEditingId = prevEditing;
+    });
+  });
+  document.querySelectorAll("[data-ct-del]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-ct-del");
+      showModal({
+        title: t("ctDeleteTitle"), text: t("ctDeleteText"),
+        actions: [
+          {label: t("ctDelete"), cls:"btn-danger", fn:function(){
+            state.contracts = state.contracts.filter(function(c){ return c.id !== id; });
+            if(state.ctEditingId === id) state.ctEditingId = null;
+            save(); closeModal(); render(); toast(t("ctDeleted"));
+          }},
+          {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
+        ]
+      });
+    });
+  });
+}
+
 /* ---------------- Settings ---------------- */
 function viewSettings(){
   var langs = [["fr","Français"],["wo","Wolof"],["en","English"]];
@@ -6988,7 +8524,9 @@ function bindSettings(){
       documents: state.enc ? [] : state.documents,
       enc: state.enc, encDocs: state.enc ? state.encDocs : [],
       demarchesChecks: state.demarchesChecks,
-      yobbuRiders: state.yobbuRiders, yobbuOrder: state.yobbuOrder
+      yobbuRiders: state.yobbuRiders, yobbuOrder: state.yobbuOrder,
+      contracts: state.contracts, rentalProfile: state.rentalProfile,
+      ctIdentity: state.ctIdentity
     };
     downloadBlob(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}),
       "sama-preuve-export" + (state.enc ? "-chiffre" : "") + "-" + todayISO() + ".json");
@@ -7053,6 +8591,9 @@ function bindSettings(){
           state.pinHash = null; state.enc = null; state.encDocs = [];
           state.anti = {type:null, answers:{}, message:"", result:null};
           state.antiReport = {number:"", type:"faux-agent", date:"", amount:"", desc:""};
+          state.contracts = []; state.ctDrafts = ctDefaultDrafts();
+          state.ctEditingId = null; state.rentalProfile = null;
+          state.ctIdentity = {name:"", phone:"", address:"", place:""};
           lockDocuments();
           save(); closeModal(); toast(t("deletedAllToast")); go("dashboard");
         }},
