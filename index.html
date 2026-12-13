@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sama Preuve">
-<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (thiak thiak à Dakar, commande WhatsApp, suivi GPS) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money, sachez qui appeler en urgence au Sénégal et préparez votre plainte (lettre formelle en PDF, à déposer en personne).">
+<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (thiak thiak à Dakar, commande WhatsApp, suivi GPS) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money, sachez qui appeler en urgence au Sénégal et préparez votre plainte (lettre formelle en PDF, à déposer en personne), Sama Contrats (cession, dette, quittance de loyer, état des lieux) et preuve QR sur chaque PDF : scannez pour vérifier les données originales et leur empreinte SHA-256.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -580,6 +580,27 @@ footer.app-foot{max-width:1180px;margin:0 auto;padding:0 18px 110px;color:var(--
   .ct-room input{grid-column:1/-1}
 }
 
+/* ---------- QR proof / verification ---------- */
+.proof-card{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--soft2);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.proof-qr{width:184px;height:184px;flex:none;background:#fff;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;padding:8px}
+.proof-qr svg{width:100%;height:100%;display:block}
+.proof-qr .qr-wait{color:var(--muted);font-weight:800;font-size:13px;text-align:center;line-height:1.5;padding:10px}
+.proof-meta{flex:1;min-width:210px}
+.proof-meta h3{margin:0 0 6px;font-size:17px;color:var(--blue-dark)}
+.proof-meta p{margin:0 0 8px;color:var(--muted);line-height:1.6;font-weight:600;font-size:14px}
+.proof-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;color:var(--blue-deep);background:#fff;border:1px solid var(--line);border-radius:9px;padding:5px 9px;display:inline-block}
+.proof-hash{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;word-break:break-all;color:var(--muted)}
+.verify-result{border-radius:16px;padding:18px;margin-top:18px;border:1.5px solid var(--line);background:#fff}
+.verify-result.ok{background:var(--green-bg);border-color:#9BD3AE}
+.verify-result.bad{background:var(--red-bg);border-color:#F3C6C2}
+.verify-result h3{margin:0 0 8px;font-size:19px;display:flex;gap:9px;align-items:center}
+.verify-result.ok h3{color:#14532D}.verify-result.bad h3{color:var(--red)}
+.verify-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}
+.verify-kv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0}
+.verify-kv span{display:block;color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.verify-kv b{display:block;line-height:1.45;overflow-wrap:anywhere}
+.qr-video{width:100%;max-height:420px;object-fit:cover;border-radius:16px;background:#0B2A52;margin-top:14px}
+@media (max-width:560px){.proof-card{align-items:flex-start}.proof-qr{width:168px;height:168px}}
 @media print{
   .topbar,.sidebar,.bottomnav,footer.app-foot,.no-print{display:none!important}
   body{background:#fff;padding:0}
@@ -684,7 +705,8 @@ function ic(name, size){
     key:'<circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M17 6l3 3M14.5 8.5l2.5 2.5"/>',
     flag:'<path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/>',
     home2:'<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
-    contract:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="m8.5 18.5c1.2-2.2 2.6-2.2 3.5 0 .6 1.5 1.8 1.3 2.5-.5"/>'
+    contract:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="m8.5 18.5c1.2-2.2 2.6-2.2 3.5 0 .6 1.5 1.8 1.3 2.5-.5"/>',
+    qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/>'
   };
   var s = size || 20;
   return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.box)+'</svg>';
@@ -2589,6 +2611,98 @@ Object.assign(I18N.wo, {
   ctDocsBtn:"Aar document bu ñu signé ci Kayit yi"
 });
 
+/* ---- QR proof: texts (FR / EN / WO) ---- */
+Object.assign(I18N.fr, {
+  navVerify:"Vérifier", moreVerify:"Scannez le QR d’un document Sama Preuve et comparez avec le papier.",
+  verifyHomeTitle:"Vérifier un document — le QR dit la vérité",
+  verifyHomeText:"Chaque plainte, contrat, quittance et dossier de réclamation généré ici porte un QR code avec les données originales et leur empreinte SHA-256. Scannez-le : si le papier ou le PDF a été modifié après coup, le QR montre encore les vraies données.",
+  verifyHomeBtn:"Vérifier un document", verifyHomePill:"QR sur chaque PDF · empreinte SHA-256",
+  qrProofTitle:"Preuve QR de ce document",
+  qrScanCaption:"Scannez pour vérifier",
+  qrProofText:"Ce QR contient les données originales du document (type, date, parties, montant, référence) et leur empreinte SHA-256. Il sera imprimé dans le PDF. Si quelqu’un modifie le papier après coup, le QR montrera toujours les données d’origine : fiez-vous au QR.",
+  qrProofId:"N° de preuve", qrHash:"Empreinte SHA-256", qrGenerating:"Préparation du QR…",
+  qrErr:"Le QR n’a pas pu être préparé sur ce téléphone. Réessayez.",
+  verifyTitle:"Vérifier un document", verifyEyebrow:"Preuve QR · Sama Preuve",
+  verifySub:"Scannez le QR code imprimé sur un document Sama Preuve (plainte, cession, dette, quittance, état des lieux, réclamation), ou collez le texte du QR ci-dessous. Vous verrez les données originales scellées à la création du document.",
+  verifyHonest:"<b>En toute honnêteté :</b> le QR montre les données originales et leur empreinte SHA-256, calculée à la création. Comparez-les avec le papier ou le PDF qu’on vous présente : <b>si ça diffère, fiez-vous au QR</b>. Pour l’instant, Sama Preuve ne tient pas encore de registre sur serveur : la vérification complète « vérifié par Sama Preuve », avec les comptes utilisateurs, viendra plus tard. Le QR prouve que le document correspond à son QR — il ne prouve pas encore qu’il a été enregistré chez nous.",
+  verifyPasteLabel:"Texte du QR code", verifyPastePh:"Collez ici le texte obtenu en scannant le QR (il commence par « SAMA PREUVE »)…",
+  verifyBtn:"Vérifier l’empreinte", verifyCameraBtn:"Scanner avec l’appareil photo",
+  verifyStopBtn:"Arrêter la caméra", verifyUploadBtn:"Scanner une photo du QR",
+  verifyCameraHint:"Pointez l’appareil photo vers le QR code du document.",
+  verifyCameraUnavailable:"Le scan par caméra n’est pas disponible dans ce navigateur. Scannez le QR avec l’appareil photo du téléphone, copiez le texte affiché, puis collez-le ci-dessus.",
+  verifyCameraError:"La caméra n’a pas pu démarrer (autorisation refusée ?). Vous pouvez coller le texte du QR ci-dessus.",
+  verifyInvalid:"Ce texte ne ressemble pas à un QR Sama Preuve. Scannez le QR du document et collez tout le texte, sans le modifier.",
+  verifyOkTitle:"Empreinte conforme", verifyOkText:"Les données ci-dessous correspondent exactement à l’empreinte SHA-256 scellée dans le QR à la création du document. Comparez-les maintenant avec le papier ou le PDF : en cas de différence, fiez-vous à ces données-ci.",
+  verifyBadTitle:"Empreinte NON conforme — prudence !", verifyBadText:"Les données de ce QR ne correspondent pas à leur empreinte SHA-256 : le texte du QR a été modifié ou mal copié. Ne vous fiez pas à ce document sans autre preuve, et demandez l’original.",
+  verifyResultTitle:"Données originales du document",
+  verifyType:"Type de document", verifyDate:"Date du document", verifyParty1:"Première partie",
+  verifyParty2:"Deuxième partie", verifyAmount:"Montant", verifyRef:"Référence clé",
+  qrType_plainte:"Plainte pour escroquerie", qrType_cession:"Certificat de cession",
+  qrType_dette:"Reconnaissance de dette", qrType_quittance:"Quittance de loyer",
+  qrType_etat:"État des lieux", qrType_reclamation:"Dossier de réclamation",
+  qrType_document:"Document gardé dans Sama Preuve"
+});
+Object.assign(I18N.en, {
+  navVerify:"Verify", moreVerify:"Scan the QR on a Sama Preuve document and compare it with the paper.",
+  verifyHomeTitle:"Verify a document — the QR tells the truth",
+  verifyHomeText:"Every complaint, contract, rent receipt and claim file generated here carries a QR code with the original data and its SHA-256 fingerprint. Scan it: if the paper or PDF was altered afterwards, the QR still shows the real data.",
+  verifyHomeBtn:"Verify a document", verifyHomePill:"QR on every PDF · SHA-256 fingerprint",
+  qrProofTitle:"QR proof for this document",
+  qrScanCaption:"Scan to verify",
+  qrProofText:"This QR contains the document's original data (type, date, parties, amount, reference) and its SHA-256 fingerprint. It will be printed in the PDF. If someone alters the paper afterwards, the QR will always show the original data: trust the QR.",
+  qrProofId:"Proof no.", qrHash:"SHA-256 fingerprint", qrGenerating:"Preparing the QR…",
+  qrErr:"The QR could not be prepared on this phone. Please try again.",
+  verifyTitle:"Verify a document", verifyEyebrow:"QR proof · Sama Preuve",
+  verifySub:"Scan the QR code printed on a Sama Preuve document (complaint, sale, debt, rent receipt, inventory, claim), or paste the QR text below. You will see the original data sealed when the document was created.",
+  verifyHonest:"<b>Honestly:</b> the QR shows the original data and its SHA-256 fingerprint, computed at creation. Compare them with the paper or PDF you are shown: <b>if they differ, trust the QR</b>. For now, Sama Preuve does not yet keep a server registry: full “verified by Sama Preuve” checking, with user accounts, will come later. The QR proves the document matches its QR — it does not yet prove it was registered with us.",
+  verifyPasteLabel:"QR code text", verifyPastePh:"Paste here the text you got by scanning the QR (it starts with “SAMA PREUVE”)…",
+  verifyBtn:"Check the fingerprint", verifyCameraBtn:"Scan with the camera",
+  verifyStopBtn:"Stop the camera", verifyUploadBtn:"Scan a photo of the QR",
+  verifyCameraHint:"Point the camera at the document's QR code.",
+  verifyCameraUnavailable:"Camera scanning is not available in this browser. Scan the QR with the phone camera, copy the text shown, then paste it above.",
+  verifyCameraError:"The camera could not start (permission refused?). You can paste the QR text above instead.",
+  verifyInvalid:"This text does not look like a Sama Preuve QR. Scan the document's QR and paste the whole text, unmodified.",
+  verifyOkTitle:"Fingerprint matches", verifyOkText:"The data below exactly matches the SHA-256 fingerprint sealed in the QR when the document was created. Now compare it with the paper or PDF: if they differ, trust this data.",
+  verifyBadTitle:"Fingerprint does NOT match — be careful!", verifyBadText:"This QR's data does not match its SHA-256 fingerprint: the QR text was altered or copied badly. Do not trust this document without other proof, and ask for the original.",
+  verifyResultTitle:"Original document data",
+  verifyType:"Document type", verifyDate:"Document date", verifyParty1:"First party",
+  verifyParty2:"Second party", verifyAmount:"Amount", verifyRef:"Key reference",
+  qrType_plainte:"Scam complaint (plainte)", qrType_cession:"Certificate of sale",
+  qrType_dette:"Acknowledgement of debt", qrType_quittance:"Rent receipt",
+  qrType_etat:"Move-in/out inventory", qrType_reclamation:"Claim file",
+  qrType_document:"Document kept in Sama Preuve"
+});
+Object.assign(I18N.wo, {
+  navVerify:"Seetal", moreVerify:"Scanné QR bu document Sama Preuve te méngale ko ak kayit bi.",
+  verifyHomeTitle:"Seetal document — QR bi mooy wax dëgg bi",
+  verifyHomeText:"Plainte, contrat, quittance ak dossier réclamation bu nekk bu ñu defar fii am na QR code ak xibaar yu jëkk yi ak seen empreinte SHA-256. Scanné ko : su ñu soppee kayit bi walla PDF bi ginnaaw, QR bi dina wone xibaar yu dëgg yi ba léegi.",
+  verifyHomeBtn:"Seetal document", verifyHomePill:"QR ci PDF bu nekk · empreinte SHA-256",
+  qrProofTitle:"Preuve QR document bii",
+  qrScanCaption:"Scanné ngir seetal",
+  qrProofText:"QR bii am na xibaar yu jëkk document bi (xeet, bés, ñaar ñi, montant, référence) ak seen empreinte SHA-256. Dina feeñ ci PDF bi. Su kenn soppee kayit bi ginnaaw, QR bi dina wone xibaar yu jëkk yi saa su nekk : wóoral QR bi.",
+  qrProofId:"N° preuve", qrHash:"Empreinte SHA-256", qrGenerating:"QR bi ñu ngi ko waajal…",
+  qrErr:"QR bi maneesuñu ko waajal ci telefòn bii. Jéemaat.",
+  verifyTitle:"Seetal document", verifyEyebrow:"Preuve QR · Sama Preuve",
+  verifySub:"Scanné QR code bi ñu imprimé ci document Sama Preuve (plainte, cession, dette, quittance, état des lieux, réclamation), walla coller texte QR bi ci suuf. Dinga gis xibaar yu jëkk yi ñu scellé ci waxtu defar document bi.",
+  verifyHonest:"<b>Ci dëgg :</b> QR bi dafa wone xibaar yu jëkk yi ak seen empreinte SHA-256, bu ñu calculé ci defar bi. Méngale leen ak kayit bi walla PDF bi ñu la wone : <b>su wuutee, wóoral QR bi</b>. Léegi, Sama Preuve amagul registre ci serveur : seetal bu mat bi « vérifié par Sama Preuve », ak compte utilisateur yi, dina ñëw ginnaaw. QR bi dafa wone ne document bi méngoo na ak QR bi — woneewul ba léegi ne enregistre nañu ko ci nun.",
+  verifyPasteLabel:"Texte QR code bi", verifyPastePh:"Coller fii texte bi nga am ci scan QR bi (dafa tambali ak « SAMA PREUVE »)…",
+  verifyBtn:"Seetal empreinte bi", verifyCameraBtn:"Scanné ak appareil photo bi",
+  verifyStopBtn:"Taxawal caméra bi", verifyUploadBtn:"Scanné nataalu QR bi",
+  verifyCameraHint:"Wone appareil photo bi ci QR code document bi.",
+  verifyCameraUnavailable:"Scan caméra bi amul ci navigateur bii. Scanné QR bi ak appareil photo telefòn bi, copier texte bi ñu wone, ginnaaw coller ko ci kaw.",
+  verifyCameraError:"Caméra bi maneesul tambali (autorisation bi ñu bañ ?). Man nga coller texte QR bi ci kaw.",
+  verifyInvalid:"Texte bii melul QR Sama Preuve. Scanné QR document bi te coller texte bi lépp, te bul ko soppi.",
+  verifyOkTitle:"Empreinte bi méngoo na", verifyOkText:"Xibaar yii ci suuf méngoo nañu dëgg ak empreinte SHA-256 bi ñu scellé ci QR bi ci defar document bi. Léegi méngale leen ak kayit bi walla PDF bi : su wuutee, wóoral xibaar yii.",
+  verifyBadTitle:"Empreinte bi méngowul — moytu !", verifyBadText:"Xibaar QR bii méngowuñu ak seen empreinte SHA-256 : texte QR bi soppi nañu ko walla copier nañu ko bu baaxul. Bul wóor document bii te amul yeneen preuve, te laaj original bi.",
+  verifyResultTitle:"Xibaar yu jëkk document bi",
+  verifyType:"Xeetu document", verifyDate:"Bésu document bi", verifyParty1:"Nit ku jëkk ki",
+  verifyParty2:"Ñaareelu nit ki", verifyAmount:"Montant", verifyRef:"Référence bu am solo",
+  qrType_plainte:"Plainte escroquerie", qrType_cession:"Certificat de cession",
+  qrType_dette:"Reconnaissance de dette", qrType_quittance:"Quittance de loyer",
+  qrType_etat:"État des lieux", qrType_reclamation:"Dossier réclamation",
+  qrType_document:"Document bu ñu aar ci Sama Preuve"
+});
+
 /* ---------------- State ---------------- */
 /* "Préparer ma plainte" draft. Kept on this phone only; the identity
    document number is deliberately never persisted (see save()). */
@@ -2599,7 +2713,8 @@ function defaultPlainte(){
     operator:"", amount:"", txnRefs:"", story:"",
     evidence:{screenshots:false, receipts:false, callLog:false,
       idCopy:false, operatorRef:false, other:false},
-    otherEvidence:"", recipient:"dsc", recipientCity:""};
+    otherEvidence:"", recipient:"dsc", recipientCity:"",
+    proofCode:"", proofDate:"", proofHash:"", proofCanon:""};
 }
 var state = {
   lang: "fr", seenWelcome: false, premiumPreview: false,
@@ -2624,7 +2739,9 @@ var state = {
      last-used identity for prefill. All on this phone only. */
   ctTab: "cession", ctEditingId: null, ctDrafts: null,
   contracts: [], rentalProfile: null,
-  ctIdentity: {name:"", phone:"", address:"", place:""}
+  ctIdentity: {name:"", phone:"", address:"", place:""},
+  /* QR verification: pasted/scanned payload, memory only. */
+  verifyText: "", verifyResult: null
 };
 var deferredInstall = null;
 
@@ -2678,6 +2795,8 @@ function load(){
           if(["", "wave", "orange", "free", "banque", "autre"].indexOf(pl.operator) === -1) pl.operator = "";
           if(["procureur", "dsc", "commissariat"].indexOf(pl.recipient) === -1) pl.recipient = "dsc";
           if(!SCAMS.some(function(s){ return s.id === pl.scamType; })) pl.scamType = "faux-agent";
+          if(!/^SP-\d{4}-[A-Z0-9]{6}$/.test(pl.proofCode)) { pl.proofCode = ""; pl.proofHash = ""; pl.proofCanon = ""; }
+          if(!/^\d{4}-\d{2}-\d{2}$/.test(pl.proofDate)) pl.proofDate = "";
           state.plainte = pl;
         }
         state.contracts = ctSanitizeContracts(d.contracts);
@@ -2887,6 +3006,7 @@ var NAV = [
   {view:"yobbu", icon:"bike", key:"navYobbu"},
   {view:"antiarnaque", icon:"shield", key:"navAnti"},
   {view:"contrats", icon:"contract", key:"navContrats"},
+  {view:"verify", icon:"qr", key:"navVerify"},
   {view:"alerts", icon:"bell", key:"navAlerts"},
   {view:"settings", icon:"gear", key:"navSettings"}
 ];
@@ -2898,6 +3018,7 @@ function navActive(view){
   if(view === "yobbu" && (state.view === "yobbu" || state.view === "yobbuRider")) return true;
   if(view === "antiarnaque" && (state.view === "antiarnaque" || state.view === "scam")) return true;
   if(view === "contrats" && state.view === "contrats") return true;
+  if(view === "verify" && state.view === "verify") return true;
   return state.view === view;
 }
 function renderNav(){
@@ -2910,7 +3031,7 @@ function renderNav(){
   /* Mobile bottom bar: 5 big targets (Home, Products, Add, Docs,
      More). Démarches, Yobbu, Anti-Arnaque, Alerts and Settings live
      in the "More" sheet so nothing is squeezed into tiny columns. */
-  var moreViews = ["demarches","yobbu","antiarnaque","contrats","alerts","settings"];
+  var moreViews = ["demarches","yobbu","antiarnaque","contrats","verify","alerts","settings"];
   var moreActive = moreViews.some(function(v){ return navActive(v); });
   document.getElementById("bottomNav").innerHTML =
     NAV.filter(function(n){ return ["dashboard","products","add","documents"].indexOf(n.view) !== -1; })
@@ -2945,6 +3066,7 @@ function showMoreSheet(){
     {view:"yobbu", icon:"bike", key:"navYobbu", desc:"moreYob"},
     {view:"antiarnaque", icon:"shield", key:"navAnti", desc:"moreAnti"},
     {view:"contrats", icon:"contract", key:"navContrats", desc:"moreContrats"},
+    {view:"verify", icon:"qr", key:"navVerify", desc:"moreVerify"},
     {view:"alerts", icon:"bell", key:"navAlerts", desc:"moreAlerts", badge:soon},
     {view:"settings", icon:"gear", key:"navSettings", desc:"moreSettings"}
   ];
@@ -2971,6 +3093,7 @@ function showMoreSheet(){
 }
 function go(view, opts){
   opts = opts || {};
+  stopQrScan();
   if(view === "add" && !state.premiumPreview && state.products.length >= FREE_LIMIT && !opts.force){
     showLimitModal(); return;
   }
@@ -2990,6 +3113,7 @@ function go(view, opts){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 function render(){
+  stopQrScan();
   renderNav();
   var app = document.getElementById("app");
   var v = state.view;
@@ -3012,6 +3136,7 @@ function render(){
   else if(v === "antiarnaque") app.innerHTML = viewAnti(), bindAnti();
   else if(v === "scam") app.innerHTML = viewScam(), bindScam();
   else if(v === "contrats") app.innerHTML = viewContrats(), bindContrats();
+  else if(v === "verify") app.innerHTML = viewVerify(), bindVerify();
   else if(v === "settings") app.innerHTML = viewSettings(), bindSettings();
   else app.innerHTML = viewDashboard(), bindProductCards();
 }
@@ -3111,6 +3236,8 @@ function bindProductCards(){
   if(anti) anti.addEventListener("click", function(){ go("antiarnaque"); });
   var ct = document.getElementById("dashCtBtn");
   if(ct) ct.addEventListener("click", function(){ go("contrats"); });
+  var vf = document.getElementById("dashVerifyBtn");
+  if(vf) vf.addEventListener("click", function(){ go("verify"); });
   document.querySelectorAll("[data-guide]").forEach(function(el){
     el.addEventListener("click", function(){ state.guideId = el.getAttribute("data-guide"); go("guide"); });
   });
@@ -3203,6 +3330,13 @@ function viewDashboard(){
       '<p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600;flex:1;min-width:220px">'+t("ctHomeText")+
         '<br><span class="pill pill-blue" style="margin-top:7px;background:#fff">'+ic("file",13)+" "+t("ctHomePill")+"</span></p>"+
       '<button type="button" class="btn btn-primary" id="dashCtBtn">'+ic("contract")+" "+t("ctHomeBtn")+"</button>"+
+    "</div>";
+  html += '<h2 class="section-title">'+ic("qr",21)+" "+t("verifyHomeTitle")+"</h2>"+
+    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--green-bg);border-color:#BDE6D5">'+
+      '<span style="color:var(--green)">'+ic("qr",28)+"</span>"+
+      '<p style="margin:0;line-height:1.6;color:#14532D;font-weight:600;flex:1;min-width:220px">'+t("verifyHomeText")+
+        '<br><span class="pill pill-green" style="margin-top:7px;background:#fff">'+ic("shield",13)+" "+t("verifyHomePill")+"</span></p>"+
+      '<button type="button" class="btn btn-wa" id="dashVerifyBtn">'+ic("qr")+" "+t("verifyHomeBtn")+"</button>"+
     "</div>";
   setTimeout(function(){
     var top = document.getElementById("dashAddTop");
@@ -3541,7 +3675,7 @@ function viewAlerts(){
 /* ---------------- Complaint file ---------------- */
 function complaintLetter(p, name, phone, issue, want){
   var fr = state.lang !== "en";
-  var today = fmtDate(todayISO());
+  var today = fmtDate(p.proofDate || todayISO());
   var wantText = {
     repair: fr ? "la réparation du produit sous garantie" : "repair of the product under warranty",
     replace: fr ? "le remplacement du produit" : "a replacement product",
@@ -3566,7 +3700,9 @@ function complaintLetter(p, name, phone, issue, want){
       "Vous trouverez ci-joint la copie de mon reçu d’achat, qui prouve la date et le prix payés.\n\n"+
       "Je vous remercie de votre compréhension et reste disponible pour vous apporter le produit et ce dossier.\n\n"+
       "Cordialement,\n"+(name || "—")+(phone ? "\n"+phone : "")+
-      "\n\n— Dossier préparé avec Sama Preuve (samapreuve.com) : Vos achats. Vos documents. Votre tranquillité.";
+      "\n\n— Dossier préparé avec Sama Preuve (samapreuve.com) : Vos achats. Vos documents. Votre tranquillité."+
+      (p.proofCode ? "\nPreuve QR : " + p.proofCode +
+        " — scannez le QR du PDF pour vérifier les données originales." : "");
   }
   return "Complaint file — Sama Preuve\n"+
     "Date: "+today+"\n\n"+
@@ -3586,12 +3722,15 @@ function complaintLetter(p, name, phone, issue, want){
     "A copy of my purchase receipt is attached, proving the date and the price paid.\n\n"+
     "Thank you for your understanding. I can bring the product and this file to your shop.\n\n"+
     "Kind regards,\n"+(name || "—")+(phone ? "\n"+phone : "")+
-    "\n\n— File prepared with Sama Preuve (samapreuve.com): Your purchases. Your documents. Your peace of mind.";
+    "\n\n— File prepared with Sama Preuve (samapreuve.com): Your purchases. Your documents. Your peace of mind."+
+    (p.proofCode ? "\nQR proof: " + p.proofCode +
+      " — scan the QR in the PDF to verify the original data." : "");
 }
 function viewComplaint(){
   var p = state.products.filter(function(x){ return x.id === state.complaintFor; })[0] || currentProduct();
   if(!p) return emptyBlock();
   state.complaintFor = p.id;
+  ensureProofCode(p);
   return '<button type="button" class="back-btn" id="backBtn">'+ic("back",17)+" "+t("back")+"</button>"+
   '<div class="page-head"><div><h1>'+t("complaintTitle")+"</h1><p>"+t("complaintSub")+"</p></div></div>"+
   '<div class="two-col">'+
@@ -3611,6 +3750,7 @@ function viewComplaint(){
       '<p class="hint" style="color:var(--muted);font-size:13px;line-height:1.55;margin:14px 0 0">'+t("cNote")+"</p>"+
     "</form>"+
     "<section><h2 class=\"section-title\" style=\"margin-top:0\">"+t("cPreview")+'</h2><div class="letter" id="letterPreview"></div>'+
+    proofCardHtml("complaintProofCard", p, complaintProofMeta(p, ""))+
     (p.receipt && p.receipt.kind === "image"
       ? '<h2 class="section-title">'+t("detailReceipt")+'</h2><div class="receipt-box"><img src="'+esc(p.receipt.data)+'\" alt="'+esc(t("detailReceipt"))+'"></div>'
       : "")+
@@ -3635,6 +3775,8 @@ function bindComplaint(){
     var v = values();
     document.getElementById("letterPreview").textContent =
       complaintLetter(p, v.name, v.phone, v.issue || "…", v.want);
+    updateProofCard("complaintProofCard", p,
+      function(){ return complaintProofMeta(p, values().name); }, save);
   }
   ["cName","cPhone","cIssue","cWant"].forEach(function(id){
     document.getElementById(id).addEventListener("input", refresh);
@@ -3644,13 +3786,19 @@ function bindComplaint(){
   document.getElementById("letterHtmlBtn").addEventListener("click", function(){
     var v = values();
     if(!v.issue){ document.getElementById("complaintError").textContent = t("cErr"); return; }
-    var letter = complaintLetter(p, v.name, v.phone, v.issue, v.want);
-    var img = (p.receipt && p.receipt.kind === "image")
-      ? '<h2>'+esc(t("detailReceipt"))+'</h2><img src="'+esc(p.receipt.data)+'\" style="max-width:100%">' : "";
-    var html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Sama Preuve</title>'+
-      '<style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.7;color:#10233F}pre{white-space:pre-wrap;font:inherit}</style></head>'+
-      "<body><pre>"+esc(letter)+"</pre>"+img+"</body></html>";
-    downloadBlob(new Blob([html], {type:"text/html"}), "sama-preuve-reclamation.html");
+    ensureProof(p, complaintProofMeta(p, v.name)).then(function(proof){
+      save();
+      var letter = complaintLetter(p, v.name, v.phone, v.issue, v.want);
+      var img = (p.receipt && p.receipt.kind === "image")
+        ? '<h2>'+esc(t("detailReceipt"))+'</h2><img src="'+esc(p.receipt.data)+'" style="max-width:100%">' : "";
+      var qr = '<div style="max-width:220px;margin:24px 0">'+qrSvg(proof.payload, proof.code)+
+        '<p style="font-family:sans-serif;font-size:14px"><b>Scannez pour vérifier</b><br>Preuve QR : '+
+        esc(proof.code)+"<br>Empreinte SHA-256 : "+esc(proof.hash)+"</p></div>";
+      var html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Sama Preuve</title>'+
+        '<style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.7;color:#10233F}pre{white-space:pre-wrap;font:inherit}</style></head>'+
+        "<body><pre>"+esc(letter)+"</pre>"+qr+img+"</body></html>";
+      downloadBlob(new Blob([html], {type:"text/html"}), "sama-preuve-reclamation.html");
+    }).catch(function(){ toast(t("pdfError")); });
   });
   document.getElementById("complaintForm").addEventListener("submit", function(ev){
     ev.preventDefault();
@@ -3659,6 +3807,606 @@ function bindComplaint(){
     exportComplaintPDF(p, v);
   });
 }
+/* ---------------- QR proof (Level 1, fully client-side) ----------------
+   Every generated PDF carries a QR code sealing the document's key
+   data (type, proof ID, date, parties, amount, reference) plus a
+   SHA-256 fingerprint of that canonical data. Anyone can scan it and
+   compare with the paper/PDF: if the document was altered afterwards,
+   the QR still shows the original data. There is no server registry
+   yet (that is the accounts phase); the verifier screen says so.
+   The QR encoder below is written for this app (byte mode, error
+   correction level M, versions 1-25) so it works offline as a PWA
+   with no CDN dependency. */
+var QR_ECC_PER_BLOCK_M = [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28];
+var QR_NUM_BLOCKS_M = [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21];
+var QR_GF_EXP = [], QR_GF_LOG = [];
+(function(){
+  var x = 1;
+  for(var i = 0; i < 255; i++){
+    QR_GF_EXP[i] = x; QR_GF_LOG[x] = i;
+    x <<= 1; if(x & 0x100) x ^= 0x11D;
+  }
+  for(var j = 255; j < 512; j++) QR_GF_EXP[j] = QR_GF_EXP[j - 255];
+})();
+function qrUtf8Bytes(str){
+  var out = [];
+  for(var i = 0; i < str.length; i++){
+    var c = str.codePointAt(i);
+    if(c > 0xFFFF) i++;
+    if(c < 0x80) out.push(c);
+    else if(c < 0x800){ out.push(0xC0 | (c >> 6), 0x80 | (c & 0x3F)); }
+    else if(c < 0x10000) out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+    else out.push(0xF0 | (c >> 18), 0x80 | ((c >> 12) & 0x3F), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+  }
+  return out;
+}
+function qrRawDataModules(ver){
+  var result = (16 * ver + 128) * ver + 64;
+  if(ver >= 2){
+    var numAlign = Math.floor(ver / 7) + 2;
+    result -= (25 * numAlign - 10) * numAlign - 55;
+    if(ver >= 7) result -= 36;
+  }
+  return result;
+}
+function qrDataCodewords(ver){
+  return Math.floor(qrRawDataModules(ver) / 8) -
+    QR_ECC_PER_BLOCK_M[ver] * QR_NUM_BLOCKS_M[ver];
+}
+function qrRsDivisor(degree){
+  var result = [];
+  for(var i = 0; i < degree - 1; i++) result.push(0);
+  result.push(1);
+  var root = 1;
+  for(var j = 0; j < degree; j++){
+    for(var k = 0; k < result.length; k++){
+      result[k] = qrGfMultiply(result[k], root);
+      if(k + 1 < result.length) result[k] ^= result[k + 1];
+    }
+    root = qrGfMultiply(root, 0x02);
+  }
+  return result;
+}
+function qrGfMultiply(x, y){
+  return (x && y) ? QR_GF_EXP[QR_GF_LOG[x] + QR_GF_LOG[y]] : 0;
+}
+function qrRsRemainder(data, divisor){
+  var result = divisor.map(function(){ return 0; });
+  data.forEach(function(b){
+    var factor = b ^ result.shift();
+    result.push(0);
+    divisor.forEach(function(coef, i){
+      result[i] ^= qrGfMultiply(coef, factor);
+    });
+  });
+  return result;
+}
+function qrAlignmentPositions(ver, size){
+  if(ver === 1) return [];
+  var num = Math.floor(ver / 7) + 2;
+  var step = ver === 32 ? 26 : Math.ceil((ver * 4 + 4) / (num * 2 - 2)) * 2;
+  var result = [6];
+  for(var pos = size - 7; result.length < num; pos -= step)
+    result.splice(1, 0, pos);
+  return result;
+}
+function qrMaskBit(mask, x, y){
+  switch(mask){
+    case 0: return (x + y) % 2 === 0;
+    case 1: return y % 2 === 0;
+    case 2: return x % 3 === 0;
+    case 3: return (x + y) % 3 === 0;
+    case 4: return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0;
+    case 5: return (x * y) % 2 + (x * y) % 3 === 0;
+    case 6: return ((x * y) % 2 + (x * y) % 3) % 2 === 0;
+    default: return ((x + y) % 2 + (x * y) % 3) % 2 === 0;
+  }
+}
+function qrPenalty(m){
+  var size = m.length, score = 0, x, y, run, color;
+  function runScore(len){ return len >= 5 ? 3 + (len - 5) : 0; }
+  for(y = 0; y < size; y++){
+    run = 1; color = m[y][0];
+    for(x = 1; x < size; x++){
+      if(m[y][x] === color) run++;
+      else { score += runScore(run); run = 1; color = m[y][x]; }
+    }
+    score += runScore(run);
+  }
+  for(x = 0; x < size; x++){
+    run = 1; color = m[0][x];
+    for(y = 1; y < size; y++){
+      if(m[y][x] === color) run++;
+      else { score += runScore(run); run = 1; color = m[y][x]; }
+    }
+    score += runScore(run);
+  }
+  for(y = 0; y < size - 1; y++) for(x = 0; x < size - 1; x++){
+    if(m[y][x] === m[y][x + 1] && m[y][x] === m[y + 1][x] && m[y][x] === m[y + 1][x + 1])
+      score += 3;
+  }
+  function finderLike(line){
+    var s = line.map(function(v){ return v ? "1" : "0"; }).join("");
+    var n = 0, idx = 0;
+    while((idx = s.indexOf("00001011101", idx)) !== -1){ n++; idx++; }
+    idx = 0;
+    while((idx = s.indexOf("10111010000", idx)) !== -1){ n++; idx++; }
+    return n * 40;
+  }
+  for(y = 0; y < size; y++) score += finderLike(m[y]);
+  for(x = 0; x < size; x++){
+    var col = [];
+    for(y = 0; y < size; y++) col.push(m[y][x]);
+    score += finderLike(col);
+  }
+  var dark = 0;
+  m.forEach(function(row){ row.forEach(function(v){ if(v) dark++; }); });
+  var percent = dark * 100 / (size * size);
+  score += Math.floor(Math.abs(percent - 50) / 5) * 10;
+  return score;
+}
+/* Returns a square boolean matrix (true = dark module), no quiet zone. */
+function qrMatrix(text){
+  var bytes = qrUtf8Bytes(String(text));
+  var ver = 0;
+  for(var v = 1; v <= 25; v++){
+    var needBits = 4 + (v <= 9 ? 8 : 16) + bytes.length * 8;
+    if(needBits <= qrDataCodewords(v) * 8){ ver = v; break; }
+  }
+  if(!ver) throw new Error("qr payload too long");
+  /* Data bitstream: byte mode, terminator, padding. */
+  var bits = [];
+  function pushBits(val, len){
+    for(var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+  }
+  pushBits(0x4, 4);
+  pushBits(bytes.length, ver <= 9 ? 8 : 16);
+  bytes.forEach(function(b){ pushBits(b, 8); });
+  var dataCw = qrDataCodewords(ver), capacity = dataCw * 8;
+  pushBits(0, Math.min(4, capacity - bits.length));
+  while(bits.length % 8) bits.push(0);
+  for(var pad = 0xEC; bits.length < capacity; pad ^= 0xEC ^ 0x11) pushBits(pad, 8);
+  var data = [];
+  for(var i = 0; i < bits.length; i += 8){
+    var byte = 0;
+    for(var j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+    data.push(byte);
+  }
+  /* Split into blocks, compute ECC, interleave. */
+  var numBlocks = QR_NUM_BLOCKS_M[ver], eccLen = QR_ECC_PER_BLOCK_M[ver];
+  var totalCw = Math.floor(qrRawDataModules(ver) / 8);
+  var shortTotal = Math.floor(totalCw / numBlocks);
+  var numLong = totalCw % numBlocks;
+  var divisor = qrRsDivisor(eccLen);
+  var blocks = [], at = 0;
+  for(var b = 0; b < numBlocks; b++){
+    var datLen = shortTotal - eccLen + (b >= numBlocks - numLong ? 1 : 0);
+    var block = data.slice(at, at + datLen);
+    at += datLen;
+    blocks.push({data: block, ecc: qrRsRemainder(block, divisor)});
+  }
+  var finalBytes = [];
+  var maxDat = Math.max.apply(null, blocks.map(function(bl){ return bl.data.length; }));
+  for(var k = 0; k < maxDat; k++)
+    blocks.forEach(function(bl){ if(k < bl.data.length) finalBytes.push(bl.data[k]); });
+  for(var e = 0; e < eccLen; e++)
+    blocks.forEach(function(bl){ finalBytes.push(bl.ecc[e]); });
+
+  var size = ver * 4 + 17;
+  var modules = [], isFunc = [];
+  for(var y0 = 0; y0 < size; y0++){
+    modules.push(new Array(size).fill(false));
+    isFunc.push(new Array(size).fill(false));
+  }
+  function setFunc(x, y, dark){
+    if(x >= 0 && x < size && y >= 0 && y < size){
+      modules[y][x] = !!dark; isFunc[y][x] = true;
+    }
+  }
+  /* Timing patterns. */
+  for(var i2 = 0; i2 < size; i2++){
+    setFunc(6, i2, i2 % 2 === 0);
+    setFunc(i2, 6, i2 % 2 === 0);
+  }
+  /* Finder patterns with separators. */
+  function finder(cx, cy){
+    for(var dy = -4; dy <= 4; dy++) for(var dx = -4; dx <= 4; dx++){
+      var dist = Math.max(Math.abs(dx), Math.abs(dy));
+      setFunc(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+    }
+  }
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  /* Alignment patterns. */
+  var align = qrAlignmentPositions(ver, size);
+  align.forEach(function(cy, iy){
+    align.forEach(function(cx, ix){
+      if((ix === 0 && iy === 0) || (ix === 0 && iy === align.length - 1) ||
+         (ix === align.length - 1 && iy === 0)) return;
+      for(var dy = -2; dy <= 2; dy++) for(var dx = -2; dx <= 2; dx++)
+        setFunc(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    });
+  });
+  /* Version information (versions >= 7). */
+  if(ver >= 7){
+    var rem = ver;
+    for(var vi = 0; vi < 12; vi++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+    var vbits = (ver << 12) | (rem & 0xFFF);
+    for(var vj = 0; vj < 18; vj++){
+      var bit = ((vbits >>> vj) & 1) !== 0;
+      setFunc(size - 11 + vj % 3, Math.floor(vj / 3), bit);
+      setFunc(Math.floor(vj / 3), size - 11 + vj % 3, bit);
+    }
+  }
+  function drawFormat(mods, mask){
+    /* EC level M format indicator is 00. */
+    var data5 = mask, r = data5;
+    for(var fi = 0; fi < 10; fi++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+    var fbits = ((data5 << 10) | (r & 0x3FF)) ^ 0x5412;
+    function bitAt(i){ return ((fbits >>> i) & 1) !== 0; }
+    function put(x, y, dark){
+      if(x >= 0 && x < size && y >= 0 && y < size){
+        mods[y][x] = !!dark; isFunc[y][x] = true;
+      }
+    }
+    for(var i3 = 0; i3 <= 5; i3++) put(8, i3, bitAt(i3));
+    put(8, 7, bitAt(6)); put(8, 8, bitAt(7)); put(7, 8, bitAt(8));
+    for(var i4 = 9; i4 < 15; i4++) put(14 - i4, 8, bitAt(i4));
+    for(var i5 = 0; i5 < 8; i5++) put(size - 1 - i5, 8, bitAt(i5));
+    for(var i6 = 8; i6 < 15; i6++) put(8, size - 15 + i6, bitAt(i6));
+    put(8, size - 8, true); /* dark module */
+  }
+  drawFormat(modules, 0); /* reserve format modules */
+  /* Place data bits in the zigzag. */
+  var bitIdx = 0, totalBits = finalBytes.length * 8;
+  for(var right = size - 1; right >= 1; right -= 2){
+    if(right === 6) right = 5;
+    for(var vert = 0; vert < size; vert++){
+      for(var jj = 0; jj < 2; jj++){
+        var x = right - jj;
+        var upward = ((right + 1) & 2) === 0;
+        var y = upward ? size - 1 - vert : vert;
+        if(!isFunc[y][x] && bitIdx < totalBits){
+          modules[y][x] = ((finalBytes[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1) !== 0;
+          bitIdx++;
+        }
+      }
+    }
+  }
+  /* Try every mask, keep the lowest-penalty result. */
+  var best = null, bestScore = Infinity;
+  for(var mask = 0; mask < 8; mask++){
+    var trial = modules.map(function(row){ return row.slice(); });
+    for(var ty = 0; ty < size; ty++) for(var tx = 0; tx < size; tx++){
+      if(!isFunc[ty][tx] && qrMaskBit(mask, tx, ty)) trial[ty][tx] = !trial[ty][tx];
+    }
+    drawFormat(trial, mask);
+    var score = qrPenalty(trial);
+    if(score < bestScore){ bestScore = score; best = trial; }
+  }
+  return best;
+}
+function qrSvg(payload, label){
+  var m = qrMatrix(payload), size = m.length, quiet = 2, dim = size + quiet * 2;
+  var d = "";
+  for(var y = 0; y < size; y++){
+    var x = 0;
+    while(x < size){
+      if(!m[y][x]){ x++; continue; }
+      var x0 = x;
+      while(x < size && m[y][x]) x++;
+      d += "M" + (x0 + quiet) + " " + (y + quiet) + "h" + (x - x0) + "v1h-" + (x - x0) + "z";
+    }
+  }
+  return '<svg viewBox="0 0 ' + dim + " " + dim + '" role="img" aria-label="' +
+    esc(label || "QR") + '"><rect width="' + dim + '" height="' + dim +
+    '" fill="#fff"/><path d="' + d + '" fill="#10233F"/></svg>';
+}
+
+/* SHA-256: Web Crypto when available, pure-JS fallback (same digest)
+   so the QR proof also works in older/in-app browsers. */
+function sha256BytesSync(bytes){
+  var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  function rotr(x, n){ return (x >>> n) | (x << (32 - n)); }
+  var msg = bytes.slice();
+  var bitLen = bytes.length * 8;
+  msg.push(0x80);
+  while(msg.length % 64 !== 56) msg.push(0);
+  for(var s = 56; s >= 0; s -= 8) msg.push(Math.floor(bitLen / Math.pow(2, s)) & 0xFF);
+  var w = new Array(64);
+  for(var block = 0; block < msg.length; block += 64){
+    for(var i = 0; i < 16; i++){
+      var o = block + i * 4;
+      w[i] = ((msg[o] << 24) | (msg[o + 1] << 16) | (msg[o + 2] << 8) | msg[o + 3]) | 0;
+    }
+    for(var j = 16; j < 64; j++){
+      var s0 = rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
+      var s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
+      w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
+    }
+    var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for(var k = 0; k < 64; k++){
+      var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      var ch = (e & f) ^ (~e & g);
+      var t1 = (h + S1 + ch + K[k] + w[k]) | 0;
+      var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      var maj = (a & b) ^ (a & c) ^ (b & c);
+      var t2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0;
+      d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H = [(H[0] + a) | 0, (H[1] + b) | 0, (H[2] + c) | 0, (H[3] + d) | 0,
+         (H[4] + e) | 0, (H[5] + f) | 0, (H[6] + g) | 0, (H[7] + h) | 0];
+  }
+  var out = [];
+  H.forEach(function(v){
+    out.push((v >>> 24) & 0xFF, (v >>> 16) & 0xFF, (v >>> 8) & 0xFF, v & 0xFF);
+  });
+  return out;
+}
+function sha256Bytes(text){
+  var bytes = qrUtf8Bytes(String(text));
+  if(window.crypto && window.crypto.subtle && window.crypto.subtle.digest){
+    return window.crypto.subtle.digest("SHA-256", new Uint8Array(bytes)).then(
+      function(buf){ return Array.prototype.slice.call(new Uint8Array(buf)); },
+      function(){ return sha256BytesSync(bytes); });
+  }
+  return Promise.resolve(sha256BytesSync(bytes));
+}
+function bytesToB64Url(bytes){
+  var bin = "";
+  bytes.forEach(function(b){ bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function bytesToHex(bytes){
+  return bytes.map(function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
+}
+
+/* Proof identity: SP-YYYY-XXXXXX, assigned once per document and kept
+   in its draft/record so reprints carry the same QR. */
+function newProofCode(){
+  var alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ", suffix = "";
+  var rnd = new Uint8Array(6);
+  if(window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(rnd);
+  else for(var i = 0; i < 6; i++) rnd[i] = Math.floor(Math.random() * 256);
+  for(var j = 0; j < 6; j++) suffix += alphabet[rnd[j] % alphabet.length];
+  return "SP-" + new Date().getFullYear() + "-" + suffix;
+}
+function ensureProofCode(holder){
+  if(!holder) return "";
+  if(!/^SP-\d{4}-[A-Z0-9]{6}$/.test(holder.proofCode || "")){
+    holder.proofCode = newProofCode();
+    holder.proofHash = ""; holder.proofCanon = "";
+  }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(holder.proofDate || "")) holder.proofDate = todayISO();
+  return holder.proofCode;
+}
+function proofClean(v, max){
+  var s = String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+  var chars = Array.from(s);
+  return chars.length > max ? chars.slice(0, max).join("").trim() : s;
+}
+function normalizeProofMeta(holder, meta){
+  ensureProofCode(holder);
+  var amount = String(meta.amount == null ? "" : meta.amount).replace(/[^\d]/g, "");
+  amount = amount ? String(parseInt(amount, 10)) : "";
+  if(amount === "0") amount = "";
+  var date = /^\d{4}-\d{2}-\d{2}$/.test(meta.date || "") ? meta.date : holder.proofDate;
+  return {
+    type: proofClean(meta.type, 20), code: holder.proofCode, date: date,
+    a: proofClean(meta.a, 48), b: proofClean(meta.b, 48),
+    amount: amount, ref: proofClean(meta.ref, 72)
+  };
+}
+function proofCanonical(m){
+  return ["SAMA-PREUVE-QR-v1", m.type, m.code, m.date, m.a, m.b, m.amount, m.ref].join("\n");
+}
+function proofPayload(m, hash){
+  var lines = ["SAMA PREUVE - PREUVE QR",
+    "ID=" + m.code, "TYPE=" + m.type, "DATE=" + m.date];
+  if(m.a) lines.push("PARTIE1=" + m.a);
+  if(m.b) lines.push("PARTIE2=" + m.b);
+  if(m.amount) lines.push("MONTANT=" + m.amount + " FCFA");
+  if(m.ref) lines.push("REF=" + m.ref);
+  lines.push("SHA256=" + hash);
+  lines.push("Sama Preuve > Verifier. Papier different du QR ? Fiez-vous au QR.");
+  return lines.join("\n");
+}
+var proofCache = {};
+function ensureProof(holder, meta){
+  var m = normalizeProofMeta(holder, meta);
+  var canon = proofCanonical(m);
+  if(holder.proofCanon === canon && holder.proofHash){
+    var cached = {meta:m, code:m.code, date:m.date, hash:holder.proofHash,
+      canonical:canon, payload:proofPayload(m, holder.proofHash), changed:false};
+    proofCache[canon] = cached;
+    return Promise.resolve(cached);
+  }
+  if(proofCache[canon]){
+    holder.proofHash = proofCache[canon].hash;
+    holder.proofCanon = canon;
+    return Promise.resolve(Object.assign({}, proofCache[canon], {changed:true}));
+  }
+  return sha256Bytes(canon).then(function(bytes){
+    var hash = bytesToB64Url(bytes);
+    holder.proofHash = hash;
+    holder.proofCanon = canon;
+    var proof = {meta:m, code:m.code, date:m.date, hash:hash,
+      canonical:canon, payload:proofPayload(m, hash), changed:true};
+    proofCache[canon] = proof;
+    return proof;
+  });
+}
+function proofReady(holder, meta){
+  var m = normalizeProofMeta(holder, meta);
+  var canon = proofCanonical(m);
+  if(holder.proofCanon === canon && holder.proofHash)
+    return {meta:m, code:m.code, date:m.date, hash:holder.proofHash,
+      canonical:canon, payload:proofPayload(m, holder.proofHash)};
+  return proofCache[canon] || null;
+}
+function proofCardInner(proof, code){
+  return '<div class="proof-qr">'+
+    (proof ? qrSvg(proof.payload, t("qrScanCaption") + " — " + proof.code)
+           : '<span class="qr-wait">'+esc(t("qrGenerating"))+"</span>")+
+    "</div>"+
+    '<div class="proof-meta"><h3>'+ic("qr",18)+" "+esc(t("qrProofTitle"))+"</h3>"+
+    "<p><b>"+esc(t("qrScanCaption"))+".</b> "+esc(t("qrProofText"))+"</p>"+
+    "<p>"+esc(t("qrProofId"))+' : <span class="proof-code">'+esc(code)+"</span></p>"+
+    (proof ? "<p>"+esc(t("qrHash"))+' :<br><span class="proof-hash">'+esc(proof.hash)+"</span></p>" : "")+
+    "</div>";
+}
+function proofCardHtml(id, holder, meta){
+  var proof = proofReady(holder, meta);
+  return '<div class="proof-card" id="'+id+'">'+proofCardInner(proof, holder.proofCode)+"</div>";
+}
+var proofTimers = {};
+function updateProofCard(id, holder, metaFn, persist){
+  clearTimeout(proofTimers[id]);
+  proofTimers[id] = setTimeout(function(){
+    var meta = metaFn();
+    ensureProof(holder, meta).then(function(proof){
+      if(persist && proof.changed) persist();
+      var el = document.getElementById(id);
+      if(!el) return;
+      /* Only paint if the form still matches this proof. */
+      var now = normalizeProofMeta(holder, metaFn());
+      if(proofCanonical(now) !== proof.canonical) return;
+      el.innerHTML = proofCardInner(proof, proof.code);
+    }).catch(function(){ /* preview keeps its placeholder; PDF retries */ });
+  }, 120);
+}
+
+/* Per-document key data sealed in the QR. */
+function plainteProofMeta(){
+  var p = state.plainte;
+  ensureProofCode(p);
+  var scam = scamById(p.scamType);
+  return {type:"plainte", date:p.proofDate, a:p.name,
+    b:p.suspectName.trim() || p.suspectNumber, amount:p.amount,
+    ref:[scam ? scam.title.fr : p.scamType, p.factDate.trim(),
+      plainteOperatorFr(p), p.txnRefs.trim()].filter(Boolean).join(" · ")};
+}
+function ctProofMeta(type, d, record){
+  ensureProofCode(d);
+  if(type === "cession") return {type:"cession", date:d.date, a:d.sellerName,
+    b:d.buyerName, amount:d.price,
+    ref:[d.itemDesc.trim() || d.brand.trim(), d.serial.trim(),
+      d.paid === "partial" && d.remaining ? "reste " + fmtAmountPlain(d.remaining) : ""]
+      .filter(Boolean).join(" · ")};
+  if(type === "dette"){
+    var rec = record || ctDetteRecord();
+    var total = +String(d.amount).replace(/[^\d]/g, "") || 0;
+    var repaid = rec ? ctRepaidTotal(rec) : 0;
+    return {type:"dette", date:d.date, a:d.creditorName, b:d.debtorName,
+      amount:d.amount,
+      ref:["remboursement avant le " + (d.dueDate ? fmtDateFr(d.dueDate) : "?"),
+        rec && rec.repayments.length
+          ? "remboursé " + fmtAmountPlain(repaid) + ", reste " +
+            fmtAmountPlain(Math.max(0, total - repaid)) : ""]
+        .filter(Boolean).join(" · ")};
+  }
+  if(type === "quittance") return {type:"quittance", date:d.date,
+    a:d.landlordName, b:d.tenantName, amount:d.amount,
+    ref:["loyer " + ctPeriodFr(d.period), d.property.trim(),
+      d.caution ? "caution " + fmtAmountPlain(d.caution) : "",
+      d.receiptNo.trim() ? "quittance n° " + d.receiptNo.trim() : ""]
+      .filter(Boolean).join(" · ")};
+  return {type:"etat", date:d.date, a:d.landlordName, b:d.tenantName,
+    amount:d.caution,
+    ref:[d.kind === "sortie" ? "sortie" : "entrée", d.property.trim(),
+      (d.photos ? d.photos.length : 0) + " photo(s)"].filter(Boolean).join(" · ")};
+}
+function complaintProofMeta(p, claimant){
+  ensureProofCode(p);
+  return {type:"reclamation", date:p.proofDate, a:claimant || "", b:p.shop,
+    amount:p.price,
+    ref:[p.name, p.serial ? "série " + p.serial : "",
+      p.purchaseDate ? "acheté le " + fmtDateFr(p.purchaseDate) : ""]
+      .filter(Boolean).join(" · ")};
+}
+function documentProofMeta(d){
+  ensureProofCode(d);
+  return {type:"document", date:d.proofDate, a:d.title,
+    b:(I18N.fr["docType_" + d.type] || d.type) + " · " +
+      (I18N.fr["docCat_" + d.category] || d.category), amount:"",
+    ref:[d.reference ? "réf " + d.reference : "",
+      d.issueDate ? "délivré le " + fmtDateFr(d.issueDate) : "",
+      d.expiryDate ? "expire le " + fmtDateFr(d.expiryDate) : ""]
+      .filter(Boolean).join(" · ")};
+}
+
+/* Parse a scanned/pasted QR payload and check its fingerprint. */
+function parseProofPayload(text){
+  var raw = String(text || "").trim();
+  if(!raw) return null;
+  var fields = {};
+  if(raw.charAt(0) === "{"){
+    try{
+      var j = JSON.parse(raw);
+      fields = {ID:j.id || j.ID, TYPE:j.type || j.TYPE, DATE:j.date || j.DATE,
+        PARTIE1:j.a || j.PARTIE1, PARTIE2:j.b || j.PARTIE2,
+        MONTANT:j.amount || j.MONTANT, REF:j.ref || j.REF,
+        SHA256:j.hash || j.SHA256};
+    }catch(e){ return null; }
+  } else {
+    raw.split(/\r?\n/).forEach(function(line){
+      var m = line.match(/^\s*([A-Z0-9]+)\s*=\s*(.*?)\s*$/);
+      if(m) fields[m[1]] = m[2];
+    });
+  }
+  var types = ["plainte","cession","dette","quittance","etat","reclamation","document"];
+  if(!/^SP-\d{4}-[A-Z0-9]{6}$/.test(fields.ID || "")) return null;
+  if(types.indexOf(fields.TYPE) === -1) return null;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(fields.DATE || "")) return null;
+  if(!fields.SHA256 || !/^[A-Za-z0-9_-]{43}$|^[a-fA-F0-9]{64}$/.test(fields.SHA256)) return null;
+  var amount = String(fields.MONTANT || "").replace(/[^\d]/g, "");
+  amount = amount ? String(parseInt(amount, 10)) : "";
+  if(amount === "0") amount = "";
+  return {
+    type: fields.TYPE, code: fields.ID, date: fields.DATE,
+    a: proofClean(fields.PARTIE1, 48), b: proofClean(fields.PARTIE2, 48),
+    amount: amount, ref: proofClean(fields.REF, 72), hash: fields.SHA256
+  };
+}
+function checkProofPayload(text){
+  var parsed = parseProofPayload(text);
+  if(!parsed) return Promise.resolve(null);
+  return sha256Bytes(proofCanonical(parsed)).then(function(bytes){
+    parsed.ok = parsed.hash === bytesToB64Url(bytes) ||
+      parsed.hash.toLowerCase() === bytesToHex(bytes);
+    return parsed;
+  });
+}
+
+/* Camera scanning (BarcodeDetector) with paste fallback. */
+var qrScanStream = null, qrScanTimer = null;
+function stopQrScan(){
+  if(qrScanTimer){ clearTimeout(qrScanTimer); qrScanTimer = null; }
+  if(qrScanStream){
+    qrScanStream.getTracks().forEach(function(track){ track.stop(); });
+    qrScanStream = null;
+  }
+  var video = document.getElementById("verifyVideo");
+  if(video){ video.srcObject = null; video.classList.add("hidden"); }
+  var stopBtn = document.getElementById("verifyStopBtn");
+  if(stopBtn) stopBtn.classList.add("hidden");
+  var camBtn = document.getElementById("verifyCameraBtn");
+  if(camBtn) camBtn.classList.remove("hidden");
+}
+function qrDetector(){
+  if(!("BarcodeDetector" in window)) return null;
+  try{ return new window.BarcodeDetector({formats:["qr_code"]}); }
+  catch(e){ return null; }
+}
+
 /* ---- Built-in PDF writer (no external library to load) ----
    The complaint PDF used to depend on jsPDF from a CDN; when that script
    failed to load (offline, in-app browser), export silently fell back to
@@ -3732,7 +4480,7 @@ function jpegInfo(dataUrl){
   if(!width || !height) throw new Error("unreadable jpeg");
   return {bytes: bytes, width: width, height: height};
 }
-function buildComplaintPdf(letter, receiptData, lang, imageHeading){
+function buildComplaintPdf(letter, receiptData, lang, imageHeading, proof){
   var PW = 595.28, PH = 841.89, M = 51, W = PW - M * 2;
   var pages = []; /* each: {content:[bytes], image:jpegInfo|null} */
   function newPage(){ var pg = {content: [], image: null}; pages.push(pg); return pg; }
@@ -3759,6 +4507,53 @@ function buildComplaintPdf(letter, receiptData, lang, imageHeading){
       y += leading;
     });
   });
+  /* QR proof block: sealed original data + SHA-256 fingerprint. */
+  if(proof && proof.payload){
+    try{
+      var matrix = qrMatrix(proof.payload), qn = matrix.length;
+      var blockH = 164;
+      if(y + blockH > PH - 54){ pg = newPage(); y = 57; }
+      var bx = M, by = y + 6;
+      put(pg, "0.94 0.97 1 rg " + bx + " " + (PH - by - blockH).toFixed(1) +
+        " " + W + " " + blockH + " re f\n");
+      put(pg, "0.72 0.82 0.95 RG 1.2 w " + bx + " " + (PH - by - blockH).toFixed(1) +
+        " " + W + " " + blockH + " re S\n");
+      var qrSize = 128, qx = bx + 14, qy = by + 10;
+      put(pg, "1 1 1 rg " + qx + " " + (PH - qy - qrSize).toFixed(1) +
+        " " + qrSize + " " + qrSize + " re f\n");
+      var quiet = 2, cell = qrSize / (qn + quiet * 2);
+      put(pg, "0.06 0.14 0.25 rg\n");
+      for(var qrow = 0; qrow < qn; qrow++){
+        var qcol = 0;
+        while(qcol < qn){
+          if(!matrix[qrow][qcol]){ qcol++; continue; }
+          var qstart = qcol;
+          while(qcol < qn && matrix[qrow][qcol]) qcol++;
+          put(pg, (qx + (qstart + quiet) * cell).toFixed(2) + " " +
+            (PH - qy - (qrow + quiet + 1) * cell).toFixed(2) + " " +
+            ((qcol - qstart) * cell).toFixed(2) + " " + cell.toFixed(2) + " re f\n");
+        }
+      }
+      text(pg, "Scannez pour vérifier", qx + 8, qy + qrSize + 16, 9, true, "0.07 0.23 0.44");
+      var tx = qx + qrSize + 18, tw = bx + W - tx - 14, ty = by + 26;
+      text(pg, "PREUVE QR — SAMA PREUVE", tx, ty, 12, true, "0.07 0.23 0.44"); ty += 20;
+      text(pg, "N° de preuve : " + proof.code, tx, ty, 11.5, true, "0.06 0.14 0.25"); ty += 18;
+      wrapLine("Ce QR contient les données originales de ce document et leur empreinte SHA-256. " +
+        "Si le papier ou le PDF diffère du QR, fiez-vous au QR. " +
+        "Vérification : Sama Preuve > Vérifier un document.", tw, 9.5)
+        .forEach(function(line){
+          text(pg, line, tx, ty, 9.5, false, "0.25 0.33 0.45"); ty += 13.5;
+        });
+      ty += 4;
+      text(pg, "Empreinte SHA-256 :", tx, ty, 9, true, "0.07 0.23 0.44"); ty += 13;
+      var hashStr = proof.hash || "";
+      for(var hi = 0; hi < hashStr.length; hi += 30){
+        text(pg, hashStr.slice(hi, hi + 30), tx, ty, 9, false, "0.25 0.33 0.45");
+        ty += 12.5;
+      }
+      y = by + blockH + 14;
+    }catch(e){ /* QR failed: the document itself still exports */ }
+  }
   var imageList = !receiptData ? [] : (Array.isArray(receiptData) ? receiptData : [receiptData]);
   imageList.forEach(function(item, idx){
     try{
@@ -3777,6 +4572,16 @@ function buildComplaintPdf(letter, receiptData, lang, imageHeading){
         (PH - 77 - h).toFixed(1) + " cm /Im1 Do Q\n");
     }catch(e){ /* image unreadable: the rest still exports */ }
   });
+  /* Proof ID footer on every page. */
+  if(proof && proof.code){
+    pages.forEach(function(p, idx){
+      text(p, "Preuve QR : " + proof.code + " — scannez le QR pour vérifier",
+        M, PH - 26, 8.5, false, "0.42 0.50 0.62");
+      var pageLabel = (idx + 1) + " / " + pages.length;
+      text(p, pageLabel, PW - M - measureText(pageLabel, 8.5), PH - 26,
+        8.5, false, "0.42 0.50 0.62");
+    });
+  }
   /* Assemble objects with byte-accurate xref offsets. */
   var objects = []; /* 1-based; each an array of byte chunks */
   function ascii(str){
@@ -3836,16 +4641,18 @@ function buildComplaintPdf(letter, receiptData, lang, imageHeading){
   return out;
 }
 function exportComplaintPDF(p, v){
-  var letter = complaintLetter(p, v.name, v.phone, v.issue, v.want);
-  try{
+  ensureProof(p, complaintProofMeta(p, v.name)).then(function(proof){
+    save();
+    var letter = complaintLetter(p, v.name, v.phone, v.issue, v.want);
     var bytes = buildComplaintPdf(letter,
-      (p.receipt && p.receipt.kind === "image") ? p.receipt.data : null, state.lang);
+      (p.receipt && p.receipt.kind === "image") ? p.receipt.data : null,
+      state.lang, null, proof);
     downloadBlob(new Blob([bytes], {type: "application/pdf"}), "sama-preuve-reclamation.pdf");
-  }catch(e){
+  }).catch(function(){
     var err = document.getElementById("complaintError");
     if(err) err.textContent = t("pdfError");
     toast(t("pdfError"));
-  }
+  });
 }
 
 /* ---------------- Documents ----------------
@@ -4538,13 +5345,17 @@ function viewDocDetail(){
         '<button type="button" class="btn btn-ghost btn-block" id="docEditBtn">'+ic("edit")+" "+t("edit")+"</button>"+
         '<button type="button" class="btn btn-danger btn-block" id="docDeleteBtn">'+ic("trash")+" "+t("docDelete")+"</button>"+
       "</div></section>"+
-    '<section class="card"><h2>'+t("docDetailPages")+"</h2>"+pagesHtml+"</section>"+
+    '<section class="card"><h2>'+t("docDetailPages")+"</h2>"+pagesHtml+
+      proofCardHtml("docProofCard", d, documentProofMeta(d))+"</section>"+
   "</div>";
 }
 function bindDocDetail(){
   var d = currentDocument();
   document.getElementById("backBtn").addEventListener("click", function(){ go("documents"); });
   if(!d) return;
+  updateProofCard("docProofCard", d,
+    function(){ return documentProofMeta(d); },
+    function(){ persistDocumentProof(d); });
   var images = (d.files || []).filter(function(f){ return f.kind === "image"; });
   var pdfs = (d.files || []).filter(function(f){ return f.kind === "pdf"; });
   document.querySelectorAll("[data-photo]").forEach(function(el){
@@ -4603,6 +5414,21 @@ function openPhotoViewer(d, images, index){
   }
   show(index);
 }
+/* Keep the proof ID/hash with the document, re-encrypting when the
+   PIN lock is on so reprints carry the same QR. */
+function persistDocumentProof(d){
+  if(state.enc){
+    if(!docKey) return;
+    encryptDocRecord(docKey, d).then(function(record){
+      state.encDocs = state.encDocs.map(function(r){
+        return r.id === d.id ? record : r;
+      });
+      save();
+    }).catch(function(){ /* proof stays in memory for this session */ });
+  } else {
+    save();
+  }
+}
 function exportDocumentPDF(d, images){
   var lines = [
     d.title, "",
@@ -4613,15 +5439,18 @@ function exportDocumentPDF(d, images){
     d.notes ? t("notes") + " : " + d.notes : "",
     "", t("docPagesCount", {n: images.length})
   ].filter(function(l, i){ return l !== "" || i === 1; }).join("\n");
-  try{
-    var bytes = buildComplaintPdf(lines, images.map(function(f){ return f.data; }),
-      state.lang, t("docDetailPages"));
+  ensureProof(d, documentProofMeta(d)).then(function(proof){
+    persistDocumentProof(d);
+    var withProof = lines + "\n\nPreuve QR : " + proof.code +
+      " — scannez le QR pour vérifier les données originales.";
+    var bytes = buildComplaintPdf(withProof, images.map(function(f){ return f.data; }),
+      state.lang, t("docDetailPages"), proof);
     var slug = d.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "document";
     downloadBlob(new Blob([bytes], {type:"application/pdf"}), "sama-preuve-" + slug + ".pdf");
-  }catch(e){
+  }).catch(function(){
     toast(t("pdfError"));
-  }
+  });
 }
 function docAlertRow(d){
   var s = docStatus(d);
@@ -6571,7 +7400,7 @@ function plainteLetter(){
   var scam = scamById(p.scamType);
   var rec = plainteRecipient(p);
   var city = (p.city || "Dakar").trim() || "Dakar";
-  var today = fmtDateFr(todayISO());
+  var today = fmtDateFr(p.proofDate || todayISO());
   var amount = fmtAmountPlain(p.amount);
   var suspect = p.suspectNumber.trim();
   var lines = [];
@@ -6645,10 +7474,13 @@ function plainteLetter(){
   lines.push(p.name.trim() || "[Votre nom complet]");
   lines.push("");
   lines.push("— Lettre préparée avec Sama Preuve (samapreuve.com), à relire, signer et déposer en personne avec une pièce d’identité.");
+  if(p.proofCode) lines.push("Preuve QR : " + p.proofCode +
+    " — scannez le QR du PDF pour vérifier les données originales.");
   return lines.join("\n");
 }
 function plainteSummaryText(){
   var p = state.plainte;
+  ensureProofCode(p);
   var scam = scamById(p.scamType);
   var lines = ["PLAINTE POUR ESCROQUERIE (préparée avec Sama Preuve)", ""];
   if(scam) lines.push("Type d’arnaque : " + scam.title.fr);
@@ -6656,6 +7488,7 @@ function plainteSummaryText(){
   if(p.factDate.trim()) lines.push("Date et heure : " + p.factDate.trim());
   if(fmtAmountPlain(p.amount)) lines.push("Montant perdu : " + fmtAmountPlain(p.amount));
   lines.push("");
+  lines.push("Preuve QR : " + p.proofCode + " (scannez le QR du PDF pour vérifier).");
   lines.push("Je dépose plainte en personne avec ma pièce d’identité et je garde les preuves (captures d’écran, références de transaction). Signalement en ligne : signalementcyber.dgpn.sn — Police : 17 / 800 00 17 00.");
   return lines.join("\n");
 }
@@ -6665,6 +7498,7 @@ function plainteValid(){
 }
 function plainteSectionHtml(){
   var p = state.plainte;
+  ensureProofCode(p);
   function field(id, labelKey, inputHtml, hintKey){
     return '<div class="field"><label for="'+id+'">'+t(labelKey)+"</label>"+inputHtml+
       (hintKey ? '<p class="hint">'+t(hintKey)+"</p>" : "")+"</div>";
@@ -6768,6 +7602,7 @@ function plainteSectionHtml(){
     '<h3 class="plainte-h">'+ic("file",18)+" "+t("plLetterTitle")+"</h3>"+
     '<p class="sub" style="margin-bottom:10px">'+t("plLetterNote")+"</p>"+
     '<div class="letter plainte-letter" id="plLetterPreview">'+esc(plainteLetter())+"</div>"+
+    proofCardHtml("plProofCard", p, plainteProofMeta())+
     '<p id="plError" role="status" style="color:var(--red);font-weight:800;margin:14px 0 0"></p>'+
     '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'+
       '<button type="button" class="btn" id="plPdfBtn" style="background:var(--red);color:#fff;box-shadow:0 8px 18px rgba(180,35,24,.28)">'+ic("download")+" "+t("plPdfBtn")+"</button>"+
@@ -6817,7 +7652,8 @@ function viewAnti(){
      ["aa-emergency","call","aaTabEmergency"],["aa-report","flag","aaTabReport"],
      ["aa-plainte","file","aaTabPlainte"]].map(function(tab){
       return '<button type="button" data-aa-scroll="'+tab[0]+'">'+ic(tab[1],16)+" "+t(tab[2])+"</button>";
-    }).join("")+"</nav>";
+    }).join("")+
+    '<button type="button" id="aaVerifyBtn">'+ic("qr",16)+" "+t("verifyTitle")+"</button></nav>";
 
   /* --- Checker --- */
   html += '<section class="card yob-section" id="aa-check"><h2>'+ic("eye",20)+" "+t("checkTitle")+"</h2>"+
@@ -6946,6 +7782,8 @@ function bindAntiScrollButtons(root){
 }
 function bindAnti(){
   bindAntiScrollButtons(document);
+  var aaVerify = document.getElementById("aaVerifyBtn");
+  if(aaVerify) aaVerify.addEventListener("click", function(){ go("verify"); });
   document.querySelectorAll("[data-aa-type]").forEach(function(b){
     b.addEventListener("click", function(){
       var id = b.getAttribute("data-aa-type");
@@ -7069,7 +7907,9 @@ function bindAnti(){
     if(prev) prev.textContent = plainteLetter();
     var share = document.getElementById("plShareBtn");
     if(share) share.href = waLink(null, plainteSummaryText());
+    updateProofCard("plProofCard", state.plainte, plainteProofMeta, save);
   }
+  updateProofCard("plProofCard", state.plainte, plainteProofMeta, save);
   Object.keys(plFields).forEach(function(id){
     var el = document.getElementById(id);
     if(!el) return;
@@ -7104,14 +7944,16 @@ function bindAnti(){
   var plPdf = document.getElementById("plPdfBtn");
   if(plPdf) plPdf.addEventListener("click", function(){
     if(!plainteCheck()) return;
-    try{
-      var bytes = buildComplaintPdf(plainteLetter(), null, "fr");
+    ensureProof(state.plainte, plainteProofMeta()).then(function(proof){
+      save();
+      var bytes = buildComplaintPdf(plainteLetter(), null, "fr", null, proof);
       downloadBlob(new Blob([bytes], {type:"application/pdf"}), "sama-preuve-plainte.pdf");
+      refreshPlainte();
       var next = document.getElementById("plNext");
       if(next) setTimeout(function(){
         next.scrollIntoView({behavior:"smooth", block:"start"});
       }, 400);
-    }catch(e){ toast(t("pdfError")); }
+    }).catch(function(){ toast(t("pdfError")); });
   });
   var plCopy = document.getElementById("plCopyBtn");
   if(plCopy) plCopy.addEventListener("click", function(){
@@ -7240,18 +8082,18 @@ function ctDefaultDraft(type){
     buyerName:"", buyerPhone:"", buyerAddress:"", buyerId:"",
     itemType:"telephone", itemDesc:"", brand:"", serial:"", accessories:"",
     price:"", payMethod:"especes", paid:"full", remaining:"",
-    date:today, place:"", photo:null};
+    date:today, place:"", photo:null, proofCode:"", proofDate:"", proofHash:"", proofCanon:""};
   if(type === "dette") return {creditorName:"", creditorPhone:"", creditorId:"",
     debtorName:"", debtorPhone:"", debtorAddress:"", debtorId:"",
     amount:"", reason:"", loanDate:today, dueDate:"",
-    instCount:"", instAmount:"", instFirst:"", lateNote:"", date:today, place:""};
+    instCount:"", instAmount:"", instFirst:"", lateNote:"", date:today, place:"", proofCode:"", proofDate:"", proofHash:"", proofCanon:""};
   if(type === "quittance") return {landlordName:"", landlordPhone:"",
     tenantName:"", tenantPhone:"", property:"", rent:"",
     period:today.slice(0, 7), amount:"", payMethod:"especes",
-    caution:"", receiptNo:"", date:today, place:""};
+    caution:"", receiptNo:"", date:today, place:"", proofCode:"", proofDate:"", proofHash:"", proofCanon:""};
   return {kind:"entree", landlordName:"", landlordPhone:"", tenantName:"", tenantPhone:"",
     property:"", date:today, place:"", keys:"", caution:"",
-    meterWater:"", meterElec:"", rooms:ctDefaultRooms(), obs:"", photos:[]};
+    meterWater:"", meterElec:"", rooms:ctDefaultRooms(), obs:"", photos:[], proofCode:"", proofDate:"", proofHash:"", proofCanon:""};
 }
 function ctDefaultDrafts(){
   var d = {};
@@ -7295,6 +8137,10 @@ function ctSanitizeDraft(type, src){
           ts: typeof p.ts === "number" ? p.ts : Date.now()};
       });
   }
+  if(!/^SP-\d{4}-[A-Z0-9]{6}$/.test(out.proofCode)){
+    out.proofCode = ""; out.proofHash = ""; out.proofCanon = "";
+  }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(out.proofDate)) out.proofDate = "";
   return out;
 }
 function ctSanitizeContracts(list){
@@ -7646,10 +8492,13 @@ function ctLetterEtat(d){
 }
 
 function ctLetter(type, d){
-  if(type === "cession") return ctLetterCession(d);
-  if(type === "dette") return ctLetterDette(d, ctDetteRecord());
-  if(type === "quittance") return ctLetterQuittance(d);
-  return ctLetterEtat(d);
+  var letter = type === "cession" ? ctLetterCession(d)
+    : type === "dette" ? ctLetterDette(d, ctDetteRecord())
+    : type === "quittance" ? ctLetterQuittance(d)
+    : ctLetterEtat(d);
+  if(d.proofCode) letter += "\nPreuve QR : " + d.proofCode +
+    " — scannez le QR du PDF pour vérifier les données originales.";
+  return letter;
 }
 function ctTitle(type, d){
   if(type === "cession") return (d.itemDesc.trim() || d.brand.trim() || "Cession") +
@@ -7661,6 +8510,7 @@ function ctTitle(type, d){
   return (d.kind === "sortie" ? "Sortie · " : "Entrée · ") + (d.property.trim() || "Logement");
 }
 function ctSummaryText(type, d){
+  ensureProofCode(d);
   var heads = {cession:"CERTIFICAT DE CESSION", dette:"RECONNAISSANCE DE DETTE",
     quittance:"QUITTANCE DE LOYER", etat:"ÉTAT DES LIEUX"};
   var lines = [heads[type] + " (préparé avec Sama Preuve)", ""];
@@ -7694,6 +8544,7 @@ function ctSummaryText(type, d){
     lines.push("Date : " + fmtDateFr(d.date) + " · " + (d.photos ? d.photos.length : 0) + " photo(s) horodatée(s).");
   }
   lines.push("");
+  lines.push("Preuve QR : " + d.proofCode + " (scannez le QR du PDF pour vérifier).");
   lines.push("Document complet en PDF à imprimer et signer à deux ; chacun garde un exemplaire.");
   return lines.join("\n");
 }
@@ -7991,7 +8842,9 @@ function ctHistoryHtml(){
         }
         return '<div class="ct-history-row"><span class="hic">'+ic(icons[c.type],22)+"</span>"+
           '<span class="hmain"><b>'+esc(t(tabKeys[c.type]))+" — "+esc(ctTitle(c.type, c.data))+extra+"</b>"+
-          "<span>"+t("ctCreatedOn", {date:fmtDate(new Date(c.createdAt).toISOString().slice(0, 10))})+"</span></span>"+
+          "<span>"+t("ctCreatedOn", {date:fmtDate(new Date(c.createdAt).toISOString().slice(0, 10))})+
+          (c.data.proofCode ? ' · <span class="pill pill-blue">'+ic("qr",12)+" "+esc(c.data.proofCode)+"</span>" : "")+
+          "</span></span>"+
           '<button type="button" class="btn btn-ghost btn-sm" data-ct-open="'+esc(c.id)+'">'+
             ic("edit",15)+" "+t("ctReopen")+"</button>"+
           '<button type="button" class="btn btn-ghost btn-sm" data-ct-pdf="'+esc(c.id)+'">'+
@@ -8007,6 +8860,7 @@ function ctHistoryHtml(){
 function viewContrats(){
   var type = state.ctTab;
   var d = state.ctDrafts[type];
+  ensureProofCode(d);
   var tabs = [
     {id:"cession", icon:"swap", key:"ctTabCession", sub:"ctTabCessionSub"},
     {id:"dette", icon:"wallet", key:"ctTabDette", sub:"ctTabDetteSub"},
@@ -8038,6 +8892,7 @@ function viewContrats(){
     '<h3 class="plainte-h">'+ic("file",18)+" "+t("ctPreviewTitle")+"</h3>"+
     '<p class="sub" style="margin-bottom:10px">'+t("ctDocFrNote")+"</p>"+
     '<div class="letter plainte-letter" id="ctLetterPreview">'+esc(ctLetter(type, d))+"</div>"+
+    proofCardHtml("ctProofCard", d, ctProofMeta(type, d))+
     '<p id="ctError" role="status" style="color:var(--red);font-weight:800;margin:14px 0 0"></p>'+
     '<div class="ct-actions">'+
       '<button type="button" class="btn btn-primary" id="ctPdfBtn">'+ic("download")+" "+t("ctPdfBtn")+"</button>"+
@@ -8140,7 +8995,11 @@ function bindContrats(){
     if(share) share.href = waLink(null, ctSummaryText(type, draft()));
     var err = document.getElementById("ctError");
     if(err && ctValid(type, draft())) err.textContent = "";
+    updateProofCard("ctProofCard", draft(),
+      function(){ return ctProofMeta(type, draft()); }, save);
   }
+  updateProofCard("ctProofCard", draft(),
+    function(){ return ctProofMeta(type, draft()); }, save);
   function check(){
     var ok = ctValid(type, draft());
     var err = document.getElementById("ctError");
@@ -8238,23 +9097,31 @@ function bindContrats(){
   var pdfBtn = document.getElementById("ctPdfBtn");
   if(pdfBtn) pdfBtn.addEventListener("click", function(){
     if(!check()) return;
-    ctSaveRecord(false);
-    try{
+    ensureProof(draft(), ctProofMeta(type, draft())).then(function(proof){
+      ctSaveRecord(false);
       var bytes = buildComplaintPdf(ctLetter(type, draft()),
         ctPdfImages(type, draft()), "fr",
-        type === "etat" ? "Photos — état des lieux" : "Photo du bien vendu");
+        type === "etat" ? "Photos — état des lieux" : "Photo du bien vendu", proof);
       downloadBlob(new Blob([bytes], {type:"application/pdf"}), ctPdfName(type));
       render();
-    }catch(e){ toast(t("pdfError")); }
+    }).catch(function(){ toast(t("pdfError")); });
   });
   var saveBtn = document.getElementById("ctSaveBtn");
   if(saveBtn) saveBtn.addEventListener("click", function(){
     if(!check()) return;
-    if(ctSaveRecord(true)) render();
+    ensureProof(draft(), ctProofMeta(type, draft())).then(function(){
+      if(ctSaveRecord(true)) render();
+    }).catch(function(){
+      if(ctSaveRecord(true)) render();
+    });
   });
   var copyBtn = document.getElementById("ctCopyBtn");
   if(copyBtn) copyBtn.addEventListener("click", function(){
-    if(check()) copyText(ctLetter(type, draft()), t("ctCopied"));
+    if(!check()) return;
+    ensureProof(draft(), ctProofMeta(type, draft())).then(function(){
+      save();
+      copyText(ctLetter(type, draft()), t("ctCopied"));
+    }).catch(function(){ copyText(ctLetter(type, draft()), t("ctCopied")); });
   });
   var shareBtn = document.getElementById("ctShareBtn");
   if(shareBtn) shareBtn.addEventListener("click", function(ev){
@@ -8326,6 +9193,7 @@ function bindContrats(){
     d.caution = "";
     d.receiptNo = "";
     d.date = todayISO();
+    d.proofCode = ""; d.proofDate = ""; d.proofHash = ""; d.proofCanon = "";
     state.ctDrafts.quittance = d;
     state.ctEditingId = null;
     save(); render();
@@ -8357,13 +9225,18 @@ function bindContrats(){
       if(!rec) return;
       var prevTab = state.ctTab, prevEditing = state.ctEditingId;
       state.ctTab = rec.type; state.ctEditingId = rec.id;
-      try{
+      ensureProof(rec.data, ctProofMeta(rec.type, rec.data, rec)).then(function(proof){
+        save();
         var bytes = buildComplaintPdf(ctLetter(rec.type, rec.data),
           ctPdfImages(rec.type, rec.data), "fr",
-          rec.type === "etat" ? "Photos — état des lieux" : "Photo du bien vendu");
+          rec.type === "etat" ? "Photos — état des lieux" : "Photo du bien vendu", proof);
         downloadBlob(new Blob([bytes], {type:"application/pdf"}), ctPdfName(rec.type));
-      }catch(e){ toast(t("pdfError")); }
-      state.ctTab = prevTab; state.ctEditingId = prevEditing;
+        state.ctTab = prevTab; state.ctEditingId = prevEditing;
+        render();
+      }).catch(function(){
+        state.ctTab = prevTab; state.ctEditingId = prevEditing;
+        toast(t("pdfError"));
+      });
     });
   });
   document.querySelectorAll("[data-ct-del]").forEach(function(b){
@@ -8380,6 +9253,148 @@ function bindContrats(){
           {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
         ]
       });
+    });
+  });
+}
+
+/* ---------------- Vérifier un document (QR proof) ---------------- */
+function verifyResultHtml(r){
+  if(!r) return "";
+  var rows = [
+    [t("qrProofId"), r.code],
+    [t("verifyType"), t("qrType_" + r.type)],
+    [t("verifyDate"), fmtDate(r.date)],
+    [t("verifyParty1"), r.a || "—"],
+    [t("verifyParty2"), r.b || "—"]
+  ];
+  if(r.amount) rows.push([t("verifyAmount"), fmtFCFA(r.amount)]);
+  if(r.ref) rows.push([t("verifyRef"), r.ref]);
+  return '<div class="verify-result '+(r.ok ? "ok" : "bad")+'" role="status">'+
+    "<h3>"+ic(r.ok ? "shield" : "alert",22)+" "+
+      esc(t(r.ok ? "verifyOkTitle" : "verifyBadTitle"))+"</h3>"+
+    '<p style="margin:0;line-height:1.65;font-weight:600">'+
+      esc(t(r.ok ? "verifyOkText" : "verifyBadText"))+"</p>"+
+    '<h3 style="margin-top:18px;font-size:16px;color:var(--blue-dark)">'+
+      esc(t("verifyResultTitle"))+"</h3>"+
+    '<div class="verify-kv">'+rows.map(function(row){
+      return "<div><span>"+esc(row[0])+"</span><b>"+esc(row[1])+"</b></div>";
+    }).join("")+"</div>"+
+    '<p style="margin:14px 0 0">'+esc(t("qrHash"))+
+      ' :<br><span class="proof-hash">'+esc(r.hash)+"</span></p>"+
+  "</div>";
+}
+function viewVerify(){
+  return '<section class="ct-hero">'+
+    '<span class="hero-eyebrow">'+ic("qr",15)+" "+t("verifyEyebrow")+"</span>"+
+    "<h1>"+t("verifyTitle")+"</h1><p>"+t("verifySub")+"</p>"+
+    '<div class="pills"><span class="pill">'+ic("shield",13)+" "+t("verifyHomePill")+"</span></div>"+
+  "</section>"+
+  '<section class="card yob-section" id="verify-card">'+
+    '<p class="plainte-note">'+t("verifyHonest")+"</p>"+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">'+
+      '<button type="button" class="btn btn-primary" id="verifyCameraBtn">'+ic("camera")+" "+t("verifyCameraBtn")+"</button>"+
+      '<button type="button" class="btn btn-danger hidden" id="verifyStopBtn">'+ic("x")+" "+t("verifyStopBtn")+"</button>"+
+      '<label class="btn btn-ghost" for="verifyFileInput">'+ic("upload")+" "+t("verifyUploadBtn")+"</label>"+
+      '<input id="verifyFileInput" type="file" accept="image/*" class="hidden">'+
+    "</div>"+
+    '<p class="hint" id="verifyCameraHint" style="color:var(--muted);font-weight:600;margin:0 0 6px">'+t("verifyCameraHint")+"</p>"+
+    '<video id="verifyVideo" class="qr-video hidden" playsinline muted aria-label="'+esc(t("verifyCameraBtn"))+'"></video>'+
+    '<div class="field" style="margin-top:16px"><label for="verifyText">'+t("verifyPasteLabel")+"</label>"+
+      '<textarea id="verifyText" style="min-height:170px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px" placeholder="'+
+      esc(t("verifyPastePh"))+'">'+esc(state.verifyText)+"</textarea></div>"+
+    '<p id="verifyError" role="status" style="color:var(--red);font-weight:800;margin:0 0 12px"></p>'+
+    '<button type="button" class="btn btn-primary" id="verifyBtn">'+ic("shield")+" "+t("verifyBtn")+"</button>"+
+    '<div id="verifyResult" aria-live="polite">'+verifyResultHtml(state.verifyResult)+"</div>"+
+  "</section>";
+}
+function bindVerify(){
+  var textEl = document.getElementById("verifyText");
+  var errEl = document.getElementById("verifyError");
+  var resultEl = document.getElementById("verifyResult");
+  function runCheck(text){
+    state.verifyText = text;
+    if(textEl && textEl.value !== text) textEl.value = text;
+    return checkProofPayload(text).then(function(r){
+      state.verifyResult = r;
+      if(!r){
+        errEl.textContent = t("verifyInvalid");
+        resultEl.innerHTML = "";
+        return null;
+      }
+      errEl.textContent = "";
+      resultEl.innerHTML = verifyResultHtml(r);
+      resultEl.scrollIntoView({behavior:"smooth", block:"start"});
+      return r;
+    });
+  }
+  document.getElementById("verifyBtn").addEventListener("click", function(){
+    runCheck(textEl.value);
+  });
+  textEl.addEventListener("input", function(){ state.verifyText = textEl.value; });
+
+  var camBtn = document.getElementById("verifyCameraBtn");
+  var stopBtn = document.getElementById("verifyStopBtn");
+  var video = document.getElementById("verifyVideo");
+  stopBtn.addEventListener("click", stopQrScan);
+  camBtn.addEventListener("click", function(){
+    var detector = qrDetector();
+    if(!detector || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      errEl.textContent = t("verifyCameraUnavailable");
+      return;
+    }
+    errEl.textContent = "";
+    navigator.mediaDevices.getUserMedia({
+      video:{facingMode:{ideal:"environment"}}, audio:false
+    }).then(function(stream){
+      qrScanStream = stream;
+      video.srcObject = stream;
+      video.classList.remove("hidden");
+      stopBtn.classList.remove("hidden");
+      camBtn.classList.add("hidden");
+      return video.play();
+    }).then(function(){
+      function tick(){
+        if(!qrScanStream) return;
+        detector.detect(video).then(function(codes){
+          if(codes && codes.length && codes[0].rawValue){
+            var raw = codes[0].rawValue;
+            stopQrScan();
+            runCheck(raw);
+            return;
+          }
+          qrScanTimer = setTimeout(tick, 250);
+        }).catch(function(){
+          qrScanTimer = setTimeout(tick, 400);
+        });
+      }
+      tick();
+    }).catch(function(){
+      stopQrScan();
+      errEl.textContent = t("verifyCameraError");
+    });
+  });
+
+  var fileInput = document.getElementById("verifyFileInput");
+  fileInput.addEventListener("change", function(){
+    var f = fileInput.files[0];
+    fileInput.value = "";
+    if(!f) return;
+    var detector = qrDetector();
+    if(!detector || !window.createImageBitmap){
+      errEl.textContent = t("verifyCameraUnavailable");
+      return;
+    }
+    createImageBitmap(f).then(function(bitmap){
+      return detector.detect(bitmap);
+    }).then(function(codes){
+      if(codes && codes.length && codes[0].rawValue){
+        errEl.textContent = "";
+        runCheck(codes[0].rawValue);
+      } else {
+        errEl.textContent = t("verifyInvalid");
+      }
+    }).catch(function(){
+      errEl.textContent = t("verifyInvalid");
     });
   });
 }
