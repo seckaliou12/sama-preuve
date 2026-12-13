@@ -751,6 +751,9 @@ details.ton-details>summary{font-weight:800;color:var(--blue-dark);cursor:pointe
   border-radius:999px;padding:7px 13px;min-height:40px;font-weight:800;font-size:13.5px;line-height:1.2}
 .speak-btn:hover{background:#DCEBFD}
 .speak-btn[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.speak-btn.speaking{animation:uxSpeakPulse 1s ease-in-out infinite}
+@keyframes uxSpeakPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.speak-btn.speaking{animation:none}}
 .trust-row{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:0 0 6px}
 .trust-badge{display:flex;gap:10px;align-items:center;text-align:left;background:var(--green-bg);border:1.5px solid #BDE6D5;
   border-radius:15px;padding:13px 14px;color:#0B4F3A;font-weight:800;font-size:14px;line-height:1.35;min-height:62px;width:100%}
@@ -4127,7 +4130,7 @@ Object.assign(I18N.fr, {
   uxStep2T:"Signez et datez", uxStep2:"Signature manuscrite sur le PDF, puis confirmation par WhatsApp. Code OTP par SMS / WhatsApp : bientôt.",
   uxStep3T:"Vérifiez à tout moment", uxStep3:"Téléchargez le PDF avec son QR de preuve et vérifiez les données originales.",
   uxListenWo:"Écouter en wolof", uxListenWoShort:"Wolof",
-  uxSpeakStop:"Arrêter la lecture", uxSpeakUnavailable:"La lecture vocale n’est pas disponible sur cet appareil.",
+  uxSpeakStop:"Arrêter la lecture", uxSpeakRetry:"Réessayer", uxSpeakUnavailable:"L’audio n’est pas disponible sur cet appareil. Voici le texte en wolof :",
   uxCatProof:"Mes preuves", uxCatProofSub:"Achats, documents et dépenses gardés en sécurité",
   uxCatOfficial:"Documents officiels", uxCatOfficialSub:"Contrats, plainte et vérification QR",
   uxCatServices:"Services & argent", uxCatServicesSub:"Démarches, livraison et tontine",
@@ -4155,7 +4158,7 @@ Object.assign(I18N.en, {
   uxStep2T:"Sign & date it", uxStep2:"Handwritten signature on the PDF, then WhatsApp confirmation. SMS / WhatsApp OTP code: coming soon.",
   uxStep3T:"Verify anytime", uxStep3:"Download the PDF with its QR proof code and check the original data.",
   uxListenWo:"Listen in Wolof", uxListenWoShort:"Wolof",
-  uxSpeakStop:"Stop listening", uxSpeakUnavailable:"Voice playback is not available on this device.",
+  uxSpeakStop:"Stop listening", uxSpeakRetry:"Try again", uxSpeakUnavailable:"Audio is not available on this device. Here is the Wolof text:",
   uxCatProof:"My proof", uxCatProofSub:"Purchases, documents and expenses kept safe",
   uxCatOfficial:"Official documents", uxCatOfficialSub:"Contracts, complaint and QR verification",
   uxCatServices:"Services & money", uxCatServicesSub:"Procedures, delivery and tontine",
@@ -4183,7 +4186,7 @@ Object.assign(I18N.wo, {
   uxStep2T:"Signé te bind bés bi", uxStep2:"Signé ci PDF bi, ginnaaw yónnee ko ci WhatsApp ngir wóoral. Code OTP SMS / WhatsApp dina ñëw.",
   uxStep3T:"Seetal saa su nekk", uxStep3:"Wàcce PDF bi ak QR preuve bi, te seetal xibaar yu jëkk yi.",
   uxListenWo:"Dégglu ci wolof", uxListenWoShort:"Wolof",
-  uxSpeakStop:"Taxawal dégg bi", uxSpeakUnavailable:"Dégg bu baat amul ci aparey bii.",
+  uxSpeakStop:"Taxawal dégg bi", uxSpeakRetry:"Jéemaat", uxSpeakUnavailable:"Dégg bu baat amul ci aparey bii. Bii mooy texte wolof bi :",
   uxCatProof:"Samay preuve", uxCatProofSub:"Jënd yi, kayit yi ak dépense yi ci kaaraange",
   uxCatOfficial:"Kayit officiel yi", uxCatOfficialSub:"Contrat yi, plainte bi ak seetal QR bi",
   uxCatServices:"Service yi ak xaalis", uxCatServicesSub:"Yoon kayit yi, yobbu bi ak tontine bi",
@@ -4263,39 +4266,202 @@ function uxSpeakAvailable(){
   try{ return !!("speechSynthesis" in window && window.SpeechSynthesisUtterance); }
   catch(e){ return false; }
 }
+/* iOS Safari speech pitfalls handled here (owner report: 🔊 silent on
+   iPhone):
+   - speak() is called synchronously inside the tap handler — never
+     after a setTimeout/await, or iOS drops it outside the gesture.
+   - cancel() is called ONLY when something is actually speaking or
+     queued: an unconditional cancel() in the same tick as speak()
+     makes iOS silently drop the new utterance. When switching texts
+     the order is cancel() → resume() → speak(), all in the tap.
+   - resume() before (and, if still paused, after) speak(): iOS can
+     leave speechSynthesis stuck in the paused state after an
+     interruption, queuing speech that never starts.
+   - Utterances are kept in uxUtterances until they finish: Safari
+     garbage-collects unreferenced utterances mid-speech.
+   - Long text is split into short sentence utterances: iOS cuts off
+     (or never starts) long single utterances.
+   - Voice/lang always match: a Wolof voice if the device has one,
+     otherwise an explicit fr-FR/fr voice reading the Wolof text with
+     utterance.lang set to that voice's lang — a lang with no matching
+     voice can be silent on iOS.
+   - Voices load asynchronously: we prime the list at startup and on
+     voiceschanged, but never wait for it before speaking.
+   - No silent "unlock" utterance on first tap anywhere: on iOS that
+     can itself leave the synthesizer paused. Priming the voice list
+     is safe; the first real speak() happens in the 🔊 tap.
+   - If speech errors, or never starts (watchdog), the user gets a
+     dialog with the Wolof text and a retry button instead of silence. */
 var uxSpeaking = "";
-function uxSpeak(text, btn){
-  if(!uxSpeakAvailable()){ toast(t("uxSpeakUnavailable")); return; }
+var uxSpeakingBtn = null;
+var uxUtterances = [];
+var uxVoicesCache = [];
+var uxSpeakGen = 0;
+var uxSpeakStarted = false;
+var uxSpeakWatchdog = null;
+var uxSpeakKeepAlive = null;
+function uxRefreshVoices(){
+  try{ uxVoicesCache = window.speechSynthesis.getVoices() || []; }
+  catch(e){ uxVoicesCache = []; }
+  return uxVoicesCache;
+}
+(function uxPrimeVoices(){
+  if(!uxSpeakAvailable()) return;
+  uxRefreshVoices();
   try{
-    if(uxSpeaking === text && window.speechSynthesis.speaking){
-      window.speechSynthesis.cancel(); uxSpeaking = "";
-      if(btn) btn.setAttribute("aria-pressed","false");
-      return;
+    var synth = window.speechSynthesis;
+    if(synth.addEventListener) synth.addEventListener("voiceschanged", uxRefreshVoices);
+    else synth.onvoiceschanged = uxRefreshVoices;
+  }catch(e){}
+})();
+function uxPickVoice(){
+  var voices = uxVoicesCache.length ? uxVoicesCache : uxRefreshVoices();
+  function langOf(v){ return String(v.lang || "").replace(/_/g, "-").toLowerCase(); }
+  function find(test){
+    for(var i = 0; i < voices.length; i++) if(test(voices[i])) return voices[i];
+    return null;
+  }
+  return find(function(v){ return langOf(v).indexOf("wo") === 0; })
+    || find(function(v){ return langOf(v) === "fr-fr"; })
+    || find(function(v){ return langOf(v).indexOf("fr") === 0; })
+    || find(function(v){ return !!v.default; })
+    || voices[0] || null;
+}
+function uxChunkText(text){
+  var sentences = String(text || "").replace(/\s+/g, " ").trim()
+    .match(/[^.!?…]+[.!?…]*/g) || [];
+  var chunks = [];
+  sentences.forEach(function(sentence){
+    var rest = sentence.trim();
+    while(rest.length > 90){
+      var cut = rest.lastIndexOf(",", 90);
+      if(cut < 40) cut = rest.lastIndexOf(" ", 90);
+      if(cut < 40) cut = 90;
+      chunks.push(rest.slice(0, cut + 1).trim());
+      rest = rest.slice(cut + 1).trim();
     }
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    var voices = [];
-    try{ voices = window.speechSynthesis.getVoices() || []; }catch(e){ voices = []; }
-    var woVoice = voices.filter(function(v){ return /^wo/i.test(v.lang || ""); })[0];
-    var frVoice = voices.filter(function(v){ return /^fr/i.test(v.lang || ""); })[0];
-    if(woVoice){ u.voice = woVoice; u.lang = woVoice.lang; }
-    else if(frVoice){ u.voice = frVoice; u.lang = frVoice.lang; }
-    else u.lang = "fr-FR";
-    u.rate = 0.92;
+    if(rest) chunks.push(rest);
+  });
+  return chunks.filter(Boolean);
+}
+function uxSetSpeakBtn(btn, on){
+  if(!btn) return;
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+  if(btn.classList) btn.classList.toggle("speaking", !!on);
+  if(on){
+    if(!btn._speakLabel) btn._speakLabel = btn.getAttribute("aria-label") || "";
+    btn.setAttribute("aria-label", t("uxSpeakStop"));
+    btn.setAttribute("title", t("uxSpeakStop"));
+  }else if(btn._speakLabel){
+    btn.setAttribute("aria-label", btn._speakLabel);
+    btn.setAttribute("title", t("uxListenWo"));
+  }
+}
+function uxClearSpeakTimers(){
+  if(uxSpeakWatchdog){ clearTimeout(uxSpeakWatchdog); uxSpeakWatchdog = null; }
+  if(uxSpeakKeepAlive){ clearInterval(uxSpeakKeepAlive); uxSpeakKeepAlive = null; }
+}
+function uxResetSpeaking(){
+  uxClearSpeakTimers();
+  uxUtterances = [];
+  uxSpeaking = "";
+  uxSpeakStarted = false;
+  if(uxSpeakingBtn) uxSetSpeakBtn(uxSpeakingBtn, false);
+  uxSpeakingBtn = null;
+}
+function uxFinishSpeaking(gen){
+  if(gen !== uxSpeakGen) return;
+  uxResetSpeaking();
+}
+function uxStopSpeaking(){
+  uxSpeakGen++;
+  try{
+    var synth = window.speechSynthesis;
+    if(synth && (synth.speaking || synth.pending)) synth.cancel();
+  }catch(e){}
+  uxResetSpeaking();
+}
+function uxSpeakFallback(text, btn){
+  var actions = [];
+  if(uxSpeakAvailable()){
+    actions.push({label: "🔊 " + t("uxSpeakRetry"), cls: "btn-primary",
+      fn: function(){ closeModal(); uxSpeak(text, btn); }});
+  }
+  actions.push({label: t("uxClose"), cls: "btn-ghost", fn: closeModal});
+  showModal({
+    title: "🔊 " + esc(t("uxListenWo")),
+    text: esc(t("uxSpeakUnavailable")) + "<br><br><b>" + esc(text) + "</b>",
+    actions: actions
+  });
+}
+function uxSpeakFail(text, btn, gen){
+  if(gen !== uxSpeakGen) return;
+  uxSpeakGen++;
+  try{
+    var synth = window.speechSynthesis;
+    if(synth && (synth.speaking || synth.pending)) synth.cancel();
+  }catch(e){}
+  uxResetSpeaking();
+  uxSpeakFallback(text, btn);
+}
+function uxSpeak(text, btn){
+  text = String(text || "").trim();
+  if(!text) return;
+  if(uxSpeaking === text){ uxStopSpeaking(); return; }
+  if(!uxSpeakAvailable()){ uxSpeakFallback(text, btn); return; }
+  var synth = window.speechSynthesis;
+  var gen = ++uxSpeakGen;
+  uxClearSpeakTimers();
+  if(uxSpeakingBtn && uxSpeakingBtn !== btn) uxSetSpeakBtn(uxSpeakingBtn, false);
+  try{
+    if(synth.speaking || synth.pending) synth.cancel();
+    if(synth.resume) synth.resume();
+    var voice = uxPickVoice();
+    var chunks = uxChunkText(text);
+    if(!chunks.length) chunks = [text];
     uxSpeaking = text;
-    if(btn) btn.setAttribute("aria-pressed","true");
-    u.onend = u.onerror = function(){
-      if(uxSpeaking === text) uxSpeaking = "";
-      if(btn) btn.setAttribute("aria-pressed","false");
-    };
-    window.speechSynthesis.speak(u);
+    uxSpeakingBtn = btn || null;
+    uxSpeakStarted = false;
+    uxUtterances = chunks.map(function(chunk, i){
+      var u = new SpeechSynthesisUtterance(chunk);
+      if(voice){ u.voice = voice; u.lang = voice.lang || "fr-FR"; }
+      else u.lang = "fr-FR";
+      u.volume = 1;
+      u.rate = 0.95;
+      u.pitch = 1;
+      u.onstart = function(){ if(gen === uxSpeakGen) uxSpeakStarted = true; };
+      u.onend = function(){
+        if(gen !== uxSpeakGen) return;
+        uxSpeakStarted = true;
+        if(i === chunks.length - 1) uxFinishSpeaking(gen);
+      };
+      u.onerror = function(ev){
+        if(gen !== uxSpeakGen) return;
+        var err = ev && ev.error;
+        if(err === "interrupted" || err === "canceled" || err === "cancelled") return;
+        uxSpeakFail(text, btn, gen);
+      };
+      return u;
+    });
+    uxSetSpeakBtn(btn, true);
+    uxUtterances.forEach(function(u){ synth.speak(u); });
+    if(synth.paused && synth.resume) synth.resume();
+    uxSpeakWatchdog = setTimeout(function(){
+      if(gen !== uxSpeakGen || uxSpeakStarted) return;
+      if(!synth.speaking && !synth.pending) uxSpeakFail(text, btn, gen);
+    }, 2500);
+    uxSpeakKeepAlive = setInterval(function(){
+      if(gen !== uxSpeakGen){ uxClearSpeakTimers(); return; }
+      try{ if((synth.speaking || synth.pending) && synth.resume) synth.resume(); }
+      catch(e){}
+    }, 4000);
   }catch(e){
-    uxSpeaking = "";
-    toast(t("uxSpeakUnavailable"));
+    uxSpeakFail(text, btn, gen);
   }
 }
 function uxSpeakBtn(text, label){
-  if(!uxSpeakAvailable()) return "";
+  /* Always rendered, even without speechSynthesis: the tap then shows
+     the Wolof text in a dialog instead of doing nothing. */
   return '<button type="button" class="speak-btn svc-speak" data-speak="'+esc(text)+
     '" aria-pressed="false" aria-label="'+esc(t("uxListenWo")+" : "+label)+
     '" title="'+esc(t("uxListenWo"))+'">🔊 '+t("uxListenWoShort")+"</button>";
@@ -4309,10 +4475,8 @@ function uxStepsHtml(){
   var woAll = "Naka la doxe ci ñetti étape. Benn : nataalal sa resi walla defar document bi ci 30 secondes. Ñaar : signé ko, bind bés bi, te yónnee ko ci WhatsApp ngir wóoral. Ñett : aar PDF bi ak QR preuve bi, nga seetal ko saa su nekk.";
   return '<section class="steps-strip" aria-label="'+esc(t("uxStepsTitle"))+'">'+
     '<div class="steps-head"><h2>'+t("uxStepsTitle")+"</h2>"+
-      (uxSpeakAvailable()
-        ? '<button type="button" class="speak-btn" data-speak="'+esc(woAll)+'" aria-pressed="false" aria-label="'+
-          esc(t("uxListenWo")+" : "+t("uxStepsTitle"))+'" title="'+esc(t("uxListenWo"))+'">🔊 '+t("uxListenWo")+"</button>"
-        : "")+
+      '<button type="button" class="speak-btn" data-speak="'+esc(woAll)+'" aria-pressed="false" aria-label="'+
+        esc(t("uxListenWo")+" : "+t("uxStepsTitle"))+'" title="'+esc(t("uxListenWo"))+'">🔊 '+t("uxListenWo")+"</button>"+
     "</div>"+
     '<div class="steps-grid">'+steps.map(function(s){
       return '<article class="step-item"><span class="step-num" aria-hidden="true">'+s.n+"</span>"+
@@ -4353,10 +4517,8 @@ function uxCategoriesHtml(){
     return '<section class="home-cat" aria-label="'+esc(t(c.title))+'">'+
       '<div class="home-cat-head"><span class="cic" aria-hidden="true">'+ic(c.icon,24)+"</span>"+
         '<span class="cat-text"><h2>'+t(c.title)+"</h2><p>"+t(c.sub)+"</p></span>"+
-        (uxSpeakAvailable()
-          ? '<button type="button" class="speak-btn" data-speak="'+esc(c.wo)+'" aria-pressed="false" aria-label="'+
-            esc(t("uxListenWo")+" : "+t(c.title))+'" title="'+esc(t("uxListenWo"))+'">🔊 '+t("uxListenWoShort")+"</button>"
-          : "")+
+        '<button type="button" class="speak-btn" data-speak="'+esc(c.wo)+'" aria-pressed="false" aria-label="'+
+          esc(t("uxListenWo")+" : "+t(c.title))+'" title="'+esc(t("uxListenWo"))+'">🔊 '+t("uxListenWoShort")+"</button>"+
       "</div>"+
       '<div class="svc-grid">'+cards.map(uxServiceCard).join("")+"</div>"+
     "</section>";
