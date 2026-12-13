@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sama Preuve">
-<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (thiak thiak à Dakar, commande WhatsApp, suivi GPS, livreurs vérifiés par carte d’identité) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money, sachez qui appeler en urgence au Sénégal et préparez votre plainte (lettre formelle en PDF, à déposer en personne), Sama Contrats (cession, dette, quittance de loyer, état des lieux), Sama Tontine (cotisations, tours, cagnotte, reçus de paiement), Sama Dépenses Diaspora (envois reçus, dépenses de construction/famille/business avec photos de reçus, rapport de preuve PDF pour la famille à l’étranger) et preuve QR sur chaque PDF : scannez pour vérifier les données originales et leur empreinte SHA-256.">
+<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (livraison par moto à Dakar, commande WhatsApp, suivi GPS, livreurs vérifiés par carte d’identité) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money, sachez qui appeler en urgence au Sénégal et préparez votre plainte (lettre formelle en PDF, à déposer en personne), Sama Contrats (cession, dette, quittance de loyer, état des lieux), Sama Tontine (cotisations, tours, cagnotte, reçus de paiement), Sama Dépenses Diaspora (envois reçus, dépenses de construction/famille/business avec photos de reçus, rapport de preuve PDF pour la famille à l’étranger) et preuve QR sur chaque PDF : scannez pour vérifier les données originales et leur empreinte SHA-256.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="fr_SN">
 <meta property="og:url" content="https://samapreuve.com/">
 <meta property="og:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
-<meta property="og:description" content="Reçus et garanties, documents importants chiffrés, démarches (passeport, CNI, casier judiciaire), livraison thiak thiak à Dakar, anti-arnaque, contrats, tontine et dépenses diaspora — avec preuve QR sur chaque PDF. En français, wolof et anglais.">
+<meta property="og:description" content="Reçus et garanties, documents importants chiffrés, démarches (passeport, CNI, casier judiciaire), livraison par moto à Dakar, anti-arnaque, contrats, tontine et dépenses diaspora — avec preuve QR sur chaque PDF. En français, wolof et anglais.">
 <meta property="og:image" content="https://samapreuve.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -409,6 +409,11 @@ footer.app-foot{max-width:1180px;margin:0 auto;padding:0 18px 110px;color:var(--
 .yob-hero p{margin:0;color:#D9F2E6;line-height:1.6;max-width:44em}
 .yob-hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
 .yob-hero .pill{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.32)}
+.yob-cta{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:#fff;color:#0B4F3A;border:none;border-radius:16px;padding:16px 26px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.25);min-height:56px;position:relative;z-index:2}
+.yob-cta:hover{background:#E7F6EE}
+.est-example{margin-top:14px;line-height:1.65;font-size:14.5px;color:#0B4F3A;background:var(--green-bg);border:1px solid #BDE6D5;border-radius:14px;padding:13px 15px}
+.est-example h3{margin:0 0 5px;font-size:15px}
+.more-alerts-note{margin:0 0 14px;line-height:1.6;font-size:14px;font-weight:600;color:var(--amber);background:var(--amber-bg);border-radius:12px;padding:11px 13px}
 .yob-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
 .yob-step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow-sm)}
 .yob-step .sic{width:40px;height:40px;border-radius:12px;background:var(--green-bg);color:var(--green);display:grid;place-items:center;margin-bottom:9px}
@@ -827,7 +832,7 @@ details.ton-details>summary{font-weight:800;color:var(--blue-dark);cursor:pointe
 <noscript>
   <section style="max-width:820px;margin:24px auto;padding:0 18px;line-height:1.65">
     <h2>Sama Preuve — vos achats, vos documents, votre tranquillité</h2>
-    <p>Activez JavaScript pour utiliser Sama Preuve. Services : reçus et garanties d’achats ; coffre-fort de documents importants chiffrés avec code PIN (acte de naissance, acte de vente, passeport) ; Sama Démarches, guides gratuits pour le passeport, la carte d’identité, le casier judiciaire en ligne, l’acte de naissance, le certificat de nationalité et l’acte de mariage au Sénégal ; Sama Yobbu, livraison thiak thiak à Dakar avec estimation du juste prix et commande WhatsApp ; Anti-Arnaque, vérification de situations suspectes Wave / Orange Money et préparation de plainte ; Sama Contrats (cession, reconnaissance de dette, quittance de loyer, état des lieux) ; Sama Tontine (cotisations, tours, cagnotte) ; Sama Dépenses Diaspora (rapport de dépenses PDF pour la famille à l’étranger) ; vérification de documents par QR de preuve et empreinte SHA-256. En français, wolof et anglais.</p>
+    <p>Activez JavaScript pour utiliser Sama Preuve. Services : reçus et garanties d’achats ; coffre-fort de documents importants chiffrés avec code PIN (acte de naissance, acte de vente, passeport) ; Sama Démarches, guides gratuits pour le passeport, la carte d’identité, le casier judiciaire en ligne, l’acte de naissance, le certificat de nationalité et l’acte de mariage au Sénégal ; Sama Yobbu, livraison par moto à Dakar avec estimation du juste prix et commande WhatsApp ; Anti-Arnaque, vérification de situations suspectes Wave / Orange Money et préparation de plainte ; Sama Contrats (cession, reconnaissance de dette, quittance de loyer, état des lieux) ; Sama Tontine (cotisations, tours, cagnotte) ; Sama Dépenses Diaspora (rapport de dépenses PDF pour la famille à l’étranger) ; vérification de documents par QR de preuve et empreinte SHA-256. En français, wolof et anglais.</p>
   </section>
 </noscript>
 
@@ -914,7 +919,7 @@ fr:{
   sideNote:"Reçus et garanties sont gardés sur ce téléphone uniquement. Aucun compte, aucun envoi vers un serveur.",
   heroEyebrow:"Sénégal · Électronique & électroménager",
   heroTitle:'Ne perdez plus jamais <span class="accent">un reçu</span>, ni une garantie.',
-  heroLead:"Photographiez le reçu de votre téléviseur, réfrigérateur ou téléphone. Sama Preuve garde la preuve, suit la date de fin de garantie et vous prépare un dossier de réclamation propre, en PDF.",
+  heroLead:"Photographiez le reçu de votre téléviseur, réfrigérateur ou téléphone. Sama Preuve garde la preuve, suit la garantie et prépare votre réclamation en PDF.",
   chooseLang:"Choisissez votre langue",
   start:"Commencer",
   heroTrust:"Gratuit jusqu’à 3 produits. Vos reçus restent sur votre téléphone — rien n’est envoyé sur Internet.",
@@ -1028,7 +1033,7 @@ en:{
   sideNote:"Receipts and warranties are kept on this phone only. No account, nothing sent to a server.",
   heroEyebrow:"Senegal · Electronics & home appliances",
   heroTitle:'Never lose <span class="accent">a receipt</span> — or a warranty — again.',
-  heroLead:"Photograph the receipt for your TV, fridge or phone. Sama Preuve keeps the proof, tracks the warranty end date and prepares a clean complaint file for you, as a PDF.",
+  heroLead:"Photograph the receipt for your TV, fridge or phone. Sama Preuve keeps the proof, tracks the warranty and prepares your complaint as a PDF.",
   chooseLang:"Choose your language",
   start:"Get started",
   heroTrust:"Free for up to 3 products. Your receipts stay on your phone — nothing is sent over the Internet.",
@@ -1142,7 +1147,7 @@ wo:{
   sideNote:"Resi yi ak garanti yi ci telefòn bi rekk lañu nekk. Amul kont, dara du dem ci serveur.",
   heroEyebrow:"Senegaal · Elektronik ak aparey kër",
   heroTitle:'Bul bàyyi mukk <span class="accent">sa resi</span>, walla sa garanti.',
-  heroLead:"Nataal resi sa téléviseur, sa réfrigérateur walla sa telefòn. Sama Preuve dina aar firnde bi, topp bésu jeexu garanti bi, te waajal la dosiye réclamation bu set, ci PDF.",
+  heroLead:"Nataal resi sa téléviseur, réfrigérateur walla telefòn. Sama Preuve dina aar firnde bi, topp garanti bi, te waajal sa réclamation ci PDF.",
   chooseLang:"Tànnal sa làkk",
   start:"Tàmbali",
   heroTrust:"Amul fay ba 3 jënd. Sa resi yi ci sa telefòn lañu des — dara du dem ci Internet.",
@@ -1258,7 +1263,7 @@ Object.assign(I18N.fr, {
   sideNote:"Reçus, garanties et documents importants sont gardés sur ce téléphone uniquement. Aucun compte, aucun envoi vers un serveur.",
   heroEyebrow:"Sénégal · Reçus, garanties & documents",
   heroTitle:'Ne perdez plus jamais <span class="accent">un reçu</span>, ni un acte de vente.',
-  heroLead:"Photographiez vos reçus de téléviseur, réfrigérateur ou téléphone — et vos documents importants : acte de naissance, acte de vente de votre maison ou terrain, passeport, carte grise. Sama Preuve garde les preuves, suit les dates de fin de garantie et d’expiration, et prépare un dossier de réclamation propre, en PDF.",
+  heroLead:"Photographiez vos reçus et vos documents importants — acte de naissance, acte de vente, passeport, carte grise. Sama Preuve garde les preuves, suit garanties et expirations, et prépare votre réclamation en PDF.",
   heroTrust:"Gratuit jusqu’à 3 produits et 3 documents. Tout reste sur votre téléphone — rien n’est envoyé sur Internet.",
   phoneDoc:"Acte de vente — terrain", phoneDocMeta:"3 pages gardées en sécurité",
   feat2T:"2 · Gardez vos documents importants", feat2:"Acte de naissance, acte de vente, titre foncier, passeport, diplômes… Photographiez chaque page, protégez la section par un code PIN, et retrouvez tout en quelques secondes.",
@@ -1358,7 +1363,7 @@ Object.assign(I18N.en, {
   sideNote:"Receipts, warranties and important documents are kept on this phone only. No account, nothing sent to a server.",
   heroEyebrow:"Senegal · Receipts, warranties & documents",
   heroTitle:'Never lose <span class="accent">a receipt</span> — or an acte de vente — again.',
-  heroLead:"Photograph the receipts for your TV, fridge or phone — and your important documents: birth certificate, the acte de vente for your house or land, passport, vehicle registration. Sama Preuve keeps the proof, tracks warranty and expiry dates, and prepares a clean complaint file as a PDF.",
+  heroLead:"Photograph your receipts and key documents — birth certificate, acte de vente, passport, vehicle registration. Sama Preuve keeps the proof, tracks warranties and expiry dates, and prepares your complaint as a PDF.",
   heroTrust:"Free for up to 3 products and 3 documents. Everything stays on your phone — nothing is sent over the Internet.",
   phoneDoc:"Acte de vente — land", phoneDocMeta:"3 pages kept safely",
   feat2T:"2 · Keep your important documents", feat2:"Birth certificate, acte de vente, land title, passport, diplomas… Photograph every page, protect the section with a PIN code, and find everything in seconds.",
@@ -1458,7 +1463,7 @@ Object.assign(I18N.wo, {
   sideNote:"Resi yi, garanti yi ak kayit yu am solo yi ci telefòn bii rekk lañu nekk. Amul kont, dara du dem ci serveur.",
   heroEyebrow:"Senegaal · Resi, garanti & kayit",
   heroTitle:'Bul bàyyi mukk <span class="accent">sa resi</span>, walla sa acte de vente.',
-  heroLead:"Nataal resi sa téléviseur, réfrigérateur walla telefòn — ak sa kayit yu am solo : acte de naissance, acte de vente sa kër walla sa suuf, passeport, carte grise. Sama Preuve dina aar firnde yi, topp bésu jeexu garanti ak expiration yi, te waajal dosiye réclamation bu set ci PDF.",
+  heroLead:"Nataal sa resi ak sa kayit yu am solo — acte de naissance, acte de vente, passeport, carte grise. Sama Preuve dina aar firnde yi, topp garanti ak expiration yi, te waajal sa réclamation ci PDF.",
   heroTrust:"Amul fay ba 3 jënd ak 3 kayit. Lépp ci sa telefòn la des — dara du dem ci Internet.",
   phoneDoc:"Acte de vente — suuf", phoneDocMeta:"3 xët yu ñu aar bu baax",
   feat2T:"2 · Aar sa kayit yu am solo", feat2:"Acte de naissance, acte de vente, titre foncier, passeport, diplômes… Nataal xët bu nekk, aar barab bi ak code PIN, te gis lépp ci ay sekond.",
@@ -1771,11 +1776,11 @@ Object.assign(I18N.wo, {
 Object.assign(I18N.fr, {
   navYobbu:"Yobbu",
   yobbuHomeTitle:"Sama Yobbu — envoyez par moto à Dakar",
-  yobbuHomeText:"Documents, colis, courses ou repas : estimez le juste prix d’un thiak thiak, commandez par WhatsApp et suivez la moto avec la localisation en direct.",
+  yobbuHomeText:"Documents, colis, courses ou repas : estimez le juste prix d’un livreur moto, commandez par WhatsApp et suivez la moto avec la localisation en direct.",
   yobbuHomeBtn:"Estimer une course",
   yobbuEyebrow:"Sama Yobbu · yóbb = envoyer, porter",
   yobbuTitle:"Envoyez par moto, au juste prix.",
-  yobbuSub:"Documents, petit colis, courses ou repas : estimez le prix équitable d’un thiak thiak à Dakar, commandez par WhatsApp et suivez la course avec la localisation en direct du livreur.",
+  yobbuSub:"Documents, petit colis, courses ou repas : estimez le prix équitable d’un livreur moto à Dakar, commandez par WhatsApp et suivez la course avec la localisation en direct du livreur.",
   yobbuPill1:"Estimation gratuite", yobbuPill2:"Suivi GPS par WhatsApp", yobbuPill3:"Sans commission pour l’instant",
   yobbuStep1T:"1 · Estimez le juste prix", yobbuStep1:"Choisissez le départ et l’arrivée : vous savez quoi payer avant de négocier.",
   yobbuStep2T:"2 · Commandez sur WhatsApp", yobbuStep2:"Le message de commande est déjà écrit : il ne reste qu’à l’envoyer au livreur.",
@@ -1806,12 +1811,18 @@ Object.assign(I18N.fr, {
   ordCopied:"Message copié. Collez-le dans WhatsApp.",
   ordErrWhat:"Dites ce qu’il faut envoyer.", ordErrPickup:"Précisez le lieu de récupération.", ordErrDrop:"Précisez le lieu de livraison.",
   gpsTitle:"Suivi GPS : la localisation en direct WhatsApp",
-  gpsText:"Sama Yobbu n’a pas de serveur de suivi : le GPS passe par WhatsApp, gratuitement, comme le font déjà beaucoup de coursiers à Dakar. Le message de commande demande déjà au livreur de la partager.",
+  gpsText:"Pas d’application de suivi à installer : le GPS passe par WhatsApp, gratuitement, dans votre conversation avec le livreur. Le message de commande lui demande déjà de partager sa position. Vous ne le voyez que pendant le partage choisi — jamais avant, jamais après.",
   gpsStep1:"Le livreur ouvre votre conversation WhatsApp.",
   gpsStep2:"Il touche « + » (ou le trombone) puis « Localisation ».",
-  gpsStep3:"Il choisit « Partager la localisation en direct » pour 1 heure.",
-  gpsStep4:"Vous suivez la moto sur la carte jusqu’à la livraison. Il peut arrêter le partage à tout moment.",
+  gpsStep3:"Il choisit « Partager la localisation en direct », puis la durée (15 min, 1 heure ou 8 heures — 1 heure suffit pour la plupart des courses).",
+  gpsStep4:"Vous touchez la carte dans la conversation WhatsApp : vous suivez la moto en direct, jusqu’à la livraison.",
+  gpsStep5:"Le partage s’arrête tout seul à la fin de la durée choisie (le livreur peut aussi l’arrêter à tout moment) : aucun suivi ensuite.",
   gpsNote:"Astuce : demandez aussi une photo du colis au départ et le numéro de plaque de la moto.",
+  yobbuCtaEstimate:"Estimation gratuite",
+  estExampleTitle:"Exemple de calcul",
+  estExample:"<b>Exemple :</b> Plateau → Almadies / Ngor, documents (≈ {km} km) : base ≈ {base} + distance ≈ {dist} = <b>{center}</b>, soit une fourchette équitable de <b>{low} – {high}</b>. Le prix exact se convient avec le livreur avant le départ.",
+  alertsBadge:"{n} alertes : garanties, documents ou tontines qui arrivent à échéance",
+  moreAlertsExplain:"<b>{n} alertes</b> — garanties, documents ou tontines qui arrivent à échéance. Ouvrez « Alertes » ci-dessous pour les voir.",
   dirTitle:"Livreurs & services", dirSub:"Commandez à un livreur que vous connaissez, à un profil enregistré ici, ou via un service de livraison existant à Dakar.",
   partnerTitle:"Services de livraison existants à Dakar",
   partnerNote:"Services externes, indépendants de Sama Preuve : leurs prix et conditions s’appliquent sur leurs sites. Sama Yobbu ne prend aucune commission sur ces courses.",
@@ -1860,18 +1871,18 @@ Object.assign(I18N.fr, {
   safety5:"<b>Ne confiez jamais d’argent liquide ni de code</b> (Wave, Orange Money, banque) à un coursier, et ne payez pas de « frais » réclamés par message par un inconnu.",
   safety6:"<b>Documents : sachet étanche obligatoire</b> en saison des pluies, et enveloppe fermée avec le nom et le téléphone du destinataire écrits dessus.",
   demYobbuBtn:"Envoyer ce dossier par moto (Sama Yobbu)",
-  demYobbuCardTitle:"Sama Yobbu — envoyer ce dossier par thiak thiak",
+  demYobbuCardTitle:"Sama Yobbu — envoyer ce dossier par livreur moto",
   demYobbuCardText:"Pas le temps d’aller au guichet ? Estimez le prix d’une moto pour envoyer ou récupérer votre dossier, puis commandez par WhatsApp avec suivi en direct.",
   demYobbuCardBtn:"Estimer une course"
 });
 Object.assign(I18N.en, {
   navYobbu:"Yobbu",
   yobbuHomeTitle:"Sama Yobbu — send by moto in Dakar",
-  yobbuHomeText:"Documents, parcels, errands or food: estimate a fair thiak thiak price, order on WhatsApp and follow the moto with live location.",
+  yobbuHomeText:"Documents, parcels, errands or food: estimate a fair moto-courier price, order on WhatsApp and follow the moto with live location.",
   yobbuHomeBtn:"Estimate a trip",
   yobbuEyebrow:"Sama Yobbu · yóbb = to send, to carry",
   yobbuTitle:"Send by moto, at a fair price.",
-  yobbuSub:"Documents, a small parcel, errands or food: estimate a fair thiak thiak price in Dakar, order on WhatsApp and follow the trip with the rider's live location.",
+  yobbuSub:"Documents, a small parcel, errands or food: estimate a fair moto-courier price in Dakar, order on WhatsApp and follow the trip with the rider's live location.",
   yobbuPill1:"Free estimate", yobbuPill2:"GPS tracking via WhatsApp", yobbuPill3:"No commission for now",
   yobbuStep1T:"1 · Estimate the fair price", yobbuStep1:"Pick departure and arrival: you know what to pay before negotiating.",
   yobbuStep2T:"2 · Order on WhatsApp", yobbuStep2:"The order message is already written: just send it to the rider.",
@@ -1902,12 +1913,18 @@ Object.assign(I18N.en, {
   ordCopied:"Message copied. Paste it into WhatsApp.",
   ordErrWhat:"Say what needs sending.", ordErrPickup:"Give the exact pick-up place.", ordErrDrop:"Give the exact delivery place.",
   gpsTitle:"GPS tracking: WhatsApp live location",
-  gpsText:"Sama Yobbu has no tracking server: GPS goes through WhatsApp, free of charge, as many Dakar couriers already do. The order message already asks the rider to share it.",
+  gpsText:"No tracking app to install: GPS goes through WhatsApp, free of charge, inside your chat with the rider. The order message already asks him to share his position. You only see him during the chosen sharing period — never before, never after.",
   gpsStep1:"The rider opens your WhatsApp chat.",
   gpsStep2:"He taps “+” (or the paperclip) then “Location”.",
-  gpsStep3:"He chooses “Share live location” for 1 hour.",
-  gpsStep4:"You follow the moto on the map until delivery. He can stop sharing at any time.",
+  gpsStep3:"He chooses “Share live location”, then the duration (15 min, 1 hour or 8 hours — 1 hour is enough for most trips).",
+  gpsStep4:"You tap the map in the WhatsApp chat and follow the moto live, until delivery.",
+  gpsStep5:"Sharing stops by itself when the chosen duration ends (the rider can also stop it at any time): no tracking afterwards.",
   gpsNote:"Tip: also ask for a photo of the parcel at pick-up and the moto's plate number.",
+  yobbuCtaEstimate:"Free estimate",
+  estExampleTitle:"Example calculation",
+  estExample:"<b>Example:</b> Plateau → Almadies / Ngor, documents (≈ {km} km): base ≈ {base} + distance ≈ {dist} = <b>{center}</b>, a fair range of <b>{low} – {high}</b>. Agree the exact price with the rider before departure.",
+  alertsBadge:"{n} alerts: warranties, documents or tontines coming due",
+  moreAlertsExplain:"<b>{n} alerts</b> — warranties, documents or tontines coming due. Open “Alerts” below to see them.",
   dirTitle:"Riders & services", dirSub:"Order from a rider you know, a profile saved here, or an existing Dakar delivery service.",
   partnerTitle:"Existing delivery services in Dakar",
   partnerNote:"External services, independent from Sama Preuve: their prices and terms apply on their websites. Sama Yobbu takes no commission on these trips.",
@@ -1956,18 +1973,18 @@ Object.assign(I18N.en, {
   safety5:"<b>Never hand over cash or a code</b> (Wave, Orange Money, bank) to a courier, and never pay “fees” demanded by message by a stranger.",
   safety6:"<b>Documents: waterproof bag required</b> in the rainy season, in a sealed envelope with the recipient's name and phone written on it.",
   demYobbuBtn:"Send this file by moto (Sama Yobbu)",
-  demYobbuCardTitle:"Sama Yobbu — send this file by thiak thiak",
+  demYobbuCardTitle:"Sama Yobbu — send this file by moto courier",
   demYobbuCardText:"No time to go to the counter? Estimate a moto price to send or collect your file, then order on WhatsApp with live tracking.",
   demYobbuCardBtn:"Estimate a trip"
 });
 Object.assign(I18N.wo, {
   navYobbu:"Yobbu",
   yobbuHomeTitle:"Sama Yobbu — yónnee ci moto ci Dakar",
-  yobbuHomeText:"Kayit, colis, courses walla ñam : xoolal prix bu baax bu thiak thiak bi, commande ci WhatsApp te topp moto bi ci localisation en direct.",
+  yobbuHomeText:"Kayit, colis, courses walla ñam : xoolal prix bu baax bu livreur moto bi, commande ci WhatsApp te topp moto bi ci localisation en direct.",
   yobbuHomeBtn:"Xoolal prix course bi",
   yobbuEyebrow:"Sama Yobbu · yóbb = yónnee, yóbb",
   yobbuTitle:"Yónnee ci moto, ci prix bu baax.",
-  yobbuSub:"Kayit, colis bu ndaw, courses walla ñam : xoolal prix bu baax bu thiak thiak ci Dakar, commande ci WhatsApp te topp course bi ci localisation en direct bu livreur bi.",
+  yobbuSub:"Kayit, colis bu ndaw, courses walla ñam : xoolal prix bu baax bu livreur moto ci Dakar, commande ci WhatsApp te topp course bi ci localisation en direct bu livreur bi.",
   yobbuPill1:"Estimation bu amul prix", yobbuPill2:"Suivi GPS ci WhatsApp", yobbuPill3:"Amul commission léegi",
   yobbuStep1T:"1 · Xoolal prix bu baax bi", yobbuStep1:"Tànn départ bi ak arrivée bi : xam nga lan nga wara fay laata négocier.",
   yobbuStep2T:"2 · Commande ci WhatsApp", yobbuStep2:"Message commande bi pare na : yónnee ko rekk livreur bi.",
@@ -1998,12 +2015,18 @@ Object.assign(I18N.wo, {
   ordCopied:"Message bi copie nañu ko. Coller ko ci WhatsApp.",
   ordErrWhat:"Waxal lan lañu wara yónnee.", ordErrPickup:"Waxal fu ñu jël colis bi bu leer.", ordErrDrop:"Waxal fu ñu yóbb colis bi bu leer.",
   gpsTitle:"Suivi GPS : localisation en direct WhatsApp",
-  gpsText:"Sama Yobbu amul serveur suivi : GPS bi jaar na ci WhatsApp, amul prix, ni coursier Dakar yu bare di def. Message commande bi laaj na livreur bi mu séddale ko.",
+  gpsText:"Amul application suivi bu ñu war a installé : GPS bi jaar na ci WhatsApp, amul prix, ci sa conversation ak livreur bi. Message commande bi laaj na ko mu séddale positionam. Danga ko gis rekk ci diir bu mu tànn — mukk laata, mukk ginnaaw.",
   gpsStep1:"Livreur bi ubbi na sa conversation WhatsApp.",
   gpsStep2:"Mu bës « + » (walla trombone bi) gannaaw « Localisation ».",
-  gpsStep3:"Mu tànn « Partager la localisation en direct » ngir 1 waxtu.",
-  gpsStep4:"Topp nga moto bi ci carte bi ba livraison bi. Man na taxaw séddale bi saa su ne.",
+  gpsStep3:"Mu tànn « Partager la localisation en direct », gannaaw tànn diir bi (15 min, 1 waxtu walla 8 waxtu — 1 waxtu doy na ngir course yu bare).",
+  gpsStep4:"Bës nga carte bi ci conversation WhatsApp bi : topp nga moto bi en direct, ba livraison bi.",
+  gpsStep5:"Séddale bi dina taxaw mom ci jeexu diir bu mu tànn (livreur bi man na ko taxaw itam saa su ne) : amul suivi ginnaaw.",
   gpsNote:"Conseil : laajal itam foto colis bi ci départ bi ak numéro plaque moto bi.",
+  yobbuCtaEstimate:"Estimation bu amul prix",
+  estExampleTitle:"Exemple calcul",
+  estExample:"<b>Exemple :</b> Plateau → Almadies / Ngor, kayit (≈ {km} km) : base ≈ {base} + distance ≈ {dist} = <b>{center}</b>, fourchette bu baax <b>{low} – {high}</b>. Waxal prix bu wóor bi ak livreur bi laata départ bi.",
+  alertsBadge:"{n} xibaar : garantie, kayit walla tontine yu jege jeex",
+  moreAlertsExplain:"<b>{n} xibaar</b> — garantie, kayit walla tontine yu jege jeex. Ubbil « Xibaar yi » ci suuf ngir gis leen.",
   dirTitle:"Livreur yi ak service yi", dirSub:"Commande ci livreur boo xam, profil bu ñu aar fii, walla service livraison bu am ci Dakar.",
   partnerTitle:"Service livraison yu am ci Dakar",
   partnerNote:"Service yu génn, amunu jàpp ak Sama Preuve : seen prix ak seen condition ci seen site lañu. Sama Yobbu jëlul commission ci course yii.",
@@ -2052,7 +2075,7 @@ Object.assign(I18N.wo, {
   safety5:"<b>Bul jox mukk xaalis liquide walla code</b> (Wave, Orange Money, banque) coursier, te bul fay « frais » yu ku xamul laaj ci message.",
   safety6:"<b>Kayit : sachet bu dul dugal ndox war na am</b> ci nawet bi, ci enveloppe bu tëj ak tur ak telefòn destinataire bi ci kaw.",
   demYobbuBtn:"Yónnee dossier bii ci moto (Sama Yobbu)",
-  demYobbuCardTitle:"Sama Yobbu — yónnee dossier bii ci thiak thiak",
+  demYobbuCardTitle:"Sama Yobbu — yónnee dossier bii ci livreur moto",
   demYobbuCardText:"Amuloo waxtu ngir dem guichet bi ? Xoolal prix moto ngir yónnee walla jël sa dossier, gannaaw commande ci WhatsApp ak suivi en direct.",
   demYobbuCardBtn:"Xoolal prix course bi"
 });
@@ -4225,7 +4248,7 @@ function uxServices(){
     {id:"yobbu", cat:"services", view:"yobbu", icon:"bike", tone:"green",
      title:"yobbuHomeTitle", desc:"moreYob",
      kw:"yobbu livreur livraison moto thiak colis dakar gps whatsapp rider delivery yonnee yónnee course",
-     wo:"Fii nga xool prix thiak thiak bi ci Dakar, te commande livreur ci WhatsApp ak suivi GPS."},
+     wo:"Fii nga xool prix livreur moto bi ci Dakar, te commande livreur ci WhatsApp ak suivi GPS."},
     {id:"tontine", cat:"services", view:"tontine", icon:"tontine", tone:"amber",
      title:"tonHomeTitle", desc:"moreTontine",
      kw:"tontine cotisation cagnotte tour groupe epargne épargne natt savings group xaalis",
@@ -4274,7 +4297,7 @@ function uxServiceCard(s){
     '<button type="button" class="svc-main" data-home-nav="'+s.view+'">'+
       '<span class="svc-ic" aria-hidden="true">'+ic(s.icon,26)+"</span>"+
       "<span><b>"+esc(title)+'</b><span class="svc-desc">'+esc(desc)+"</span>"+
-      (s.badge > 0 ? '<span class="pill pill-amber">'+ic("bell",13)+" "+s.badge+"</span>" : "")+
+      (s.badge > 0 ? '<span class="pill pill-amber" title="'+esc(t("alertsBadge",{n:s.badge}))+'">'+ic("bell",13)+" "+t("alertsBadge",{n:s.badge})+"</span>" : "")+
       "</span></button>"+
     '<span class="svc-arrow" aria-hidden="true">›</span>'+
   "</article>";
@@ -4404,8 +4427,9 @@ function navActive(view){
 function renderNav(){
   var soon = soonProducts().length + soonDocuments().length + tnAlerts().length;
   document.getElementById("sideNav").innerHTML = NAV.map(function(n){
-    var badge = (n.view === "alerts" && soon > 0) ? '<span class="nav-badge">'+soon+"</span>" : "";
-    return '<button type="button" class="nav-item'+(navActive(n.view)?" active":"")+'" data-nav="'+n.view+'">'+ic(n.icon)+"<span>"+t(n.key)+"</span>"+badge+"</button>";
+    var badge = (n.view === "alerts" && soon > 0) ? '<span class="nav-badge" aria-hidden="true">'+soon+"</span>" : "";
+    var lbl = t(n.key) + (n.view === "alerts" && soon > 0 ? " — " + t("alertsBadge",{n:soon}) : "");
+    return '<button type="button" class="nav-item'+(navActive(n.view)?" active":"")+'" data-nav="'+n.view+'" aria-label="'+esc(lbl)+'" title="'+esc(lbl)+'">'+ic(n.icon)+"<span>"+t(n.key)+"</span>"+badge+"</button>";
   }).join("");
   document.getElementById("sideNote").innerHTML = "<b>"+t("sideNoteTitle")+"</b>"+t("sideNote");
   /* Mobile bottom bar: 5 big targets (Home, Products, Add, Docs,
@@ -4422,8 +4446,10 @@ function renderNav(){
       var lbl = n.view === "documents" ? t("navDocumentsShort") : t(n.key);
       return '<button type="button" class="'+(navActive(n.view)?"active":"")+'" data-nav="'+n.view+'">'+ic(n.icon,22)+"<span>"+lbl+"</span></button>";
     }).join("") +
-    '<button type="button" class="'+(moreActive?"active":"")+'" id="moreNavBtn" aria-haspopup="dialog">'+
-      (soon > 0 ? '<span class="bdot">'+soon+"</span>" : "")+ic("more",22)+"<span>"+t("navMore")+"</span></button>";
+    '<button type="button" class="'+(moreActive?"active":"")+'" id="moreNavBtn" aria-haspopup="dialog" aria-label="'+
+      esc(t("navMore") + (soon > 0 ? " — " + t("alertsBadge",{n:soon}) : ""))+'" title="'+
+      esc(soon > 0 ? t("alertsBadge",{n:soon}) : t("navMore"))+'">'+
+      (soon > 0 ? '<span class="bdot" aria-hidden="true">'+soon+"</span>" : "")+ic("more",22)+"<span>"+t("navMore")+"</span></button>";
   document.querySelectorAll("[data-nav]").forEach(function(b){
     b.addEventListener("click", function(){
       var v = b.getAttribute("data-nav");
@@ -4455,10 +4481,11 @@ function showMoreSheet(){
   var overlay = document.getElementById("overlay");
   overlay.innerHTML = '<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(t("moreTitle"))+'">'+
     "<h2>"+t("moreTitle")+"</h2>"+
+    (soon > 0 ? '<p class="more-alerts-note">'+ic("bell",15)+" "+t("moreAlertsExplain",{n:soon})+"</p>" : "")+
     '<div class="more-list">'+items.map(function(n){
       return '<button type="button" data-more-nav="'+n.view+'"><span class="mic">'+ic(n.icon,22)+"</span>"+
         "<span><b>"+t(n.key)+"</b><span>"+t(n.desc)+"</span></span>"+
-        (n.badge > 0 ? '<span class="nav-badge">'+n.badge+"</span>" : "")+"</button>";
+        (n.badge > 0 ? '<span class="nav-badge" title="'+esc(t("alertsBadge",{n:n.badge}))+'" aria-label="'+esc(t("alertsBadge",{n:n.badge}))+'">'+n.badge+"</span>" : "")+"</button>";
     }).join("")+"</div>"+
     '<div class="cta"><button type="button" class="btn btn-ghost btn-block" id="moreCloseBtn">'+t("cancel")+"</button></div>"+
   "</div></div>";
@@ -7920,7 +7947,7 @@ function yobbuOrderMessage(){
   var o = state.yobbuOrder;
   var est = yobbuEstimate(o.from, o.to, o.pkg);
   var lines = [
-    "Bonjour, je voudrais une course Sama Yobbu (thiak thiak).",
+    "Bonjour, je voudrais une course Sama Yobbu (livraison par moto).",
     "",
     "À envoyer : " + (o.what || pkgLabelFr(o.pkg)),
     "Récupération : " + quartierName(o.from) + (o.pickupDetail ? " — " + o.pickupDetail : ""),
@@ -8400,6 +8427,17 @@ function quartierOptions(selected){
     return '<option value="'+q.id+'"'+(q.id === selected ? " selected" : "")+">"+esc(q.name)+"</option>";
   }).join("");
 }
+function estExampleHtml(){
+  /* Worked example from the same estimator/grid: Plateau -> Almadies,
+     documents. Base ~1,000 FCFA (incl. first km, see estSub) +
+     distance supplement = grid centre, shown as a fair range. */
+  var ex = yobbuEstimate("plateau", "almadies", "documents");
+  var base = 1000;
+  return '<div class="est-example"><h3>'+t("estExampleTitle")+"</h3>"+
+    t("estExample", {km: fmtKm(ex.km), base: fmtFCFA(base),
+      dist: fmtFCFA(ex.center - base), center: fmtFCFA(ex.center),
+      low: fmtFCFA(ex.low), high: fmtFCFA(ex.high)})+"</div>";
+}
 function estResultHtml(){
   var o = state.yobbuOrder;
   var est = yobbuEstimate(o.from, o.to, o.pkg);
@@ -8458,10 +8496,11 @@ function viewYobbu(){
     '<span class="hero-eyebrow">'+ic("bike",15)+" "+t("yobbuEyebrow")+"</span>"+
     "<h1>"+t("yobbuTitle")+"</h1><p>"+t("yobbuSub")+"</p>"+
     '<div class="pills">'+
-      '<span class="pill">'+ic("wallet",13)+" "+t("yobbuPill1")+"</span>"+
       '<span class="pill">'+ic("pin",13)+" "+t("yobbuPill2")+"</span>"+
       '<span class="pill">'+ic("check",13)+" "+t("yobbuPill3")+"</span>"+
-    "</div></section>";
+    "</div>"+
+    '<button type="button" class="yob-cta" data-yob-scroll="yob-estimate">'+ic("wallet",21)+" "+t("yobbuCtaEstimate")+"</button>"+
+    "</section>";
   html += '<section class="yob-steps">'+
     [[ "wallet","yobbuStep1T","yobbuStep1"],["chat","yobbuStep2T","yobbuStep2"],["pin","yobbuStep3T","yobbuStep3"]]
     .map(function(s){
@@ -8489,6 +8528,7 @@ function viewYobbu(){
       }).join("")+"</div>"+
       '<p class="hint" id="pkgNote">'+t("pkgNote_" + o.pkg)+"</p></div>"+
     '<div class="est-result" id="estResult" aria-live="polite">'+estResultHtml()+"</div>"+
+    estExampleHtml()+
     '<p class="est-note">'+t("estAgree")+"</p></section>";
 
   /* --- Order --- */
@@ -8536,7 +8576,7 @@ function viewYobbu(){
     "</div>"+
     '<div class="gps-card"><h3>'+ic("pin",20)+" "+t("gpsTitle")+"</h3><p>"+t("gpsText")+"</p>"+
       '<ol class="steps">'+
-        ["gpsStep1","gpsStep2","gpsStep3","gpsStep4"].map(function(k){
+        ["gpsStep1","gpsStep2","gpsStep3","gpsStep4","gpsStep5"].map(function(k){
           return "<li><span>"+t(k)+"</span></li>";
         }).join("")+
       '</ol><p style="margin:12px 0 0"><b>'+t("gpsNote")+"</b></p></div>"+
@@ -9074,9 +9114,9 @@ var ANTI_TYPES = [
            wo:"Bul klik, fey message bi. SMS officiel Orange Money ci « OM » / « Orange » lañu jóge te amunu lien connexion. Seetal sa solde ci application bi walla ci #144#."}},
   {id:"seller", icon:"bag", scam:"vendeur", flags:["advance","tooGood","refuseMeet","personalPay","offPlatform","unknown"],
    label:{fr:"Vendeur en ligne / acompte", en:"Online seller / deposit", wo:"Vendeur en ligne / acompte"},
-   action:{fr:"Payez à la livraison, après avoir vu le produit. Rencontrez le vendeur dans un lieu public, ou envoyez un thiak thiak de confiance vérifier avant de payer.",
-           en:"Pay on delivery, after seeing the product. Meet the seller in a public place, or send a trusted thiak thiak to check before paying.",
-           wo:"Fay bu ñu la joxee, ginnaaw nga gis produit bi. Dajeel ak vendeur bi ci barab bu ñu gis, walla yónnee thiak thiak bu nga gëm mu wóoral laata fay."}},
+   action:{fr:"Payez à la livraison, après avoir vu le produit. Rencontrez le vendeur dans un lieu public, ou envoyez un livreur moto de confiance vérifier avant de payer.",
+           en:"Pay on delivery, after seeing the product. Meet the seller in a public place, or send a trusted moto courier to check before paying.",
+           wo:"Fay bu ñu la joxee, ginnaaw nga gis produit bi. Dajeel ak vendeur bi ci barab bu ñu gis, walla yónnee livreur moto bu nga gëm mu wóoral laata fay."}},
   {id:"jobvisa", icon:"book", scam:"emploi-visa", flags:["advance","tooGood","documents","unknown","urgency","noPaper"],
    label:{fr:"Offre d’emploi / visa", en:"Job / visa offer", wo:"Offre liggéey / visa"},
    action:{fr:"Aucun vrai employeur ni consulat ne demande de payer des « frais » sur un numéro personnel. Vérifiez l’entreprise, passez par les canaux officiels (ambassade, agence reconnue) et gardez vos documents.",
@@ -9164,7 +9204,7 @@ var SCAMS = [
        "Le vendeur est « en déplacement » ou « très demandé » : il faut envoyer un acompte tout de suite pour réserver.",
        "Après le transfert, le numéro ne répond plus, ou le produit n’existe pas."],
   flags:["Prix trop beau, photos trop parfaites.","Acompte exigé avant de voir le produit, vers un numéro personnel.","Refus de rencontre ou d’appel vidéo, compte Facebook récent."],
-  reflex:["Payez à la livraison, après avoir vu et testé le produit.","Rencontrez-vous dans un lieu public ; à Dakar, un thiak thiak de confiance peut vérifier et payer à la remise (voir Sama Yobbu).","Gardez les captures d’écran et le numéro : ce sont vos preuves."],
+  reflex:["Payez à la livraison, après avoir vu et testé le produit.","Rencontrez-vous dans un lieu public ; à Dakar, un livreur moto de confiance peut vérifier et payer à la remise (voir Sama Yobbu).","Gardez les captures d’écran et le numéro : ce sont vos preuves."],
   share:"⚠️ ARNAQUE — Vendeur en ligne / acompte\nPrix trop beau sur Facebook + acompte « pour réserver » = arnaque presque sûre. Payez à la livraison, après avoir vu le produit, dans un lieu public. Ne versez jamais d’acompte à un inconnu. Victime : gardez les preuves et appelez Police 17 / 800 00 17 00."},
 { id:"emploi-visa", icon:"book",
   title:{fr:"Faux emploi / faux visa", en:"Fake job / fake visa", wo:"Faux liggéey / faux visa"},
