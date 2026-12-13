@@ -8,25 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sama Preuve">
-<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (thiak thiak à Dakar, commande WhatsApp, suivi GPS) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money, sachez qui appeler en urgence au Sénégal et préparez votre plainte (lettre formelle en PDF, à déposer en personne), Sama Contrats (cession, dette, quittance de loyer, état des lieux) et preuve QR sur chaque PDF : scannez pour vérifier les données originales et leur empreinte SHA-256.">
+<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (thiak thiak à Dakar, commande WhatsApp, suivi GPS) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money, sachez qui appeler en urgence au Sénégal et préparez votre plainte (lettre formelle en PDF, à déposer en personne), Sama Contrats (cession, dette, quittance de loyer, état des lieux), Sama Tontine (cotisations, tours, cagnotte, reçus de paiement) et preuve QR sur chaque PDF : scannez pour vérifier les données originales et leur empreinte SHA-256.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Sama Preuve">
-<meta property="og:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
-<meta property="og:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
-<meta property="og:url" content="https://samapreuve.com/">
-<meta property="og:image" content="https://samapreuve.com/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="fr_FR">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
-<meta name="twitter:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
-<meta name="twitter:image" content="https://samapreuve.com/og-image.jpg">
-<link rel="canonical" href="https://samapreuve.com/">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -580,6 +565,57 @@ footer.app-foot{max-width:1180px;margin:0 auto;padding:0 18px 110px;color:var(--
   .ct-room input{grid-column:1/-1}
 }
 
+/* ---------- Sama Tontine ---------- */
+.ton-hero{background:linear-gradient(150deg,#4A2E00 0%,#7A4A00 52%,#B7791F 125%);color:#fff;border-radius:22px;padding:26px 24px;box-shadow:var(--shadow);margin-bottom:16px}
+.ton-hero h1{margin:12px 0 8px;font-size:clamp(25px,3.4vw,34px);line-height:1.15}
+.ton-hero p{margin:0;color:#FBEED3;line-height:1.6;max-width:46em}
+.ton-hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.ton-hero .pill{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.32)}
+.ton-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ton-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow-sm);text-align:left;width:100%;color:var(--ink);display:block}
+.ton-card:hover{border-color:#E8C96A}
+.ton-card h3{margin:0 0 6px;font-size:18px;line-height:1.3}
+.ton-card .meta{color:var(--muted);font-size:14px;font-weight:600;line-height:1.6;display:block}
+.ton-progress{height:10px;background:#F3E3BC;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.ton-progress i{display:block;height:100%;background:#B7791F;border-radius:99px;transition:width .25s}
+.ton-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.ton-member-row{display:grid;grid-template-columns:34px 1fr 1fr auto;gap:9px;align-items:center;margin-bottom:10px}
+.ton-member-row .pos{width:32px;height:32px;border-radius:50%;background:var(--amber-bg);color:var(--amber);font-weight:800;display:grid;place-items:center;font-size:14px}
+.ton-member-row input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;font-weight:600;min-height:44px}
+.ton-mini-btns{display:flex;gap:5px}
+.ton-mini-btns button{border:1px solid var(--line);background:#fff;border-radius:9px;min-height:40px;min-width:38px;display:grid;place-items:center;color:var(--blue-dark);font-weight:800;padding:0 6px}
+.ton-mini-btns button[disabled]{opacity:.35}
+.ton-round{border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;background:#fff}
+.ton-round.current{border-color:#E8C96A;background:#FFFBEF;box-shadow:var(--shadow-sm)}
+.ton-round.done{opacity:.92}
+.ton-round h3{margin:0 0 5px;font-size:18px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.ton-round .meta{color:var(--muted);font-weight:600;line-height:1.6;font-size:14px;margin:0}
+.ton-pay-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.ton-pay-row:last-of-type{border-bottom:0}
+.ton-pay-row.late{background:var(--red-bg);border-radius:12px;padding-left:10px;padding-right:10px}
+.ton-pay-row .who{min-width:0}
+.ton-pay-row .who b{display:block;line-height:1.35}
+.ton-pay-row .who span{color:var(--muted);font-size:13px;font-weight:700;line-height:1.45;display:block}
+.ton-pay-row.late .who span{color:var(--red)}
+.ton-pay-row input[type=checkbox]{width:26px;height:26px;accent-color:#B7791F;flex:none}
+.ton-pay-fields{display:flex;gap:7px;flex-wrap:wrap}
+.ton-pay-fields input,.ton-pay-fields select{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-weight:600;min-height:42px}
+.ton-pay-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ton-member-card{display:flex;gap:13px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:15px;padding:14px 15px;margin-bottom:10px;background:#fff}
+.ton-member-card .pos{width:40px;height:40px;border-radius:50%;background:var(--amber-bg);color:var(--amber);font-weight:800;display:grid;place-items:center;flex:none}
+.ton-member-card .main{flex:1;min-width:190px}
+.ton-member-card .main b{display:block;font-size:15.5px;line-height:1.35}
+.ton-member-card .main span{color:var(--muted);font-size:13px;font-weight:600;line-height:1.55;display:block}
+details.ton-details{margin-top:12px}
+details.ton-details>summary{font-weight:800;color:var(--blue-dark);cursor:pointer;padding:8px 0}
+@media (max-width:900px){.ton-grid{grid-template-columns:1fr}.ton-stats{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){
+  .ton-member-row{grid-template-columns:30px 1fr auto}
+  .ton-member-row .ton-phone{grid-column:2}
+  .ton-pay-row{grid-template-columns:auto 1fr}
+  .ton-pay-fields,.ton-pay-actions{grid-column:2}
+}
+
 /* ---------- QR proof / verification ---------- */
 .proof-card{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--soft2);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
 .proof-qr{width:184px;height:184px;flex:none;background:#fff;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;padding:8px}
@@ -608,6 +644,20 @@ footer.app-foot{max-width:1180px;margin:0 auto;padding:0 18px 110px;color:var(--
   .card,.letter{box-shadow:none;border:0}
 }
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sama Preuve">
+<meta property="og:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
+<meta property="og:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
+<meta property="og:url" content="https://samapreuve.com/">
+<meta property="og:image" content="https://samapreuve.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
+<meta name="twitter:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
+<meta name="twitter:image" content="https://samapreuve.com/og-image.jpg">
+<link rel="canonical" href="https://samapreuve.com/">
 </head>
 <body>
 
@@ -706,6 +756,7 @@ function ic(name, size){
     flag:'<path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/>',
     home2:'<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
     contract:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="m8.5 18.5c1.2-2.2 2.6-2.2 3.5 0 .6 1.5 1.8 1.3 2.5-.5"/>',
+    tontine:'<circle cx="12" cy="12" r="3.4"/><path d="M20.6 12a8.6 8.6 0 1 1-2.6-6.1"/><path d="M21.2 2.8v4.4h-4.4"/><path d="M12 10.2v3.6"/>',
     qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/>'
   };
   var s = size || 20;
@@ -2703,6 +2754,208 @@ Object.assign(I18N.wo, {
   qrType_document:"Document bu ñu aar ci Sama Preuve"
 });
 
+
+/* ---- Sama Tontine: texts (FR / EN / WO) ---- */
+Object.assign(I18N.fr, {
+  navTontine:"Tontine", moreTontine:"Cotisations, tours et cagnotte du groupe, sans cahier perdu.",
+  tonHomeTitle:"Sama Tontine — le cahier du groupe, en sécurité",
+  tonHomeText:"Créez votre tontine, notez qui a payé chaque tour, voyez à qui revient la cagnotte et envoyez un rappel WhatsApp poli. Chaque paiement peut recevoir un reçu PDF avec preuve QR.",
+  tonHomeBtn:"Ouvrir Sama Tontine", tonHomePill:"Tours · cagnotte · reçus QR",
+  tonEyebrow:"Sama Tontine · Sénégal", tonTitle:"Sama Tontine",
+  tonSub:"La tontine du quartier, de la famille ou des collègues, tenue proprement : membres, ordre de passage, cotisations payées, cagnotte remise — tout est noté sur ce téléphone.",
+  tonHonest:"<b>En toute honnêteté :</b> Sama Preuve tient le cahier de la tontine, mais <b>ne garde pas l’argent</b>. Les cotisations et la cagnotte circulent directement entre les membres (espèces, Wave, Orange Money). Notez chaque paiement ici dès qu’il est fait, et gardez les reçus de l’opérateur.",
+  tonPriceNote:"<b>Gratuit pendant le lancement</b>, y compris plusieurs tontines. Plus tard, l’historique complet et les tontines multiples feront partie de Premium (1 000 FCFA/an). Aujourd’hui, aucun paiement n’est demandé.",
+  tonNewBtn:"Nouvelle tontine", tonEmptyTitle:"Aucune tontine pour le moment",
+  tonEmptyText:"Créez votre première tontine : le montant de la cotisation, les membres et l’ordre de passage. Sama Preuve génère les tours automatiquement.",
+  tonListTitle:"Mes tontines", tonMembersCount:"{n} membres",
+  tonPerRound:"{amount} par tour", tonPot:"Cagnotte : {amount}",
+  tonFreqWeekly:"Chaque semaine", tonFreqMonthly:"Chaque mois", tonFreqCustom:"Tous les {d} jours",
+  tonCurrentRound:"Tour {i}/{n} — cagnotte pour {name}",
+  tonDueOn:"À verser avant le {date}", tonFinished:"Tontine terminée — tous les tours sont remis",
+  tonOpen:"Ouvrir", tonBack:"Retour aux tontines",
+  tonFormNew:"Créer une tontine", tonFormEdit:"Modifier la tontine",
+  tonName:"Nom de la tontine", tonNamePh:"Ex. Tontine des sœurs — Médina",
+  tonAmount:"Cotisation par membre et par tour (FCFA)",
+  tonFreq:"Fréquence", tonFreqDays:"Nombre de jours entre deux tours",
+  tonStartDate:"Date du premier tour", tonStartHint:"C’est la date limite de cotisation du tour 1 ; les tours suivants sont calculés à partir d’elle.",
+  tonOrganizer:"Nom de l’organisateur / organisatrice", tonOrganizerPh:"Ex. Fatou Ndiaye",
+  tonMembersTitle:"Membres et ordre de passage",
+  tonMembersHint:"L’ordre de la liste est l’ordre dans lequel chacun reçoit la cagnotte. Utilisez les flèches pour réordonner, ou le tirage au sort.",
+  tonMemberNamePh:"Nom du membre", tonMemberPhonePh:"WhatsApp (optionnel)",
+  tonAddMember:"Ajouter un membre", tonShuffle:"Tirage au sort",
+  tonShuffleDone:"Ordre tiré au sort ! Vérifiez la liste avant d’enregistrer.",
+  tonMoveUp:"Monter", tonMoveDown:"Descendre", tonRemoveMember:"Retirer ce membre",
+  tonSave:"Enregistrer la tontine", tonSaved:"Tontine enregistrée sur ce téléphone.",
+  tonErr:"Donnez un nom, une cotisation supérieure à 0, une date de début et au moins 2 membres avec leur nom.",
+  tonEditWarn:"Attention : des paiements sont déjà notés. Changer l’ordre ou les membres change les bénéficiaires des tours à venir ; les paiements des membres retirés seront effacés.",
+  tonEditBtn:"Modifier", tonDeleteBtn:"Supprimer",
+  tonDeleteTitle:"Supprimer cette tontine ?",
+  tonDeleteText:"La tontine, ses membres, ses tours et ses paiements notés seront effacés de ce téléphone, définitivement. Exportez d’abord une sauvegarde dans Réglages si vous voulez la garder.",
+  tonDeleted:"Tontine supprimée.",
+  tonStatPot:"Cagnotte par tour", tonStatContribution:"Cotisation par membre",
+  tonStatMembers:"Membres", tonStatRounds:"Tours remis",
+  tonNextBeneficiary:"Prochain bénéficiaire après ce tour : {name}",
+  tonRoundTitle:"Tour {i} sur {n}", tonBeneficiary:"Cagnotte pour {name}", tonBeneficiaryPill:"Bénéficiaire",
+  tonRoundCurrent:"Tour en cours", tonRoundDone:"Remis", tonRoundUpcoming:"À venir",
+  tonProgress:"{paid}/{total} ont payé · {collected} collectés · reste {remaining}",
+  tonPaid:"Payé", tonUnpaid:"Pas encore payé", tonLate:"En retard",
+  tonPaidOn:"Payé le {date}", tonMethodCash:"Espèces",
+  tonPayDate:"Date du paiement", tonPayMethod:"Moyen de paiement",
+  tonReceiptPdf:"Reçu PDF", tonReceiptWa:"Résumé WhatsApp",
+  tonHandedOver:"Remise effectuée", tonHandedDate:"Date de remise",
+  tonHandedOn:"Cagnotte remise le {date}",
+  tonReminderTitle:"Rappel WhatsApp du tour",
+  tonReminderHint:"Message poli prêt à envoyer au groupe : montant, date limite, bénéficiaire, qui a déjà payé.",
+  tonReminderSend:"Envoyer sur WhatsApp", tonReminderCopy:"Copier le rappel",
+  tonReminderCopied:"Rappel copié. Collez-le dans le groupe WhatsApp.",
+  tonRoundPdf:"Résumé du tour en PDF",
+  tonShowPayments:"Voir les paiements de ce tour",
+  tonMembersViewTitle:"Les membres",
+  tonMemberContributed:"Cotisé : {amount} ({paid}/{total} tours)",
+  tonMemberReceived:"A reçu la cagnotte : {amount}",
+  tonMemberWaiting:"En attente — tour {i}",
+  tonMemberNext:"C’est son tour maintenant",
+  tonPosition:"Position {i}",
+  tonPrivacy:"Les données de la tontine restent sur ce téléphone uniquement. Elles sont incluses dans la sauvegarde (Réglages → Exporter) et effacées par « Tout supprimer ».",
+  alertsTontine:"Tontines — cotisations à venir",
+  tonAlertText:"Tour {i}/{n} · {unpaid} membre(s) n’ont pas encore payé · cagnotte pour {name}",
+  tonAlertLate:"En retard depuis le {date}", tonAlertDue:"Avant le {date}",
+  qrType_tontine:"Reçu / résumé de tontine"
+});
+Object.assign(I18N.en, {
+  navTontine:"Tontine", moreTontine:"Group contributions, rounds and the pot — no lost notebook.",
+  tonHomeTitle:"Sama Tontine — the group's notebook, kept safe",
+  tonHomeText:"Create your tontine, tick who has paid each round, see whose turn the pot is, and send a polite WhatsApp reminder. Every payment can get a PDF receipt with QR proof.",
+  tonHomeBtn:"Open Sama Tontine", tonHomePill:"Rounds · pot · QR receipts",
+  tonEyebrow:"Sama Tontine · Senegal", tonTitle:"Sama Tontine",
+  tonSub:"The neighbourhood, family or colleagues' tontine, kept properly: members, payout order, contributions paid, pot handed over — all noted on this phone.",
+  tonHonest:"<b>Honestly:</b> Sama Preuve keeps the tontine notebook, but <b>does not hold the money</b>. Contributions and the pot move directly between members (cash, Wave, Orange Money). Note each payment here as soon as it is made, and keep the operator receipts.",
+  tonPriceNote:"<b>Free during launch</b>, including several tontines. Later, full history and multiple tontines will be part of Premium (1,000 FCFA/year). No payment is asked today.",
+  tonNewBtn:"New tontine", tonEmptyTitle:"No tontine yet",
+  tonEmptyText:"Create your first tontine: the contribution amount, the members and the payout order. Sama Preuve generates the rounds automatically.",
+  tonListTitle:"My tontines", tonMembersCount:"{n} members",
+  tonPerRound:"{amount} per round", tonPot:"Pot: {amount}",
+  tonFreqWeekly:"Every week", tonFreqMonthly:"Every month", tonFreqCustom:"Every {d} days",
+  tonCurrentRound:"Round {i}/{n} — pot for {name}",
+  tonDueOn:"Pay by {date}", tonFinished:"Tontine finished — every round handed over",
+  tonOpen:"Open", tonBack:"Back to tontines",
+  tonFormNew:"Create a tontine", tonFormEdit:"Edit the tontine",
+  tonName:"Tontine name", tonNamePh:"E.g. Sisters' tontine — Médina",
+  tonAmount:"Contribution per member per round (FCFA)",
+  tonFreq:"Frequency", tonFreqDays:"Days between rounds",
+  tonStartDate:"First round date", tonStartHint:"This is the contribution deadline for round 1; later rounds are calculated from it.",
+  tonOrganizer:"Organizer's name", tonOrganizerPh:"E.g. Fatou Ndiaye",
+  tonMembersTitle:"Members and payout order",
+  tonMembersHint:"The list order is the order in which each member receives the pot. Use the arrows to reorder, or draw lots.",
+  tonMemberNamePh:"Member name", tonMemberPhonePh:"WhatsApp (optional)",
+  tonAddMember:"Add a member", tonShuffle:"Draw lots",
+  tonShuffleDone:"Order drawn by lot! Check the list before saving.",
+  tonMoveUp:"Move up", tonMoveDown:"Move down", tonRemoveMember:"Remove this member",
+  tonSave:"Save the tontine", tonSaved:"Tontine saved on this phone.",
+  tonErr:"Give a name, a contribution above 0, a start date and at least 2 named members.",
+  tonEditWarn:"Careful: payments are already noted. Changing the order or members changes who receives upcoming rounds; payments of removed members will be erased.",
+  tonEditBtn:"Edit", tonDeleteBtn:"Delete",
+  tonDeleteTitle:"Delete this tontine?",
+  tonDeleteText:"The tontine, its members, rounds and noted payments will be erased from this phone, permanently. Export a backup in Settings first if you want to keep it.",
+  tonDeleted:"Tontine deleted.",
+  tonStatPot:"Pot per round", tonStatContribution:"Contribution per member",
+  tonStatMembers:"Members", tonStatRounds:"Rounds handed over",
+  tonNextBeneficiary:"Next beneficiary after this round: {name}",
+  tonRoundTitle:"Round {i} of {n}", tonBeneficiary:"Pot for {name}", tonBeneficiaryPill:"Beneficiary",
+  tonRoundCurrent:"Current round", tonRoundDone:"Handed over", tonRoundUpcoming:"Upcoming",
+  tonProgress:"{paid}/{total} paid · {collected} collected · {remaining} left",
+  tonPaid:"Paid", tonUnpaid:"Not paid yet", tonLate:"Late",
+  tonPaidOn:"Paid on {date}", tonMethodCash:"Cash",
+  tonPayDate:"Payment date", tonPayMethod:"Payment method",
+  tonReceiptPdf:"PDF receipt", tonReceiptWa:"WhatsApp summary",
+  tonHandedOver:"Pot handed over", tonHandedDate:"Handover date",
+  tonHandedOn:"Pot handed over on {date}",
+  tonReminderTitle:"WhatsApp reminder for this round",
+  tonReminderHint:"A polite message ready for the group: amount, deadline, beneficiary, who has already paid.",
+  tonReminderSend:"Send on WhatsApp", tonReminderCopy:"Copy the reminder",
+  tonReminderCopied:"Reminder copied. Paste it into the WhatsApp group.",
+  tonRoundPdf:"Round summary PDF",
+  tonShowPayments:"See this round's payments",
+  tonMembersViewTitle:"The members",
+  tonMemberContributed:"Contributed: {amount} ({paid}/{total} rounds)",
+  tonMemberReceived:"Received the pot: {amount}",
+  tonMemberWaiting:"Waiting — round {i}",
+  tonMemberNext:"Their turn now",
+  tonPosition:"Position {i}",
+  tonPrivacy:"Tontine data stays on this phone only. It is included in the backup (Settings → Export) and erased by “Delete everything”.",
+  alertsTontine:"Tontines — contributions due",
+  tonAlertText:"Round {i}/{n} · {unpaid} member(s) have not paid yet · pot for {name}",
+  tonAlertLate:"Late since {date}", tonAlertDue:"By {date}",
+  qrType_tontine:"Tontine receipt / summary"
+});
+Object.assign(I18N.wo, {
+  navTontine:"Tontine", moreTontine:"Cotisation yi, tour yi ak cagnotte groupe bi, te cahier du réer.",
+  tonHomeTitle:"Sama Tontine — cahier groupe bi, ci kaaraange",
+  tonHomeText:"Defar sa tontine, bindal ku fey tour bu nekk, xoolal ku cagnotte bi di dem, te yónnee rappel WhatsApp bu rafet. Fey bu nekk man na am reçu PDF ak preuve QR.",
+  tonHomeBtn:"Ubbi Sama Tontine", tonHomePill:"Tour yi · cagnotte · reçu QR yi",
+  tonEyebrow:"Sama Tontine · Senegaal", tonTitle:"Sama Tontine",
+  tonSub:"Tontine kër gi, famille bi walla collègue yi, ñu topp ko bu baax : membre yi, ordre bi, cotisation yu fey, cagnotte bu ñu joxe — lépp bind nañu ko ci telefòn bii.",
+  tonHonest:"<b>Ci dëgg :</b> Sama Preuve dafa topp cahier tontine bi, waaye <b>du aar xaalis bi</b>. Cotisation yi ak cagnotte bi dañuy dem diggante membre yi (espèces, Wave, Orange Money). Bindal fey bu nekk fii saa su amee, te aar reçu opérateur yi.",
+  tonPriceNote:"<b>Gratuit ci tambali bi</b>, tontine yu bari itam. Ginnaaw, historique bu mat bi ak tontine yu bari dinañu bokk ci Premium (1 000 FCFA/at). Tey, amul fey bu ñu laaj.",
+  tonNewBtn:"Tontine bu bees", tonEmptyTitle:"Amul tontine ba léegi",
+  tonEmptyText:"Defar sa tontine bu jëkk : montant cotisation bi, membre yi ak ordre bi. Sama Preuve dina defar tour yi moom.",
+  tonListTitle:"Sama tontine yi", tonMembersCount:"{n} membre",
+  tonPerRound:"{amount} ci tour bu nekk", tonPot:"Cagnotte : {amount}",
+  tonFreqWeekly:"Ayubés bu nekk", tonFreqMonthly:"Weer bu nekk", tonFreqCustom:"Bés {d} bu nekk",
+  tonCurrentRound:"Tour {i}/{n} — cagnotte bi ngir {name}",
+  tonDueOn:"Fey laata {date}", tonFinished:"Tontine bi jeex na — tour yépp joxe nañu leen",
+  tonOpen:"Ubbi", tonBack:"Dellu ci tontine yi",
+  tonFormNew:"Defar tontine", tonFormEdit:"Soppi tontine bi",
+  tonName:"Turu tontine bi", tonNamePh:"Ex. Tontine jigéen ñi — Médina",
+  tonAmount:"Cotisation membre bu nekk ci tour bu nekk (FCFA)",
+  tonFreq:"Fréquence", tonFreqDays:"Bés yu nekk diggante tour yi",
+  tonStartDate:"Bésu tour bu jëkk bi", tonStartHint:"Mooy bés bu mujj cotisation tour 1 ; tour yu des yi ñu ngi leen calculé ci moom.",
+  tonOrganizer:"Turu organisateur / organisatrice bi", tonOrganizerPh:"Ex. Fatou Ndiaye",
+  tonMembersTitle:"Membre yi ak ordre bi",
+  tonMembersHint:"Ordre liste bi mooy ordre ku nekk di jot cagnotte bi. Jëfandikoo flèche yi ngir soppi ordre bi, walla tirage au sort bi.",
+  tonMemberNamePh:"Turu membre bi", tonMemberPhonePh:"WhatsApp (su la neexee)",
+  tonAddMember:"Yokk membre", tonShuffle:"Tirage au sort",
+  tonShuffleDone:"Ordre bi tirage au sort def na ko ! Seetal liste bi laata nga enregistrer.",
+  tonMoveUp:"Yéeg", tonMoveDown:"Wàcc", tonRemoveMember:"Dindi membre bii",
+  tonSave:"Enregistrer tontine bi", tonSaved:"Tontine bi enregistrer nañu ko ci telefòn bii.",
+  tonErr:"Joxal tur, cotisation bu ëpp 0, bésu tambali ak lu néew 2 membre yu am tur.",
+  tonEditWarn:"Moytu : fey yi bind nañu leen ba noppi. Soppi ordre bi walla membre yi dina soppi ñi di jot tour yu ñëw yi ; fey membre yu ñu dindi dinañu fey.",
+  tonEditBtn:"Soppi", tonDeleteBtn:"Fey",
+  tonDeleteTitle:"Fey tontine bii ?",
+  tonDeleteText:"Tontine bi, membre yi, tour yi ak fey yu ñu bind dinañu fey ci telefòn bii, ba fàww. Génne copie ci Réglages laata su bëgg nga aar ko.",
+  tonDeleted:"Tontine bi fey nañu ko.",
+  tonStatPot:"Cagnotte ci tour bu nekk", tonStatContribution:"Cotisation membre bu nekk",
+  tonStatMembers:"Membre yi", tonStatRounds:"Tour yu ñu joxe",
+  tonNextBeneficiary:"Ku di jot ginnaaw tour bii : {name}",
+  tonRoundTitle:"Tour {i} ci {n}", tonBeneficiary:"Cagnotte bi ngir {name}", tonBeneficiaryPill:"Ku di jot",
+  tonRoundCurrent:"Tour bi ñu nekk", tonRoundDone:"Joxe nañu ko", tonRoundUpcoming:"Di ñëw",
+  tonProgress:"{paid}/{total} fey nañu · {collected} ñu dajale · des {remaining}",
+  tonPaid:"Fey na", tonUnpaid:"Feyagul", tonLate:"Tard na",
+  tonPaidOn:"Fey na {date}", tonMethodCash:"Espèces",
+  tonPayDate:"Bésu fey bi", tonPayMethod:"Moyen fey bi",
+  tonReceiptPdf:"Reçu PDF", tonReceiptWa:"Résumé WhatsApp",
+  tonHandedOver:"Remise bi am na", tonHandedDate:"Bésu remise bi",
+  tonHandedOn:"Cagnotte bi joxe nañu ko {date}",
+  tonReminderTitle:"Rappel WhatsApp tour bi",
+  tonReminderHint:"Message bu rafet bu ñu waajal ngir groupe bi : montant, bés bu mujj, ku di jot, ku fey ba noppi.",
+  tonReminderSend:"Yónnee ci WhatsApp", tonReminderCopy:"Copier rappel bi",
+  tonReminderCopied:"Rappel bi copier nañu ko. Coller ko ci groupe WhatsApp bi.",
+  tonRoundPdf:"Résumé tour bi ci PDF",
+  tonShowPayments:"Xool fey tour bii",
+  tonMembersViewTitle:"Membre yi",
+  tonMemberContributed:"Cotisé : {amount} ({paid}/{total} tour)",
+  tonMemberReceived:"Jot na cagnotte bi : {amount}",
+  tonMemberWaiting:"Mu ngi xaar — tour {i}",
+  tonMemberNext:"Moom mooy tour bi léegi",
+  tonPosition:"Position {i}",
+  tonPrivacy:"Xibaaru tontine bi ci telefòn bii rekk la nekk. Bokk na ci copie bi (Réglages → Exporter) te « Fey lépp » dina ko fey.",
+  alertsTontine:"Tontine yi — cotisation yu jege",
+  tonAlertText:"Tour {i}/{n} · {unpaid} membre feyaguñu · cagnotte bi ngir {name}",
+  tonAlertLate:"Tard na dale {date}", tonAlertDue:"Laata {date}",
+  qrType_tontine:"Reçu / résumé tontine"
+});
+
+
 /* ---------------- State ---------------- */
 /* "Préparer ma plainte" draft. Kept on this phone only; the identity
    document number is deliberately never persisted (see save()). */
@@ -2740,6 +2993,8 @@ var state = {
   ctTab: "cession", ctEditingId: null, ctDrafts: null,
   contracts: [], rentalProfile: null,
   ctIdentity: {name:"", phone:"", address:"", place:""},
+  /* Sama Tontine: groups + noted payments, on this phone only. */
+  tontines: [], tontineId: null, tontineDraft: null,
   /* QR verification: pasted/scanned payload, memory only. */
   verifyText: "", verifyResult: null
 };
@@ -2763,6 +3018,7 @@ function load(){
         state.demarchesChecks = (d.demarchesChecks && typeof d.demarchesChecks === "object") ? d.demarchesChecks : {};
         state.pinHash = (typeof d.pinHash === "string" && d.pinHash) ? d.pinHash : null;
         state.contracts = ctSanitizeContracts(d.contracts);
+        state.tontines = tnSanitize(d.tontines);
         state.ctEditingId = null;
         state.rentalProfile = (d.rentalProfile && typeof d.rentalProfile === "object")
           ? ctSanitizeDraft("quittance", d.rentalProfile) : null;
@@ -2773,6 +3029,9 @@ function load(){
           });
         }
         state.yobbuRiders = sanitizeRiders(d.yobbuRiders);
+        state.tontines = tnSanitize(d.tontines);
+        state.tontineId = null; state.tontineDraft = null;
+        if(Array.isArray(d.contracts)) state.contracts = ctSanitizeContracts(d.contracts);
         if(d.yobbuOrder && typeof d.yobbuOrder === "object"){
           var yo = d.yobbuOrder;
           ["from","to","pkg","what","pickupDetail","dropDetail","recipientName",
@@ -2838,7 +3097,7 @@ function save(){
       })(),
       /* Contrats: history + rental profile as saved by the user;
          drafts without ID numbers (same rule as the plainte). */
-      contracts: state.contracts, ctTab: state.ctTab,
+      contracts: state.contracts, tontines: state.tontines, ctTab: state.ctTab,
       ctDrafts: ctDraftsForSave(), rentalProfile: state.rentalProfile,
       ctIdentity: state.ctIdentity
     }));
@@ -3006,6 +3265,7 @@ var NAV = [
   {view:"yobbu", icon:"bike", key:"navYobbu"},
   {view:"antiarnaque", icon:"shield", key:"navAnti"},
   {view:"contrats", icon:"contract", key:"navContrats"},
+  {view:"tontine", icon:"tontine", key:"navTontine"},
   {view:"verify", icon:"qr", key:"navVerify"},
   {view:"alerts", icon:"bell", key:"navAlerts"},
   {view:"settings", icon:"gear", key:"navSettings"}
@@ -3018,11 +3278,12 @@ function navActive(view){
   if(view === "yobbu" && (state.view === "yobbu" || state.view === "yobbuRider")) return true;
   if(view === "antiarnaque" && (state.view === "antiarnaque" || state.view === "scam")) return true;
   if(view === "contrats" && state.view === "contrats") return true;
+  if(view === "tontine" && ["tontine","tontineForm","tontineDetail"].indexOf(state.view) !== -1) return true;
   if(view === "verify" && state.view === "verify") return true;
   return state.view === view;
 }
 function renderNav(){
-  var soon = soonProducts().length + soonDocuments().length;
+  var soon = soonProducts().length + soonDocuments().length + tnAlerts().length;
   document.getElementById("sideNav").innerHTML = NAV.map(function(n){
     var badge = (n.view === "alerts" && soon > 0) ? '<span class="nav-badge">'+soon+"</span>" : "";
     return '<button type="button" class="nav-item'+(navActive(n.view)?" active":"")+'" data-nav="'+n.view+'">'+ic(n.icon)+"<span>"+t(n.key)+"</span>"+badge+"</button>";
@@ -3031,7 +3292,7 @@ function renderNav(){
   /* Mobile bottom bar: 5 big targets (Home, Products, Add, Docs,
      More). Démarches, Yobbu, Anti-Arnaque, Alerts and Settings live
      in the "More" sheet so nothing is squeezed into tiny columns. */
-  var moreViews = ["demarches","yobbu","antiarnaque","contrats","verify","alerts","settings"];
+  var moreViews = ["demarches","yobbu","antiarnaque","contrats","tontine","verify","alerts","settings"];
   var moreActive = moreViews.some(function(v){ return navActive(v); });
   document.getElementById("bottomNav").innerHTML =
     NAV.filter(function(n){ return ["dashboard","products","add","documents"].indexOf(n.view) !== -1; })
@@ -3060,12 +3321,13 @@ function renderNav(){
   document.documentElement.lang = state.lang === "wo" ? "wo" : state.lang;
 }
 function showMoreSheet(){
-  var soon = soonProducts().length + soonDocuments().length;
+  var soon = soonProducts().length + soonDocuments().length + tnAlerts().length;
   var items = [
     {view:"demarches", icon:"compass", key:"navDemarches", desc:"moreDem"},
     {view:"yobbu", icon:"bike", key:"navYobbu", desc:"moreYob"},
     {view:"antiarnaque", icon:"shield", key:"navAnti", desc:"moreAnti"},
     {view:"contrats", icon:"contract", key:"navContrats", desc:"moreContrats"},
+    {view:"tontine", icon:"tontine", key:"navTontine", desc:"moreTontine"},
     {view:"verify", icon:"qr", key:"navVerify", desc:"moreVerify"},
     {view:"alerts", icon:"bell", key:"navAlerts", desc:"moreAlerts", badge:soon},
     {view:"settings", icon:"gear", key:"navSettings", desc:"moreSettings"}
@@ -3136,6 +3398,9 @@ function render(){
   else if(v === "antiarnaque") app.innerHTML = viewAnti(), bindAnti();
   else if(v === "scam") app.innerHTML = viewScam(), bindScam();
   else if(v === "contrats") app.innerHTML = viewContrats(), bindContrats();
+  else if(v === "tontine") app.innerHTML = viewTontine(), bindTontine();
+  else if(v === "tontineForm") app.innerHTML = viewTontineForm(), bindTontineForm();
+  else if(v === "tontineDetail") app.innerHTML = viewTontineDetail(), bindTontineDetail();
   else if(v === "verify") app.innerHTML = viewVerify(), bindVerify();
   else if(v === "settings") app.innerHTML = viewSettings(), bindSettings();
   else app.innerHTML = viewDashboard(), bindProductCards();
@@ -3236,6 +3501,14 @@ function bindProductCards(){
   if(anti) anti.addEventListener("click", function(){ go("antiarnaque"); });
   var ct = document.getElementById("dashCtBtn");
   if(ct) ct.addEventListener("click", function(){ go("contrats"); });
+  var ton = document.getElementById("dashTonBtn");
+  if(ton) ton.addEventListener("click", function(){ go("tontine"); });
+  document.querySelectorAll("[data-ton-alert]").forEach(function(el){
+    el.addEventListener("click", function(){
+      state.tontineId = el.getAttribute("data-ton-alert");
+      go("tontineDetail");
+    });
+  });
   var vf = document.getElementById("dashVerifyBtn");
   if(vf) vf.addEventListener("click", function(){ go("verify"); });
   document.querySelectorAll("[data-guide]").forEach(function(el){
@@ -3265,6 +3538,7 @@ function viewDashboard(){
   var active = ps.filter(function(p){ var k = warrantyStatus(p).kind; return k === "active" || k === "soon"; }).length;
   var soon = soonProducts();
   var docSoon = soonDocuments();
+  var tonSoon = tnAlerts();
   var value = ps.reduce(function(sum,p){ return sum + (+p.price || 0); }, 0);
   var html = '<div class="page-head"><div><h1>'+t("dashHello")+"</h1><p>"+t("tagline")+"</p></div>"+
     '<span class="spacer"></span><button type="button" class="btn btn-primary" id="dashAddTop">'+ic("plus")+" "+t("addPurchase")+"</button></div>";
@@ -3275,7 +3549,7 @@ function viewDashboard(){
     '<div class="stat"><div class="sic">'+ic("wallet")+"</div><b style=\"font-size:20px;padding-top:4px\">"+fmtFCFA(value)+"</b><span>"+t("statValue")+"</span></div>"+
   "</section>";
   html += '<h2 class="section-title">'+ic("bell",21)+" "+t("reminders")+"</h2>";
-  if(soon.length || docSoon.length){
+  if(soon.length || docSoon.length || tonSoon.length){
     html += soon.map(function(p){
       var s = warrantyStatus(p);
       var lbl = s.days === 0 ? t("endsToday") : (s.days === 1 ? t("dayLeft") : t("daysLeft",{d:s.days}));
@@ -3285,6 +3559,7 @@ function viewDashboard(){
         '<span class="pill pill-amber">'+lbl+"</span></button>";
     }).join("");
     html += docSoon.map(docAlertRow).join("");
+    html += tonSoon.map(tnAlertRow).join("");
   } else {
     html += '<div class="card" style="display:flex;gap:13px;align-items:center"><span style="color:var(--green)">'+ic("shield",24)+'</span><p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600">'+t("noReminder")+"</p></div>";
   }
@@ -3330,6 +3605,13 @@ function viewDashboard(){
       '<p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600;flex:1;min-width:220px">'+t("ctHomeText")+
         '<br><span class="pill pill-blue" style="margin-top:7px;background:#fff">'+ic("file",13)+" "+t("ctHomePill")+"</span></p>"+
       '<button type="button" class="btn btn-primary" id="dashCtBtn">'+ic("contract")+" "+t("ctHomeBtn")+"</button>"+
+    "</div>";
+  html += '<h2 class="section-title">'+ic("tontine",21)+" "+t("tonHomeTitle")+"</h2>"+
+    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#FFF8E6;border-color:#E8C96A">'+
+      '<span style="color:var(--amber)">'+ic("tontine",28)+"</span>"+
+      '<p style="margin:0;line-height:1.6;color:#5F4300;font-weight:600;flex:1;min-width:220px">'+t("tonHomeText")+
+        '<br><span class="pill pill-amber" style="margin-top:7px;background:#fff">'+ic("users",13)+" "+t("tonHomePill")+"</span></p>"+
+      '<button type="button" class="btn" id="dashTonBtn" style="background:#B7791F;color:#fff;box-shadow:0 8px 18px rgba(183,121,31,.3)">'+ic("tontine")+" "+t("tonHomeBtn")+"</button>"+
     "</div>";
   html += '<h2 class="section-title">'+ic("qr",21)+" "+t("verifyHomeTitle")+"</h2>"+
     '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--green-bg);border-color:#BDE6D5">'+
@@ -3660,14 +3942,16 @@ function viewAlerts(){
       "<span><b>"+esc(p.name)+"</b><span>"+t("warrantyUntil")+" "+fmtDate(p.warrantyEnd)+" · "+esc(p.shop)+"</span></span>"+
       '<span class="pill '+(s.kind==="expired"?"pill-red":(s.kind==="soon"?"pill-amber":"pill-green"))+'">'+lbl+"</span></button>";
   }
+  var tonSoon = tnAlerts();
   var html = '<div class="page-head"><div><h1>'+t("alertsTitle")+"</h1><p>"+t("alertsSub")+"</p></div></div>";
-  if(!ps.length && !docs.length) return html + emptyBlock();
+  if(!ps.length && !docs.length && !tonSoon.length) return html + emptyBlock();
+  if(tonSoon.length) html += '<h2 class="section-title">'+ic("tontine",21)+" "+t("alertsTontine")+"</h2>"+tonSoon.map(tnAlertRow).join("");
   if(docSoon.length) html += '<h2 class="section-title">'+ic("folder",21)+" "+t("alertsDocsSoon")+"</h2>"+docSoon.map(docAlertRow).join("");
   if(docExpired.length) html += '<h2 class="section-title">'+ic("alert",21)+" "+t("alertsDocsExpired")+"</h2>"+docExpired.map(docAlertRow).join("");
   if(soon.length) html += '<h2 class="section-title">'+ic("bell",21)+" "+t("alertsSoon")+"</h2>"+soon.map(function(p){return row(p,"var(--amber)","var(--amber-bg)","clock");}).join("");
   if(active.length) html += '<h2 class="section-title">'+ic("shield",21)+" "+t("alertsActive")+"</h2>"+active.map(function(p){return row(p,"var(--green)","var(--green-bg)","shield");}).join("");
   if(expired.length) html += '<h2 class="section-title">'+ic("alert",21)+" "+t("alertsExpired")+"</h2>"+expired.map(function(p){return row(p,"var(--red)","var(--red-bg)","alert");}).join("");
-  if(!soon.length && !active.length && !expired.length && !docSoon.length && !docExpired.length)
+  if(!soon.length && !active.length && !expired.length && !docSoon.length && !docExpired.length && !tonSoon.length)
     html += '<div class="card"><p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600">'+t("alertsNone")+"</p></div>";
   return html;
 }
@@ -4362,7 +4646,7 @@ function parseProofPayload(text){
       if(m) fields[m[1]] = m[2];
     });
   }
-  var types = ["plainte","cession","dette","quittance","etat","reclamation","document"];
+  var types = ["plainte","cession","dette","quittance","etat","reclamation","document","tontine"];
   if(!/^SP-\d{4}-[A-Z0-9]{6}$/.test(fields.ID || "")) return null;
   if(types.indexOf(fields.TYPE) === -1) return null;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(fields.DATE || "")) return null;
@@ -9257,6 +9541,923 @@ function bindContrats(){
   });
 }
 
+
+/* ---------------- Sama Tontine ----------------
+   Rotating savings group: members contribute a fixed amount each
+   round, one member receives the pot in turn. Sama Preuve keeps
+   the notebook only — money moves directly between members
+   (cash / Wave / Orange Money), never through the app. Rounds are
+   derived from the member order; only payments and handovers are
+   stored, on this phone. */
+var TN_METHODS = ["especes", "wave", "orange"];
+var TN_MAX_MEMBERS = 60;
+
+function tnCleanStr(v, max){
+  return typeof v === "string" ? v.slice(0, max || 200) : "";
+}
+function tnCleanDate(v){
+  return /^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v : "";
+}
+function tnCleanProof(holder){
+  if(!/^SP-\d{4}-[A-Z0-9]{6}$/.test(holder.proofCode || "")){
+    holder.proofCode = ""; holder.proofHash = ""; holder.proofCanon = "";
+  }
+  holder.proofDate = tnCleanDate(holder.proofDate);
+  if(typeof holder.proofHash !== "string") holder.proofHash = "";
+  if(typeof holder.proofCanon !== "string") holder.proofCanon = "";
+  return holder;
+}
+/* Untrusted data (storage / import): keep only known fields. */
+function tnSanitize(list){
+  if(!Array.isArray(list)) return [];
+  return list.filter(function(ton){
+    return ton && typeof ton === "object" && Array.isArray(ton.members);
+  }).slice(0, 50).map(function(ton){
+    var seen = {};
+    var members = ton.members.filter(function(m){
+      return m && typeof m === "object" && tnCleanStr(m.name, 120).trim();
+    }).slice(0, TN_MAX_MEMBERS).map(function(m){
+      var id = safeId(m.id) && !seen[m.id] ? m.id : uid();
+      seen[id] = true;
+      return {id:id, name:tnCleanStr(m.name, 120).trim(),
+        phone:tnCleanStr(m.phone, 40).trim()};
+    });
+    var memberIds = {};
+    members.forEach(function(m){ memberIds[m.id] = true; });
+    var rounds = {};
+    if(ton.rounds && typeof ton.rounds === "object"){
+      Object.keys(ton.rounds).forEach(function(k){
+        var idx = parseInt(k, 10);
+        var r = ton.rounds[k];
+        if(isNaN(idx) || idx < 0 || idx >= members.length || !r ||
+           typeof r !== "object") return;
+        var payments = {};
+        if(r.payments && typeof r.payments === "object"){
+          Object.keys(r.payments).forEach(function(mid){
+            var pay = r.payments[mid];
+            if(!memberIds[mid] || !pay || typeof pay !== "object" || !pay.paid) return;
+            payments[mid] = tnCleanProof({
+              paid:true,
+              date:tnCleanDate(pay.date),
+              method:TN_METHODS.indexOf(pay.method) !== -1 ? pay.method : "especes",
+              proofCode:tnCleanStr(pay.proofCode, 20),
+              proofDate:tnCleanStr(pay.proofDate, 10),
+              proofHash:tnCleanStr(pay.proofHash, 200),
+              proofCanon:tnCleanStr(pay.proofCanon, 500)
+            });
+          });
+        }
+        rounds[String(idx)] = tnCleanProof({
+          payments:payments,
+          handedOver:!!r.handedOver,
+          handedDate:tnCleanDate(r.handedDate),
+          proofCode:tnCleanStr(r.proofCode, 20),
+          proofDate:tnCleanStr(r.proofDate, 10),
+          proofHash:tnCleanStr(r.proofHash, 200),
+          proofCanon:tnCleanStr(r.proofCanon, 500)
+        });
+      });
+    }
+    var amount = Math.round(+ton.amount) || 0;
+    return {
+      id: safeId(ton.id) ? ton.id : uid(),
+      name: tnCleanStr(ton.name, 160).trim(),
+      amount: amount > 0 ? amount : 0,
+      freq: ["weekly","monthly","custom"].indexOf(ton.freq) !== -1 ? ton.freq : "monthly",
+      freqDays: Math.min(365, Math.max(1, parseInt(ton.freqDays, 10) || 15)),
+      startDate: tnCleanDate(ton.startDate),
+      organizer: tnCleanStr(ton.organizer, 120).trim(),
+      members: members,
+      rounds: rounds,
+      createdAt: typeof ton.createdAt === "number" ? ton.createdAt : Date.now(),
+      updatedAt: typeof ton.updatedAt === "number" ? ton.updatedAt : Date.now()
+    };
+  }).filter(function(ton){
+    return ton.name && ton.amount > 0 && ton.startDate && ton.members.length >= 2;
+  });
+}
+function tnById(id){
+  return (state.tontines || []).filter(function(ton){ return ton.id === id; })[0] || null;
+}
+function tnPot(ton){ return ton.amount * ton.members.length; }
+function tnFreqLabel(ton){
+  if(ton.freq === "weekly") return t("tonFreqWeekly");
+  if(ton.freq === "custom") return t("tonFreqCustom", {d:ton.freqDays});
+  return t("tonFreqMonthly");
+}
+function tnAddDays(iso, days){
+  var d = parseDate(iso); if(!d) return iso;
+  d.setDate(d.getDate() + days);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+    "-" + String(d.getDate()).padStart(2, "0");
+}
+function tnAddMonths(iso, months){
+  var d = parseDate(iso); if(!d) return iso;
+  var day = d.getDate();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + months);
+  var last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  d.setDate(Math.min(day, last));
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+    "-" + String(d.getDate()).padStart(2, "0");
+}
+function tnDueDate(ton, idx){
+  if(ton.freq === "weekly") return tnAddDays(ton.startDate, idx * 7);
+  if(ton.freq === "custom") return tnAddDays(ton.startDate, idx * ton.freqDays);
+  return tnAddMonths(ton.startDate, idx);
+}
+function tnRound(ton, idx){
+  var key = String(idx);
+  if(!ton.rounds[key])
+    ton.rounds[key] = {payments:{}, handedOver:false, handedDate:"",
+      proofCode:"", proofDate:"", proofHash:"", proofCanon:""};
+  return ton.rounds[key];
+}
+function tnRoundStats(ton, idx){
+  var round = ton.rounds[String(idx)] || {payments:{}, handedOver:false};
+  var paid = ton.members.filter(function(m){
+    var pay = round.payments[m.id];
+    return pay && pay.paid;
+  }).length;
+  return {
+    paid:paid, total:ton.members.length, unpaid:ton.members.length - paid,
+    collected:paid * ton.amount, remaining:(ton.members.length - paid) * ton.amount,
+    handedOver:!!round.handedOver, due:tnDueDate(ton, idx),
+    beneficiary:ton.members[idx] || null
+  };
+}
+function tnCurrentIndex(ton){
+  for(var i = 0; i < ton.members.length; i++){
+    var r = ton.rounds[String(i)];
+    if(!r || !r.handedOver) return i;
+  }
+  return -1;
+}
+function tnHasPayments(ton){
+  return Object.keys(ton.rounds).some(function(k){
+    var r = ton.rounds[k];
+    return r && (r.handedOver || Object.keys(r.payments || {}).length > 0);
+  });
+}
+/* Alerts: current round with unpaid members, due within 7 days
+   or already overdue. */
+function tnAlerts(){
+  var out = [];
+  (state.tontines || []).forEach(function(ton){
+    var idx = tnCurrentIndex(ton);
+    if(idx < 0) return;
+    var stats = tnRoundStats(ton, idx);
+    if(stats.unpaid <= 0) return;
+    var days = daysUntil(stats.due);
+    if(days === null || days > 7) return;
+    out.push({ton:ton, idx:idx, due:stats.due, days:days,
+      unpaid:stats.unpaid, beneficiary:stats.beneficiary});
+  });
+  return out.sort(function(a, b){ return a.due < b.due ? -1 : 1; });
+}
+function tnAlertRow(a){
+  var late = a.days < 0;
+  return '<button type="button" class="alert-row" data-ton-alert="'+esc(a.ton.id)+'">'+
+    '<span class="aic" style="background:var(--amber-bg);color:var(--amber)">'+ic("tontine",21)+"</span>"+
+    "<span><b>"+esc(a.ton.name)+"</b><span>"+
+      t("tonAlertText", {i:a.idx + 1, n:a.ton.members.length, unpaid:a.unpaid,
+        name:esc(a.beneficiary ? a.beneficiary.name : "—")})+
+      " · "+fmtFCFA(a.ton.amount)+"</span></span>"+
+    '<span class="pill '+(late ? "pill-red" : "pill-amber")+'">'+
+      (late ? t("tonAlertLate", {date:fmtDate(a.due)})
+            : t("tonAlertDue", {date:fmtDate(a.due)}))+"</span></button>";
+}
+function tnMethodFr(method){
+  return {especes:"en espèces", wave:"par Wave", orange:"par Orange Money"}[method] ||
+    "en espèces";
+}
+function tnMethodLabel(method){
+  return method === "wave" ? "Wave"
+    : method === "orange" ? "Orange Money" : t("tonMethodCash");
+}
+
+/* ---- WhatsApp reminder (polite French, ready for the group) ---- */
+function tnReminderText(ton, idx){
+  var stats = tnRoundStats(ton, idx);
+  var round = ton.rounds[String(idx)] || {payments:{}};
+  var paidNames = [], waitingNames = [];
+  ton.members.forEach(function(m){
+    var pay = round.payments[m.id];
+    if(pay && pay.paid) paidNames.push(m.name); else waitingNames.push(m.name);
+  });
+  var lines = [
+    "Bonjour à toutes et à tous,",
+    "",
+    "Petit rappel pour notre tontine « " + ton.name + " » : la cotisation de " +
+      fmtAmountPlain(ton.amount) + " du tour " + (idx + 1) + "/" +
+      ton.members.length + " est à verser au plus tard le " +
+      fmtDateFr(stats.due) + ".",
+    "Ce tour-ci, la cagnotte de " + fmtAmountPlain(tnPot(ton)) + " revient à " +
+      (stats.beneficiary ? stats.beneficiary.name : "—") + "."
+  ];
+  if(paidNames.length) lines.push("Déjà payé : " + paidNames.join(", ") + ".");
+  if(waitingNames.length)
+    lines.push("En attente : " + waitingNames.join(", ") + ".");
+  else
+    lines.push("Tout le monde a payé, merci à toutes et à tous !");
+  lines.push("Merci de payer en espèces, par Wave ou Orange Money" +
+    (ton.organizer ? " auprès de " + ton.organizer : "") +
+    ", puis de confirmer ici.");
+  lines.push("", "Merci à toutes et à tous !",
+    "— Rappel préparé avec Sama Preuve (samapreuve.com).");
+  return lines.join("\n");
+}
+
+/* ---- QR proof metas + French documents ---- */
+function tnReceiptProofMeta(ton, idx, member, pay){
+  ensureProofCode(pay);
+  var beneficiary = ton.members[idx];
+  return {type:"tontine", date:pay.date || pay.proofDate, a:member.name,
+    b:beneficiary ? beneficiary.name : ton.organizer, amount:ton.amount,
+    ref:["tontine " + ton.name, "tour " + (idx + 1) + "/" + ton.members.length,
+      "paiement " + tnMethodFr(pay.method)].join(" · ")};
+}
+function tnRoundProofMeta(ton, idx){
+  var round = tnRound(ton, idx);
+  ensureProofCode(round);
+  var stats = tnRoundStats(ton, idx);
+  return {type:"tontine", date:round.handedDate || stats.due,
+    a:stats.beneficiary ? stats.beneficiary.name : "", b:ton.organizer,
+    amount:stats.collected,
+    ref:["tontine " + ton.name, "tour " + (idx + 1) + "/" + ton.members.length,
+      stats.paid + "/" + stats.total + " cotisations payées",
+      round.handedOver ? "cagnotte remise" : "cagnotte non encore remise"]
+      .join(" · ")};
+}
+function tnReceiptLetter(ton, idx, member, pay){
+  ensureProofCode(pay);
+  var beneficiary = ton.members[idx];
+  var lines = ["REÇU DE COTISATION — TONTINE", ""];
+  lines.push("Tontine : " + ton.name);
+  if(ton.organizer) lines.push("Organisateur / organisatrice : " + ton.organizer);
+  lines.push("");
+  lines.push("Je soussigné(e), " + (ton.organizer || "[nom de l’organisateur]") +
+    ", reconnais avoir reçu de " + member.name + " la somme de " +
+    ctAmountFr(ton.amount) + ", payée " + tnMethodFr(pay.method) +
+    (pay.date ? " le " + fmtDateFr(pay.date) : "") + ",");
+  lines.push("");
+  lines.push("en paiement de sa cotisation du tour " + (idx + 1) + " sur " +
+    ton.members.length + " (date limite : " + fmtDateFr(tnDueDate(ton, idx)) +
+    "), dont la cagnotte de " + fmtAmountPlain(tnPot(ton)) + " revient à " +
+    (beneficiary ? beneficiary.name : "—") + ".");
+  lines.push("");
+  lines.push("En foi de quoi, je délivre le présent reçu pour servir et valoir ce que de droit.");
+  lines.push("");
+  lines.push("Fait le " + fmtDateFr(pay.date || todayISO()) + ".");
+  lines.push("");
+  lines.push("Signature de l’organisateur / organisatrice :");
+  lines.push("");
+  lines.push("");
+  lines.push(ton.organizer || "[nom complet]");
+  lines.push("");
+  lines.push("— Reçu préparé avec Sama Preuve (samapreuve.com). Sama Preuve tient le cahier de la tontine ; l’argent circule directement entre les membres.");
+  lines.push("Preuve QR : " + pay.proofCode +
+    " — scannez le QR du PDF pour vérifier les données originales.");
+  return lines.join("\n");
+}
+function tnReceiptSummary(ton, idx, member, pay){
+  ensureProofCode(pay);
+  var beneficiary = ton.members[idx];
+  return ["REÇU DE COTISATION — TONTINE « " + ton.name + " »", "",
+    member.name + " a payé " + fmtAmountPlain(ton.amount) + " " +
+      tnMethodFr(pay.method) +
+      (pay.date ? " le " + fmtDateFr(pay.date) : "") + ".",
+    "Tour " + (idx + 1) + "/" + ton.members.length +
+      " — cagnotte pour " + (beneficiary ? beneficiary.name : "—") + ".",
+    "", "Preuve QR : " + pay.proofCode +
+      " (reçu PDF avec QR disponible dans Sama Preuve).",
+    "Merci !"].join("\n");
+}
+function tnRoundLetter(ton, idx){
+  var round = tnRound(ton, idx);
+  ensureProofCode(round);
+  var stats = tnRoundStats(ton, idx);
+  var lines = ["RÉSUMÉ DE TOUR — TONTINE", ""];
+  lines.push("Tontine : " + ton.name);
+  if(ton.organizer) lines.push("Organisateur / organisatrice : " + ton.organizer);
+  lines.push("Tour " + (idx + 1) + " sur " + ton.members.length +
+    " — date limite de cotisation : " + fmtDateFr(stats.due));
+  lines.push("Bénéficiaire de la cagnotte : " +
+    (stats.beneficiary ? stats.beneficiary.name : "—"));
+  lines.push("Cotisation par membre : " + fmtAmountPlain(ton.amount) +
+    " · Cagnotte totale : " + fmtAmountPlain(tnPot(ton)));
+  lines.push("");
+  lines.push("COTISATIONS");
+  ton.members.forEach(function(m, i){
+    var pay = round.payments[m.id];
+    lines.push("- " + (i + 1) + ". " + m.name + " : " +
+      (pay && pay.paid
+        ? "payé " + fmtAmountPlain(ton.amount) + " " + tnMethodFr(pay.method) +
+          (pay.date ? " le " + fmtDateFr(pay.date) : "")
+        : "NON PAYÉ"));
+  });
+  lines.push("");
+  lines.push("Total collecté : " + fmtAmountPlain(stats.collected) +
+    " (" + stats.paid + "/" + stats.total + " membres)" +
+    (stats.remaining > 0
+      ? " — reste à collecter : " + fmtAmountPlain(stats.remaining) + "." : "."));
+  lines.push(round.handedOver
+    ? "Remise de la cagnotte : effectuée" +
+      (round.handedDate ? " le " + fmtDateFr(round.handedDate) : "") + "."
+    : "Remise de la cagnotte : pas encore effectuée.");
+  lines.push("");
+  lines.push("Signature du bénéficiaire (reçu la cagnotte) :");
+  lines.push("");
+  lines.push("");
+  lines.push(stats.beneficiary ? stats.beneficiary.name : "[nom du bénéficiaire]");
+  lines.push("");
+  lines.push("Signature de l’organisateur / organisatrice :");
+  lines.push("");
+  lines.push("");
+  lines.push(ton.organizer || "[nom complet]");
+  lines.push("");
+  lines.push("— Résumé préparé avec Sama Preuve (samapreuve.com). Sama Preuve tient le cahier de la tontine ; l’argent circule directement entre les membres.");
+  lines.push("Preuve QR : " + round.proofCode +
+    " — scannez le QR du PDF pour vérifier les données originales.");
+  return lines.join("\n");
+}
+
+/* ---- Views ---- */
+function tnHeroHtml(){
+  return '<section class="ton-hero">'+
+    '<span class="hero-eyebrow">'+ic("tontine",15)+" "+t("tonEyebrow")+"</span>"+
+    "<h1>"+t("tonTitle")+"</h1><p>"+t("tonSub")+"</p>"+
+    '<div class="pills"><span class="pill">'+ic("users",13)+" "+t("tonHomePill")+"</span></div>"+
+  "</section>";
+}
+function viewTontine(){
+  var html = tnHeroHtml()+
+    '<section class="card yob-section"><p class="plainte-note" style="margin-bottom:14px">'+
+      t("tonHonest")+"</p>"+
+    '<p class="plainte-price" style="margin-bottom:16px">'+t("tonPriceNote")+"</p>"+
+    '<button type="button" class="btn btn-primary" id="tonNewBtn">'+ic("plus")+" "+
+      t("tonNewBtn")+"</button></section>";
+  if(!state.tontines.length){
+    html += '<div class="empty"><div class="eic">'+ic("tontine",30)+"</div>"+
+      "<h3>"+t("tonEmptyTitle")+"</h3><p>"+t("tonEmptyText")+"</p>"+
+      '<div class="cta"><button type="button" class="btn btn-primary" id="tonNewBtn2">'+
+        ic("plus")+" "+t("tonNewBtn")+"</button></div></div>";
+    return html;
+  }
+  html += '<h2 class="section-title">'+ic("tontine",21)+" "+t("tonListTitle")+
+    " ("+state.tontines.length+")</h2>"+
+    '<div class="ton-grid">'+state.tontines.map(function(ton){
+      var idx = tnCurrentIndex(ton);
+      var done = ton.members.filter(function(m, i){ var r = ton.rounds[String(i)]; return r && r.handedOver; }).length;
+      var pct = Math.round(done / ton.members.length * 100);
+      var current = idx < 0
+        ? '<span class="pill pill-green">'+ic("check",13)+" "+t("tonFinished")+"</span>"
+        : "<b>"+t("tonCurrentRound", {i:idx + 1, n:ton.members.length,
+            name:esc(ton.members[idx].name)})+"</b><br>"+
+          t("tonDueOn", {date:fmtDate(tnDueDate(ton, idx))});
+      return '<button type="button" class="ton-card" data-ton-open="'+esc(ton.id)+'">'+
+        "<h3>"+esc(ton.name)+"</h3>"+
+        '<span class="meta">'+
+          t("tonPerRound", {amount:fmtFCFA(ton.amount)})+" · "+
+          t("tonMembersCount", {n:ton.members.length})+" · "+tnFreqLabel(ton)+"<br>"+
+          t("tonPot", {amount:fmtFCFA(tnPot(ton))})+"<br>"+current+
+        "</span>"+
+        '<span class="ton-progress" aria-hidden="true"><i style="width:'+pct+'%"></i></span>'+
+        '<span class="meta">'+t("tonStatRounds")+" : "+done+" / "+ton.members.length+"</span>"+
+      "</button>";
+    }).join("")+"</div>";
+  return html;
+}
+function tnNewDraft(){
+  return {id:null, name:"", amount:"", freq:"monthly", freqDays:"15",
+    startDate:todayISO(), organizer:(state.ctIdentity && state.ctIdentity.name) || "",
+    members:[{id:uid(), name:"", phone:""}, {id:uid(), name:"", phone:""},
+             {id:uid(), name:"", phone:""}]};
+}
+function viewTontineForm(){
+  var d = state.tontineDraft || tnNewDraft();
+  state.tontineDraft = d;
+  var editing = d.id ? tnById(d.id) : null;
+  var html = '<button type="button" class="back-btn" id="tonBackBtn">'+ic("back",17)+" "+
+      t(editing ? "tonBack" : "tonBack")+"</button>"+
+    '<div class="page-head"><div><h1>'+
+      t(editing ? "tonFormEdit" : "tonFormNew")+"</h1></div></div>"+
+    '<section class="card yob-section">'+
+    (editing && tnHasPayments(editing)
+      ? '<p class="plainte-note">'+t("tonEditWarn")+"</p>" : "")+
+    '<div class="field"><label for="tonName">'+t("tonName")+"</label>"+
+      '<input id="tonName" type="text" value="'+esc(d.name)+'" placeholder="'+
+      esc(t("tonNamePh"))+'"></div>'+
+    '<div class="grid2">'+
+      '<div class="field"><label for="tonAmount">'+t("tonAmount")+"</label>"+
+        '<input id="tonAmount" type="number" inputmode="numeric" min="0" value="'+
+        esc(d.amount)+'" placeholder="Ex. 10000"></div>'+
+      '<div class="field"><label for="tonFreq">'+t("tonFreq")+"</label>"+
+        '<select id="tonFreq">'+
+          [["weekly", t("tonFreqWeekly")], ["monthly", t("tonFreqMonthly")],
+           ["custom", t("tonFreqCustom", {d:"…"})]].map(function(o){
+            return '<option value="'+o[0]+'"'+(d.freq === o[0] ? " selected" : "")+
+              ">"+esc(o[1])+"</option>";
+          }).join("")+"</select></div>"+
+    "</div>"+
+    (d.freq === "custom"
+      ? '<div class="field"><label for="tonFreqDays">'+t("tonFreqDays")+"</label>"+
+          '<input id="tonFreqDays" type="number" inputmode="numeric" min="1" max="365" value="'+
+          esc(d.freqDays)+'" placeholder="Ex. 15"></div>'
+      : "")+
+    '<div class="grid2">'+
+      '<div class="field"><label for="tonStart">'+t("tonStartDate")+"</label>"+
+        '<input id="tonStart" type="date" value="'+esc(d.startDate)+'">'+
+        '<p class="hint">'+t("tonStartHint")+"</p></div>"+
+      '<div class="field"><label for="tonOrganizer">'+t("tonOrganizer")+"</label>"+
+        '<input id="tonOrganizer" type="text" autocomplete="name" value="'+
+        esc(d.organizer)+'" placeholder="'+esc(t("tonOrganizerPh"))+'"></div>'+
+    "</div>"+
+    '<h3 class="plainte-h">'+ic("users",18)+" "+t("tonMembersTitle")+"</h3>"+
+    '<p class="sub" style="margin-bottom:14px">'+t("tonMembersHint")+"</p>"+
+    d.members.map(function(m, i){
+      return '<div class="ton-member-row"><span class="pos">'+(i + 1)+"</span>"+
+        '<input type="text" data-ton-member-name="'+i+'" value="'+esc(m.name)+
+          '" placeholder="'+esc(t("tonMemberNamePh"))+'" aria-label="'+
+          esc(t("tonMemberNamePh"))+" "+(i + 1)+'">'+
+        '<input type="tel" class="ton-phone" data-ton-member-phone="'+i+'" value="'+
+          esc(m.phone)+'" placeholder="'+esc(t("tonMemberPhonePh"))+'" aria-label="'+
+          esc(t("tonMemberPhonePh"))+" "+(i + 1)+'">'+
+        '<span class="ton-mini-btns">'+
+          '<button type="button" data-ton-up="'+i+'" aria-label="'+esc(t("tonMoveUp"))+'"'+
+            (i === 0 ? " disabled" : "")+">↑</button>"+
+          '<button type="button" data-ton-down="'+i+'" aria-label="'+esc(t("tonMoveDown"))+'"'+
+            (i === d.members.length - 1 ? " disabled" : "")+">↓</button>"+
+          '<button type="button" data-ton-remove="'+i+'" aria-label="'+
+            esc(t("tonRemoveMember"))+'">'+ic("trash",15)+"</button>"+
+        "</span></div>";
+    }).join("")+
+    '<div class="ct-actions">'+
+      '<button type="button" class="btn btn-ghost" id="tonAddMemberBtn">'+ic("plus")+" "+
+        t("tonAddMember")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="tonShuffleBtn">'+ic("refresh")+" "+
+        t("tonShuffle")+"</button>"+
+    "</div>"+
+    '<p id="tonFormError" role="status" style="color:var(--red);font-weight:800;margin:14px 0 0"></p>'+
+    '<div class="ct-actions">'+
+      '<button type="button" class="btn btn-primary" id="tonSaveBtn">'+ic("check")+" "+
+        t("tonSave")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="tonCancelBtn">'+t("cancel")+"</button>"+
+    "</div></section>";
+  return html;
+}
+function tnRoundHtml(ton, idx, isCurrent){
+  var round = tnRound(ton, idx);
+  var stats = tnRoundStats(ton, idx);
+  var today = todayISO();
+  var roundLate = !stats.handedOver && stats.due < today && stats.unpaid > 0;
+  var statusPill = stats.handedOver
+    ? '<span class="pill pill-green">'+ic("check",13)+" "+t("tonRoundDone")+"</span>"
+    : isCurrent
+      ? '<span class="pill pill-amber">'+t("tonRoundCurrent")+"</span>"
+      : '<span class="pill pill-grey">'+t("tonRoundUpcoming")+"</span>";
+  var pct = stats.total ? Math.round(stats.paid / stats.total * 100) : 0;
+  var inner =
+    "<h3>"+t("tonRoundTitle", {i:idx + 1, n:ton.members.length})+" — "+
+      t("tonBeneficiary", {name:esc(stats.beneficiary ? stats.beneficiary.name : "—")})+
+      " "+statusPill+
+      (roundLate ? ' <span class="pill pill-red">'+ic("alert",13)+" "+t("tonLate")+"</span>" : "")+
+    "</h3>"+
+    '<p class="meta">'+t("tonDueOn", {date:fmtDate(stats.due)})+" · "+
+      t("tonPot", {amount:fmtFCFA(tnPot(ton))})+"<br>"+
+      t("tonProgress", {paid:stats.paid, total:stats.total,
+        collected:fmtFCFA(stats.collected), remaining:fmtFCFA(stats.remaining)})+
+      (stats.handedOver && round.handedDate
+        ? "<br><b>"+t("tonHandedOn", {date:fmtDate(round.handedDate)})+"</b>" : "")+
+    "</p>"+
+    '<div class="ton-progress" aria-hidden="true"><i style="width:'+pct+'%"></i></div>'+
+    ton.members.map(function(m){
+      var pay = round.payments[m.id];
+      var paid = !!(pay && pay.paid);
+      var late = !paid && !stats.handedOver && stats.due < today;
+      var paidLate = paid && pay.date && pay.date > stats.due;
+      return '<div class="ton-pay-row'+(late ? " late" : "")+'">'+
+        '<input type="checkbox" data-ton-pay="'+idx+":"+esc(m.id)+'"'+
+          (paid ? " checked" : "")+' aria-label="'+esc(m.name)+" — "+esc(t("tonPaid"))+'">'+
+        '<span class="who"><b>'+esc(m.name)+
+          (stats.beneficiary && m.id === stats.beneficiary.id
+            ? ' <span class="pill pill-amber">'+t("tonBeneficiaryPill")+"</span>" : "")+
+          "</b><span>"+
+          (paid
+            ? t("tonPaidOn", {date:pay.date ? fmtDate(pay.date) : "—"})+" · "+
+              tnMethodLabel(pay.method)+
+              (paidLate ? " · "+t("tonLate") : "")
+            : late ? t("tonLate")+" · "+t("tonUnpaid") : t("tonUnpaid"))+
+          "</span></span>"+
+        (paid
+          ? '<span class="ton-pay-fields">'+
+              '<input type="date" data-ton-pay-date="'+idx+":"+esc(m.id)+'" value="'+
+                esc(pay.date || today)+'" aria-label="'+esc(t("tonPayDate"))+'">'+
+              '<select data-ton-pay-method="'+idx+":"+esc(m.id)+'" aria-label="'+
+                esc(t("tonPayMethod"))+'">'+
+                TN_METHODS.map(function(method){
+                  return '<option value="'+method+'"'+
+                    (pay.method === method ? " selected" : "")+">"+
+                    esc(tnMethodLabel(method))+"</option>";
+                }).join("")+"</select></span>"+
+            '<span class="ton-pay-actions">'+
+              '<button type="button" class="btn btn-ghost btn-sm" data-ton-receipt="'+
+                idx+":"+esc(m.id)+'">'+ic("download",15)+" "+t("tonReceiptPdf")+"</button>"+
+              '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener noreferrer" href="'+
+                esc(waLink(normPhone(m.phone), tnReceiptSummary(ton, idx, m, pay)))+'">'+
+                ic("chat",15)+" "+t("tonReceiptWa")+"</a>"+
+            "</span>"
+          : "<span></span><span></span>")+
+      "</div>";
+    }).join("")+
+    '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px">'+
+      '<label class="toggle" style="padding:0"><input type="checkbox" data-ton-handed="'+idx+'" aria-label="'+esc(t("tonHandedOver"))+'"'+
+        (stats.handedOver ? " checked" : "")+"> "+t("tonHandedOver")+"</label>"+
+      (stats.handedOver
+        ? '<span class="ton-pay-fields"><input type="date" data-ton-handed-date="'+idx+
+            '" value="'+esc(round.handedDate || today)+'" aria-label="'+
+            esc(t("tonHandedDate"))+'"></span>'
+        : "")+
+      '<button type="button" class="btn btn-ghost btn-sm" data-ton-round-pdf="'+idx+'">'+
+        ic("download",15)+" "+t("tonRoundPdf")+"</button>"+
+    "</div>"+
+    '<h4 style="margin:18px 0 6px;font-size:15.5px;color:var(--blue-dark)">'+
+      ic("chat",16)+" "+t("tonReminderTitle")+"</h4>"+
+    '<p class="meta" style="margin-bottom:10px">'+t("tonReminderHint")+"</p>"+
+    '<textarea class="msg-preview" id="tonReminder-'+idx+'" style="min-height:180px" aria-label="'+
+      esc(t("tonReminderTitle"))+'">'+esc(tnReminderText(ton, idx))+"</textarea>"+
+    '<div class="ct-actions">'+
+      '<a class="btn btn-wa" target="_blank" rel="noopener noreferrer" data-ton-reminder-wa="'+idx+
+        '" href="'+esc(waLink(null, tnReminderText(ton, idx)))+'">'+ic("chat")+" "+
+        t("tonReminderSend")+"</a>"+
+      '<button type="button" class="btn btn-ghost" data-ton-reminder-copy="'+idx+'">'+
+        ic("file")+" "+t("tonReminderCopy")+"</button>"+
+    "</div>";
+  if(isCurrent)
+    return '<section class="ton-round current" id="ton-current">'+inner+"</section>";
+  return '<section class="ton-round'+(stats.handedOver ? " done" : "")+'">'+
+    '<details class="ton-details" style="margin-top:0"><summary>'+
+      t("tonRoundTitle", {i:idx + 1, n:ton.members.length})+" — "+
+      t("tonBeneficiary", {name:esc(stats.beneficiary ? stats.beneficiary.name : "—")})+
+      " · "+stats.paid+"/"+stats.total+" "+t("tonPaid").toLowerCase()+
+      (stats.handedOver ? " · "+t("tonRoundDone") : "")+
+      " — "+t("tonShowPayments")+"</summary>"+
+    '<div style="margin-top:12px">'+inner+"</div></details></section>";
+}
+function viewTontineDetail(){
+  var ton = tnById(state.tontineId);
+  if(!ton) return viewTontine();
+  var idx = tnCurrentIndex(ton);
+  var doneCount = ton.members.filter(function(m, i){
+    var r = ton.rounds[String(i)];
+    return r && r.handedOver;
+  }).length;
+  var html = '<button type="button" class="back-btn" id="tonBackBtn">'+ic("back",17)+" "+
+      t("tonBack")+"</button>"+
+    '<section class="ton-hero">'+
+      '<span class="hero-eyebrow">'+ic("tontine",15)+" "+t("tonEyebrow")+"</span>"+
+      "<h1>"+esc(ton.name)+"</h1>"+
+      "<p>"+t("tonPerRound", {amount:fmtFCFA(ton.amount)})+" · "+
+        t("tonMembersCount", {n:ton.members.length})+" · "+tnFreqLabel(ton)+
+        (ton.organizer ? " · "+esc(ton.organizer) : "")+"</p>"+
+      '<div class="pills"><span class="pill">'+ic("wallet",13)+" "+
+        t("tonPot", {amount:fmtFCFA(tnPot(ton))})+"</span>"+
+        (idx < 0
+          ? '<span class="pill">'+ic("check",13)+" "+t("tonFinished")+"</span>"
+          : '<span class="pill">'+ic("clock",13)+" "+
+            t("tonCurrentRound", {i:idx + 1, n:ton.members.length,
+              name:esc(ton.members[idx].name)})+"</span>")+
+      "</div></section>"+
+    '<p class="plainte-note">'+t("tonHonest")+"</p>"+
+    '<section class="ton-stats">'+
+      '<div class="stat"><div class="sic">'+ic("wallet")+"</div><b style=\"font-size:20px;padding-top:4px\">"+
+        fmtFCFA(tnPot(ton))+"</b><span>"+t("tonStatPot")+"</span></div>"+
+      '<div class="stat"><div class="sic">'+ic("receipt")+"</div><b style=\"font-size:20px;padding-top:4px\">"+
+        fmtFCFA(ton.amount)+"</b><span>"+t("tonStatContribution")+"</span></div>"+
+      '<div class="stat"><div class="sic">'+ic("users")+"</div><b>"+ton.members.length+
+        "</b><span>"+t("tonStatMembers")+"</span></div>"+
+      '<div class="stat"><div class="sic">'+ic("check")+"</div><b>"+doneCount+" / "+
+        ton.members.length+"</b><span>"+t("tonStatRounds")+"</span></div>"+
+    "</section>"+
+    '<div class="ct-actions" style="margin:0 0 20px">'+
+      '<button type="button" class="btn btn-ghost" id="tonEditBtn">'+ic("edit")+" "+
+        t("tonEditBtn")+"</button>"+
+      '<button type="button" class="btn btn-danger" id="tonDeleteBtn">'+ic("trash")+" "+
+        t("tonDeleteBtn")+"</button>"+
+    "</div>";
+  if(idx >= 0){
+    html += tnRoundHtml(ton, idx, true);
+    if(idx + 1 < ton.members.length)
+      html += '<p class="ct-balance">'+ic("tontine",16)+" "+
+        t("tonNextBeneficiary", {name:esc(ton.members[idx + 1].name)})+
+        " ("+t("tonDueOn", {date:fmtDate(tnDueDate(ton, idx + 1))}).toLowerCase()+")</p>";
+  } else {
+    html += '<div class="card" style="display:flex;gap:13px;align-items:center;margin-bottom:18px">'+
+      '<span style="color:var(--green)">'+ic("check",26)+'</span>'+
+      '<p style="margin:0;line-height:1.6;font-weight:700">'+t("tonFinished")+"</p></div>";
+  }
+  html += '<h2 class="section-title">'+ic("users",21)+" "+t("tonMembersViewTitle")+"</h2>"+
+    ton.members.map(function(m, i){
+      var paidCount = 0;
+      ton.members.forEach(function(_, rIdx){
+        var r = ton.rounds[String(rIdx)];
+        if(r && r.payments[m.id] && r.payments[m.id].paid) paidCount++;
+      });
+      var own = ton.rounds[String(i)];
+      var received = !!(own && own.handedOver);
+      var status = received
+        ? '<span class="pill pill-green">'+ic("check",13)+" "+
+            t("tonMemberReceived", {amount:fmtFCFA(tnPot(ton))})+"</span>"
+        : i === idx
+          ? '<span class="pill pill-amber">'+t("tonMemberNext")+"</span>"
+          : '<span class="pill pill-grey">'+t("tonMemberWaiting", {i:i + 1})+"</span>";
+      return '<div class="ton-member-card"><span class="pos">'+(i + 1)+"</span>"+
+        '<span class="main"><b>'+esc(m.name)+"</b><span>"+
+          t("tonPosition", {i:i + 1})+" · "+
+          t("tonMemberContributed", {amount:fmtFCFA(paidCount * ton.amount),
+            paid:paidCount, total:ton.members.length})+
+          (m.phone ? " · "+esc(m.phone) : "")+
+        "</span></span>"+status+"</div>";
+    }).join("");
+  var others = ton.members.map(function(_, i){ return i; })
+    .filter(function(i){ return i !== idx; });
+  if(others.length){
+    html += '<h2 class="section-title">'+ic("calendar",21)+" "+
+      t("tonRoundTitle", {i:"…", n:ton.members.length})+"</h2>"+
+      others.map(function(i){ return tnRoundHtml(ton, i, false); }).join("");
+  }
+  html += '<p class="hint" style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:16px 0 0">'+
+    t("tonPrivacy")+" "+t("tonPriceNote").replace(/<[^>]+>/g, "")+"</p>";
+  return html;
+}
+
+/* ---- Behaviour ---- */
+function bindTontine(){
+  document.querySelectorAll("[data-ton-open]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.tontineId = b.getAttribute("data-ton-open");
+      go("tontineDetail");
+    });
+  });
+  ["tonNewBtn", "tonNewBtn2"].forEach(function(id){
+    var btn = document.getElementById(id);
+    if(btn) btn.addEventListener("click", function(){
+      state.tontineDraft = tnNewDraft();
+      go("tontineForm");
+    });
+  });
+}
+function bindTontineForm(){
+  var d = state.tontineDraft;
+  if(!d) return;
+  function syncText(id, key){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener("input", function(){ d[key] = el.value; });
+  }
+  syncText("tonName", "name");
+  syncText("tonAmount", "amount");
+  syncText("tonFreqDays", "freqDays");
+  syncText("tonStart", "startDate");
+  syncText("tonOrganizer", "organizer");
+  var freq = document.getElementById("tonFreq");
+  if(freq) freq.addEventListener("change", function(){
+    d.freq = freq.value; render();
+  });
+  document.querySelectorAll("[data-ton-member-name]").forEach(function(el){
+    el.addEventListener("input", function(){
+      d.members[+el.getAttribute("data-ton-member-name")].name = el.value;
+    });
+  });
+  document.querySelectorAll("[data-ton-member-phone]").forEach(function(el){
+    el.addEventListener("input", function(){
+      d.members[+el.getAttribute("data-ton-member-phone")].phone = el.value;
+    });
+  });
+  function swap(i, j){
+    var tmp = d.members[i]; d.members[i] = d.members[j]; d.members[j] = tmp;
+    render();
+  }
+  document.querySelectorAll("[data-ton-up]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = +b.getAttribute("data-ton-up");
+      if(i > 0) swap(i, i - 1);
+    });
+  });
+  document.querySelectorAll("[data-ton-down]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = +b.getAttribute("data-ton-down");
+      if(i < d.members.length - 1) swap(i, i + 1);
+    });
+  });
+  document.querySelectorAll("[data-ton-remove]").forEach(function(b){
+    b.addEventListener("click", function(){
+      d.members.splice(+b.getAttribute("data-ton-remove"), 1);
+      if(!d.members.length) d.members.push({id:uid(), name:"", phone:""});
+      render();
+    });
+  });
+  var addBtn = document.getElementById("tonAddMemberBtn");
+  if(addBtn) addBtn.addEventListener("click", function(){
+    if(d.members.length >= TN_MAX_MEMBERS) return;
+    d.members.push({id:uid(), name:"", phone:""});
+    render();
+    var inputs = document.querySelectorAll("[data-ton-member-name]");
+    if(inputs.length) inputs[inputs.length - 1].focus();
+  });
+  var shuffleBtn = document.getElementById("tonShuffleBtn");
+  if(shuffleBtn) shuffleBtn.addEventListener("click", function(){
+    for(var i = d.members.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = d.members[i]; d.members[i] = d.members[j]; d.members[j] = tmp;
+    }
+    render(); toast(t("tonShuffleDone"));
+  });
+  var back = document.getElementById("tonBackBtn");
+  if(back) back.addEventListener("click", function(){
+    go(d.id ? "tontineDetail" : "tontine");
+  });
+  var cancel = document.getElementById("tonCancelBtn");
+  if(cancel) cancel.addEventListener("click", function(){
+    go(d.id ? "tontineDetail" : "tontine");
+  });
+  var saveBtn = document.getElementById("tonSaveBtn");
+  if(saveBtn) saveBtn.addEventListener("click", function(){
+    var members = d.members
+      .map(function(m){
+        return {id:m.id, name:m.name.trim(), phone:m.phone.trim()};
+      })
+      .filter(function(m){ return m.name; });
+    var amount = Math.round(+String(d.amount).replace(/[^\d]/g, "")) || 0;
+    var freqDays = Math.min(365, Math.max(1, parseInt(d.freqDays, 10) || 0));
+    var err = document.getElementById("tonFormError");
+    if(!d.name.trim() || amount <= 0 || !tnCleanDate(d.startDate) ||
+       members.length < 2 || (d.freq === "custom" && !freqDays)){
+      if(err){
+        err.textContent = t("tonErr");
+        err.scrollIntoView({behavior:"smooth", block:"center"});
+      }
+      return;
+    }
+    var existing = d.id ? tnById(d.id) : null;
+    var ton = {
+      id: existing ? existing.id : uid(),
+      name: d.name.trim(), amount: amount, freq: d.freq,
+      freqDays: freqDays || 15, startDate: d.startDate,
+      organizer: d.organizer.trim(), members: members,
+      rounds: existing ? existing.rounds : {},
+      createdAt: existing ? existing.createdAt : Date.now(),
+      updatedAt: Date.now()
+    };
+    /* Prune payments/rounds that no longer match the member list. */
+    ton = tnSanitize([ton])[0];
+    if(existing){
+      state.tontines = state.tontines.map(function(x){
+        return x.id === ton.id ? ton : x;
+      });
+    } else {
+      state.tontines.unshift(ton);
+    }
+    state.tontineId = ton.id;
+    state.tontineDraft = null;
+    if(!save()){ toast(t("ctErrStorage")); return; }
+    toast(t("tonSaved"));
+    go("tontineDetail");
+  });
+}
+function bindTontineDetail(){
+  var ton = tnById(state.tontineId);
+  if(!ton) return;
+  function persist(){
+    ton.updatedAt = Date.now();
+    if(!save()) toast(t("ctErrStorage"));
+    render();
+  }
+  function splitKey(v){
+    var parts = String(v).split(":");
+    return {idx:parseInt(parts[0], 10), memberId:parts.slice(1).join(":")};
+  }
+  var back = document.getElementById("tonBackBtn");
+  if(back) back.addEventListener("click", function(){ go("tontine"); });
+  var editBtn = document.getElementById("tonEditBtn");
+  if(editBtn) editBtn.addEventListener("click", function(){
+    state.tontineDraft = {
+      id:ton.id, name:ton.name, amount:String(ton.amount), freq:ton.freq,
+      freqDays:String(ton.freqDays), startDate:ton.startDate,
+      organizer:ton.organizer,
+      members:ton.members.map(function(m){
+        return {id:m.id, name:m.name, phone:m.phone};
+      })
+    };
+    go("tontineForm");
+  });
+  var deleteBtn = document.getElementById("tonDeleteBtn");
+  if(deleteBtn) deleteBtn.addEventListener("click", function(){
+    showModal({
+      title: t("tonDeleteTitle"), text: t("tonDeleteText"),
+      actions: [
+        {label: t("tonDeleteBtn"), cls:"btn-danger", fn:function(){
+          state.tontines = state.tontines.filter(function(x){ return x.id !== ton.id; });
+          state.tontineId = null;
+          save(); closeModal(); toast(t("tonDeleted")); go("tontine");
+        }},
+        {label: t("keepIt"), cls:"btn-ghost", fn: closeModal}
+      ]
+    });
+  });
+  document.querySelectorAll("[data-ton-pay]").forEach(function(box){
+    box.addEventListener("change", function(){
+      var k = splitKey(box.getAttribute("data-ton-pay"));
+      var round = tnRound(ton, k.idx);
+      if(box.checked){
+        round.payments[k.memberId] = {paid:true, date:todayISO(),
+          method:"especes", proofCode:"", proofDate:"",
+          proofHash:"", proofCanon:""};
+      } else {
+        delete round.payments[k.memberId];
+      }
+      persist();
+    });
+  });
+  document.querySelectorAll("[data-ton-pay-date]").forEach(function(el){
+    el.addEventListener("change", function(){
+      var k = splitKey(el.getAttribute("data-ton-pay-date"));
+      var pay = tnRound(ton, k.idx).payments[k.memberId];
+      if(pay && tnCleanDate(el.value)){ pay.date = el.value; persist(); }
+    });
+  });
+  document.querySelectorAll("[data-ton-pay-method]").forEach(function(el){
+    el.addEventListener("change", function(){
+      var k = splitKey(el.getAttribute("data-ton-pay-method"));
+      var pay = tnRound(ton, k.idx).payments[k.memberId];
+      if(pay && TN_METHODS.indexOf(el.value) !== -1){
+        pay.method = el.value; persist();
+      }
+    });
+  });
+  document.querySelectorAll("[data-ton-handed]").forEach(function(box){
+    box.addEventListener("change", function(){
+      var idx = parseInt(box.getAttribute("data-ton-handed"), 10);
+      var round = tnRound(ton, idx);
+      round.handedOver = box.checked;
+      round.handedDate = box.checked ? (round.handedDate || todayISO()) : "";
+      persist();
+    });
+  });
+  document.querySelectorAll("[data-ton-handed-date]").forEach(function(el){
+    el.addEventListener("change", function(){
+      var idx = parseInt(el.getAttribute("data-ton-handed-date"), 10);
+      var round = tnRound(ton, idx);
+      if(tnCleanDate(el.value)){ round.handedDate = el.value; persist(); }
+    });
+  });
+  document.querySelectorAll("[data-ton-receipt]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = splitKey(b.getAttribute("data-ton-receipt"));
+      var member = ton.members.filter(function(m){ return m.id === k.memberId; })[0];
+      var pay = tnRound(ton, k.idx).payments[k.memberId];
+      if(!member || !pay) return;
+      ensureProof(pay, tnReceiptProofMeta(ton, k.idx, member, pay))
+        .then(function(proof){
+          save();
+          var bytes = buildComplaintPdf(
+            tnReceiptLetter(ton, k.idx, member, pay), null, "fr", null, proof);
+          downloadBlob(new Blob([bytes], {type:"application/pdf"}),
+            "sama-preuve-tontine-recu-tour-" + (k.idx + 1) + ".pdf");
+          render();
+        }).catch(function(){ toast(t("pdfError")); });
+    });
+  });
+  document.querySelectorAll("[data-ton-round-pdf]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var idx = parseInt(b.getAttribute("data-ton-round-pdf"), 10);
+      var round = tnRound(ton, idx);
+      ensureProof(round, tnRoundProofMeta(ton, idx)).then(function(proof){
+        save();
+        var bytes = buildComplaintPdf(tnRoundLetter(ton, idx), null, "fr",
+          null, proof);
+        downloadBlob(new Blob([bytes], {type:"application/pdf"}),
+          "sama-preuve-tontine-tour-" + (idx + 1) + ".pdf");
+        render();
+      }).catch(function(){ toast(t("pdfError")); });
+    });
+  });
+  document.querySelectorAll("[data-ton-reminder-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var idx = b.getAttribute("data-ton-reminder-copy");
+      var ta = document.getElementById("tonReminder-" + idx);
+      copyText(ta ? ta.value : tnReminderText(ton, +idx), t("tonReminderCopied"));
+    });
+  });
+  document.querySelectorAll("[data-ton-reminder-wa]").forEach(function(a){
+    a.addEventListener("click", function(){
+      var idx = a.getAttribute("data-ton-reminder-wa");
+      var ta = document.getElementById("tonReminder-" + idx);
+      if(ta) a.href = waLink(null, ta.value);
+    });
+  });
+}
+
+
 /* ---------------- Vérifier un document (QR proof) ---------------- */
 function verifyResultHtml(r){
   if(!r) return "";
@@ -9540,7 +10741,8 @@ function bindSettings(){
       enc: state.enc, encDocs: state.enc ? state.encDocs : [],
       demarchesChecks: state.demarchesChecks,
       yobbuRiders: state.yobbuRiders, yobbuOrder: state.yobbuOrder,
-      contracts: state.contracts, rentalProfile: state.rentalProfile,
+      contracts: state.contracts, tontines: state.tontines,
+      rentalProfile: state.rentalProfile,
       ctIdentity: state.ctIdentity
     };
     downloadBlob(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}),
@@ -9606,7 +10808,9 @@ function bindSettings(){
           state.pinHash = null; state.enc = null; state.encDocs = [];
           state.anti = {type:null, answers:{}, message:"", result:null};
           state.antiReport = {number:"", type:"faux-agent", date:"", amount:"", desc:""};
-          state.contracts = []; state.ctDrafts = ctDefaultDrafts();
+          state.contracts = []; state.tontines = [];
+          state.tontineId = null; state.tontineDraft = null;
+          state.ctDrafts = ctDefaultDrafts();
           state.ctEditingId = null; state.rentalProfile = null;
           state.ctIdentity = {name:"", phone:"", address:"", place:""};
           lockDocuments();
@@ -9718,12 +10922,6 @@ window.addEventListener("appinstalled", function(){ toast(t("installDone")); });
 load();
 render();
 </script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
-  });
-}
-</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js');});}</script>
 </body>
 </html>
