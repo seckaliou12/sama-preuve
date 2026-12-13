@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sama Preuve">
-<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (livraison par moto à Dakar, commande WhatsApp, suivi GPS, livreurs vérifiés par carte d’identité) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money, sachez qui appeler en urgence au Sénégal et préparez votre plainte (lettre formelle en PDF, à déposer en personne), Sama Contrats (cession, dette, quittance de loyer, état des lieux), Sama Tontine (cotisations, tours, cagnotte, reçus de paiement), Sama Dépenses Diaspora (envois reçus, dépenses de construction/famille/business avec photos de reçus, rapport de preuve PDF pour la famille à l’étranger) et preuve QR sur chaque PDF : scannez pour vérifier les données originales et leur empreinte SHA-256.">
+<meta name="description" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité. Reçus, garanties et documents importants chiffrés sur votre téléphone, Sama Démarches (passeport, carte d’identité, casier judiciaire en ligne), Sama Yobbu (livraison par moto à Dakar, commande WhatsApp, suivi GPS, livreurs vérifiés par carte d’identité) et Anti-Arnaque : vérifiez une situation suspecte avant d’envoyer de l’argent, reconnaissez les arnaques Wave / Orange Money, sachez qui appeler en urgence au Sénégal et préparez votre plainte (lettre formelle en PDF, à déposer en personne), Sama Contrats (cession, dette, quittance de loyer, état des lieux), Sama Tontine (cotisations, tours, cagnotte, reçus de paiement), Sama Dépenses Diaspora (envois reçus, dépenses de construction/famille/business avec photos de reçus, rapport de preuve PDF pour la famille à l’étranger), Sama Produits (annonces de vente de produits et vêtements avec photos, partage WhatsApp et certificat de cession avec QR après la vente) et preuve QR sur chaque PDF : scannez pour vérifier les données originales et leur empreinte SHA-256.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="fr_SN">
 <meta property="og:url" content="https://samapreuve.com/">
 <meta property="og:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
-<meta property="og:description" content="Reçus et garanties, documents importants chiffrés, démarches (passeport, CNI, casier judiciaire), livraison par moto à Dakar, anti-arnaque, contrats, tontine et dépenses diaspora — avec preuve QR sur chaque PDF. En français, wolof et anglais.">
+<meta property="og:description" content="Reçus et garanties, documents importants chiffrés, démarches (passeport, CNI, casier judiciaire), livraison par moto à Dakar, annonces de produits et vêtements, anti-arnaque, contrats, tontine et dépenses diaspora — avec preuve QR sur chaque PDF. En français, wolof et anglais.">
 <meta property="og:image" content="https://samapreuve.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Gardez vos reçus, vos documents et vos preuves en sécurité : garanties, démarches, contrats, tontine, anti-arnaque et QR de preuve. Français · Wolof · English.">
 <meta name="twitter:image" content="https://samapreuve.com/og-image.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Sama Preuve","url":"https://samapreuve.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android, iOS","inLanguage":["fr","wo","en"],"description":"Reçus et garanties, coffre-fort de documents chiffrés, guides de démarches au Sénégal, livraison moto à Dakar, anti-arnaque, contrats, tontine, dépenses diaspora et vérification QR de documents.","offers":{"@type":"Offer","price":"0","priceCurrency":"XOF"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sama Preuve","url":"https://samapreuve.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android, iOS","inLanguage":["fr","wo","en"],"description":"Reçus et garanties, coffre-fort de documents chiffrés, guides de démarches au Sénégal, livraison moto à Dakar, annonces de produits et vêtements, anti-arnaque, contrats, tontine, dépenses diaspora et vérification QR de documents.","offers":{"@type":"Offer","price":"0","priceCurrency":"XOF"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -790,6 +790,53 @@ details.ton-details>summary{font-weight:800;color:var(--blue-dark);cursor:pointe
   .steps-strip{padding:18px 16px}
   .trust-badge{font-size:13.5px;padding:12px}
 }
+/* ---------- Sama Produits (annonces) ---------- */
+.mk-pills{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.mk-pills button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;min-height:42px;
+  font-weight:800;font-size:14px;color:var(--blue-dark);display:inline-flex;align-items:center;gap:7px}
+.mk-pills button:hover{border-color:#B9D2F4;background:var(--soft2)}
+.mk-pills button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:var(--shadow-sm)}
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:14px}
+.mk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  overflow:hidden;text-align:left;padding:0;width:100%;color:var(--ink);display:flex;flex-direction:column}
+.mk-card:hover{border-color:#B9D2F4}
+.mk-photo{position:relative;aspect-ratio:4/3;background:var(--soft2);display:grid;place-items:center;color:var(--blue)}
+.mk-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mk-photo .mk-status{position:absolute;top:9px;left:9px;box-shadow:var(--shadow-sm)}
+.mk-card.sold .mk-photo img{filter:grayscale(.55);opacity:.72}
+.mk-body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:4px;flex:1}
+.mk-price{font-family:Sora,Manrope,sans-serif;font-weight:800;font-size:17.5px;color:var(--blue-dark);line-height:1.25}
+.mk-price .nego{font-family:Manrope,sans-serif;font-size:12px;font-weight:800;color:var(--green)}
+.mk-title{font-weight:800;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mk-meta{color:var(--muted);font-size:13px;font-weight:700;line-height:1.5;display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:5px}
+.mk-gallery{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#0B1F3A;box-shadow:var(--shadow-sm)}
+.mk-gallery img{width:100%;max-height:440px;object-fit:contain;display:block}
+.mk-gallery .mk-nophoto{aspect-ratio:16/9;display:grid;place-items:center;color:#9CC6FF;background:var(--soft2)}
+.mk-thumbs{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.mk-thumbs button{border:2px solid var(--line);border-radius:12px;overflow:hidden;padding:0;width:74px;height:58px;background:var(--soft2)}
+.mk-thumbs button[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 2px rgba(23,105,224,.25)}
+.mk-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.mk-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.mk-actions .btn{flex:1 1 200px}
+.mk-status-row{display:flex;gap:8px;flex-wrap:wrap}
+.mk-status-row button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 17px;min-height:44px;
+  font-weight:800;font-size:14.5px;color:var(--blue-dark)}
+.mk-status-row button[aria-pressed=true]{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
+.mk-safety{margin:0;padding:0;list-style:none}
+.mk-safety li{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);
+  line-height:1.6;font-size:15px;font-weight:600}
+.mk-safety li:last-child{border-bottom:0}
+.mk-safety .sic{color:var(--amber);display:grid;place-items:center;margin-top:2px;flex:none}
+.mk-form-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:11px;margin-bottom:6px}
+.mk-form-photo{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft2)}
+.mk-form-photo img{width:100%;height:104px;object-fit:cover;display:block}
+.mk-form-photo button{position:absolute;top:6px;right:6px;width:34px;height:34px;min-height:34px;border-radius:50%;
+  border:0;background:rgba(11,42,82,.82);color:#fff;display:grid;place-items:center}
+@media (max-width:620px){
+  .mk-grid{grid-template-columns:1fr 1fr;gap:11px}
+  .mk-body{padding:11px 12px 13px}
+  .mk-price{font-size:16px}
+}
 @media print{
   .topbar,.sidebar,.bottomnav,footer.app-foot,.no-print{display:none!important}
   body{background:#fff;padding:0}
@@ -832,7 +879,7 @@ details.ton-details>summary{font-weight:800;color:var(--blue-dark);cursor:pointe
 <noscript>
   <section style="max-width:820px;margin:24px auto;padding:0 18px;line-height:1.65">
     <h2>Sama Preuve — vos achats, vos documents, votre tranquillité</h2>
-    <p>Activez JavaScript pour utiliser Sama Preuve. Services : reçus et garanties d’achats ; coffre-fort de documents importants chiffrés avec code PIN (acte de naissance, acte de vente, passeport) ; Sama Démarches, guides gratuits pour le passeport, la carte d’identité, le casier judiciaire en ligne, l’acte de naissance, le certificat de nationalité et l’acte de mariage au Sénégal ; Sama Yobbu, livraison par moto à Dakar avec estimation du juste prix et commande WhatsApp ; Anti-Arnaque, vérification de situations suspectes Wave / Orange Money et préparation de plainte ; Sama Contrats (cession, reconnaissance de dette, quittance de loyer, état des lieux) ; Sama Tontine (cotisations, tours, cagnotte) ; Sama Dépenses Diaspora (rapport de dépenses PDF pour la famille à l’étranger) ; vérification de documents par QR de preuve et empreinte SHA-256. En français, wolof et anglais.</p>
+    <p>Activez JavaScript pour utiliser Sama Preuve. Services : reçus et garanties d’achats ; coffre-fort de documents importants chiffrés avec code PIN (acte de naissance, acte de vente, passeport) ; Sama Démarches, guides gratuits pour le passeport, la carte d’identité, le casier judiciaire en ligne, l’acte de naissance, le certificat de nationalité et l’acte de mariage au Sénégal ; Sama Yobbu, livraison par moto à Dakar avec estimation du juste prix et commande WhatsApp ; Anti-Arnaque, vérification de situations suspectes Wave / Orange Money et préparation de plainte ; Sama Contrats (cession, reconnaissance de dette, quittance de loyer, état des lieux) ; Sama Tontine (cotisations, tours, cagnotte) ; Sama Dépenses Diaspora (rapport de dépenses PDF pour la famille à l’étranger) ; Sama Produits, annonces de vente de produits et vêtements avec photos, partage WhatsApp, fiche PDF avec QR et certificat de cession après la vente ; vérification de documents par QR de preuve et empreinte SHA-256. En français, wolof et anglais.</p>
   </section>
 </noscript>
 
@@ -890,6 +937,8 @@ function ic(name, size){
     chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',
     swap:'<path d="M7 4 3.5 7.5 7 11M3.5 7.5H17M17 13l3.5 3.5L17 20M20.5 16.5H7"/>',
     bag:'<path d="M5 8h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/>',
+    tag:'<path d="M12.6 2.9 21.1 11.4a2 2 0 0 1 0 2.8l-6.9 6.9a2 2 0 0 1-2.8 0L2.9 12.6A2 2 0 0 1 2.3 11.2V4.5A1.5 1.5 0 0 1 3.8 3h6.7a2 2 0 0 1 2.1-.1z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+    shirt:'<path d="M8.5 3.5 3 7l2 3.5 2-1V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9.5l2 1L21 7l-5.5-3.5a3.5 3.5 0 0 1-7 0z"/>',
     utensils:'<path d="M6 2v7a2 2 0 0 0 2 2v11M6 2v5M10 2v5a2 2 0 0 1-2 2M17 2c-1.7 1.5-2.5 4-2.5 6.5 0 2 1 3.5 2.5 3.5v10"/>',
     share:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5.5" r="3"/><circle cx="18" cy="18.5" r="3"/><path d="m8.7 10.7 6.6-3.9M8.7 13.3l6.6 3.9"/>',
     call:'<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
@@ -3747,6 +3796,9 @@ var state = {
   depenses: [], depId: null, depDraft: null, depExpDraft: null,
   depRemDraft: null, depPeriod: "all",
   depFilter: {month:"all", cat:"all", q:""},
+  /* Sama Produits: sale listings, on this phone only. */
+  listings: [], listingId: null, listingDraft: null, mkPhotoIdx: 0,
+  mkFilter: {q:"", cat:"all", status:"all", sort:"recent"},
   /* QR verification: pasted/scanned payload, memory only. */
   verifyText: "", verifyResult: null
 };
@@ -3786,6 +3838,8 @@ function load(){
         state.depenses = depSanitize(d.depenses);
         state.depId = null; state.depDraft = null;
         state.depExpDraft = null; state.depRemDraft = null;
+        state.listings = mkSanitize(d.listings);
+        state.listingId = null; state.listingDraft = null;
         if(Array.isArray(d.contracts)) state.contracts = ctSanitizeContracts(d.contracts);
         if(d.yobbuOrder && typeof d.yobbuOrder === "object"){
           var yo = d.yobbuOrder;
@@ -3861,7 +3915,7 @@ function save(){
       /* Contrats: history + rental profile as saved by the user;
          drafts without ID numbers (same rule as the plainte). */
       contracts: state.contracts, tontines: state.tontines,
-      depenses: state.depenses, ctTab: state.ctTab,
+      depenses: state.depenses, listings: state.listings, ctTab: state.ctTab,
       ctDrafts: ctDraftsForSave(), rentalProfile: state.rentalProfile,
       ctIdentity: state.ctIdentity
     }));
@@ -4134,7 +4188,7 @@ Object.assign(I18N.fr, {
   uxCreateDocText:"Que voulez-vous créer ?",
   uxCreateVault:"Ajouter un document important (coffre-fort)",
   uxCreateContract:"Créer un contrat (cession, dette, loyer…)",
-  uxSearchPh:"Rechercher : passeport, tontine, livreur, reçu, dette, loyer…",
+  uxSearchPh:"Rechercher : passeport, tontine, livreur, vêtements, vente, reçu…",
   uxSearchClear:"Effacer", uxSearchNone:"Aucun service trouvé pour cette recherche. Essayez : passeport, tontine, livreur, reçu, dette, loyer, arnaque…",
   uxStepsTitle:"Comment ça marche en 3 étapes",
   uxStep1T:"Capturez ou créez", uxStep1:"Photographiez un reçu ou remplissez un modèle en 30 secondes.",
@@ -4142,7 +4196,7 @@ Object.assign(I18N.fr, {
   uxStep3T:"Vérifiez à tout moment", uxStep3:"Téléchargez le PDF avec son QR de preuve et vérifiez les données originales.",
   uxCatProof:"Mes preuves", uxCatProofSub:"Achats, documents et dépenses gardés en sécurité",
   uxCatOfficial:"Documents officiels", uxCatOfficialSub:"Contrats, plainte et vérification QR",
-  uxCatServices:"Services & argent", uxCatServicesSub:"Démarches, livraison et tontine",
+  uxCatServices:"Services & argent", uxCatServicesSub:"Démarches, livraison, produits à vendre et tontine",
   uxCatProtect:"Protection", uxCatProtectSub:"Anti-arnaque et alertes",
   uxTrust1:"Documents chiffrés AES-256 (code PIN)",
   uxTrust1Text:"Quand vous définissez un code PIN, chaque document du coffre-fort (photos, PDF, titre, numéro, notes) est chiffré sur votre téléphone avec AES-256. Sans le code, les documents sont illisibles — même pour nous. Attention : un code PIN oublié rend les documents chiffrés définitivement illisibles, gardez-le en lieu sûr.",
@@ -4160,7 +4214,7 @@ Object.assign(I18N.en, {
   uxCreateDocText:"What do you want to create?",
   uxCreateVault:"Add an important document (vault)",
   uxCreateContract:"Create a contract (sale, debt, rent…)",
-  uxSearchPh:"Search: passport, tontine, rider, receipt, debt, rent…",
+  uxSearchPh:"Search: passport, tontine, rider, clothes, sell, receipt…",
   uxSearchClear:"Clear", uxSearchNone:"No service found for this search. Try: passport, tontine, rider, receipt, debt, rent, scam…",
   uxStepsTitle:"How it works in 3 steps",
   uxStep1T:"Capture or create", uxStep1:"Snap a receipt or fill in a template in 30 seconds.",
@@ -4168,7 +4222,7 @@ Object.assign(I18N.en, {
   uxStep3T:"Verify anytime", uxStep3:"Download the PDF with its QR proof code and check the original data.",
   uxCatProof:"My proof", uxCatProofSub:"Purchases, documents and expenses kept safe",
   uxCatOfficial:"Official documents", uxCatOfficialSub:"Contracts, complaint and QR verification",
-  uxCatServices:"Services & money", uxCatServicesSub:"Procedures, delivery and tontine",
+  uxCatServices:"Services & money", uxCatServicesSub:"Procedures, delivery, products for sale and tontine",
   uxCatProtect:"Protection", uxCatProtectSub:"Anti-scam and alerts",
   uxTrust1:"Documents encrypted AES-256 (PIN code)",
   uxTrust1Text:"When you set a PIN code, every vault document (photos, PDF, title, number, notes) is encrypted on your phone with AES-256. Without the code, the documents are unreadable — even for us. Careful: a forgotten PIN makes encrypted documents permanently unreadable, keep it somewhere safe.",
@@ -4186,7 +4240,7 @@ Object.assign(I18N.wo, {
   uxCreateDocText:"Lan nga bëgg defar ?",
   uxCreateVault:"Yokk ab kayit bu am solo (coffre-fort)",
   uxCreateContract:"Defar contrat (jaay, bor, loyer…)",
-  uxSearchPh:"Seet : passeport, tontine, livreur, resi, bor, loyer…",
+  uxSearchPh:"Seet : passeport, tontine, livreur, yére, jaay, resi…",
   uxSearchClear:"Fey", uxSearchNone:"Gisunu service bu méngoo ak seet bii. Jéemal : passeport, tontine, livreur, resi, bor, loyer, arnaque…",
   uxStepsTitle:"Naka la doxe ci 3 étape",
   uxStep1T:"Nataalal walla defar", uxStep1:"Nataalal resi bi walla feesal modèle bi ci 30 secondes.",
@@ -4194,7 +4248,7 @@ Object.assign(I18N.wo, {
   uxStep3T:"Seetal saa su nekk", uxStep3:"Wàcce PDF bi ak QR preuve bi, te seetal xibaar yu jëkk yi.",
   uxCatProof:"Samay preuve", uxCatProofSub:"Jënd yi, kayit yi ak dépense yi ci kaaraange",
   uxCatOfficial:"Kayit officiel yi", uxCatOfficialSub:"Contrat yi, plainte bi ak seetal QR bi",
-  uxCatServices:"Service yi ak xaalis", uxCatServicesSub:"Yoon kayit yi, yobbu bi ak tontine bi",
+  uxCatServices:"Service yi ak xaalis", uxCatServicesSub:"Yoon kayit yi, yobbu bi, produit yu ñuy jaay ak tontine bi",
   uxCatProtect:"Kaaraange", uxCatProtectSub:"Anti-arnaque ak xibaar yi",
   uxTrust1:"Kayit yu chiffrer AES-256 (code PIN)",
   uxTrust1Text:"Su amee code PIN, kayit bu nekk ci coffre-fort bi (nataal, PDF, titre, numéro, notes) dina chiffrer ci sa telefòn ak AES-256. Su amul code bi, kenn manul jàng kayit yi — nun itam manunu. Moytu : su fàttee sa code PIN, kayit yu chiffrer yi duñu man jàngaat mukk, aar ko fu baax.",
@@ -4249,6 +4303,10 @@ function uxServices(){
      title:"yobbuHomeTitle", desc:"moreYob",
      kw:"yobbu livreur livraison moto thiak colis dakar gps whatsapp rider delivery yonnee yónnee course",
      wo:"Fii nga xool prix livreur moto bi ci Dakar, te commande livreur ci WhatsApp ak suivi GPS."},
+    {id:"market", cat:"services", view:"market", icon:"tag", tone:"teal",
+     title:"mkHomeTitle", desc:"moreMarket",
+     kw:"produits produit vetements vêtements chaussures vente vendre acheter annonce annonces marketplace marche marché boutique occasion neuf telephone téléphone maison beaute beauté bebe bébé voiture moto sell buy clothes shop listing jaay jend jënd yere yére",
+     wo:"Fii nga defar annonce ngir jaay sa produit yi ak sa yére yi, yónnee ko ci WhatsApp, te bu jaay bi jeexee nga defar certificat de cession bu am QR."},
     {id:"tontine", cat:"services", view:"tontine", icon:"tontine", tone:"amber",
      title:"tonHomeTitle", desc:"moreTontine",
      kw:"tontine cotisation cagnotte tour groupe epargne épargne natt savings group xaalis",
@@ -4403,6 +4461,7 @@ var NAV = [
   {view:"documents", icon:"folder", key:"navDocuments"},
   {view:"demarches", icon:"compass", key:"navDemarches"},
   {view:"yobbu", icon:"bike", key:"navYobbu"},
+  {view:"market", icon:"tag", key:"navMarket"},
   {view:"antiarnaque", icon:"shield", key:"navAnti"},
   {view:"contrats", icon:"contract", key:"navContrats"},
   {view:"tontine", icon:"tontine", key:"navTontine"},
@@ -4417,6 +4476,7 @@ function navActive(view){
   if(view === "documents" && ["documents","docAdd","docEdit","docDetail"].indexOf(state.view) !== -1) return true;
   if(view === "demarches" && (state.view === "demarches" || state.view === "guide")) return true;
   if(view === "yobbu" && ["yobbu","yobbuRider","yobbuVerify"].indexOf(state.view) !== -1) return true;
+  if(view === "market" && ["market","marketForm","marketDetail"].indexOf(state.view) !== -1) return true;
   if(view === "antiarnaque" && (state.view === "antiarnaque" || state.view === "scam")) return true;
   if(view === "contrats" && state.view === "contrats") return true;
   if(view === "tontine" && ["tontine","tontineForm","tontineDetail"].indexOf(state.view) !== -1) return true;
@@ -4435,7 +4495,7 @@ function renderNav(){
   /* Mobile bottom bar: 5 big targets (Home, Products, Add, Docs,
      More). Démarches, Yobbu, Anti-Arnaque, Alerts and Settings live
      in the "More" sheet so nothing is squeezed into tiny columns. */
-  var moreViews = ["demarches","yobbu","antiarnaque","contrats","tontine","depenses","verify","alerts","settings"];
+  var moreViews = ["demarches","yobbu","market","antiarnaque","contrats","tontine","depenses","verify","alerts","settings"];
   var moreActive = moreViews.some(function(v){ return navActive(v); });
   document.getElementById("bottomNav").innerHTML =
     NAV.filter(function(n){ return ["dashboard","products","add","documents"].indexOf(n.view) !== -1; })
@@ -4470,6 +4530,7 @@ function showMoreSheet(){
   var items = [
     {view:"demarches", icon:"compass", key:"navDemarches", desc:"moreDem"},
     {view:"yobbu", icon:"bike", key:"navYobbu", desc:"moreYob"},
+    {view:"market", icon:"tag", key:"navMarket", desc:"moreMarket"},
     {view:"antiarnaque", icon:"shield", key:"navAnti", desc:"moreAnti"},
     {view:"contrats", icon:"contract", key:"navContrats", desc:"moreContrats"},
     {view:"tontine", icon:"tontine", key:"navTontine", desc:"moreTontine"},
@@ -4554,6 +4615,9 @@ function render(){
   else if(v === "depProjet") app.innerHTML = viewDepProjet(), bindDepProjet();
   else if(v === "depDepenseForm") app.innerHTML = viewDepDepenseForm(), bindDepDepenseForm();
   else if(v === "depEnvoiForm") app.innerHTML = viewDepEnvoiForm(), bindDepEnvoiForm();
+  else if(v === "market") app.innerHTML = viewMarket(), bindMarket();
+  else if(v === "marketForm") app.innerHTML = viewMarketForm(), bindMarketForm();
+  else if(v === "marketDetail") app.innerHTML = viewMarketDetail(), bindMarketDetail();
   else if(v === "verify") app.innerHTML = viewVerify(), bindVerify();
   else if(v === "settings") app.innerHTML = viewSettings(), bindSettings();
   else app.innerHTML = viewDashboard(), bindProductCards();
@@ -5629,7 +5693,7 @@ function proofCanonical(m){
 var PROOF_VERIFY_BASE = "https://samapreuve.com/?v=";
 var PROOF_TYPE_CODES = {plainte:"p", cession:"c", dette:"d", quittance:"q",
   etat:"e", reclamation:"r", document:"o", tontine:"t", livreur:"l",
-  depenses:"x"};
+  depenses:"x", produit:"m"};
 var PROOF_CODE_TYPES = {};
 Object.keys(PROOF_TYPE_CODES).forEach(function(k){
   PROOF_CODE_TYPES[PROOF_TYPE_CODES[k]] = k;
@@ -13346,6 +13410,841 @@ function bindDepEnvoiForm(){
 }
 
 /* ---------------- Vérifier un document (QR proof) ---------------- */
+/* ---------------- Sama Produits (annonces de vente) ----------------
+   Light marketplace: listings live on this phone; the seller shares
+   the listing card / PDF sheet on WhatsApp to reach buyers, and the
+   sale closes with a certificat de cession carrying the QR proof.
+   A shared public marketplace needs accounts + a server (phase 2). */
+Object.assign(I18N.fr, {
+  navMarket:"Sama Produits", moreMarket:"Vendez produits et vêtements avec preuve : annonce, partage WhatsApp, certificat de cession après la vente.",
+  addChoiceListing:"Une annonce à vendre (Sama Produits)",
+  mkHomeTitle:"Sama Produits — vendez avec preuve",
+  mkEyebrow:"Sama Produits · produits & vêtements",
+  mkTitle:"Vendez vos produits, avec la preuve.",
+  mkSub:"Créez votre annonce avec photos, partagez-la sur WhatsApp et, après la vente, remettez à l’acheteur un certificat de cession avec QR de preuve.",
+  mkPill1:"Annonce gratuite", mkPill2:"Partage WhatsApp", mkPill3:"Certificat de cession QR",
+  mkHonest:"<b>Version légère, en toute honnêteté :</b> vos annonces sont gardées sur ce téléphone. Pour trouver des acheteurs aujourd’hui, partagez votre annonce sur WhatsApp (contacts, groupes, statut) avec le bouton de partage. Le marché public où tout le monde voit les annonces de tout le monde arrivera avec les comptes utilisateurs (phase 2).",
+  mkPriceNote:"Gratuit pendant le lancement. Plus tard, une annonce « mise en avant » pourra être proposée — aucun paiement n’est demandé aujourd’hui.",
+  mkNewBtn:"Publier une annonce",
+  mkListTitle:"Mes annonces",
+  mkEmptyTitle:"Votre première annonce commence ici",
+  mkEmptyText:"Vêtements, téléphone, meuble, produit de beauté… Ajoutez des photos, un prix et votre quartier, puis partagez l’annonce sur WhatsApp.",
+  mkSearchPh:"Rechercher : robe, téléphone, canapé, quartier…",
+  mkSortRecent:"Plus récentes", mkSortAsc:"Prix croissant", mkSortDesc:"Prix décroissant",
+  mkCatAll:"Toutes", mkStatusAll:"Tous statuts",
+  mkCat_vetements:"Vêtements & chaussures", mkCat_telephones:"Téléphones & électronique",
+  mkCat_maison:"Maison & meubles", mkCat_beaute:"Beauté", mkCat_bebe:"Bébé & enfants",
+  mkCat_vehicules:"Véhicules & pièces", mkCat_autre:"Autre",
+  mkCond_neuf:"Neuf", mkCond_bon:"Occasion · bon état", mkCond_occasion:"Occasion",
+  mkStatus_dispo:"Disponible", mkStatus_reserve:"Réservé", mkStatus_vendu:"Vendu",
+  mkNegotiable:"négociable",
+  mkNoResult:"Aucune annonce ne correspond à cette recherche.",
+  mkClearFilters:"Effacer les filtres",
+  mkFormNew:"Publier une annonce", mkFormEdit:"Modifier l’annonce",
+  mkFormSub:"Des photos nettes et un prix clair vendent mieux. Vous pourrez corriger plus tard.",
+  mkPhotos:"Photos du produit (4 maximum)",
+  mkPhotosHint:"Photographiez le produit en pleine lumière, sous plusieurs angles. Les photos restent sur ce téléphone.",
+  mkAddPhoto:"Ajouter des photos", mkRemovePhoto:"Retirer cette photo",
+  mkPhotoErr:"Cette photo n’a pas pu être lue. Essayez une autre image.",
+  mkFTitle:"Titre de l’annonce *", mkFTitlePh:"Ex. Robe wax taille M, presque neuve",
+  mkFPrice:"Prix (FCFA) *", mkFPricePh:"Ex. 15000",
+  mkFNegotiable:"Prix négociable",
+  mkFCategory:"Catégorie", mkFCondition:"État du produit",
+  mkFDesc:"Description", mkFDescPh:"Ex. Portée deux fois, aucune déchirure. Taille M, couleur bleue. Livraison possible à Dakar.",
+  mkFPlace:"Ville / quartier *", mkFPlacePh:"Ex. Parcelles Assainies, Dakar",
+  mkFSeller:"Votre nom (vendeur) *", mkFSellerPh:"Ex. Awa Diop",
+  mkFWhatsapp:"Numéro WhatsApp *", mkFWhatsappPh:"Ex. 77 123 45 67",
+  mkFWhatsappHint:"Les acheteurs vous écriront sur ce numéro. Il apparaîtra dans l’annonce partagée.",
+  mkFStatus:"Statut de l’annonce",
+  mkSave:"Enregistrer l’annonce", mkSaved:"Annonce enregistrée.",
+  mkErrRequired:"Complétez le titre, un prix supérieur à 0, la ville / le quartier et votre nom.",
+  mkErrWhatsapp:"Écrivez un numéro WhatsApp valide (ex. 77 123 45 67).",
+  mkErrStorage:"Stockage plein : les photos sont trop lourdes pour ce téléphone. Exportez une sauvegarde, puis retirez d’anciennes photos.",
+  mkBack:"Mes annonces",
+  mkPublishedOn:"Publiée le {date}",
+  mkSeller:"Vendeur", mkContactBtn:"Contacter le vendeur (WhatsApp)",
+  mkShareTitle:"Partager cette annonce",
+  mkShareText:"Partager sur WhatsApp", mkSharePdf:"Partager la fiche PDF (QR)",
+  mkPdfBtn:"Télécharger la fiche PDF", mkCopyBtn:"Copier le texte de l’annonce",
+  mkCopied:"Texte de l’annonce copié.",
+  mkEditBtn:"Modifier", mkDeleteBtn:"Supprimer",
+  mkDeleteTitle:"Supprimer cette annonce ?",
+  mkDeleteText:"L’annonce et ses photos seront supprimées de ce téléphone, définitivement.",
+  mkDeleted:"Annonce supprimée.",
+  mkStatusTitle:"Statut",
+  mkSoldTitle:"Vente conclue ? Protégez-vous tous les deux",
+  mkSoldText:"Marquez l’annonce comme vendue et créez le certificat de cession pré-rempli (vendeur, produit, prix, photo) : l’acheteur repart avec sa preuve QR, et vous êtes protégé en cas de litige.",
+  mkSoldBtn:"Marquer vendu + certificat de cession",
+  mkCessionBtn:"Créer le certificat de cession",
+  mkCessionToast:"Certificat pré-rempli depuis l’annonce : complétez l’acheteur, puis signez à deux.",
+  mkCessionReplaceTitle:"Remplacer le certificat en cours ?",
+  mkCessionReplaceText:"Un certificat de cession est déjà commencé dans Sama Contrats. Le remplacer par celui de cette annonce ?",
+  mkSafetyTitle:"Acheter et vendre en sécurité",
+  mkSafety1:"<b>Rencontrez-vous dans un lieu public</b> et fréquenté, en journée si possible.",
+  mkSafety2:"<b>Inspectez le produit avant de payer</b> : essayez les vêtements, testez le téléphone (écran, batterie, IMEI).",
+  mkSafety3:"<b>N’envoyez jamais d’avance</b> par Wave ou Orange Money à un inconnu, même « pour réserver ».",
+  mkSafety4:"<b>Méfiez-vous des prix trop beaux</b> : un produit très en dessous du prix du marché cache souvent une arnaque.",
+  mkSafety5:"<b>Concluez avec le certificat de cession</b> signé à deux, avec QR de preuve : c’est la protection de l’acheteur comme du vendeur.",
+  mkSafetyAntiBtn:"Vérifier une situation suspecte (Anti-Arnaque)",
+  mkPrivacy:"Vos annonces et leurs photos restent sur ce téléphone. Elles sont incluses dans la sauvegarde (Réglages → Exporter) et « Tout effacer » les supprime.",
+  qrType_produit:"Annonce de vente Sama Produits"
+});
+Object.assign(I18N.en, {
+  navMarket:"Sama Produits", moreMarket:"Sell products and clothes with proof: listing, WhatsApp sharing, certificate of sale after the deal.",
+  addChoiceListing:"A listing to sell (Sama Produits)",
+  mkHomeTitle:"Sama Produits — sell with proof",
+  mkEyebrow:"Sama Produits · products & clothes",
+  mkTitle:"Sell your products, with proof.",
+  mkSub:"Create your listing with photos, share it on WhatsApp and, after the sale, give the buyer a certificate of sale with QR proof.",
+  mkPill1:"Free listing", mkPill2:"WhatsApp sharing", mkPill3:"QR certificate of sale",
+  mkHonest:"<b>Light version, honestly:</b> your listings are kept on this phone. To reach buyers today, share your listing on WhatsApp (contacts, groups, status) with the share button. The public marketplace where everyone sees everyone’s listings will come with user accounts (phase 2).",
+  mkPriceNote:"Free during launch. Later, a “featured” listing may be offered — no payment is asked today.",
+  mkNewBtn:"Publish a listing",
+  mkListTitle:"My listings",
+  mkEmptyTitle:"Your first listing starts here",
+  mkEmptyText:"Clothes, a phone, furniture, a beauty product… Add photos, a price and your neighbourhood, then share the listing on WhatsApp.",
+  mkSearchPh:"Search: dress, phone, sofa, neighbourhood…",
+  mkSortRecent:"Most recent", mkSortAsc:"Price: low to high", mkSortDesc:"Price: high to low",
+  mkCatAll:"All", mkStatusAll:"All statuses",
+  mkCat_vetements:"Clothes & shoes", mkCat_telephones:"Phones & electronics",
+  mkCat_maison:"Home & furniture", mkCat_beaute:"Beauty", mkCat_bebe:"Baby & children",
+  mkCat_vehicules:"Vehicles & parts", mkCat_autre:"Other",
+  mkCond_neuf:"New", mkCond_bon:"Used · good condition", mkCond_occasion:"Used",
+  mkStatus_dispo:"Available", mkStatus_reserve:"Reserved", mkStatus_vendu:"Sold",
+  mkNegotiable:"negotiable",
+  mkNoResult:"No listing matches this search.",
+  mkClearFilters:"Clear filters",
+  mkFormNew:"Publish a listing", mkFormEdit:"Edit the listing",
+  mkFormSub:"Clear photos and a clear price sell better. You can fix things later.",
+  mkPhotos:"Product photos (4 maximum)",
+  mkPhotosHint:"Photograph the product in good light, from several angles. Photos stay on this phone.",
+  mkAddPhoto:"Add photos", mkRemovePhoto:"Remove this photo",
+  mkPhotoErr:"This photo could not be read. Try another image.",
+  mkFTitle:"Listing title *", mkFTitlePh:"E.g. Wax dress size M, almost new",
+  mkFPrice:"Price (FCFA) *", mkFPricePh:"E.g. 15000",
+  mkFNegotiable:"Negotiable price",
+  mkFCategory:"Category", mkFCondition:"Product condition",
+  mkFDesc:"Description", mkFDescPh:"E.g. Worn twice, no tears. Size M, blue. Delivery possible in Dakar.",
+  mkFPlace:"City / neighbourhood *", mkFPlacePh:"E.g. Parcelles Assainies, Dakar",
+  mkFSeller:"Your name (seller) *", mkFSellerPh:"E.g. Awa Diop",
+  mkFWhatsapp:"WhatsApp number *", mkFWhatsappPh:"E.g. 77 123 45 67",
+  mkFWhatsappHint:"Buyers will message this number. It will appear in the shared listing.",
+  mkFStatus:"Listing status",
+  mkSave:"Save the listing", mkSaved:"Listing saved.",
+  mkErrRequired:"Fill in the title, a price above 0, the city / neighbourhood and your name.",
+  mkErrWhatsapp:"Enter a valid WhatsApp number (e.g. 77 123 45 67).",
+  mkErrStorage:"Storage full: the photos are too heavy for this phone. Export a backup, then remove old photos.",
+  mkBack:"My listings",
+  mkPublishedOn:"Published on {date}",
+  mkSeller:"Seller", mkContactBtn:"Contact the seller (WhatsApp)",
+  mkShareTitle:"Share this listing",
+  mkShareText:"Share on WhatsApp", mkSharePdf:"Share the PDF sheet (QR)",
+  mkPdfBtn:"Download the PDF sheet", mkCopyBtn:"Copy the listing text",
+  mkCopied:"Listing text copied.",
+  mkEditBtn:"Edit", mkDeleteBtn:"Delete",
+  mkDeleteTitle:"Delete this listing?",
+  mkDeleteText:"The listing and its photos will be deleted from this phone, permanently.",
+  mkDeleted:"Listing deleted.",
+  mkStatusTitle:"Status",
+  mkSoldTitle:"Deal done? Protect both sides",
+  mkSoldText:"Mark the listing as sold and create the pre-filled certificate of sale (seller, product, price, photo): the buyer leaves with QR proof, and you are protected if there is a dispute.",
+  mkSoldBtn:"Mark sold + certificate of sale",
+  mkCessionBtn:"Create the certificate of sale",
+  mkCessionToast:"Certificate pre-filled from the listing: add the buyer, then both of you sign.",
+  mkCessionReplaceTitle:"Replace the certificate in progress?",
+  mkCessionReplaceText:"A certificate of sale is already started in Sama Contrats. Replace it with this listing’s?",
+  mkSafetyTitle:"Buy and sell safely",
+  mkSafety1:"<b>Meet in a public, busy place</b>, in daytime if possible.",
+  mkSafety2:"<b>Inspect the product before paying</b>: try the clothes, test the phone (screen, battery, IMEI).",
+  mkSafety3:"<b>Never send an advance</b> by Wave or Orange Money to a stranger, even “to reserve”.",
+  mkSafety4:"<b>Beware prices that are too good</b>: far below market price often hides a scam.",
+  mkSafety5:"<b>Close with the certificate of sale</b> signed by both, with QR proof: it protects buyer and seller alike.",
+  mkSafetyAntiBtn:"Check a suspicious situation (Anti-Arnaque)",
+  mkPrivacy:"Your listings and their photos stay on this phone. They are included in the backup (Settings → Export) and “Delete everything” removes them.",
+  qrType_produit:"Sama Produits sale listing"
+});
+Object.assign(I18N.wo, {
+  navMarket:"Sama Produits", moreMarket:"Jaay produit yi ak yére yi ak preuve : annonce, partage WhatsApp, certificat de cession ginnaaw jaay bi.",
+  addChoiceListing:"Annonce bu nga bëgg jaay (Sama Produits)",
+  mkHomeTitle:"Sama Produits — jaay ak preuve",
+  mkEyebrow:"Sama Produits · produit yi ak yére yi",
+  mkTitle:"Jaay sa produit yi, ak preuve bi.",
+  mkSub:"Defar sa annonce ak nataal yi, séddale ko ci WhatsApp, te ginnaaw jaay bi, jox jëndkat bi certificat de cession bu am QR preuve.",
+  mkPill1:"Annonce bu amul prix", mkPill2:"Séddale ci WhatsApp", mkPill3:"Certificat de cession QR",
+  mkHonest:"<b>Version bu yomb, ci dëgg :</b> sa annonce yi ci telefòn bii rekk lañu nekk. Ngir gis jëndkat yi tey, séddale sa annonce ci WhatsApp (kontak yi, groupe yi, statut bi) ak bouton partage bi. Marché public bi fu ñépp gis annonce ñépp dina ñëw ak kont utilisateur yi (phase 2).",
+  mkPriceNote:"Amul prix ci lancement bi. Ginnaaw, annonce « mise en avant » man na am — kenn laajuwul xaalis tey.",
+  mkNewBtn:"Publier annonce",
+  mkListTitle:"Samay annonce",
+  mkEmptyTitle:"Sa annonce bu jëkk fii la tambalee",
+  mkEmptyText:"Yére, telefòn, meuble, produit beauté… Yokk nataal yi, prix bi ak sa quartier, ginnaaw séddale annonce bi ci WhatsApp.",
+  mkSearchPh:"Seet : robe, telefòn, canapé, quartier…",
+  mkSortRecent:"Yu mujj yi", mkSortAsc:"Prix bu ndaw ba bu mag", mkSortDesc:"Prix bu mag ba bu ndaw",
+  mkCatAll:"Lépp", mkStatusAll:"Statut yépp",
+  mkCat_vetements:"Yére & dall yi", mkCat_telephones:"Telefòn & électronique",
+  mkCat_maison:"Kër & meuble yi", mkCat_beaute:"Beauté", mkCat_bebe:"Bébé & xale yi",
+  mkCat_vehicules:"Auto, moto & pièce yi", mkCat_autre:"Yeneen",
+  mkCond_neuf:"Bu bees", mkCond_bon:"Occasion · bu baax", mkCond_occasion:"Occasion",
+  mkStatus_dispo:"Am na", mkStatus_reserve:"Réservé", mkStatus_vendu:"Jaay nañu ko",
+  mkNegotiable:"man nañu waxtaan ci prix bi",
+  mkNoResult:"Gisunu annonce bu méngoo ak seet bii.",
+  mkClearFilters:"Fey filtre yi",
+  mkFormNew:"Publier annonce", mkFormEdit:"Soppi annonce bi",
+  mkFormSub:"Nataal yu leer ak prix bu leer dañuy jaay lu ëpp. Man nga soppi ginnaaw.",
+  mkPhotos:"Nataal produit bi (4 yu ëpp)",
+  mkPhotosHint:"Nataalal produit bi ci leer bu baax, ci wàll yu bare. Nataal yi ci telefòn bii rekk lañu nekk.",
+  mkAddPhoto:"Yokk nataal yi", mkRemovePhoto:"Fey nataal bii",
+  mkPhotoErr:"Manuñu jàng nataal bii. Jéemal beneen nataal.",
+  mkFTitle:"Titre annonce bi *", mkFTitlePh:"Ex. Robe wax taille M, jege bees",
+  mkFPrice:"Prix (FCFA) *", mkFPricePh:"Ex. 15000",
+  mkFNegotiable:"Man nañu waxtaan ci prix bi",
+  mkFCategory:"Catégorie", mkFCondition:"État produit bi",
+  mkFDesc:"Description", mkFDescPh:"Ex. Sol nañu ko ñaari yoon, amul xotti. Taille M, couleur bleue. Livraison man na am ci Dakar.",
+  mkFPlace:"Dëkk / quartier *", mkFPlacePh:"Ex. Parcelles Assainies, Dakar",
+  mkFSeller:"Sa tur (vendeur) *", mkFSellerPh:"Ex. Awa Diop",
+  mkFWhatsapp:"Numéro WhatsApp *", mkFWhatsappPh:"Ex. 77 123 45 67",
+  mkFWhatsappHint:"Jëndkat yi dinañu la bind ci numéro bii. Dina feeñ ci annonce bu ñu séddale bi.",
+  mkFStatus:"Statut annonce bi",
+  mkSave:"Enregistrer annonce bi", mkSaved:"Annonce bi enregistrer nañu ko.",
+  mkErrRequired:"Feesal titre bi, prix bu ëpp 0, dëkk / quartier bi ak sa tur.",
+  mkErrWhatsapp:"Bind numéro WhatsApp bu baax (ex. 77 123 45 67).",
+  mkErrStorage:"Stockage bi fees na : nataal yi diis nañu lool ngir telefòn bii. Génne copie, ginnaaw fey nataal yu yàgg yi.",
+  mkBack:"Samay annonce",
+  mkPublishedOn:"Publier nañu ko {date}",
+  mkSeller:"Vendeur", mkContactBtn:"Woo vendeur bi (WhatsApp)",
+  mkShareTitle:"Séddale annonce bii",
+  mkShareText:"Séddale ci WhatsApp", mkSharePdf:"Séddale fiche PDF bi (QR)",
+  mkPdfBtn:"Wàcce fiche PDF bi", mkCopyBtn:"Copier texte annonce bi",
+  mkCopied:"Copier nañu texte annonce bi.",
+  mkEditBtn:"Soppi", mkDeleteBtn:"Fey",
+  mkDeleteTitle:"Fey annonce bii ?",
+  mkDeleteText:"Annonce bi ak nataal yi dinañu fey ci telefòn bii, ba fàww.",
+  mkDeleted:"Annonce bi fey nañu ko.",
+  mkStatusTitle:"Statut",
+  mkSoldTitle:"Jaay bi jeex na ? Aar leen ñaar ñépp",
+  mkSoldText:"Bind annonce bi « jaay nañu ko » te defar certificat de cession bu feesal nañu (vendeur, produit, prix, nataal) : jëndkat bi dina dem ak preuve QR bi, te yaw itam aar nañu la su amee litige.",
+  mkSoldBtn:"Bind jaay nañu ko + certificat de cession",
+  mkCessionBtn:"Defar certificat de cession bi",
+  mkCessionToast:"Certificat bi feesal nañu ko ci annonce bi : yokk jëndkat bi, ginnaaw signé leen ñaar.",
+  mkCessionReplaceTitle:"Soppi certificat bu ñu tambalee bi ?",
+  mkCessionReplaceText:"Certificat de cession tambalee nañu ko ci Sama Contrats. Soppi ko ak bu annonce bii ?",
+  mkSafetyTitle:"Jënd ak jaay ci kaaraange",
+  mkSafety1:"<b>Gis leen ci bérab bu public</b> bu am nit ñu bare, ci bés su manee.",
+  mkSafety2:"<b>Seetal produit bi laata nga fay</b> : jéemal yére yi, testé telefòn bi (écran, batterie, IMEI).",
+  mkSafety3:"<b>Yónnee mukk avance</b> ci Wave walla Orange Money ku nga xamul, sax « ngir réserver ».",
+  mkSafety4:"<b>Moytu prix yu baax lool</b> : produit bu wàcce lool prix marché bi, lu ëpp arnaque la.",
+  mkSafety5:"<b>Jeexal ak certificat de cession bi</b> bu ñaar ñépp signé, ak QR preuve : mooy kaaraange jëndkat bi ak vendeur bi.",
+  mkSafetyAntiBtn:"Seetal situation bu ñu sikk (Anti-Arnaque)",
+  mkPrivacy:"Sa annonce yi ak nataal yi ci telefòn bii rekk lañu nekk. Bokk nañu ci copie bi (Réglages → Exporter) te « Fey lépp » dina leen fey.",
+  qrType_produit:"Annonce jaay Sama Produits"
+});
+
+var MK_CATS = ["vetements","telephones","maison","beaute","bebe","vehicules","autre"];
+var MK_CAT_FR = {vetements:"Vêtements & chaussures", telephones:"Téléphones & électronique",
+  maison:"Maison & meubles", beaute:"Beauté", bebe:"Bébé & enfants",
+  vehicules:"Véhicules & pièces", autre:"Autre"};
+var MK_CAT_ICON = {vetements:"shirt", telephones:"phone", maison:"home2",
+  beaute:"star", bebe:"users", vehicules:"car", autre:"box"};
+var MK_CONDS = ["neuf","bon","occasion"];
+var MK_COND_FR = {neuf:"Neuf", bon:"Occasion · bon état", occasion:"Occasion"};
+var MK_STATUSES = ["dispo","reserve","vendu"];
+var MK_STATUS_FR = {dispo:"Disponible", reserve:"Réservé", vendu:"Vendu"};
+var MK_MAX_PHOTOS = 4, MK_MAX_LISTINGS = 100;
+
+function mkCatLabel(cat){ return t("mkCat_" + cat); }
+function mkCondLabel(cond){ return t("mkCond_" + cond); }
+function mkStatusLabel(status){ return t("mkStatus_" + status); }
+function mkStatusPill(l){
+  var cls = l.status === "vendu" ? "pill-grey" : (l.status === "reserve" ? "pill-amber" : "pill-green");
+  return '<span class="pill '+cls+'">'+esc(mkStatusLabel(l.status))+"</span>";
+}
+function mkById(id){
+  return state.listings.filter(function(l){ return l.id === id; })[0] || null;
+}
+function mkCreatedISO(l){
+  var d = new Date(l.createdAt || Date.now());
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+/* Untrusted data (storage / import): keep only known fields, strict
+   image data URLs, bounded strings and amounts. */
+function mkSanitize(list){
+  if(!Array.isArray(list)) return [];
+  return list.filter(function(l){ return l && typeof l === "object" && l.title; })
+    .slice(0, MK_MAX_LISTINGS).map(function(l){
+      function str(v, max){ return (typeof v === "string" ? v : "").slice(0, max); }
+      var price = Math.round(+String(l.price == null ? "" : l.price).replace(/[^\d]/g, "")) || 0;
+      var out = {
+        id: safeId(l.id) ? l.id : uid(),
+        title: str(l.title, 140), price: price, negotiable: !!l.negotiable,
+        category: MK_CATS.indexOf(l.category) !== -1 ? l.category : "autre",
+        condition: MK_CONDS.indexOf(l.condition) !== -1 ? l.condition : "bon",
+        description: str(l.description, 2000), place: str(l.place, 140),
+        sellerName: str(l.sellerName, 120), whatsapp: str(l.whatsapp, 32),
+        status: MK_STATUSES.indexOf(l.status) !== -1 ? l.status : "dispo",
+        photos: (Array.isArray(l.photos) ? l.photos : [])
+          .filter(function(p){ return p && validFileData({kind:"image", data:p}); })
+          .slice(0, MK_MAX_PHOTOS),
+        createdAt: typeof l.createdAt === "number" ? l.createdAt : Date.now(),
+        updatedAt: typeof l.updatedAt === "number" ? l.updatedAt : Date.now(),
+        proofCode: /^SP-\d{4}-[A-Z0-9]{6}$/.test(l.proofCode || "") ? l.proofCode : "",
+        proofDate: /^\d{4}-\d{2}-\d{2}$/.test(l.proofDate || "") ? l.proofDate : "",
+        proofHash: str(l.proofHash, 80), proofCanon: str(l.proofCanon, 600)
+      };
+      if(!out.proofCode){ out.proofHash = ""; out.proofCanon = ""; }
+      return out;
+    });
+}
+function mkProofMeta(l){
+  ensureProofCode(l);
+  return {type:"produit", date:mkCreatedISO(l), a:l.sellerName, b:l.title,
+    amount:l.price,
+    ref:[MK_CAT_FR[l.category], MK_COND_FR[l.condition], l.place,
+      MK_STATUS_FR[l.status]].filter(Boolean).join(" · ")};
+}
+/* WhatsApp listing card (French, like the other share summaries):
+   title / price / place / description / contact + proof line. */
+function mkShareText(l){
+  ensureProofCode(l);
+  var lines = ["🛍️ " + l.title,
+    "Prix : " + fmtFCFA(l.price) + (l.negotiable ? " (négociable)" : ""),
+    "État : " + MK_COND_FR[l.condition] + " · " + MK_CAT_FR[l.category],
+    "Lieu : " + l.place];
+  if(l.status !== "dispo") lines.push("Statut : " + MK_STATUS_FR[l.status]);
+  if(l.description.trim()){ lines.push(""); lines.push(l.description.trim()); }
+  lines.push("");
+  lines.push("Vendeur : " + l.sellerName);
+  lines.push("WhatsApp : " + l.whatsapp);
+  lines.push("");
+  lines.push("Annonce créée avec Sama Preuve — samapreuve.com");
+  lines.push("Preuve QR : " + l.proofCode + ".");
+  var verify = proofUrlLine(l, mkProofMeta(l));
+  if(verify) lines.push(verify);
+  lines.push("Après l’achat, demandez votre certificat de cession avec QR de preuve, signé à deux.");
+  return lines.join("\n");
+}
+function mkContactText(l){
+  return "Bonjour, je suis intéressé par « " + l.title + " » à " +
+    fmtFCFA(l.price) + " vu sur Sama Preuve. Est-il toujours disponible ?";
+}
+function mkLetter(l){
+  var lines = ["ANNONCE DE VENTE — SAMA PRODUITS", "(vente entre particuliers)", ""];
+  lines.push(l.title.toUpperCase());
+  lines.push("");
+  lines.push("Prix : " + (ctAmountFr(l.price) || fmtFCFA(l.price)) +
+    (l.negotiable ? " (prix négociable)" : ""));
+  lines.push("Catégorie : " + MK_CAT_FR[l.category]);
+  lines.push("État : " + MK_COND_FR[l.condition]);
+  lines.push("Lieu : " + l.place);
+  lines.push("Statut : " + MK_STATUS_FR[l.status]);
+  lines.push("Annonce publiée le " + fmtDateFr(mkCreatedISO(l)) + ".");
+  if(l.description.trim()){
+    lines.push("");
+    lines.push("DESCRIPTION");
+    lines.push(l.description.trim());
+  }
+  lines.push("");
+  lines.push("VENDEUR");
+  lines.push(l.sellerName);
+  lines.push("WhatsApp : " + l.whatsapp);
+  if(l.photos.length){
+    lines.push("");
+    lines.push(l.photos.length + " photo(s) du produit jointe(s) au présent document.");
+  }
+  lines.push("");
+  lines.push("ACHETER EN SÉCURITÉ");
+  lines.push("- Rencontrez-vous dans un lieu public et inspectez le produit avant de payer.");
+  lines.push("- N’envoyez jamais d’avance par Wave ou Orange Money à un inconnu.");
+  lines.push("- Concluez la vente avec un certificat de cession signé à deux (Sama Preuve → Sama Contrats), avec QR de preuve.");
+  lines.push("");
+  lines.push("Annonce créée avec Sama Preuve — samapreuve.com");
+  return lines.join("\n");
+}
+function mkPdfName(l){
+  ensureProofCode(l);
+  return "sama-preuve-annonce-" + l.proofCode + ".pdf";
+}
+function mkFiltered(){
+  var f = state.mkFilter;
+  var tokens = normText(f.q).trim().split(/\s+/).filter(Boolean);
+  var list = state.listings.filter(function(l){
+    if(f.cat !== "all" && l.category !== f.cat) return false;
+    if(f.status !== "all" && l.status !== f.status) return false;
+    if(tokens.length){
+      var hay = normText([l.title, l.description, l.place, l.sellerName,
+        MK_CAT_FR[l.category], mkCatLabel(l.category),
+        MK_COND_FR[l.condition]].join(" "));
+      if(!tokens.every(function(w){ return hay.indexOf(w) !== -1; })) return false;
+    }
+    return true;
+  });
+  list.sort(function(a, b){
+    if(f.sort === "asc") return a.price - b.price || b.createdAt - a.createdAt;
+    if(f.sort === "desc") return b.price - a.price || b.createdAt - a.createdAt;
+    return b.createdAt - a.createdAt;
+  });
+  return list;
+}
+function mkCard(l){
+  var photo = l.photos.length
+    ? '<img src="'+l.photos[0]+'" alt="'+esc(l.title)+'" loading="lazy">'
+    : ic(MK_CAT_ICON[l.category] || "box", 44);
+  return '<button type="button" class="mk-card'+(l.status === "vendu" ? " sold" : "")+
+    '" data-mk-open="'+esc(l.id)+'" aria-label="'+esc(l.title+" — "+fmtFCFA(l.price))+'">'+
+    '<span class="mk-photo">'+photo+
+      (l.status !== "dispo" ? '<span class="mk-status">'+mkStatusPill(l)+"</span>" : "")+
+    "</span>"+
+    '<span class="mk-body">'+
+      '<span class="mk-price">'+fmtFCFA(l.price)+
+        (l.negotiable ? ' <span class="nego">'+esc(t("mkNegotiable"))+"</span>" : "")+"</span>"+
+      '<span class="mk-title">'+esc(l.title)+"</span>"+
+      '<span class="mk-meta">'+ic("pin",14)+" "+esc(l.place)+
+        ' <span class="pill '+(l.condition === "neuf" ? "pill-green" : "pill-blue")+'">'+
+        esc(mkCondLabel(l.condition))+"</span></span>"+
+    "</span></button>";
+}
+function mkSafetyHtml(){
+  return '<section class="card" style="margin-top:18px">'+
+    '<h2 style="display:flex;gap:9px;align-items:center">'+ic("shield",21)+" "+t("mkSafetyTitle")+"</h2>"+
+    '<ul class="mk-safety">'+[1,2,3,4,5].map(function(n){
+      return '<li><span class="sic">'+ic("alert",17)+"</span><span>"+t("mkSafety"+n)+"</span></li>";
+    }).join("")+"</ul>"+
+    '<div class="mk-actions"><button type="button" class="btn btn-ghost" id="mkAntiBtn">'+
+      ic("shield")+" "+t("mkSafetyAntiBtn")+"</button></div>"+
+  "</section>";
+}
+function viewMarket(){
+  var f = state.mkFilter;
+  var html = '<section class="ct-hero">'+
+    '<span class="hero-eyebrow">'+ic("tag",15)+" "+t("mkEyebrow")+"</span>"+
+    "<h1>"+t("mkTitle")+"</h1><p>"+t("mkSub")+"</p>"+
+    '<div class="pills"><span class="pill">'+ic("check",13)+" "+t("mkPill1")+"</span>"+
+      '<span class="pill">'+ic("chat",13)+" "+t("mkPill2")+"</span>"+
+      '<span class="pill">'+ic("qr",13)+" "+t("mkPill3")+"</span></div>"+
+  "</section>"+
+  '<section class="card yob-section"><p class="plainte-note" style="margin-bottom:14px">'+
+    t("mkHonest")+"</p>"+
+  '<p class="plainte-price" style="margin-bottom:16px">'+t("mkPriceNote")+"</p>"+
+  '<button type="button" class="btn btn-primary" id="mkNewBtn">'+ic("plus")+" "+
+    t("mkNewBtn")+"</button></section>";
+  if(!state.listings.length){
+    html += '<div class="empty"><div class="eic">'+ic("tag",30)+"</div>"+
+      "<h3>"+t("mkEmptyTitle")+"</h3><p>"+t("mkEmptyText")+"</p>"+
+      '<div class="cta"><button type="button" class="btn btn-primary" id="mkNewBtn2">'+
+        ic("plus")+" "+t("mkNewBtn")+"</button></div></div>";
+    return html + mkSafetyHtml();
+  }
+  var list = mkFiltered();
+  html += '<h2 class="section-title">'+ic("tag",21)+" "+t("mkListTitle")+
+    " ("+state.listings.length+")</h2>"+
+  '<div class="searchbar"><div class="grow"><span class="sic">'+ic("search",18)+"</span>"+
+    '<input type="search" id="mkSearchInput" placeholder="'+esc(t("mkSearchPh"))+
+    '" value="'+esc(f.q)+'" aria-label="'+esc(t("mkSearchPh"))+'"></div>'+
+    '<select id="mkSortSelect" aria-label="'+esc(t("mkSortRecent"))+'">'+
+      [["recent","mkSortRecent"],["asc","mkSortAsc"],["desc","mkSortDesc"]].map(function(o){
+        return '<option value="'+o[0]+'"'+(f.sort === o[0] ? " selected" : "")+">"+t(o[1])+"</option>";
+      }).join("")+"</select>"+
+    '<select id="mkStatusSelect" aria-label="'+esc(t("mkStatusAll"))+'">'+
+      '<option value="all"'+(f.status === "all" ? " selected" : "")+">"+t("mkStatusAll")+"</option>"+
+      MK_STATUSES.map(function(s){
+        return '<option value="'+s+'"'+(f.status === s ? " selected" : "")+">"+mkStatusLabel(s)+"</option>";
+      }).join("")+"</select></div>"+
+  '<div class="mk-pills" role="group" aria-label="'+esc(t("mkFCategory"))+'">'+
+    '<button type="button" data-mk-cat="all" aria-pressed="'+(f.cat === "all")+'">'+t("mkCatAll")+"</button>"+
+    MK_CATS.map(function(c){
+      return '<button type="button" data-mk-cat="'+c+'" aria-pressed="'+(f.cat === c)+'">'+
+        ic(MK_CAT_ICON[c],16)+" "+esc(mkCatLabel(c))+"</button>";
+    }).join("")+"</div>";
+  html += list.length
+    ? '<div class="mk-grid">'+list.map(mkCard).join("")+"</div>"
+    : '<div class="search-none">'+t("mkNoResult")+
+      '<div style="margin-top:14px"><button type="button" class="btn btn-ghost btn-sm" id="mkClearBtn">'+
+      t("mkClearFilters")+"</button></div></div>";
+  html += '<p style="color:var(--muted);font-weight:600;line-height:1.6;margin:18px 2px 0">'+
+    t("mkPrivacy")+"</p>";
+  return html + mkSafetyHtml();
+}
+function mkNewDraft(){
+  var last = state.listings[0] || null;
+  var id = ctIdentity();
+  return {id:null, title:"", price:"", negotiable:false, category:"vetements",
+    condition:"bon", description:"", place:last ? last.place : (id.place || ""),
+    sellerName:last ? last.sellerName : (id.name || ""),
+    whatsapp:last ? last.whatsapp : (id.phone || ""),
+    status:"dispo", photos:[]};
+}
+function mkNewListing(){
+  state.listingDraft = mkNewDraft();
+  go("marketForm");
+}
+function bindMarket(){
+  var newBtn = document.getElementById("mkNewBtn");
+  if(newBtn) newBtn.addEventListener("click", mkNewListing);
+  var newBtn2 = document.getElementById("mkNewBtn2");
+  if(newBtn2) newBtn2.addEventListener("click", mkNewListing);
+  var anti = document.getElementById("mkAntiBtn");
+  if(anti) anti.addEventListener("click", function(){ go("antiarnaque"); });
+  document.querySelectorAll("[data-mk-open]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.listingId = b.getAttribute("data-mk-open");
+      state.mkPhotoIdx = 0;
+      go("marketDetail");
+    });
+  });
+  document.querySelectorAll("[data-mk-cat]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.mkFilter.cat = b.getAttribute("data-mk-cat");
+      render();
+    });
+  });
+  var sort = document.getElementById("mkSortSelect");
+  if(sort) sort.addEventListener("change", function(){
+    state.mkFilter.sort = sort.value; render();
+  });
+  var status = document.getElementById("mkStatusSelect");
+  if(status) status.addEventListener("change", function(){
+    state.mkFilter.status = status.value; render();
+  });
+  var clear = document.getElementById("mkClearBtn");
+  if(clear) clear.addEventListener("click", function(){
+    state.mkFilter = {q:"", cat:"all", status:"all", sort:"recent"};
+    render();
+  });
+  var search = document.getElementById("mkSearchInput");
+  if(search) search.addEventListener("input", function(){
+    state.mkFilter.q = search.value;
+    var pos = search.selectionStart;
+    render();
+    var again = document.getElementById("mkSearchInput");
+    if(again){ again.focus(); try{ again.setSelectionRange(pos,pos); }catch(e){} }
+  });
+}
+function viewMarketForm(){
+  var d = state.listingDraft || mkNewDraft();
+  state.listingDraft = d;
+  function options(values, selected, labelFn){
+    return values.map(function(v){
+      return '<option value="'+v+'"'+(selected === v ? " selected" : "")+">"+esc(labelFn(v))+"</option>";
+    }).join("");
+  }
+  return '<button type="button" class="back-btn" id="mkFormBack">'+ic("back",17)+" "+t("mkBack")+"</button>"+
+  '<div class="page-head"><div><h1>'+t(d.id ? "mkFormEdit" : "mkFormNew")+"</h1><p>"+
+    t("mkFormSub")+"</p></div></div>"+
+  '<section class="card">'+
+    '<div class="field"><label>'+t("mkPhotos")+"</label>"+
+      (d.photos.length
+        ? '<div class="mk-form-photos">'+d.photos.map(function(p, i){
+            return '<span class="mk-form-photo"><img src="'+p+'" alt="">'+
+              '<button type="button" data-mk-photo-remove="'+i+'" aria-label="'+
+              esc(t("mkRemovePhoto"))+'">'+ic("x",16)+"</button></span>";
+          }).join("")+"</div>"
+        : "")+
+      (d.photos.length < MK_MAX_PHOTOS
+        ? '<label class="btn btn-ghost" for="mkPhotoInput">'+ic("camera")+" "+t("mkAddPhoto")+
+          " ("+d.photos.length+"/"+MK_MAX_PHOTOS+")</label>"+
+          '<input id="mkPhotoInput" type="file" accept="image/*" multiple class="hidden">'
+        : "")+
+      '<p class="hint">'+t("mkPhotosHint")+"</p></div>"+
+    '<div class="field"><label for="mkTitle">'+t("mkFTitle")+"</label>"+
+      '<input id="mkTitle" data-mk="title" type="text" maxlength="140" placeholder="'+
+      esc(t("mkFTitlePh"))+'" value="'+esc(d.title)+'"></div>'+
+    '<div class="grid2">'+
+      '<div class="field"><label for="mkPrice">'+t("mkFPrice")+"</label>"+
+        '<input id="mkPrice" data-mk="price" type="text" inputmode="numeric" placeholder="'+
+        esc(t("mkFPricePh"))+'" value="'+esc(d.price)+'">'+
+        '<label class="toggle"><input type="checkbox" id="mkNegotiable"'+
+        (d.negotiable ? " checked" : "")+"> "+t("mkFNegotiable")+"</label></div>"+
+      '<div class="field"><label for="mkPlace">'+t("mkFPlace")+"</label>"+
+        '<input id="mkPlace" data-mk="place" type="text" maxlength="140" placeholder="'+
+        esc(t("mkFPlacePh"))+'" value="'+esc(d.place)+'"></div>'+
+    "</div>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="mkCategory">'+t("mkFCategory")+"</label>"+
+        '<select id="mkCategory" data-mk="category">'+options(MK_CATS, d.category, mkCatLabel)+"</select></div>"+
+      '<div class="field"><label for="mkCondition">'+t("mkFCondition")+"</label>"+
+        '<select id="mkCondition" data-mk="condition">'+options(MK_CONDS, d.condition, mkCondLabel)+"</select></div>"+
+    "</div>"+
+    '<div class="field"><label for="mkDesc">'+t("mkFDesc")+"</label>"+
+      '<textarea id="mkDesc" data-mk="description" maxlength="2000" placeholder="'+
+      esc(t("mkFDescPh"))+'">'+esc(d.description)+"</textarea></div>"+
+    '<div class="grid2">'+
+      '<div class="field"><label for="mkSeller">'+t("mkFSeller")+"</label>"+
+        '<input id="mkSeller" data-mk="sellerName" type="text" maxlength="120" placeholder="'+
+        esc(t("mkFSellerPh"))+'" value="'+esc(d.sellerName)+'"></div>'+
+      '<div class="field"><label for="mkWhatsapp">'+t("mkFWhatsapp")+"</label>"+
+        '<input id="mkWhatsapp" data-mk="whatsapp" type="tel" maxlength="32" placeholder="'+
+        esc(t("mkFWhatsappPh"))+'" value="'+esc(d.whatsapp)+'">'+
+        '<p class="hint">'+t("mkFWhatsappHint")+"</p></div>"+
+    "</div>"+
+    '<div class="field"><label for="mkStatus">'+t("mkFStatus")+"</label>"+
+      '<select id="mkStatus" data-mk="status">'+options(MK_STATUSES, d.status, mkStatusLabel)+"</select></div>"+
+    '<p id="mkErr" role="status" style="color:var(--red);font-weight:800;margin:0 0 12px"></p>'+
+    '<div class="mk-actions" style="margin-top:0">'+
+      '<button type="button" class="btn btn-primary" id="mkSaveBtn">'+ic("check")+" "+t("mkSave")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="mkCancelBtn">'+t("cancel")+"</button>"+
+    "</div>"+
+  "</section>";
+}
+function bindMarketForm(){
+  var d = state.listingDraft;
+  if(!d){ go("market"); return; }
+  document.querySelectorAll("[data-mk]").forEach(function(el){
+    el.addEventListener("input", function(){ d[el.getAttribute("data-mk")] = el.value; });
+    el.addEventListener("change", function(){ d[el.getAttribute("data-mk")] = el.value; });
+  });
+  var nego = document.getElementById("mkNegotiable");
+  if(nego) nego.addEventListener("change", function(){ d.negotiable = nego.checked; });
+  document.getElementById("mkFormBack").addEventListener("click", function(){ go("market"); });
+  document.getElementById("mkCancelBtn").addEventListener("click", function(){
+    go(d.id ? "marketDetail" : "market");
+  });
+  document.querySelectorAll("[data-mk-photo-remove]").forEach(function(b){
+    b.addEventListener("click", function(){
+      d.photos.splice(+b.getAttribute("data-mk-photo-remove"), 1);
+      render();
+    });
+  });
+  var photoInput = document.getElementById("mkPhotoInput");
+  if(photoInput) photoInput.addEventListener("change", function(){
+    var files = Array.prototype.slice.call(photoInput.files || []);
+    photoInput.value = "";
+    (function next(i){
+      if(i >= files.length || d.photos.length >= MK_MAX_PHOTOS){ render(); return; }
+      ctCompressPhoto(files[i], 1000, 0.72, function(data){
+        if(data) d.photos.push(data); else toast(t("mkPhotoErr"));
+        next(i + 1);
+      });
+    })(0);
+  });
+  document.getElementById("mkSaveBtn").addEventListener("click", function(){
+    var err = document.getElementById("mkErr");
+    var price = Math.round(+String(d.price).replace(/[^\d]/g, "")) || 0;
+    if(!d.title.trim() || price <= 0 || !d.place.trim() || !d.sellerName.trim()){
+      err.textContent = t("mkErrRequired"); return;
+    }
+    if(!normPhone(d.whatsapp)){ err.textContent = t("mkErrWhatsapp"); return; }
+    var fields = {title:d.title.trim(), price:price, negotiable:!!d.negotiable,
+      category:d.category, condition:d.condition,
+      description:d.description.trim(), place:d.place.trim(),
+      sellerName:d.sellerName.trim(), whatsapp:d.whatsapp.trim(),
+      status:d.status, photos:d.photos.slice()};
+    var existing = d.id ? mkById(d.id) : null;
+    var backup = existing ? JSON.parse(JSON.stringify(existing)) : null;
+    var saved;
+    if(existing){
+      Object.assign(existing, fields, {updatedAt:Date.now()});
+      saved = existing;
+    } else {
+      saved = Object.assign({id:uid(), createdAt:Date.now(), updatedAt:Date.now(),
+        proofCode:"", proofDate:"", proofHash:"", proofCanon:""}, fields);
+      state.listings.unshift(saved);
+    }
+    ensureProofCode(saved);
+    if(!save()){
+      if(existing) Object.assign(existing, backup);
+      else state.listings = state.listings.filter(function(l){ return l.id !== saved.id; });
+      err.textContent = t("mkErrStorage");
+      return;
+    }
+    state.listingId = saved.id;
+    state.listingDraft = null;
+    state.mkPhotoIdx = 0;
+    toast(t("mkSaved"));
+    go("marketDetail");
+  });
+}
+/* One tap from a sold listing to the certificat de cession, pre-filled
+   with seller / product / price / photo. The buyer fields stay empty
+   for the two parties to complete and sign together. */
+function mkStartCession(l, markSold){
+  function proceed(){
+    if(markSold && l.status !== "vendu"){
+      l.status = "vendu"; l.updatedAt = Date.now();
+    }
+    var draft = ctDefaultDraft("cession");
+    draft.sellerName = l.sellerName;
+    draft.sellerPhone = l.whatsapp;
+    draft.itemType = l.category === "telephones" ? "telephone" : "autre";
+    draft.itemDesc = l.title + " (" + MK_COND_FR[l.condition] + ")" +
+      (l.description.trim() ? " — " + l.description.trim().slice(0, 300) : "");
+    draft.price = String(l.price);
+    draft.place = l.place;
+    draft.date = todayISO();
+    draft.photo = l.photos.length ? l.photos[0] : null;
+    if(!state.ctDrafts) state.ctDrafts = ctDefaultDrafts();
+    state.ctDrafts.cession = draft;
+    state.ctTab = "cession";
+    state.ctEditingId = null;
+    save();
+    toast(t("mkCessionToast"));
+    go("contrats");
+  }
+  var current = state.ctDrafts && state.ctDrafts.cession;
+  var busy = current && (current.buyerName.trim() ||
+    (current.itemDesc.trim() && current.itemDesc.indexOf(l.title) !== 0));
+  if(busy){
+    showModal({
+      title: t("mkCessionReplaceTitle"), text: t("mkCessionReplaceText"),
+      actions: [
+        {label: t("mkCessionBtn"), cls:"btn-primary", fn:function(){ closeModal(); proceed(); }},
+        {label: t("cancel"), cls:"btn-ghost", fn: closeModal}
+      ]
+    });
+  } else proceed();
+}
+function viewMarketDetail(){
+  var l = mkById(state.listingId);
+  if(!l) return '<div class="empty"><div class="eic">'+ic("tag",30)+"</div>"+
+    "<h3>"+t("mkEmptyTitle")+"</h3><p>"+t("mkEmptyText")+"</p>"+
+    '<div class="cta"><button type="button" class="btn btn-primary" id="mkBackBtn">'+
+    t("mkBack")+"</button></div></div>";
+  ensureProofCode(l);
+  var idx = Math.min(state.mkPhotoIdx || 0, Math.max(0, l.photos.length - 1));
+  var phone = normPhone(l.whatsapp);
+  var html = '<button type="button" class="back-btn" id="mkBackBtn">'+ic("back",17)+" "+t("mkBack")+"</button>";
+  html += '<div class="mk-gallery">'+(l.photos.length
+    ? '<img src="'+l.photos[idx]+'" alt="'+esc(l.title)+'">'
+    : '<span class="mk-nophoto">'+ic(MK_CAT_ICON[l.category] || "box", 56)+"</span>")+"</div>";
+  if(l.photos.length > 1){
+    html += '<div class="mk-thumbs">'+l.photos.map(function(p, i){
+      return '<button type="button" data-mk-thumb="'+i+'" aria-pressed="'+(i === idx)+
+        '" aria-label="'+esc(l.title)+" "+(i+1)+'"><img src="'+p+'" alt=""></button>';
+    }).join("")+"</div>";
+  }
+  html += '<section class="card" style="margin-top:16px">'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+
+      mkStatusPill(l)+
+      '<span class="pill '+(l.condition === "neuf" ? "pill-green" : "pill-blue")+'">'+
+        esc(mkCondLabel(l.condition))+"</span>"+
+      '<span class="pill pill-grey">'+ic(MK_CAT_ICON[l.category],13)+" "+
+        esc(mkCatLabel(l.category))+"</span></div>"+
+    '<h1 style="margin:0 0 6px;font-size:clamp(23px,3.4vw,31px);line-height:1.2">'+esc(l.title)+"</h1>"+
+    '<p class="mk-price" style="font-size:26px;margin:0 0 8px">'+fmtFCFA(l.price)+
+      (l.negotiable ? ' <span class="nego" style="font-size:14px">'+esc(t("mkNegotiable"))+"</span>" : "")+"</p>"+
+    '<p style="margin:0;color:var(--muted);font-weight:700;line-height:1.6">'+
+      ic("pin",15)+" "+esc(l.place)+" · "+
+      t("mkPublishedOn", {date:fmtDate(mkCreatedISO(l))})+"</p>"+
+    (l.description.trim()
+      ? '<p style="margin:14px 0 0;line-height:1.7;white-space:pre-wrap">'+esc(l.description)+"</p>"
+      : "")+
+    '<div class="kv" style="margin-top:18px">'+
+      "<div><span>"+t("mkSeller")+"</span><b>"+esc(l.sellerName)+"</b></div>"+
+      "<div><span>WhatsApp</span><b>"+esc(l.whatsapp)+"</b></div>"+
+    "</div>"+
+    (phone
+      ? '<div class="mk-actions"><a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="'+
+        esc(waLink(phone, mkContactText(l)))+'">'+ic("chat")+" "+t("mkContactBtn")+"</a></div>"
+      : "")+
+  "</section>";
+  html += '<section class="card" style="margin-top:16px"><h2>'+t("mkShareTitle")+"</h2>"+
+    '<div class="mk-actions" style="margin-top:6px">'+
+      '<a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="'+
+        esc(waLink(null, mkShareText(l)))+'">'+ic("chat")+" "+t("mkShareText")+"</a>"+
+      '<button type="button" class="btn btn-primary" id="mkSharePdfBtn">'+ic("share")+" "+
+        t("mkSharePdf")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="mkPdfBtn">'+ic("download")+" "+
+        t("mkPdfBtn")+"</button>"+
+      '<button type="button" class="btn btn-ghost" id="mkCopyBtn">'+ic("file")+" "+
+        t("mkCopyBtn")+"</button>"+
+    "</div>"+
+    proofCardHtml("mkProofCard", l, mkProofMeta(l))+
+  "</section>";
+  html += '<section class="card" style="margin-top:16px"><h2>'+t("mkStatusTitle")+"</h2>"+
+    '<div class="mk-status-row" role="group" aria-label="'+esc(t("mkStatusTitle"))+'">'+
+      MK_STATUSES.map(function(s){
+        return '<button type="button" data-mk-status="'+s+'" aria-pressed="'+
+          (l.status === s)+'">'+esc(mkStatusLabel(s))+"</button>";
+      }).join("")+"</div>"+
+    '<div class="trust-card" style="margin:18px 0 0"><h3>'+ic("contract",19)+" "+
+      t("mkSoldTitle")+"</h3><p>"+t("mkSoldText")+"</p>"+
+      '<div class="mk-actions"><button type="button" class="btn btn-primary" id="mkCessionBtn">'+
+        ic("contract")+" "+t(l.status === "vendu" ? "mkCessionBtn" : "mkSoldBtn")+
+      "</button></div></div>"+
+    '<div class="mk-actions">'+
+      '<button type="button" class="btn btn-ghost" id="mkEditBtn">'+ic("edit")+" "+t("mkEditBtn")+"</button>"+
+      '<button type="button" class="btn btn-danger" id="mkDeleteBtn">'+ic("trash")+" "+t("mkDeleteBtn")+"</button>"+
+    "</div></section>";
+  return html + mkSafetyHtml();
+}
+function bindMarketDetail(){
+  var back = document.getElementById("mkBackBtn");
+  if(back) back.addEventListener("click", function(){ go("market"); });
+  var l = mkById(state.listingId);
+  if(!l) return;
+  var anti = document.getElementById("mkAntiBtn");
+  if(anti) anti.addEventListener("click", function(){ go("antiarnaque"); });
+  document.querySelectorAll("[data-mk-thumb]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.mkPhotoIdx = +b.getAttribute("data-mk-thumb");
+      render();
+    });
+  });
+  updateProofCard("mkProofCard", l, function(){ return mkProofMeta(l); },
+    function(){ save(); });
+  function pdfBytes(proof){
+    return buildComplaintPdf(mkLetter(l), l.photos, "fr",
+      "Photos du produit", proof);
+  }
+  var pdfBtn = document.getElementById("mkPdfBtn");
+  if(pdfBtn) pdfBtn.addEventListener("click", function(){
+    ensureProof(l, mkProofMeta(l)).then(function(proof){
+      save();
+      downloadBlob(new Blob([pdfBytes(proof)], {type:"application/pdf"}), mkPdfName(l));
+      render();
+    }).catch(function(){ toast(t("pdfError")); });
+  });
+  var sharePdfBtn = document.getElementById("mkSharePdfBtn");
+  if(sharePdfBtn) sharePdfBtn.addEventListener("click", function(){
+    ensureProof(l, mkProofMeta(l)).then(function(proof){
+      save();
+      var blob = new Blob([pdfBytes(proof)], {type:"application/pdf"});
+      var text = mkShareText(l);
+      render();
+      sharePdfDialog({blob:blob, filename:mkPdfName(l), text:text, phone:null});
+    }).catch(function(){ toast(t("pdfError")); });
+  });
+  var copyBtn = document.getElementById("mkCopyBtn");
+  if(copyBtn) copyBtn.addEventListener("click", function(){
+    ensureProof(l, mkProofMeta(l)).then(function(){
+      save();
+      copyText(mkShareText(l), t("mkCopied"));
+    }).catch(function(){ copyText(mkShareText(l), t("mkCopied")); });
+  });
+  document.querySelectorAll("[data-mk-status]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var next = b.getAttribute("data-mk-status");
+      if(next === l.status) return;
+      l.status = next; l.updatedAt = Date.now();
+      if(!save()) toast(t("mkErrStorage"));
+      render();
+    });
+  });
+  var cessionBtn = document.getElementById("mkCessionBtn");
+  if(cessionBtn) cessionBtn.addEventListener("click", function(){
+    mkStartCession(l, l.status !== "vendu");
+  });
+  var editBtn = document.getElementById("mkEditBtn");
+  if(editBtn) editBtn.addEventListener("click", function(){
+    state.listingDraft = {id:l.id, title:l.title, price:String(l.price),
+      negotiable:l.negotiable, category:l.category, condition:l.condition,
+      description:l.description, place:l.place, sellerName:l.sellerName,
+      whatsapp:l.whatsapp, status:l.status, photos:l.photos.slice()};
+    go("marketForm");
+  });
+  var deleteBtn = document.getElementById("mkDeleteBtn");
+  if(deleteBtn) deleteBtn.addEventListener("click", function(){
+    showModal({
+      title: t("mkDeleteTitle"), text: t("mkDeleteText"),
+      actions: [
+        {label: t("mkDeleteBtn"), cls:"btn-danger", fn:function(){
+          state.listings = state.listings.filter(function(x){ return x.id !== l.id; });
+          state.listingId = null;
+          save(); closeModal(); toast(t("mkDeleted")); go("market");
+        }},
+        {label: t("cancel"), cls:"btn-ghost", fn: closeModal}
+      ]
+    });
+  });
+}
+
 function verifyResultHtml(r){
   if(!r) return "";
   var rows = [
@@ -13640,7 +14539,7 @@ function bindSettings(){
       demarchesChecks: state.demarchesChecks,
       yobbuRiders: state.yobbuRiders, yobbuOrder: state.yobbuOrder,
       contracts: state.contracts, tontines: state.tontines,
-      depenses: state.depenses,
+      depenses: state.depenses, listings: state.listings,
       rentalProfile: state.rentalProfile,
       ctIdentity: state.ctIdentity
     };
@@ -13714,6 +14613,10 @@ function bindSettings(){
           state.depId = null; state.depDraft = null;
           state.depExpDraft = null; state.depRemDraft = null;
         }
+        if(Array.isArray(d.listings)){
+          state.listings = mkSanitize(d.listings);
+          state.listingId = null; state.listingDraft = null;
+        }
         save(); render(); toast(t("importedToast"));
       }
       if(d.enc && Array.isArray(d.encDocs)){
@@ -13744,6 +14647,8 @@ function bindSettings(){
           state.depExpDraft = null; state.depRemDraft = null;
           state.depPeriod = "all";
           state.depFilter = {month:"all", cat:"all", q:""};
+          state.listings = []; state.listingId = null; state.listingDraft = null;
+          state.mkFilter = {q:"", cat:"all", status:"all", sort:"recent"};
           state.ctDrafts = ctDefaultDrafts();
           state.ctEditingId = null; state.rentalProfile = null;
           state.ctIdentity = {name:"", phone:"", address:"", place:""};
@@ -13814,6 +14719,7 @@ function showAddChoiceModal(){
     actions: [
       {label: ic("box",17)+" "+t("addChoicePurchase"), cls:"btn-primary", fn:function(){ closeModal(); go("add"); }},
       {label: ic("folder",17)+" "+t("addChoiceDoc"), cls:"btn-dark", fn:function(){ closeModal(); go("docAdd"); }},
+      {label: ic("tag",17)+" "+t("addChoiceListing"), cls:"btn-dark", fn:function(){ closeModal(); mkNewListing(); }},
       {label: t("cancel"), cls:"btn-ghost", fn: closeModal}
     ]
   });
@@ -13891,6 +14797,6 @@ window.addEventListener("hashchange", function(){ openVerifyFromUrl(); });
 load();
 if(!openVerifyFromUrl()) render();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
