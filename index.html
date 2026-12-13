@@ -12,6 +12,24 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://samapreuve.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sama Preuve">
+<meta property="og:locale" content="fr_SN">
+<meta property="og:url" content="https://samapreuve.com/">
+<meta property="og:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
+<meta property="og:description" content="Reçus et garanties, documents importants chiffrés, démarches (passeport, CNI, casier judiciaire), livraison thiak thiak à Dakar, anti-arnaque, contrats, tontine et dépenses diaspora — avec preuve QR sur chaque PDF. En français, wolof et anglais.">
+<meta property="og:image" content="https://samapreuve.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sama Preuve — reçus, documents et preuves QR au Sénégal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
+<meta name="twitter:description" content="Gardez vos reçus, vos documents et vos preuves en sécurité : garanties, démarches, contrats, tontine, anti-arnaque et QR de preuve. Français · Wolof · English.">
+<meta name="twitter:image" content="https://samapreuve.com/og-image.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sama Preuve","url":"https://samapreuve.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android, iOS","inLanguage":["fr","wo","en"],"description":"Reçus et garanties, coffre-fort de documents chiffrés, guides de démarches au Sénégal, livraison moto à Dakar, anti-arnaque, contrats, tontine, dépenses diaspora et vérification QR de documents.","offers":{"@type":"Offer","price":"0","priceCurrency":"XOF"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -713,6 +731,65 @@ details.ton-details>summary{font-weight:800;color:var(--blue-dark);cursor:pointe
 .verify-kv b{display:block;line-height:1.45;overflow-wrap:anywhere}
 .qr-video{width:100%;max-height:420px;object-fit:cover;border-radius:16px;background:#0B2A52;margin-top:14px}
 @media (max-width:560px){.proof-card{align-items:flex-start}.proof-qr{width:168px;height:168px}}
+/* ---------- Home UX: primary action, steps, trust, categories ---------- */
+.home-actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.home-primary{flex:1.5 1 280px;min-height:66px;font-size:19px;border-radius:17px}
+.home-secondary{flex:1 1 200px;min-height:66px;font-size:17px;border-radius:17px}
+.home-search{margin-bottom:18px}
+.home-search input[type=search]{min-height:54px;font-size:16px;border-radius:15px}
+.home-search .home-clear{border:1.5px solid var(--line);background:#fff;border-radius:15px;padding:0 17px;font-weight:800;color:var(--blue-dark);min-height:54px}
+.steps-strip{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px 22px;margin:0 0 16px}
+.steps-head{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-bottom:15px}
+.steps-head h2{margin:0;font-size:20px;flex:1;min-width:200px}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step-item{display:flex;gap:13px;align-items:flex-start;background:var(--soft2);border:1px solid var(--line);border-radius:15px;padding:16px}
+.step-num{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-family:Sora,sans-serif;font-weight:800;font-size:18px;display:grid;place-items:center;flex:none}
+.step-item .sic2{color:var(--blue);display:grid;place-items:center;margin-top:2px}
+.step-item h3{margin:0 0 5px;font-size:16px;line-height:1.3}
+.step-item p{margin:0;color:var(--muted);line-height:1.55;font-size:14px;font-weight:600}
+.speak-btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #B9D2F4;background:var(--soft);color:var(--blue-dark);
+  border-radius:999px;padding:7px 13px;min-height:40px;font-weight:800;font-size:13.5px;line-height:1.2}
+.speak-btn:hover{background:#DCEBFD}
+.speak-btn[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.trust-row{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:0 0 6px}
+.trust-badge{display:flex;gap:10px;align-items:center;text-align:left;background:var(--green-bg);border:1.5px solid #BDE6D5;
+  border-radius:15px;padding:13px 14px;color:#0B4F3A;font-weight:800;font-size:14px;line-height:1.35;min-height:62px;width:100%}
+.trust-badge:hover{border-color:#7CC9A8;background:#DDF2E8}
+.trust-badge .tem{font-size:21px;flex:none;line-height:1}
+.home-cat{margin-top:28px}
+.home-cat-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.home-cat-head .cic{width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none;box-shadow:var(--shadow-sm)}
+.home-cat-head h2{margin:0;font-size:22px;line-height:1.2}
+.home-cat-head p{margin:2px 0 0;color:var(--muted);font-weight:600;font-size:14px;line-height:1.45}
+.home-cat-head .cat-text{flex:1;min-width:190px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.svc-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.svc-card:hover{border-color:#B9D2F4}
+.svc-main{display:flex;gap:13px;align-items:flex-start;text-align:left;width:100%;height:100%;background:none;border:0;
+  padding:18px 16px 52px;color:var(--ink);border-radius:var(--radius)}
+.svc-ic{width:50px;height:50px;border-radius:15px;background:var(--soft);color:var(--blue);display:grid;place-items:center;flex:none}
+.svc-card.tone-green .svc-ic{background:var(--green-bg);color:var(--green)}
+.svc-card.tone-red .svc-ic{background:var(--red-bg);color:var(--red)}
+.svc-card.tone-amber .svc-ic{background:var(--amber-bg);color:var(--amber)}
+.svc-card.tone-teal .svc-ic{background:#E8F6FA;color:#0B556E}
+.svc-card.tone-dark .svc-ic{background:var(--soft2);color:var(--blue-dark)}
+.svc-main b{display:block;font-size:16.5px;line-height:1.3;margin-bottom:5px;padding-right:4px}
+.svc-desc{display:block;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55}
+.svc-main .pill{margin-top:9px}
+.svc-speak{position:absolute;left:16px;bottom:13px}
+.svc-arrow{position:absolute;right:15px;bottom:17px;color:var(--blue);font-weight:800;font-size:20px;line-height:1}
+.search-none{background:var(--card);border:1.5px dashed #B9D2F4;border-radius:var(--radius);padding:28px 22px;text-align:center;color:var(--muted);font-weight:700;line-height:1.6}
+@media (max-width:900px){
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .steps-grid{grid-template-columns:1fr}
+  .trust-row{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .svc-grid{grid-template-columns:1fr}
+  .home-primary,.home-secondary{flex-basis:100%}
+  .steps-strip{padding:18px 16px}
+  .trust-badge{font-size:13.5px;padding:12px}
+}
 @media print{
   .topbar,.sidebar,.bottomnav,footer.app-foot,.no-print{display:none!important}
   body{background:#fff;padding:0}
@@ -720,20 +797,6 @@ details.ton-details>summary{font-weight:800;color:var(--blue-dark);cursor:pointe
   .card,.letter{box-shadow:none;border:0}
 }
 </style>
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Sama Preuve">
-<meta property="og:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
-<meta property="og:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
-<meta property="og:url" content="https://samapreuve.com/">
-<meta property="og:image" content="https://samapreuve.com/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="fr_FR">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
-<meta name="twitter:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
-<meta name="twitter:image" content="https://samapreuve.com/og-image.jpg">
-<link rel="canonical" href="https://samapreuve.com/">
 </head>
 <body>
 
@@ -766,6 +829,12 @@ details.ton-details>summary{font-weight:800;color:var(--blue-dark);cursor:pointe
 <footer class="app-foot" id="appFoot"></footer>
 <nav class="bottomnav" id="bottomNav" aria-label="Navigation"></nav>
 <div id="overlay"></div>
+<noscript>
+  <section style="max-width:820px;margin:24px auto;padding:0 18px;line-height:1.65">
+    <h2>Sama Preuve — vos achats, vos documents, votre tranquillité</h2>
+    <p>Activez JavaScript pour utiliser Sama Preuve. Services : reçus et garanties d’achats ; coffre-fort de documents importants chiffrés avec code PIN (acte de naissance, acte de vente, passeport) ; Sama Démarches, guides gratuits pour le passeport, la carte d’identité, le casier judiciaire en ligne, l’acte de naissance, le certificat de nationalité et l’acte de mariage au Sénégal ; Sama Yobbu, livraison thiak thiak à Dakar avec estimation du juste prix et commande WhatsApp ; Anti-Arnaque, vérification de situations suspectes Wave / Orange Money et préparation de plainte ; Sama Contrats (cession, reconnaissance de dette, quittance de loyer, état des lieux) ; Sama Tontine (cotisations, tours, cagnotte) ; Sama Dépenses Diaspora (rapport de dépenses PDF pour la famille à l’étranger) ; vérification de documents par QR de preuve et empreinte SHA-256. En français, wolof et anglais.</p>
+  </section>
+</noscript>
 
 <script>
 "use strict";
@@ -834,7 +903,8 @@ function ic(name, size){
     contract:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="m8.5 18.5c1.2-2.2 2.6-2.2 3.5 0 .6 1.5 1.8 1.3 2.5-.5"/>',
     tontine:'<circle cx="12" cy="12" r="3.4"/><path d="M20.6 12a8.6 8.6 0 1 1-2.6-6.1"/><path d="M21.2 2.8v4.4h-4.4"/><path d="M12 10.2v3.6"/>',
     depenses:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/>',
-    qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/>'
+    qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/>',
+    speaker:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/>'
   };
   var s = size || 20;
   return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.box)+'</svg>';
@@ -3636,7 +3706,7 @@ var state = {
   enc: null, encDocs: [],
   view: "welcome", selectedId: null, editingId: null,
   selectedDocId: null, editingDocId: null, draftDocFiles: undefined,
-  search: "", filter: "all", docSearch: "", docFilter: "all",
+  search: "", filter: "all", docSearch: "", docFilter: "all", homeSearch: "",
   demarchesChecks: {}, guideId: null, guideSearch: "", presetDoc: null,
   yobbuRiders: [], yobbuZoneFilter: "all", editingRiderId: null,
   riderDraftPhoto: undefined, yobbuScroll: null, verifyRiderId: null,
@@ -4039,6 +4109,343 @@ function dataUrlToBlob(dataUrl){
   return new Blob([bytes], {type: mime});
 }
 
+/* ---------------- Home UX: categories, Wolof audio, trust ----------------
+   Presentation only: every card below opens an existing module.
+   Wolof explanations are read aloud with the phone's speech voice
+   (a Wolof voice when the device has one, otherwise a French voice
+   reading the Wolof text). Nothing is sent anywhere. */
+Object.assign(I18N.fr, {
+  uxPrimary:"📷 Photographier un reçu", uxCreateDoc:"Créer un document",
+  uxCreateDocTitle:"Créer un document",
+  uxCreateDocText:"Que voulez-vous créer ?",
+  uxCreateVault:"Ajouter un document important (coffre-fort)",
+  uxCreateContract:"Créer un contrat (cession, dette, loyer…)",
+  uxSearchPh:"Rechercher : passeport, tontine, livreur, reçu, dette, loyer…",
+  uxSearchClear:"Effacer", uxSearchNone:"Aucun service trouvé pour cette recherche. Essayez : passeport, tontine, livreur, reçu, dette, loyer, arnaque…",
+  uxStepsTitle:"Comment ça marche en 3 étapes",
+  uxStep1T:"Capturez ou créez", uxStep1:"Photographiez un reçu ou remplissez un modèle en 30 secondes.",
+  uxStep2T:"Signez et datez", uxStep2:"Signature manuscrite sur le PDF, puis confirmation par WhatsApp. Code OTP par SMS / WhatsApp : bientôt.",
+  uxStep3T:"Vérifiez à tout moment", uxStep3:"Téléchargez le PDF avec son QR de preuve et vérifiez les données originales.",
+  uxListenWo:"Écouter en wolof", uxListenWoShort:"Wolof",
+  uxSpeakStop:"Arrêter la lecture", uxSpeakUnavailable:"La lecture vocale n’est pas disponible sur cet appareil.",
+  uxCatProof:"Mes preuves", uxCatProofSub:"Achats, documents et dépenses gardés en sécurité",
+  uxCatOfficial:"Documents officiels", uxCatOfficialSub:"Contrats, plainte et vérification QR",
+  uxCatServices:"Services & argent", uxCatServicesSub:"Démarches, livraison et tontine",
+  uxCatProtect:"Protection", uxCatProtectSub:"Anti-arnaque et alertes",
+  uxTrust1:"Documents chiffrés AES-256 (code PIN)",
+  uxTrust1Text:"Quand vous définissez un code PIN, chaque document du coffre-fort (photos, PDF, titre, numéro, notes) est chiffré sur votre téléphone avec AES-256. Sans le code, les documents sont illisibles — même pour nous. Attention : un code PIN oublié rend les documents chiffrés définitivement illisibles, gardez-le en lieu sûr.",
+  uxTrust2:"Données sur votre téléphone",
+  uxTrust2Text:"Vos reçus, documents et données restent sur ce téléphone : aucun compte, aucun envoi vers un serveur, aucune copie chez Sama Preuve. Pensez à exporter une sauvegarde de temps en temps, car effacer les données du navigateur supprime tout.",
+  uxTrust3:"QR de preuve anti-falsification",
+  uxTrust3Text:"Chaque PDF généré ici (plainte, contrat, quittance, rapport, reçu de tontine) porte un QR code avec les données originales et leur empreinte SHA-256. Scannez le QR : si le papier ou le PDF a été modifié après coup, le QR montre encore les vraies données.",
+  uxTrust4:"Livreurs vérifiés par carte d’identité",
+  uxTrust4Text:"Un livreur Sama Yobbu ne reçoit le badge « vérifié » qu’après envoi de son dossier d’identité (carte d’identité recto/verso, selfie tenant sa carte, photo de la moto avec plaque) et contrôle manuel par l’équipe Sama Preuve. Ces photos ne sont jamais publiées ; elles servent uniquement à vérifier l’identité et, en cas d’incident, à coopérer avec les autorités.",
+  uxClose:"Fermer"
+});
+Object.assign(I18N.en, {
+  uxPrimary:"📷 Photograph a receipt", uxCreateDoc:"Create a document",
+  uxCreateDocTitle:"Create a document",
+  uxCreateDocText:"What do you want to create?",
+  uxCreateVault:"Add an important document (vault)",
+  uxCreateContract:"Create a contract (sale, debt, rent…)",
+  uxSearchPh:"Search: passport, tontine, rider, receipt, debt, rent…",
+  uxSearchClear:"Clear", uxSearchNone:"No service found for this search. Try: passport, tontine, rider, receipt, debt, rent, scam…",
+  uxStepsTitle:"How it works in 3 steps",
+  uxStep1T:"Capture or create", uxStep1:"Snap a receipt or fill in a template in 30 seconds.",
+  uxStep2T:"Sign & date it", uxStep2:"Handwritten signature on the PDF, then WhatsApp confirmation. SMS / WhatsApp OTP code: coming soon.",
+  uxStep3T:"Verify anytime", uxStep3:"Download the PDF with its QR proof code and check the original data.",
+  uxListenWo:"Listen in Wolof", uxListenWoShort:"Wolof",
+  uxSpeakStop:"Stop listening", uxSpeakUnavailable:"Voice playback is not available on this device.",
+  uxCatProof:"My proof", uxCatProofSub:"Purchases, documents and expenses kept safe",
+  uxCatOfficial:"Official documents", uxCatOfficialSub:"Contracts, complaint and QR verification",
+  uxCatServices:"Services & money", uxCatServicesSub:"Procedures, delivery and tontine",
+  uxCatProtect:"Protection", uxCatProtectSub:"Anti-scam and alerts",
+  uxTrust1:"Documents encrypted AES-256 (PIN code)",
+  uxTrust1Text:"When you set a PIN code, every vault document (photos, PDF, title, number, notes) is encrypted on your phone with AES-256. Without the code, the documents are unreadable — even for us. Careful: a forgotten PIN makes encrypted documents permanently unreadable, keep it somewhere safe.",
+  uxTrust2:"Data stays on your phone",
+  uxTrust2Text:"Your receipts, documents and data stay on this phone: no account, nothing sent to a server, no copy at Sama Preuve. Export a backup from time to time, because clearing browser data deletes everything.",
+  uxTrust3:"Tamper-proof QR proof",
+  uxTrust3Text:"Every PDF generated here (complaint, contract, rent receipt, report, tontine receipt) carries a QR code with the original data and its SHA-256 fingerprint. Scan the QR: if the paper or PDF was altered afterwards, the QR still shows the real data.",
+  uxTrust4:"Riders verified by ID card",
+  uxTrust4Text:"A Sama Yobbu rider only gets the “verified” badge after sending an identity file (ID card front/back, selfie holding the card, moto photo with plate) and a manual check by the Sama Preuve team. These photos are never published; they are used only to verify identity and, if something goes wrong, to cooperate with the authorities.",
+  uxClose:"Close"
+});
+Object.assign(I18N.wo, {
+  uxPrimary:"📷 Nataalal resi bi", uxCreateDoc:"Defar ab kayit",
+  uxCreateDocTitle:"Defar ab kayit",
+  uxCreateDocText:"Lan nga bëgg defar ?",
+  uxCreateVault:"Yokk ab kayit bu am solo (coffre-fort)",
+  uxCreateContract:"Defar contrat (jaay, bor, loyer…)",
+  uxSearchPh:"Seet : passeport, tontine, livreur, resi, bor, loyer…",
+  uxSearchClear:"Fey", uxSearchNone:"Gisunu service bu méngoo ak seet bii. Jéemal : passeport, tontine, livreur, resi, bor, loyer, arnaque…",
+  uxStepsTitle:"Naka la doxe ci 3 étape",
+  uxStep1T:"Nataalal walla defar", uxStep1:"Nataalal resi bi walla feesal modèle bi ci 30 secondes.",
+  uxStep2T:"Signé te bind bés bi", uxStep2:"Signé ci PDF bi, ginnaaw yónnee ko ci WhatsApp ngir wóoral. Code OTP SMS / WhatsApp dina ñëw.",
+  uxStep3T:"Seetal saa su nekk", uxStep3:"Wàcce PDF bi ak QR preuve bi, te seetal xibaar yu jëkk yi.",
+  uxListenWo:"Dégglu ci wolof", uxListenWoShort:"Wolof",
+  uxSpeakStop:"Taxawal dégg bi", uxSpeakUnavailable:"Dégg bu baat amul ci aparey bii.",
+  uxCatProof:"Samay preuve", uxCatProofSub:"Jënd yi, kayit yi ak dépense yi ci kaaraange",
+  uxCatOfficial:"Kayit officiel yi", uxCatOfficialSub:"Contrat yi, plainte bi ak seetal QR bi",
+  uxCatServices:"Service yi ak xaalis", uxCatServicesSub:"Yoon kayit yi, yobbu bi ak tontine bi",
+  uxCatProtect:"Kaaraange", uxCatProtectSub:"Anti-arnaque ak xibaar yi",
+  uxTrust1:"Kayit yu chiffrer AES-256 (code PIN)",
+  uxTrust1Text:"Su amee code PIN, kayit bu nekk ci coffre-fort bi (nataal, PDF, titre, numéro, notes) dina chiffrer ci sa telefòn ak AES-256. Su amul code bi, kenn manul jàng kayit yi — nun itam manunu. Moytu : su fàttee sa code PIN, kayit yu chiffrer yi duñu man jàngaat mukk, aar ko fu baax.",
+  uxTrust2:"Xibaar yi ci sa telefòn lañu nekk",
+  uxTrust2Text:"Sa resi yi, sa kayit yi ak sa xibaar ci telefòn bii rekk lañu nekk : amul kont, dara du dem ci serveur, Sama Preuve amul copie. Génne copie saa yu néew, ndax fey données navigateur bi dina fey lépp.",
+  uxTrust3:"QR preuve bu kenn manul soppi",
+  uxTrust3Text:"PDF bu nekk bu ñu defar fii (plainte, contrat, quittance, rapport, reçu tontine) am na QR code ak xibaar yu jëkk yi ak seen empreinte SHA-256. Scanné QR bi : su ñu soppee kayit bi walla PDF bi ginnaaw, QR bi dina wone xibaar yu dëgg yi ba léegi.",
+  uxTrust4:"Livreur yu ñu seetal seen carte d’identité",
+  uxTrust4Text:"Livreur Sama Yobbu du am badge « vérifié » ba mu yónnee dossier identité bi (carte d’identité recto/verso, selfie bu mu jàpp carte bi, foto moto bi ak plaque bi) te équipe Sama Preuve seetal ko. Nataal yooyu duñu leen wone mukk ; ngir seetal identité bi rekk lañu, te su amee incident, ngir jàppale autorités yi.",
+  uxClose:"Tëj"
+});
+
+var UX_CATS = [
+  {id:"proof", icon:"receipt", title:"uxCatProof", sub:"uxCatProofSub",
+   wo:"Samay preuve yi : fii nga aar sa resi jënd yi, sa kayit yu am solo yi, ak sa dépense famille yi."},
+  {id:"official", icon:"contract", title:"uxCatOfficial", sub:"uxCatOfficialSub",
+   wo:"Kayit officiel yi : fii nga defar contrat, waajal sa plainte, te seetal document ak QR bi."},
+  {id:"services", icon:"wallet", title:"uxCatServices", sub:"uxCatServicesSub",
+   wo:"Service yi ak xaalis : fii nga xam yoon kayit yi, yónnee colis ci moto, te aar sa tontine."},
+  {id:"protect", icon:"shield", title:"uxCatProtect", sub:"uxCatProtectSub",
+   wo:"Kaaraange : fii nga seetal arnaque yi laata nga yónnee xaalis, te gis xibaar yi."}
+];
+function uxServices(){
+  var soon = soonProducts().length + soonDocuments().length + tnAlerts().length;
+  return [
+    {id:"products", cat:"proof", view:"products", icon:"box", tone:"blue",
+     title:"navProducts", desc:"dashSub",
+     kw:"achat achats recu reçu receipt garantie warranty produit jend jënd resi panne magasin boutique tv frigo telephone purchase preuve",
+     wo:"Fii nga aar sa resi jënd yi ak sa garanti yi, ngir bu amee panne nga wone preuve bi ci vendeur bi."},
+    {id:"documents", cat:"proof", view:"documents", icon:"folder", tone:"dark",
+     title:"dashDocsTitle", desc: docsCount() ? null : "dashDocsEmpty",
+     descText: docsCount() ? t("dashDocsText",{n:docsCount()}) : null,
+     kw:"document documents coffre fort vault kayit passeport cni identite identité acte naissance vente terrain titre foncier diplome diplôme pin chiffre chiffré scan scanner",
+     wo:"Fii nga aar sa kayit yu am solo yi, ni carte d’identité, passeport ak acte de vente, ci kaaraange ak code PIN."},
+    {id:"depenses", cat:"proof", view:"depenses", icon:"depenses", tone:"teal",
+     title:"depHomeTitle", desc:"moreDepenses",
+     kw:"depense dépenses diaspora famille construction chantier ciment envoi remittance expense family abroad xaalis rapport",
+     wo:"Fii famille bi dina bind dépense bu nekk ak foto resi bi, ngir ku yónnee xaalis bi ci biti gis rapport bu leer."},
+    {id:"contrats", cat:"official", view:"contrats", icon:"contract", tone:"blue",
+     title:"ctHomeTitle", desc:"moreContrats",
+     kw:"contrat contrats cession vente dette pret prêt loyer quittance etat lieux logement maison moto voiture signature bor ker kër",
+     wo:"Fii nga defar contrat bu leer : jaay, bor, quittance loyer walla état des lieux, ci PDF bu ñu signé."},
+    {id:"plainte", cat:"official", view:"plainte", icon:"file", tone:"red",
+     title:"plainteTitle", desc:"plainteSub",
+     kw:"plainte police arnaque vol perdu argent procureur commissariat complaint scam lettre",
+     wo:"Su arnaque bi amee, fii nga waajal sa plainte ci bataaxal bu wóor, nga imprimé ko te yóbbu ko police."},
+    {id:"verify", cat:"official", view:"verify", icon:"qr", tone:"green",
+     title:"verifyHomeTitle", desc:"moreVerify",
+     kw:"verifier vérifier verification qr code preuve document scan empreinte sha verify check seetal",
+     wo:"Fii nga seetal QR bu document Sama Preuve bi, ngir xam ndax xibaar yi soppiwuñu."},
+    {id:"demarches", cat:"services", view:"demarches", icon:"compass", tone:"blue",
+     title:"demHomeTitle", desc:"moreDem",
+     kw:"demarche démarches passeport cni carte identite identité casier judiciaire naissance nationalite nationalité mariage mairie consulat procedure guide yoon kayit",
+     wo:"Fii nga xam yoon yi ngir passeport, carte d’identité, casier judiciaire ak yeneen kayit, ak prix officiel bi."},
+    {id:"yobbu", cat:"services", view:"yobbu", icon:"bike", tone:"green",
+     title:"yobbuHomeTitle", desc:"moreYob",
+     kw:"yobbu livreur livraison moto thiak colis dakar gps whatsapp rider delivery yonnee yónnee course",
+     wo:"Fii nga xool prix thiak thiak bi ci Dakar, te commande livreur ci WhatsApp ak suivi GPS."},
+    {id:"tontine", cat:"services", view:"tontine", icon:"tontine", tone:"amber",
+     title:"tonHomeTitle", desc:"moreTontine",
+     kw:"tontine cotisation cagnotte tour groupe epargne épargne natt savings group xaalis",
+     wo:"Fii nga aar cahier tontine groupe bi : ku fey, tour bu nekk, ak ku cagnotte bi di dem."},
+    {id:"antiarnaque", cat:"protect", view:"antiarnaque", icon:"shield", tone:"red",
+     title:"antiHomeTitle", desc:"moreAnti",
+     kw:"anti arnaque scam wave orange money fraude suspect urgence police signaler faux agent",
+     wo:"Laata nga yónnee xaalis, fii nga seetal ndax situation bi arnaque la, te xam ku nga woote su amee urgence."},
+    {id:"alerts", cat:"protect", view:"alerts", icon:"bell", tone:"amber",
+     title:"navAlerts", desc:"moreAlerts", badge: soon,
+     kw:"alerte alertes rappel expiration garantie document xibaar reminder expiry",
+     wo:"Fii nga gis garanti yi ak kayit yi jege jeex, ngir nga def ko laata mu jeex."}
+  ];
+}
+function uxSpeakAvailable(){
+  try{ return !!("speechSynthesis" in window && window.SpeechSynthesisUtterance); }
+  catch(e){ return false; }
+}
+var uxSpeaking = "";
+function uxSpeak(text, btn){
+  if(!uxSpeakAvailable()){ toast(t("uxSpeakUnavailable")); return; }
+  try{
+    if(uxSpeaking === text && window.speechSynthesis.speaking){
+      window.speechSynthesis.cancel(); uxSpeaking = "";
+      if(btn) btn.setAttribute("aria-pressed","false");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    var voices = [];
+    try{ voices = window.speechSynthesis.getVoices() || []; }catch(e){ voices = []; }
+    var woVoice = voices.filter(function(v){ return /^wo/i.test(v.lang || ""); })[0];
+    var frVoice = voices.filter(function(v){ return /^fr/i.test(v.lang || ""); })[0];
+    if(woVoice){ u.voice = woVoice; u.lang = woVoice.lang; }
+    else if(frVoice){ u.voice = frVoice; u.lang = frVoice.lang; }
+    else u.lang = "fr-FR";
+    u.rate = 0.92;
+    uxSpeaking = text;
+    if(btn) btn.setAttribute("aria-pressed","true");
+    u.onend = u.onerror = function(){
+      if(uxSpeaking === text) uxSpeaking = "";
+      if(btn) btn.setAttribute("aria-pressed","false");
+    };
+    window.speechSynthesis.speak(u);
+  }catch(e){
+    uxSpeaking = "";
+    toast(t("uxSpeakUnavailable"));
+  }
+}
+function uxSpeakBtn(text, label){
+  if(!uxSpeakAvailable()) return "";
+  return '<button type="button" class="speak-btn svc-speak" data-speak="'+esc(text)+
+    '" aria-pressed="false" aria-label="'+esc(t("uxListenWo")+" : "+label)+
+    '" title="'+esc(t("uxListenWo"))+'">🔊 '+t("uxListenWoShort")+"</button>";
+}
+function uxStepsHtml(){
+  var steps = [
+    {n:1, icon:"camera", title:"uxStep1T", text:"uxStep1"},
+    {n:2, icon:"edit", title:"uxStep2T", text:"uxStep2"},
+    {n:3, icon:"qr", title:"uxStep3T", text:"uxStep3"}
+  ];
+  var woAll = "Naka la doxe ci ñetti étape. Benn : nataalal sa resi walla defar document bi ci 30 secondes. Ñaar : signé ko, bind bés bi, te yónnee ko ci WhatsApp ngir wóoral. Ñett : aar PDF bi ak QR preuve bi, nga seetal ko saa su nekk.";
+  return '<section class="steps-strip" aria-label="'+esc(t("uxStepsTitle"))+'">'+
+    '<div class="steps-head"><h2>'+t("uxStepsTitle")+"</h2>"+
+      (uxSpeakAvailable()
+        ? '<button type="button" class="speak-btn" data-speak="'+esc(woAll)+'" aria-pressed="false" aria-label="'+
+          esc(t("uxListenWo")+" : "+t("uxStepsTitle"))+'" title="'+esc(t("uxListenWo"))+'">🔊 '+t("uxListenWo")+"</button>"
+        : "")+
+    "</div>"+
+    '<div class="steps-grid">'+steps.map(function(s){
+      return '<article class="step-item"><span class="step-num" aria-hidden="true">'+s.n+"</span>"+
+        '<span class="sic2" aria-hidden="true">'+ic(s.icon,22)+"</span>"+
+        "<span><h3>"+t(s.title)+"</h3><p>"+t(s.text)+"</p></span></article>";
+    }).join("")+"</div></section>";
+}
+var UX_TRUST = [
+  {id:"enc", em:"🔒", title:"uxTrust1", text:"uxTrust1Text"},
+  {id:"phone", em:"📱", title:"uxTrust2", text:"uxTrust2Text"},
+  {id:"qr", em:"🔳", title:"uxTrust3", text:"uxTrust3Text"},
+  {id:"riders", em:"✓", title:"uxTrust4", text:"uxTrust4Text"}
+];
+function uxTrustHtml(){
+  return '<div class="trust-row" role="group" aria-label="'+esc(t("uxTrust1"))+'">'+
+    UX_TRUST.map(function(b){
+      return '<button type="button" class="trust-badge" data-trust="'+b.id+'">'+
+        '<span class="tem" aria-hidden="true">'+b.em+"</span><span>"+t(b.title)+"</span></button>";
+    }).join("")+"</div>";
+}
+function uxServiceCard(s){
+  var title = t(s.title);
+  var desc = s.descText || t(s.desc);
+  return '<article class="svc-card tone-'+s.tone+'">'+
+    '<button type="button" class="svc-main" data-home-nav="'+s.view+'">'+
+      '<span class="svc-ic" aria-hidden="true">'+ic(s.icon,26)+"</span>"+
+      "<span><b>"+esc(title)+'</b><span class="svc-desc">'+esc(desc)+"</span>"+
+      (s.badge > 0 ? '<span class="pill pill-amber">'+ic("bell",13)+" "+s.badge+"</span>" : "")+
+      "</span></button>"+
+    uxSpeakBtn(s.wo, title)+
+    '<span class="svc-arrow" aria-hidden="true">›</span>'+
+  "</article>";
+}
+function uxCategoriesHtml(){
+  var services = uxServices();
+  return UX_CATS.map(function(c){
+    var cards = services.filter(function(s){ return s.cat === c.id; });
+    return '<section class="home-cat" aria-label="'+esc(t(c.title))+'">'+
+      '<div class="home-cat-head"><span class="cic" aria-hidden="true">'+ic(c.icon,24)+"</span>"+
+        '<span class="cat-text"><h2>'+t(c.title)+"</h2><p>"+t(c.sub)+"</p></span>"+
+        (uxSpeakAvailable()
+          ? '<button type="button" class="speak-btn" data-speak="'+esc(c.wo)+'" aria-pressed="false" aria-label="'+
+            esc(t("uxListenWo")+" : "+t(c.title))+'" title="'+esc(t("uxListenWo"))+'">🔊 '+t("uxListenWoShort")+"</button>"
+          : "")+
+      "</div>"+
+      '<div class="svc-grid">'+cards.map(uxServiceCard).join("")+"</div>"+
+    "</section>";
+  }).join("");
+}
+function uxSearchResultsHtml(q){
+  var nq = normText(q).trim();
+  var tokens = nq.split(/\s+/).filter(Boolean);
+  var services = uxServices().filter(function(s){
+    var hay = normText([
+      I18N.fr[s.title], I18N.en[s.title], I18N.wo[s.title],
+      s.desc ? I18N.fr[s.desc] : "", s.desc ? I18N.en[s.desc] : "", s.desc ? I18N.wo[s.desc] : "",
+      s.kw, s.wo
+    ].join(" "));
+    return tokens.every(function(w){ return hay.indexOf(w) !== -1; });
+  });
+  var guides = (typeof matchingGuides === "function") ? matchingGuides(q) : [];
+  if(!services.length && !guides.length)
+    return '<div class="search-none">'+t("uxSearchNone")+"</div>";
+  var html = "";
+  if(services.length)
+    html += '<div class="svc-grid">'+services.map(uxServiceCard).join("")+"</div>";
+  if(guides.length)
+    html += '<h2 class="section-title">'+ic("compass",21)+" "+t("demGuideResults")+"</h2>"+
+      '<div class="guide-grid">'+guides.map(guideCard).join("")+"</div>";
+  return html;
+}
+function uxGo(view){
+  if(view === "plainte"){
+    go("antiarnaque");
+    /* Wait for go()'s smooth scroll-to-top to finish, then jump
+       straight to the plainte section (competing smooth scrolls
+       would stop halfway down the long Anti-Arnaque page). */
+    setTimeout(function(){
+      var target = document.getElementById("aa-plainte");
+      if(target) target.scrollIntoView({behavior:"auto", block:"start"});
+    }, 550);
+    return;
+  }
+  go(view);
+}
+function bindHomeUx(){
+  document.querySelectorAll("[data-speak]").forEach(function(b){
+    b.addEventListener("click", function(){ uxSpeak(b.getAttribute("data-speak"), b); });
+  });
+  document.querySelectorAll("[data-trust]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var item = UX_TRUST.filter(function(x){ return x.id === b.getAttribute("data-trust"); })[0];
+      if(!item) return;
+      showModal({
+        title: item.em+" "+t(item.title), text: t(item.text),
+        actions: [{label: t("uxClose"), cls:"btn-primary", fn: closeModal}]
+      });
+    });
+  });
+  document.querySelectorAll("[data-home-nav]").forEach(function(b){
+    b.addEventListener("click", function(){ uxGo(b.getAttribute("data-home-nav")); });
+  });
+  var primary = document.getElementById("homePrimaryBtn");
+  if(primary) primary.addEventListener("click", function(){ go("add"); });
+  var create = document.getElementById("homeCreateBtn");
+  if(create) create.addEventListener("click", function(){
+    showModal({
+      title: t("uxCreateDocTitle"), text: t("uxCreateDocText"),
+      actions: [
+        {label: ic("folder",17)+" "+t("uxCreateVault"), cls:"btn-primary",
+         fn:function(){ closeModal(); go("docAdd"); }},
+        {label: ic("contract",17)+" "+t("uxCreateContract"), cls:"btn-dark",
+         fn:function(){ closeModal(); go("contrats"); }},
+        {label: t("cancel"), cls:"btn-ghost", fn: closeModal}
+      ]
+    });
+  });
+  var search = document.getElementById("homeSearchInput");
+  if(search) search.addEventListener("input", function(){
+    state.homeSearch = search.value;
+    var pos = search.selectionStart;
+    render();
+    var again = document.getElementById("homeSearchInput");
+    if(again){ again.focus(); try{ again.setSelectionRange(pos,pos); }catch(e){} }
+  });
+  var clear = document.getElementById("homeSearchClear");
+  if(clear) clear.addEventListener("click", function(){
+    state.homeSearch = ""; render();
+    var again = document.getElementById("homeSearchInput");
+    if(again) again.focus();
+  });
+}
+
 /* ---------------- Navigation ---------------- */
 var NAV = [
   {view:"dashboard", icon:"home", key:"navHome"},
@@ -4231,6 +4638,7 @@ function viewWelcome(){
       '<div class="mini-item" style="margin-bottom:0"><span class="thumb">'+ic("folder",21)+'</span><span><b>'+t("phoneDoc")+"</b><span>"+t("phoneDocMeta")+'</span></span><span class="pill pill-blue">PDF</span></div>'+
     "</div>"+
   "</section>"+
+  '<div style="height:22px"></div>'+uxStepsHtml()+uxTrustHtml()+
   '<section class="features">'+
     '<article class="feature"><div class="fic">'+ic("camera",23)+"</div><h3>"+t("feat1T")+"</h3><p>"+t("feat1")+"</p></article>"+
     '<article class="feature"><div class="fic">'+ic("bell",23)+"</div><h3>"+t("feat2T")+"</h3><p>"+t("feat2")+"</p></article>"+
@@ -4250,6 +4658,7 @@ function bindWelcome(){
     state.seenWelcome = true; save(); go("dashboard");
   });
   document.getElementById("premiumBtn").addEventListener("click", showPremiumModal);
+  bindHomeUx();
 }
 function setLang(lang){
   if(!I18N[lang]) return;
@@ -4276,6 +4685,7 @@ function productCard(p){
     "</span></button>";
 }
 function bindProductCards(){
+  bindHomeUx();
   bindDocCards();
   document.querySelectorAll("[data-product]").forEach(function(el){
     el.addEventListener("click", function(){ go("detail", {id: el.getAttribute("data-product")}); });
@@ -4335,14 +4745,25 @@ function viewDashboard(){
   var docSoon = soonDocuments();
   var tonSoon = tnAlerts();
   var value = ps.reduce(function(sum,p){ return sum + (+p.price || 0); }, 0);
-  var html = '<div class="page-head"><div><h1>'+t("dashHello")+"</h1><p>"+t("tagline")+"</p></div>"+
-    '<span class="spacer"></span><button type="button" class="btn btn-primary" id="dashAddTop">'+ic("plus")+" "+t("addPurchase")+"</button></div>";
-  html += '<section class="stats">'+
-    '<div class="stat"><div class="sic">'+ic("box")+"</div><b>"+ps.length+"</b><span>"+t("statProducts")+"</span></div>"+
-    '<div class="stat"><div class="sic">'+ic("shield")+"</div><b>"+active+"</b><span>"+t("statActive")+"</span></div>"+
-    '<div class="stat'+(soon.length ? " warn" : "")+'"><div class="sic">'+ic("bell")+"</div><b>"+soon.length+"</b><span>"+t("statSoon")+"</span></div>"+
-    '<div class="stat"><div class="sic">'+ic("wallet")+"</div><b style=\"font-size:20px;padding-top:4px\">"+fmtFCFA(value)+"</b><span>"+t("statValue")+"</span></div>"+
-  "</section>";
+  var q = (state.homeSearch || "").trim();
+  var html = '<div class="page-head"><div><h1>'+t("dashHello")+"</h1><p>"+t("tagline")+"</p></div></div>";
+  /* One primary action first, one secondary — no "everything app" wall. */
+  html += '<div class="home-actions">'+
+    '<button type="button" class="btn btn-primary home-primary" id="homePrimaryBtn">'+t("uxPrimary")+"</button>"+
+    '<button type="button" class="btn btn-dark home-secondary" id="homeCreateBtn">'+ic("file",19)+" "+t("uxCreateDoc")+"</button>"+
+  "</div>";
+  html += '<div class="searchbar home-search"><div class="grow"><span class="sic">'+ic("search",18)+"</span>"+
+    '<input type="search" id="homeSearchInput" placeholder="'+esc(t("uxSearchPh"))+
+    '" value="'+esc(state.homeSearch || "")+'" aria-label="'+esc(t("uxSearchPh"))+'"></div>'+
+    (q ? '<button type="button" class="home-clear" id="homeSearchClear">'+t("uxSearchClear")+"</button>" : "")+
+  "</div>";
+  if(q){
+    html += uxSearchResultsHtml(q);
+  } else {
+    html += uxStepsHtml();
+    html += uxTrustHtml();
+    html += uxCategoriesHtml();
+  }
   html += '<h2 class="section-title">'+ic("bell",21)+" "+t("reminders")+"</h2>";
   if(soon.length || docSoon.length || tonSoon.length){
     html += soon.map(function(p){
@@ -4358,74 +4779,16 @@ function viewDashboard(){
   } else {
     html += '<div class="card" style="display:flex;gap:13px;align-items:center"><span style="color:var(--green)">'+ic("shield",24)+'</span><p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600">'+t("noReminder")+"</p></div>";
   }
+  html += '<section class="stats" style="margin-top:22px">'+
+    '<div class="stat"><div class="sic">'+ic("box")+"</div><b>"+ps.length+"</b><span>"+t("statProducts")+"</span></div>"+
+    '<div class="stat"><div class="sic">'+ic("shield")+"</div><b>"+active+"</b><span>"+t("statActive")+"</span></div>"+
+    '<div class="stat'+(soon.length ? " warn" : "")+'"><div class="sic">'+ic("bell")+"</div><b>"+soon.length+"</b><span>"+t("statSoon")+"</span></div>"+
+    '<div class="stat"><div class="sic">'+ic("wallet")+"</div><b style=\"font-size:20px;padding-top:4px\">"+fmtFCFA(value)+"</b><span>"+t("statValue")+"</span></div>"+
+  "</section>";
   html += '<h2 class="section-title">'+ic("box",21)+" "+t("myProducts")+
     (ps.length ? '<span class="spacer" style="flex:1"></span><button type="button" class="btn btn-ghost btn-sm" id="seeAllBtn">'+t("seeAll")+"</button>" : "")+"</h2>";
   html += usageBlock();
   html += ps.length ? '<div class="product-list">'+ps.slice(0,6).map(productCard).join("")+"</div>" : emptyBlock();
-  html += '<h2 class="section-title">'+ic("folder",21)+" "+t("dashDocsTitle")+"</h2>"+
-    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">'+
-      '<span style="color:var(--blue)">'+ic("folder",28)+"</span>"+
-      '<p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600;flex:1;min-width:220px">'+
-        (docsCount()
-          ? t("dashDocsText",{n:docsCount()}) +
-            (docSoon.length ? "<br><b style=\"color:var(--amber)\">"+t("dashDocsSoon",{n:docSoon.length})+"</b>" : "")
-          : t("dashDocsEmpty"))+
-      "</p>"+
-      '<button type="button" class="btn btn-primary" id="dashDocsBtn">'+ic("folder")+" "+t("navDocuments")+"</button>"+
-    "</div>";
-  html += '<h2 class="section-title">'+ic("compass",21)+" "+t("demHomeTitle")+"</h2>"+
-    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--soft2)">'+
-      '<span style="color:var(--blue)">'+ic("compass",28)+"</span>"+
-      '<p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600;flex:1;min-width:220px">'+t("demHomeText")+
-        '<br><span class="pill pill-green" style="margin-top:7px">'+ic("globe",13)+" "+t("demOnline")+" : casier judiciaire · certificat de nationalité</span></p>"+
-      '<button type="button" class="btn btn-primary" id="dashDemBtn">'+ic("compass")+" "+t("demHomeBtn")+"</button>"+
-    "</div>";
-  html += '<h2 class="section-title">'+ic("bike",21)+" "+t("yobbuHomeTitle")+"</h2>"+
-    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--green-bg);border-color:#BDE6D5">'+
-      '<span style="color:var(--green)">'+ic("bike",28)+"</span>"+
-      '<p style="margin:0;line-height:1.6;color:#14532D;font-weight:600;flex:1;min-width:220px">'+t("yobbuHomeText")+
-        '<br><span class="pill pill-green" style="margin-top:7px;background:#fff">'+ic("pin",13)+" "+t("yobbuPill2")+"</span></p>"+
-      '<button type="button" class="btn btn-wa" id="dashYobbuBtn">'+ic("bike")+" "+t("yobbuHomeBtn")+"</button>"+
-    "</div>";
-  html += '<h2 class="section-title">'+ic("shield",21)+" "+t("antiHomeTitle")+"</h2>"+
-    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--red-bg);border-color:#F3C6C2">'+
-      '<span style="color:var(--red)">'+ic("shield",28)+"</span>"+
-      '<p style="margin:0;line-height:1.6;color:#7A271A;font-weight:600;flex:1;min-width:220px">'+t("antiHomeText")+
-        '<br><span class="pill pill-red" style="margin-top:7px;background:#fff">'+ic("alert",13)+" "+t("antiPill1")+"</span></p>"+
-      '<button type="button" class="btn" id="dashAntiBtn" style="background:var(--red);color:#fff;box-shadow:0 8px 18px rgba(180,35,24,.28)">'+ic("shield")+" "+t("antiHomeBtn")+"</button>"+
-    "</div>";
-  html += '<h2 class="section-title">'+ic("contract",21)+" "+t("ctHomeTitle")+"</h2>"+
-    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--soft2)">'+
-      '<span style="color:var(--blue)">'+ic("contract",28)+"</span>"+
-      '<p style="margin:0;line-height:1.6;color:var(--muted);font-weight:600;flex:1;min-width:220px">'+t("ctHomeText")+
-        '<br><span class="pill pill-blue" style="margin-top:7px;background:#fff">'+ic("file",13)+" "+t("ctHomePill")+"</span></p>"+
-      '<button type="button" class="btn btn-primary" id="dashCtBtn">'+ic("contract")+" "+t("ctHomeBtn")+"</button>"+
-    "</div>";
-  html += '<h2 class="section-title">'+ic("tontine",21)+" "+t("tonHomeTitle")+"</h2>"+
-    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#FFF8E6;border-color:#E8C96A">'+
-      '<span style="color:var(--amber)">'+ic("tontine",28)+"</span>"+
-      '<p style="margin:0;line-height:1.6;color:#5F4300;font-weight:600;flex:1;min-width:220px">'+t("tonHomeText")+
-        '<br><span class="pill pill-amber" style="margin-top:7px;background:#fff">'+ic("users",13)+" "+t("tonHomePill")+"</span></p>"+
-      '<button type="button" class="btn" id="dashTonBtn" style="background:#B7791F;color:#fff;box-shadow:0 8px 18px rgba(183,121,31,.3)">'+ic("tontine")+" "+t("tonHomeBtn")+"</button>"+
-    "</div>";
-  html += '<h2 class="section-title">'+ic("depenses",21)+" "+t("depHomeTitle")+"</h2>"+
-    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#E8F6FA;border-color:#A5D8E6">'+
-      '<span style="color:#0B556E">'+ic("depenses",28)+"</span>"+
-      '<p style="margin:0;line-height:1.6;color:#0B3D4F;font-weight:600;flex:1;min-width:220px">'+t("depHomeText")+
-        '<br><span class="pill" style="margin-top:7px;background:#fff;color:#0B556E">'+ic("receipt",13)+" "+t("depHomePill")+"</span></p>"+
-      '<button type="button" class="btn" id="dashDepBtn" style="background:#0E7490;color:#fff;box-shadow:0 8px 18px rgba(14,116,144,.3)">'+ic("depenses")+" "+t("depHomeBtn")+"</button>"+
-    "</div>";
-  html += '<h2 class="section-title">'+ic("qr",21)+" "+t("verifyHomeTitle")+"</h2>"+
-    '<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--green-bg);border-color:#BDE6D5">'+
-      '<span style="color:var(--green)">'+ic("qr",28)+"</span>"+
-      '<p style="margin:0;line-height:1.6;color:#14532D;font-weight:600;flex:1;min-width:220px">'+t("verifyHomeText")+
-        '<br><span class="pill pill-green" style="margin-top:7px;background:#fff">'+ic("shield",13)+" "+t("verifyHomePill")+"</span></p>"+
-      '<button type="button" class="btn btn-wa" id="dashVerifyBtn">'+ic("qr")+" "+t("verifyHomeBtn")+"</button>"+
-    "</div>";
-  setTimeout(function(){
-    var top = document.getElementById("dashAddTop");
-    if(top) top.addEventListener("click", function(){ go("add"); });
-  }, 0);
   return html;
 }
 function addDemo(){
@@ -13562,6 +13925,6 @@ window.addEventListener("hashchange", function(){ openVerifyFromUrl(); });
 load();
 if(!openVerifyFromUrl()) render();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 </body>
 </html>
