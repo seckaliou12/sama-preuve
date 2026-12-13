@@ -12,6 +12,21 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769E0'/%3E%3Cpath d='M20 12h24v40l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 30l4 4 8-9' stroke='%231769E0' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Sama Preuve — Vos achats. Vos documents. Votre tranquillité.</title>
 <link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sama Preuve">
+<meta property="og:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
+<meta property="og:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
+<meta property="og:url" content="https://samapreuve.com/">
+<meta property="og:image" content="https://samapreuve.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
+<meta name="twitter:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
+<meta name="twitter:image" content="https://samapreuve.com/og-image.jpg">
+<link rel="canonical" href="https://samapreuve.com/">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -644,20 +659,6 @@ details.ton-details>summary{font-weight:800;color:var(--blue-dark);cursor:pointe
   .card,.letter{box-shadow:none;border:0}
 }
 </style>
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Sama Preuve">
-<meta property="og:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
-<meta property="og:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
-<meta property="og:url" content="https://samapreuve.com/">
-<meta property="og:image" content="https://samapreuve.com/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="fr_FR">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sama Preuve — Vos achats. Vos documents. Votre tranquillité.">
-<meta name="twitter:description" content="Reçus, garanties, documents chiffrés, démarches, contrats et anti-arnaque pour le Sénégal. Gratuit pour commencer.">
-<meta name="twitter:image" content="https://samapreuve.com/og-image.jpg">
-<link rel="canonical" href="https://samapreuve.com/">
 </head>
 <body>
 
@@ -2669,22 +2670,24 @@ Object.assign(I18N.fr, {
   verifyHomeText:"Chaque plainte, contrat, quittance et dossier de réclamation généré ici porte un QR code avec les données originales et leur empreinte SHA-256. Scannez-le : si le papier ou le PDF a été modifié après coup, le QR montre encore les vraies données.",
   verifyHomeBtn:"Vérifier un document", verifyHomePill:"QR sur chaque PDF · empreinte SHA-256",
   qrProofTitle:"Preuve QR de ce document",
-  qrScanCaption:"Scannez pour vérifier",
-  qrProofText:"Ce QR contient les données originales du document (type, date, parties, montant, référence) et leur empreinte SHA-256. Il sera imprimé dans le PDF. Si quelqu’un modifie le papier après coup, le QR montrera toujours les données d’origine : fiez-vous au QR.",
+  qrScanCaption:"Scannez pour vérifier sur samapreuve.com",
+  qrProofText:"Ce QR est un lien samapreuve.com : en le scannant avec l’appareil photo, la page de vérification s’ouvre et montre les données originales du document (type, date, parties, montant, référence) et leur empreinte SHA-256. Il sera imprimé dans le PDF. Si quelqu’un modifie le papier après coup, le QR montrera toujours les données d’origine : fiez-vous au QR.",
   qrProofId:"N° de preuve", qrHash:"Empreinte SHA-256", qrGenerating:"Préparation du QR…",
   qrErr:"Le QR n’a pas pu être préparé sur ce téléphone. Réessayez.",
   verifyTitle:"Vérifier un document", verifyEyebrow:"Preuve QR · Sama Preuve",
-  verifySub:"Scannez le QR code imprimé sur un document Sama Preuve (plainte, cession, dette, quittance, état des lieux, réclamation), ou collez le texte du QR ci-dessous. Vous verrez les données originales scellées à la création du document.",
+  verifySub:"Scannez le QR code imprimé sur un document Sama Preuve (plainte, cession, dette, quittance, état des lieux, réclamation, tontine) avec l’appareil photo du téléphone : la vérification s’ouvre ici automatiquement. Vous pouvez aussi coller le lien du QR ci-dessous.",
   verifyHonest:"<b>En toute honnêteté :</b> le QR montre les données originales et leur empreinte SHA-256, calculée à la création. Comparez-les avec le papier ou le PDF qu’on vous présente : <b>si ça diffère, fiez-vous au QR</b>. Pour l’instant, Sama Preuve ne tient pas encore de registre sur serveur : la vérification complète « vérifié par Sama Preuve », avec les comptes utilisateurs, viendra plus tard. Le QR prouve que le document correspond à son QR — il ne prouve pas encore qu’il a été enregistré chez nous.",
-  verifyPasteLabel:"Texte du QR code", verifyPastePh:"Collez ici le texte obtenu en scannant le QR (il commence par « SAMA PREUVE »)…",
+  verifyPasteLabel:"Lien ou texte du QR code", verifyPastePh:"Collez ici le lien du QR (https://samapreuve.com/?v=…) ou l’ancien texte du QR (il commence par « SAMA PREUVE »)…",
   verifyBtn:"Vérifier l’empreinte", verifyCameraBtn:"Scanner avec l’appareil photo",
   verifyStopBtn:"Arrêter la caméra", verifyUploadBtn:"Scanner une photo du QR",
   verifyCameraHint:"Pointez l’appareil photo vers le QR code du document.",
-  verifyCameraUnavailable:"Le scan par caméra n’est pas disponible dans ce navigateur. Scannez le QR avec l’appareil photo du téléphone, copiez le texte affiché, puis collez-le ci-dessus.",
-  verifyCameraError:"La caméra n’a pas pu démarrer (autorisation refusée ?). Vous pouvez coller le texte du QR ci-dessus.",
-  verifyInvalid:"Ce texte ne ressemble pas à un QR Sama Preuve. Scannez le QR du document et collez tout le texte, sans le modifier.",
-  verifyOkTitle:"Empreinte conforme", verifyOkText:"Les données ci-dessous correspondent exactement à l’empreinte SHA-256 scellée dans le QR à la création du document. Comparez-les maintenant avec le papier ou le PDF : en cas de différence, fiez-vous à ces données-ci.",
-  verifyBadTitle:"Empreinte NON conforme — prudence !", verifyBadText:"Les données de ce QR ne correspondent pas à leur empreinte SHA-256 : le texte du QR a été modifié ou mal copié. Ne vous fiez pas à ce document sans autre preuve, et demandez l’original.",
+  verifyCameraUnavailable:"Le scan par caméra n’est pas disponible dans ce navigateur. Scannez le QR avec l’appareil photo du téléphone : la page de vérification s’ouvrira automatiquement.",
+  verifyCameraError:"La caméra n’a pas pu démarrer (autorisation refusée ?). Vous pouvez coller le lien du QR ci-dessus, ou scanner le QR avec l’appareil photo du téléphone.",
+  verifyInvalid:"Ce texte ne ressemble pas à un QR Sama Preuve. Scannez le QR du document avec l’appareil photo, ou collez le lien complet du QR, sans le modifier.",
+  verifyIdOnly:"C’est le n° de preuve du document ({code}). Le numéro seul ne suffit pas pour vérifier : scannez le QR du document avec l’appareil photo, ou collez le lien complet du QR ci-dessus.",
+  verifyDiscover:"Découvrir Sama Preuve", verifyLinkLabel:"Lien de vérification",
+  verifyOkTitle:"Empreinte conforme", verifyOkText:"Les données ci-dessous correspondent à l’empreinte SHA-256 scellée dans le QR à la création du document. Comparez-les maintenant avec le papier ou le PDF : en cas de différence, fiez-vous à ces données-ci.",
+  verifyBadTitle:"Empreinte NON conforme — prudence !", verifyBadText:"Les données de ce QR ne correspondent pas à leur empreinte SHA-256 : le lien du QR a été modifié ou mal copié. Ne vous fiez pas à ce document sans autre preuve, et demandez l’original.",
   verifyResultTitle:"Données originales du document",
   verifyType:"Type de document", verifyDate:"Date du document", verifyParty1:"Première partie",
   verifyParty2:"Deuxième partie", verifyAmount:"Montant", verifyRef:"Référence clé",
@@ -2699,22 +2702,24 @@ Object.assign(I18N.en, {
   verifyHomeText:"Every complaint, contract, rent receipt and claim file generated here carries a QR code with the original data and its SHA-256 fingerprint. Scan it: if the paper or PDF was altered afterwards, the QR still shows the real data.",
   verifyHomeBtn:"Verify a document", verifyHomePill:"QR on every PDF · SHA-256 fingerprint",
   qrProofTitle:"QR proof for this document",
-  qrScanCaption:"Scan to verify",
-  qrProofText:"This QR contains the document's original data (type, date, parties, amount, reference) and its SHA-256 fingerprint. It will be printed in the PDF. If someone alters the paper afterwards, the QR will always show the original data: trust the QR.",
+  qrScanCaption:"Scan to verify on samapreuve.com",
+  qrProofText:"This QR is a samapreuve.com link: scan it with the phone camera and the verification page opens, showing the document's original data (type, date, parties, amount, reference) and its SHA-256 fingerprint. It will be printed in the PDF. If someone alters the paper afterwards, the QR will always show the original data: trust the QR.",
   qrProofId:"Proof no.", qrHash:"SHA-256 fingerprint", qrGenerating:"Preparing the QR…",
   qrErr:"The QR could not be prepared on this phone. Please try again.",
   verifyTitle:"Verify a document", verifyEyebrow:"QR proof · Sama Preuve",
-  verifySub:"Scan the QR code printed on a Sama Preuve document (complaint, sale, debt, rent receipt, inventory, claim), or paste the QR text below. You will see the original data sealed when the document was created.",
+  verifySub:"Scan the QR code printed on a Sama Preuve document (complaint, sale, debt, rent receipt, inventory, claim, tontine) with the phone camera: verification opens here automatically. You can also paste the QR link below.",
   verifyHonest:"<b>Honestly:</b> the QR shows the original data and its SHA-256 fingerprint, computed at creation. Compare them with the paper or PDF you are shown: <b>if they differ, trust the QR</b>. For now, Sama Preuve does not yet keep a server registry: full “verified by Sama Preuve” checking, with user accounts, will come later. The QR proves the document matches its QR — it does not yet prove it was registered with us.",
-  verifyPasteLabel:"QR code text", verifyPastePh:"Paste here the text you got by scanning the QR (it starts with “SAMA PREUVE”)…",
+  verifyPasteLabel:"QR code link or text", verifyPastePh:"Paste here the QR link (https://samapreuve.com/?v=…) or the old QR text (it starts with “SAMA PREUVE”)…",
   verifyBtn:"Check the fingerprint", verifyCameraBtn:"Scan with the camera",
   verifyStopBtn:"Stop the camera", verifyUploadBtn:"Scan a photo of the QR",
   verifyCameraHint:"Point the camera at the document's QR code.",
-  verifyCameraUnavailable:"Camera scanning is not available in this browser. Scan the QR with the phone camera, copy the text shown, then paste it above.",
-  verifyCameraError:"The camera could not start (permission refused?). You can paste the QR text above instead.",
-  verifyInvalid:"This text does not look like a Sama Preuve QR. Scan the document's QR and paste the whole text, unmodified.",
-  verifyOkTitle:"Fingerprint matches", verifyOkText:"The data below exactly matches the SHA-256 fingerprint sealed in the QR when the document was created. Now compare it with the paper or PDF: if they differ, trust this data.",
-  verifyBadTitle:"Fingerprint does NOT match — be careful!", verifyBadText:"This QR's data does not match its SHA-256 fingerprint: the QR text was altered or copied badly. Do not trust this document without other proof, and ask for the original.",
+  verifyCameraUnavailable:"Camera scanning is not available in this browser. Scan the QR with the phone camera: the verification page will open automatically.",
+  verifyCameraError:"The camera could not start (permission refused?). You can paste the QR link above, or scan the QR with the phone camera.",
+  verifyInvalid:"This does not look like a Sama Preuve QR. Scan the document's QR with the camera, or paste the full QR link, unmodified.",
+  verifyIdOnly:"That is the document's proof number ({code}). The number alone is not enough to verify: scan the document's QR with the camera, or paste the full QR link above.",
+  verifyDiscover:"Discover Sama Preuve", verifyLinkLabel:"Verification link",
+  verifyOkTitle:"Fingerprint matches", verifyOkText:"The data below matches the SHA-256 fingerprint sealed in the QR when the document was created. Now compare it with the paper or PDF: if they differ, trust this data.",
+  verifyBadTitle:"Fingerprint does NOT match — be careful!", verifyBadText:"This QR's data does not match its SHA-256 fingerprint: the QR link was altered or copied badly. Do not trust this document without other proof, and ask for the original.",
   verifyResultTitle:"Original document data",
   verifyType:"Document type", verifyDate:"Document date", verifyParty1:"First party",
   verifyParty2:"Second party", verifyAmount:"Amount", verifyRef:"Key reference",
@@ -2729,22 +2734,24 @@ Object.assign(I18N.wo, {
   verifyHomeText:"Plainte, contrat, quittance ak dossier réclamation bu nekk bu ñu defar fii am na QR code ak xibaar yu jëkk yi ak seen empreinte SHA-256. Scanné ko : su ñu soppee kayit bi walla PDF bi ginnaaw, QR bi dina wone xibaar yu dëgg yi ba léegi.",
   verifyHomeBtn:"Seetal document", verifyHomePill:"QR ci PDF bu nekk · empreinte SHA-256",
   qrProofTitle:"Preuve QR document bii",
-  qrScanCaption:"Scanné ngir seetal",
-  qrProofText:"QR bii am na xibaar yu jëkk document bi (xeet, bés, ñaar ñi, montant, référence) ak seen empreinte SHA-256. Dina feeñ ci PDF bi. Su kenn soppee kayit bi ginnaaw, QR bi dina wone xibaar yu jëkk yi saa su nekk : wóoral QR bi.",
+  qrScanCaption:"Scanné ngir seetal ci samapreuve.com",
+  qrProofText:"QR bii lien samapreuve.com la : scanné ko ak appareil photo bi, page seetal bi dina ubbiku te wone xibaar yu jëkk document bi (xeet, bés, ñaar ñi, montant, référence) ak seen empreinte SHA-256. Dina feeñ ci PDF bi. Su kenn soppee kayit bi ginnaaw, QR bi dina wone xibaar yu jëkk yi saa su nekk : wóoral QR bi.",
   qrProofId:"N° preuve", qrHash:"Empreinte SHA-256", qrGenerating:"QR bi ñu ngi ko waajal…",
   qrErr:"QR bi maneesuñu ko waajal ci telefòn bii. Jéemaat.",
   verifyTitle:"Seetal document", verifyEyebrow:"Preuve QR · Sama Preuve",
-  verifySub:"Scanné QR code bi ñu imprimé ci document Sama Preuve (plainte, cession, dette, quittance, état des lieux, réclamation), walla coller texte QR bi ci suuf. Dinga gis xibaar yu jëkk yi ñu scellé ci waxtu defar document bi.",
+  verifySub:"Scanné QR code bi ñu imprimé ci document Sama Preuve (plainte, cession, dette, quittance, état des lieux, réclamation, tontine) ak appareil photo telefòn bi : seetal bi dina ubbiku fii. Man nga itam coller lien QR bi ci suuf.",
   verifyHonest:"<b>Ci dëgg :</b> QR bi dafa wone xibaar yu jëkk yi ak seen empreinte SHA-256, bu ñu calculé ci defar bi. Méngale leen ak kayit bi walla PDF bi ñu la wone : <b>su wuutee, wóoral QR bi</b>. Léegi, Sama Preuve amagul registre ci serveur : seetal bu mat bi « vérifié par Sama Preuve », ak compte utilisateur yi, dina ñëw ginnaaw. QR bi dafa wone ne document bi méngoo na ak QR bi — woneewul ba léegi ne enregistre nañu ko ci nun.",
-  verifyPasteLabel:"Texte QR code bi", verifyPastePh:"Coller fii texte bi nga am ci scan QR bi (dafa tambali ak « SAMA PREUVE »)…",
+  verifyPasteLabel:"Lien walla texte QR code bi", verifyPastePh:"Coller fii lien QR bi (https://samapreuve.com/?v=…) walla texte QR bu yàgg bi (dafa tambali ak « SAMA PREUVE »)…",
   verifyBtn:"Seetal empreinte bi", verifyCameraBtn:"Scanné ak appareil photo bi",
   verifyStopBtn:"Taxawal caméra bi", verifyUploadBtn:"Scanné nataalu QR bi",
   verifyCameraHint:"Wone appareil photo bi ci QR code document bi.",
-  verifyCameraUnavailable:"Scan caméra bi amul ci navigateur bii. Scanné QR bi ak appareil photo telefòn bi, copier texte bi ñu wone, ginnaaw coller ko ci kaw.",
-  verifyCameraError:"Caméra bi maneesul tambali (autorisation bi ñu bañ ?). Man nga coller texte QR bi ci kaw.",
-  verifyInvalid:"Texte bii melul QR Sama Preuve. Scanné QR document bi te coller texte bi lépp, te bul ko soppi.",
+  verifyCameraUnavailable:"Scan caméra bi amul ci navigateur bii. Scanné QR bi ak appareil photo telefòn bi : page seetal bi dina ubbiku.",
+  verifyCameraError:"Caméra bi maneesul tambali (autorisation bi ñu bañ ?). Man nga coller lien QR bi ci kaw, walla scanné QR bi ak appareil photo telefòn bi.",
+  verifyInvalid:"Bii melul QR Sama Preuve. Scanné QR document bi ak appareil photo bi, walla coller lien QR bi lépp, te bul ko soppi.",
+  verifyIdOnly:"N° preuve document bi la ({code}). Numéro bi rekk doyul ngir seetal : scanné QR document bi ak appareil photo bi, walla coller lien QR bi lépp ci kaw.",
+  verifyDiscover:"Xam Sama Preuve", verifyLinkLabel:"Lien seetal bi",
   verifyOkTitle:"Empreinte bi méngoo na", verifyOkText:"Xibaar yii ci suuf méngoo nañu dëgg ak empreinte SHA-256 bi ñu scellé ci QR bi ci defar document bi. Léegi méngale leen ak kayit bi walla PDF bi : su wuutee, wóoral xibaar yii.",
-  verifyBadTitle:"Empreinte bi méngowul — moytu !", verifyBadText:"Xibaar QR bii méngowuñu ak seen empreinte SHA-256 : texte QR bi soppi nañu ko walla copier nañu ko bu baaxul. Bul wóor document bii te amul yeneen preuve, te laaj original bi.",
+  verifyBadTitle:"Empreinte bi méngowul — moytu !", verifyBadText:"Xibaar QR bii méngowuñu ak seen empreinte SHA-256 : lien QR bi soppi nañu ko walla copier nañu ko bu baaxul. Bul wóor document bii te amul yeneen preuve, te laaj original bi.",
   verifyResultTitle:"Xibaar yu jëkk document bi",
   verifyType:"Xeetu document", verifyDate:"Bésu document bi", verifyParty1:"Nit ku jëkk ki",
   verifyParty2:"Ñaareelu nit ki", verifyAmount:"Montant", verifyRef:"Référence bu am solo",
@@ -3986,7 +3993,7 @@ function complaintLetter(p, name, phone, issue, want){
       "Cordialement,\n"+(name || "—")+(phone ? "\n"+phone : "")+
       "\n\n— Dossier préparé avec Sama Preuve (samapreuve.com) : Vos achats. Vos documents. Votre tranquillité."+
       (p.proofCode ? "\nPreuve QR : " + p.proofCode +
-        " — scannez le QR du PDF pour vérifier les données originales." : "");
+        " — scannez le QR du PDF pour vérifier les données originales sur samapreuve.com." : "");
   }
   return "Complaint file — Sama Preuve\n"+
     "Date: "+today+"\n\n"+
@@ -4008,7 +4015,7 @@ function complaintLetter(p, name, phone, issue, want){
     "Kind regards,\n"+(name || "—")+(phone ? "\n"+phone : "")+
     "\n\n— File prepared with Sama Preuve (samapreuve.com): Your purchases. Your documents. Your peace of mind."+
     (p.proofCode ? "\nQR proof: " + p.proofCode +
-      " — scan the QR in the PDF to verify the original data." : "");
+      " — scan the QR in the PDF to verify the original data on samapreuve.com." : "");
 }
 function viewComplaint(){
   var p = state.products.filter(function(x){ return x.id === state.complaintFor; })[0] || currentProduct();
@@ -4076,7 +4083,7 @@ function bindComplaint(){
       var img = (p.receipt && p.receipt.kind === "image")
         ? '<h2>'+esc(t("detailReceipt"))+'</h2><img src="'+esc(p.receipt.data)+'" style="max-width:100%">' : "";
       var qr = '<div style="max-width:220px;margin:24px 0">'+qrSvg(proof.payload, proof.code)+
-        '<p style="font-family:sans-serif;font-size:14px"><b>Scannez pour vérifier</b><br>Preuve QR : '+
+        '<p style="font-family:sans-serif;font-size:14px"><b>Scannez pour vérifier sur samapreuve.com</b><br>Preuve QR : '+
         esc(proof.code)+"<br>Empreinte SHA-256 : "+esc(proof.hash)+"</p></div>";
       var html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Sama Preuve</title>'+
         '<style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.7;color:#10233F}pre{white-space:pre-wrap;font:inherit}</style></head>'+
@@ -4094,10 +4101,14 @@ function bindComplaint(){
 /* ---------------- QR proof (Level 1, fully client-side) ----------------
    Every generated PDF carries a QR code sealing the document's key
    data (type, proof ID, date, parties, amount, reference) plus a
-   SHA-256 fingerprint of that canonical data. Anyone can scan it and
-   compare with the paper/PDF: if the document was altered afterwards,
-   the QR still shows the original data. There is no server registry
-   yet (that is the accounts phase); the verifier screen says so.
+   SHA-256 fingerprint of that canonical data. The QR content is a
+   samapreuve.com verification URL (https://samapreuve.com/?v=…), so
+   scanning it with any phone camera opens the verifier screen with
+   the original data — plain-text QRs were misread by camera apps,
+   which showed the document date as a phone-number chip. If the
+   document was altered afterwards, the QR still shows the original
+   data. There is no server registry yet (that is the accounts
+   phase); the verifier screen says so.
    The QR encoder below is written for this app (byte mode, error
    correction level M, versions 1-25) so it works offline as a PWA
    with no CDN dependency. */
@@ -4492,16 +4503,89 @@ function normalizeProofMeta(holder, meta){
 function proofCanonical(m){
   return ["SAMA-PREUVE-QR-v1", m.type, m.code, m.date, m.a, m.b, m.amount, m.ref].join("\n");
 }
+/* The QR encodes a verification URL, not plain text: camera apps
+   open the link and land on the verifier screen below. The payload
+   is a compact JSON array, base64url-encoded, to keep the QR as
+   undense (easy to scan) as possible:
+   [typeCode, code, date, party1, party2, amount, ref, fingerprint]
+   - typeCode: one letter (see PROOF_TYPE_CODES)
+   - code: "YYXXXXXX" for SP-20YY-XXXXXX (full code kept otherwise)
+   - date: "YYMMDD" for 20YY-MM-DD (full date kept otherwise)
+   - fingerprint: first 16 base64url chars of the SHA-256 digest
+     (96 bits — tampering still cannot match it; the verifier
+     compares against the same prefix). The full fingerprint stays
+     printed on the document and in the preview card. */
+var PROOF_VERIFY_BASE = "https://samapreuve.com/?v=";
+var PROOF_TYPE_CODES = {plainte:"p", cession:"c", dette:"d", quittance:"q",
+  etat:"e", reclamation:"r", document:"o", tontine:"t"};
+var PROOF_CODE_TYPES = {};
+Object.keys(PROOF_TYPE_CODES).forEach(function(k){
+  PROOF_CODE_TYPES[PROOF_TYPE_CODES[k]] = k;
+});
+function proofCompactCode(code){
+  var m = /^SP-20(\d{2})-([A-Z0-9]{6})$/.exec(code || "");
+  return m ? m[1] + m[2] : String(code || "");
+}
+function proofExpandCode(code){
+  var m = /^(\d{2})([A-Z0-9]{6})$/.exec(code || "");
+  return m ? "SP-20" + m[1] + "-" + m[2] : String(code || "");
+}
+function proofCompactDate(date){
+  var m = /^20(\d{2})-(\d{2})-(\d{2})$/.exec(date || "");
+  return m ? m[1] + m[2] + m[3] : String(date || "");
+}
+function proofExpandDate(date){
+  var m = /^(\d{2})(\d{2})(\d{2})$/.exec(date || "");
+  return m ? "20" + m[1] + "-" + m[2] + "-" + m[3] : String(date || "");
+}
 function proofPayload(m, hash){
-  var lines = ["SAMA PREUVE - PREUVE QR",
-    "ID=" + m.code, "TYPE=" + m.type, "DATE=" + m.date];
-  if(m.a) lines.push("PARTIE1=" + m.a);
-  if(m.b) lines.push("PARTIE2=" + m.b);
-  if(m.amount) lines.push("MONTANT=" + m.amount + " FCFA");
-  if(m.ref) lines.push("REF=" + m.ref);
-  lines.push("SHA256=" + hash);
-  lines.push("Sama Preuve > Verifier. Papier different du QR ? Fiez-vous au QR.");
-  return lines.join("\n");
+  var compact = [PROOF_TYPE_CODES[m.type] || m.type,
+    proofCompactCode(m.code), proofCompactDate(m.date),
+    m.a || "", m.b || "", m.amount || "", m.ref || "",
+    String(hash || "").slice(0, 16)];
+  return PROOF_VERIFY_BASE + bytesToB64Url(qrUtf8Bytes(JSON.stringify(compact)));
+}
+/* Verification link for WhatsApp summaries, when the proof has
+   already been computed (the preview card computes it on screen).
+   Returns "" when not ready yet: callers fall back to telling the
+   reader to scan the QR in the PDF. */
+function proofUrlLine(holder, meta, label){
+  try{
+    var proof = proofReady(holder, meta);
+    return proof ? (label || "Vérifier") + " : " + proof.payload : "";
+  }catch(e){ return ""; }
+}
+function b64UrlToBytes(str){
+  var b64 = String(str).replace(/-/g, "+").replace(/_/g, "/");
+  while(b64.length % 4) b64 += "=";
+  var bin = atob(b64), out = [];
+  for(var i = 0; i < bin.length; i++) out.push(bin.charCodeAt(i));
+  return out;
+}
+function utf8Decode(bytes){
+  var out = "", i = 0;
+  while(i < bytes.length){
+    var c = bytes[i++];
+    if(c < 0x80){ out += String.fromCharCode(c); continue; }
+    var need = c >= 0xF0 ? 3 : (c >= 0xE0 ? 2 : 1);
+    var cp = c & (need === 3 ? 0x07 : (need === 2 ? 0x0F : 0x1F));
+    for(var j = 0; j < need && i < bytes.length; j++)
+      cp = (cp << 6) | (bytes[i++] & 0x3F);
+    if(cp > 0xFFFF){
+      cp -= 0x10000;
+      out += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 0x3FF));
+    } else out += String.fromCharCode(cp);
+  }
+  return out;
+}
+/* Extract the ?v= / #v= payload from a verification URL (or accept
+   a bare base64url payload pasted on its own). */
+function proofParamValue(text){
+  var raw = String(text || "").trim();
+  var m = /[?#&]v=([A-Za-z0-9_-]+)/.exec(raw);
+  if(m) return m[1];
+  if(/^[A-Za-z0-9_-]{24,}$/.test(raw)) return raw;
+  return "";
 }
 var proofCache = {};
 function ensureProof(holder, meta){
@@ -4544,7 +4628,9 @@ function proofCardInner(proof, code){
     '<div class="proof-meta"><h3>'+ic("qr",18)+" "+esc(t("qrProofTitle"))+"</h3>"+
     "<p><b>"+esc(t("qrScanCaption"))+".</b> "+esc(t("qrProofText"))+"</p>"+
     "<p>"+esc(t("qrProofId"))+' : <span class="proof-code">'+esc(code)+"</span></p>"+
-    (proof ? "<p>"+esc(t("qrHash"))+' :<br><span class="proof-hash">'+esc(proof.hash)+"</span></p>" : "")+
+    (proof ? "<p>"+esc(t("qrHash"))+' :<br><span class="proof-hash">'+esc(proof.hash)+"</span></p>"+
+      "<p>"+esc(t("verifyLinkLabel"))+' :<br><a class="proof-hash" href="'+esc(proof.payload)+
+      '" target="_blank" rel="noopener">'+esc(proof.payload)+"</a></p>" : "")+
     "</div>";
 }
 function proofCardHtml(id, holder, meta){
@@ -4552,7 +4638,7 @@ function proofCardHtml(id, holder, meta){
   return '<div class="proof-card" id="'+id+'">'+proofCardInner(proof, holder.proofCode)+"</div>";
 }
 var proofTimers = {};
-function updateProofCard(id, holder, metaFn, persist){
+function updateProofCard(id, holder, metaFn, persist, onReady){
   clearTimeout(proofTimers[id]);
   proofTimers[id] = setTimeout(function(){
     var meta = metaFn();
@@ -4564,6 +4650,7 @@ function updateProofCard(id, holder, metaFn, persist){
       var now = normalizeProofMeta(holder, metaFn());
       if(proofCanonical(now) !== proof.canonical) return;
       el.innerHTML = proofCardInner(proof, proof.code);
+      if(onReady) onReady(proof);
     }).catch(function(){ /* preview keeps its placeholder; PDF retries */ });
   }, 120);
 }
@@ -4627,12 +4714,41 @@ function documentProofMeta(d){
       .filter(Boolean).join(" · ")};
 }
 
-/* Parse a scanned/pasted QR payload and check its fingerprint. */
+/* Parse a scanned/pasted QR payload and check its fingerprint.
+   Accepts, in order: the current verification URL
+   (https://samapreuve.com/?v=… or #v=…), a bare base64url payload,
+   a JSON object, the old plain-text QR ("SAMA PREUVE" + ID=/TYPE=/
+   SHA256= lines, printed before the URL format), and a bare proof
+   number (recognised, but not verifiable on its own). */
 function parseProofPayload(text){
   var raw = String(text || "").trim();
   if(!raw) return null;
-  var fields = {};
-  if(raw.charAt(0) === "{"){
+  if(/^SP-\d{4}-[A-Z0-9]{6}$/.test(raw))
+    return {idOnly:true, code:raw};
+  var fields = null;
+  var param = proofParamValue(raw);
+  if(param){
+    try{
+      var decoded = JSON.parse(utf8Decode(b64UrlToBytes(param)));
+      if(Array.isArray(decoded)){
+        fields = {TYPE:PROOF_CODE_TYPES[decoded[0]] || decoded[0],
+          ID:proofExpandCode(decoded[1]), DATE:proofExpandDate(decoded[2]),
+          PARTIE1:decoded[3], PARTIE2:decoded[4], MONTANT:decoded[5],
+          REF:decoded[6], SHA256:decoded[7]};
+      } else if(decoded && typeof decoded === "object"){
+        fields = {ID:decoded.i || decoded.id || decoded.ID,
+          TYPE:PROOF_CODE_TYPES[decoded.t] || decoded.t || decoded.type || decoded.TYPE,
+          DATE:decoded.d || decoded.date || decoded.DATE,
+          PARTIE1:decoded.a || decoded.PARTIE1, PARTIE2:decoded.b || decoded.PARTIE2,
+          MONTANT:decoded.m != null ? decoded.m : (decoded.amount || decoded.MONTANT),
+          REF:decoded.r || decoded.ref || decoded.REF,
+          SHA256:decoded.h || decoded.hash || decoded.SHA256};
+        fields.ID = proofExpandCode(fields.ID);
+        fields.DATE = proofExpandDate(fields.DATE);
+      }
+    }catch(e){ fields = null; }
+  }
+  if(!fields && raw.charAt(0) === "{"){
     try{
       var j = JSON.parse(raw);
       fields = {ID:j.id || j.ID, TYPE:j.type || j.TYPE, DATE:j.date || j.DATE,
@@ -4640,18 +4756,24 @@ function parseProofPayload(text){
         MONTANT:j.amount || j.MONTANT, REF:j.ref || j.REF,
         SHA256:j.hash || j.SHA256};
     }catch(e){ return null; }
-  } else {
+  }
+  if(!fields){
+    fields = {};
     raw.split(/\r?\n/).forEach(function(line){
       var m = line.match(/^\s*([A-Z0-9]+)\s*=\s*(.*?)\s*$/);
       if(m) fields[m[1]] = m[2];
     });
   }
-  var types = ["plainte","cession","dette","quittance","etat","reclamation","document","tontine"];
+  var types = Object.keys(PROOF_TYPE_CODES);
   if(!/^SP-\d{4}-[A-Z0-9]{6}$/.test(fields.ID || "")) return null;
   if(types.indexOf(fields.TYPE) === -1) return null;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(fields.DATE || "")) return null;
-  if(!fields.SHA256 || !/^[A-Za-z0-9_-]{43}$|^[a-fA-F0-9]{64}$/.test(fields.SHA256)) return null;
-  var amount = String(fields.MONTANT || "").replace(/[^\d]/g, "");
+  /* Full fingerprint (old QRs: 43-char base64url or 64-char hex) or
+     the 16-char prefix sealed in current URL QRs. */
+  if(!fields.SHA256 ||
+     !/^[A-Za-z0-9_-]{16}$|^[A-Za-z0-9_-]{43}$|^[a-fA-F0-9]{64}$/.test(fields.SHA256))
+    return null;
+  var amount = String(fields.MONTANT == null ? "" : fields.MONTANT).replace(/[^\d]/g, "");
   amount = amount ? String(parseInt(amount, 10)) : "";
   if(amount === "0") amount = "";
   return {
@@ -4663,8 +4785,11 @@ function parseProofPayload(text){
 function checkProofPayload(text){
   var parsed = parseProofPayload(text);
   if(!parsed) return Promise.resolve(null);
+  if(parsed.idOnly) return Promise.resolve(parsed);
   return sha256Bytes(proofCanonical(parsed)).then(function(bytes){
-    parsed.ok = parsed.hash === bytesToB64Url(bytes) ||
+    var full = bytesToB64Url(bytes);
+    parsed.ok = parsed.hash === full ||
+      (parsed.hash.length === 16 && full.indexOf(parsed.hash) === 0) ||
       parsed.hash.toLowerCase() === bytesToHex(bytes);
     return parsed;
   });
@@ -4795,7 +4920,7 @@ function buildComplaintPdf(letter, receiptData, lang, imageHeading, proof){
   if(proof && proof.payload){
     try{
       var matrix = qrMatrix(proof.payload), qn = matrix.length;
-      var blockH = 164;
+      var blockH = 180;
       if(y + blockH > PH - 54){ pg = newPage(); y = 57; }
       var bx = M, by = y + 6;
       put(pg, "0.94 0.97 1 rg " + bx + " " + (PH - by - blockH).toFixed(1) +
@@ -4819,12 +4944,14 @@ function buildComplaintPdf(letter, receiptData, lang, imageHeading, proof){
         }
       }
       text(pg, "Scannez pour vérifier", qx + 8, qy + qrSize + 16, 9, true, "0.07 0.23 0.44");
+      text(pg, "sur samapreuve.com", qx + 8, qy + qrSize + 29, 9, true, "0.07 0.23 0.44");
       var tx = qx + qrSize + 18, tw = bx + W - tx - 14, ty = by + 26;
       text(pg, "PREUVE QR — SAMA PREUVE", tx, ty, 12, true, "0.07 0.23 0.44"); ty += 20;
       text(pg, "N° de preuve : " + proof.code, tx, ty, 11.5, true, "0.06 0.14 0.25"); ty += 18;
-      wrapLine("Ce QR contient les données originales de ce document et leur empreinte SHA-256. " +
-        "Si le papier ou le PDF diffère du QR, fiez-vous au QR. " +
-        "Vérification : Sama Preuve > Vérifier un document.", tw, 9.5)
+      wrapLine("Scannez ce QR avec l’appareil photo du téléphone : la page de " +
+        "vérification samapreuve.com s’ouvre et montre les données originales " +
+        "de ce document et leur empreinte SHA-256. " +
+        "Si le papier ou le PDF diffère du QR, fiez-vous au QR.", tw, 9.5)
         .forEach(function(line){
           text(pg, line, tx, ty, 9.5, false, "0.25 0.33 0.45"); ty += 13.5;
         });
@@ -4859,7 +4986,7 @@ function buildComplaintPdf(letter, receiptData, lang, imageHeading, proof){
   /* Proof ID footer on every page. */
   if(proof && proof.code){
     pages.forEach(function(p, idx){
-      text(p, "Preuve QR : " + proof.code + " — scannez le QR pour vérifier",
+      text(p, "Preuve QR : " + proof.code + " — scannez le QR pour vérifier sur samapreuve.com",
         M, PH - 26, 8.5, false, "0.42 0.50 0.62");
       var pageLabel = (idx + 1) + " / " + pages.length;
       text(p, pageLabel, PW - M - measureText(pageLabel, 8.5), PH - 26,
@@ -5726,7 +5853,7 @@ function exportDocumentPDF(d, images){
   ensureProof(d, documentProofMeta(d)).then(function(proof){
     persistDocumentProof(d);
     var withProof = lines + "\n\nPreuve QR : " + proof.code +
-      " — scannez le QR pour vérifier les données originales.";
+      " — scannez le QR pour vérifier les données originales sur samapreuve.com.";
     var bytes = buildComplaintPdf(withProof, images.map(function(f){ return f.data; }),
       state.lang, t("docDetailPages"), proof);
     var slug = d.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -7759,7 +7886,7 @@ function plainteLetter(){
   lines.push("");
   lines.push("— Lettre préparée avec Sama Preuve (samapreuve.com), à relire, signer et déposer en personne avec une pièce d’identité.");
   if(p.proofCode) lines.push("Preuve QR : " + p.proofCode +
-    " — scannez le QR du PDF pour vérifier les données originales.");
+    " — scannez le QR du PDF pour vérifier les données originales sur samapreuve.com.");
   return lines.join("\n");
 }
 function plainteSummaryText(){
@@ -7772,7 +7899,9 @@ function plainteSummaryText(){
   if(p.factDate.trim()) lines.push("Date et heure : " + p.factDate.trim());
   if(fmtAmountPlain(p.amount)) lines.push("Montant perdu : " + fmtAmountPlain(p.amount));
   lines.push("");
-  lines.push("Preuve QR : " + p.proofCode + " (scannez le QR du PDF pour vérifier).");
+  lines.push("Preuve QR : " + p.proofCode + ".");
+  lines.push(proofUrlLine(p, plainteProofMeta()) ||
+    "Scannez le QR du PDF pour vérifier sur samapreuve.com.");
   lines.push("Je dépose plainte en personne avec ma pièce d’identité et je garde les preuves (captures d’écran, références de transaction). Signalement en ligne : signalementcyber.dgpn.sn — Police : 17 / 800 00 17 00.");
   return lines.join("\n");
 }
@@ -8191,9 +8320,17 @@ function bindAnti(){
     if(prev) prev.textContent = plainteLetter();
     var share = document.getElementById("plShareBtn");
     if(share) share.href = waLink(null, plainteSummaryText());
-    updateProofCard("plProofCard", state.plainte, plainteProofMeta, save);
+    updateProofCard("plProofCard", state.plainte, plainteProofMeta, save,
+      function(){
+        var share = document.getElementById("plShareBtn");
+        if(share) share.href = waLink(null, plainteSummaryText());
+      });
   }
-  updateProofCard("plProofCard", state.plainte, plainteProofMeta, save);
+  updateProofCard("plProofCard", state.plainte, plainteProofMeta, save,
+      function(){
+        var share = document.getElementById("plShareBtn");
+        if(share) share.href = waLink(null, plainteSummaryText());
+      });
   Object.keys(plFields).forEach(function(id){
     var el = document.getElementById(id);
     if(!el) return;
@@ -8781,7 +8918,7 @@ function ctLetter(type, d){
     : type === "quittance" ? ctLetterQuittance(d)
     : ctLetterEtat(d);
   if(d.proofCode) letter += "\nPreuve QR : " + d.proofCode +
-    " — scannez le QR du PDF pour vérifier les données originales.";
+    " — scannez le QR du PDF pour vérifier les données originales sur samapreuve.com.";
   return letter;
 }
 function ctTitle(type, d){
@@ -8828,7 +8965,9 @@ function ctSummaryText(type, d){
     lines.push("Date : " + fmtDateFr(d.date) + " · " + (d.photos ? d.photos.length : 0) + " photo(s) horodatée(s).");
   }
   lines.push("");
-  lines.push("Preuve QR : " + d.proofCode + " (scannez le QR du PDF pour vérifier).");
+  lines.push("Preuve QR : " + d.proofCode + ".");
+  lines.push(proofUrlLine(d, ctProofMeta(type, d)) ||
+    "Scannez le QR du PDF pour vérifier sur samapreuve.com.");
   lines.push("Document complet en PDF à imprimer et signer à deux ; chacun garde un exemplaire.");
   return lines.join("\n");
 }
@@ -9280,10 +9419,18 @@ function bindContrats(){
     var err = document.getElementById("ctError");
     if(err && ctValid(type, draft())) err.textContent = "";
     updateProofCard("ctProofCard", draft(),
-      function(){ return ctProofMeta(type, draft()); }, save);
+      function(){ return ctProofMeta(type, draft()); }, save,
+      function(){
+        var share = document.getElementById("ctShareBtn");
+        if(share) share.href = waLink(null, ctSummaryText(type, draft()));
+      });
   }
   updateProofCard("ctProofCard", draft(),
-    function(){ return ctProofMeta(type, draft()); }, save);
+    function(){ return ctProofMeta(type, draft()); }, save,
+    function(){
+      var share = document.getElementById("ctShareBtn");
+      if(share) share.href = waLink(null, ctSummaryText(type, draft()));
+    });
   function check(){
     var ok = ctValid(type, draft());
     var err = document.getElementById("ctError");
@@ -9817,7 +9964,7 @@ function tnReceiptLetter(ton, idx, member, pay){
   lines.push("");
   lines.push("— Reçu préparé avec Sama Preuve (samapreuve.com). Sama Preuve tient le cahier de la tontine ; l’argent circule directement entre les membres.");
   lines.push("Preuve QR : " + pay.proofCode +
-    " — scannez le QR du PDF pour vérifier les données originales.");
+    " — scannez le QR du PDF pour vérifier les données originales sur samapreuve.com.");
   return lines.join("\n");
 }
 function tnReceiptSummary(ton, idx, member, pay){
@@ -9829,8 +9976,9 @@ function tnReceiptSummary(ton, idx, member, pay){
       (pay.date ? " le " + fmtDateFr(pay.date) : "") + ".",
     "Tour " + (idx + 1) + "/" + ton.members.length +
       " — cagnotte pour " + (beneficiary ? beneficiary.name : "—") + ".",
-    "", "Preuve QR : " + pay.proofCode +
-      " (reçu PDF avec QR disponible dans Sama Preuve).",
+    "", "Preuve QR : " + pay.proofCode + ".",
+    proofUrlLine(pay, tnReceiptProofMeta(ton, idx, member, pay)) ||
+      "Scannez le QR du reçu PDF pour vérifier sur samapreuve.com.",
     "Merci !"].join("\n");
 }
 function tnRoundLetter(ton, idx){
@@ -9878,7 +10026,7 @@ function tnRoundLetter(ton, idx){
   lines.push("");
   lines.push("— Résumé préparé avec Sama Preuve (samapreuve.com). Sama Preuve tient le cahier de la tontine ; l’argent circule directement entre les membres.");
   lines.push("Preuve QR : " + round.proofCode +
-    " — scannez le QR du PDF pour vérifier les données originales.");
+    " — scannez le QR du PDF pour vérifier les données originales sur samapreuve.com.");
   return lines.join("\n");
 }
 
@@ -10063,7 +10211,8 @@ function tnRoundHtml(ton, idx, isCurrent){
             '<span class="ton-pay-actions">'+
               '<button type="button" class="btn btn-ghost btn-sm" data-ton-receipt="'+
                 idx+":"+esc(m.id)+'">'+ic("download",15)+" "+t("tonReceiptPdf")+"</button>"+
-              '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener noreferrer" href="'+
+              '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener noreferrer" data-ton-receipt-wa="'+
+                idx+":"+esc(m.id)+'" href="'+
                 esc(waLink(normPhone(m.phone), tnReceiptSummary(ton, idx, m, pay)))+'">'+
                 ic("chat",15)+" "+t("tonReceiptWa")+"</a>"+
             "</span>"
@@ -10336,6 +10485,20 @@ function bindTontineDetail(){
     var parts = String(v).split(":");
     return {idx:parseInt(parts[0], 10), memberId:parts.slice(1).join(":")};
   }
+  /* WhatsApp receipt summaries carry the verification link:
+     compute each paid receipt's proof, then refresh its href. */
+  document.querySelectorAll("[data-ton-receipt-wa]").forEach(function(a){
+    var k = splitKey(a.getAttribute("data-ton-receipt-wa"));
+    var member = ton.members.filter(function(m){ return m.id === k.memberId; })[0];
+    var pay = tnRound(ton, k.idx).payments[k.memberId];
+    if(!member || !pay || !pay.paid) return;
+    ensureProof(pay, tnReceiptProofMeta(ton, k.idx, member, pay)).then(function(proof){
+      if(proof.changed) save();
+      if(document.body.contains(a))
+        a.href = waLink(normPhone(member.phone),
+          tnReceiptSummary(ton, k.idx, member, pay));
+    }).catch(function(){ /* summary keeps the scan-the-QR fallback */ });
+  });
   var back = document.getElementById("tonBackBtn");
   if(back) back.addEventListener("click", function(){ go("tontine"); });
   var editBtn = document.getElementById("tonEditBtn");
@@ -10506,6 +10669,9 @@ function viewVerify(){
     '<p id="verifyError" role="status" style="color:var(--red);font-weight:800;margin:0 0 12px"></p>'+
     '<button type="button" class="btn btn-primary" id="verifyBtn">'+ic("shield")+" "+t("verifyBtn")+"</button>"+
     '<div id="verifyResult" aria-live="polite">'+verifyResultHtml(state.verifyResult)+"</div>"+
+    (state.seenWelcome ? "" :
+      '<div style="margin-top:20px"><button type="button" class="btn btn-dark" id="verifyDiscoverBtn">'+
+      t("verifyDiscover")+"</button></div>")+
   "</section>";
 }
 function bindVerify(){
@@ -10516,11 +10682,16 @@ function bindVerify(){
     state.verifyText = text;
     if(textEl && textEl.value !== text) textEl.value = text;
     return checkProofPayload(text).then(function(r){
-      state.verifyResult = r;
+      state.verifyResult = (r && !r.idOnly) ? r : null;
       if(!r){
         errEl.textContent = t("verifyInvalid");
         resultEl.innerHTML = "";
         return null;
+      }
+      if(r.idOnly){
+        errEl.textContent = t("verifyIdOnly", {code:r.code});
+        resultEl.innerHTML = "";
+        return r;
       }
       errEl.textContent = "";
       resultEl.innerHTML = verifyResultHtml(r);
@@ -10531,6 +10702,8 @@ function bindVerify(){
   document.getElementById("verifyBtn").addEventListener("click", function(){
     runCheck(textEl.value);
   });
+  var discoverBtn = document.getElementById("verifyDiscoverBtn");
+  if(discoverBtn) discoverBtn.addEventListener("click", function(){ go("welcome"); });
   textEl.addEventListener("input", function(){ state.verifyText = textEl.value; });
 
   var camBtn = document.getElementById("verifyCameraBtn");
@@ -10919,9 +11092,44 @@ window.addEventListener("beforeinstallprompt", function(ev){
 });
 window.addEventListener("appinstalled", function(){ toast(t("installDone")); });
 
+/* Scanning a document QR opens https://samapreuve.com/?v=… (the
+   #v=… hash variant works too): land straight on the verifier with
+   the result shown, even on a first visit — the welcome screen
+   must never block verification. */
+function openVerifyFromUrl(){
+  var param = "";
+  try{
+    var m = /[?#&]v=([A-Za-z0-9_-]+)/
+      .exec(window.location.search + " " + window.location.hash);
+    if(m) param = m[1];
+  }catch(e){ /* no location access: normal start */ }
+  if(!param) return false;
+  state.view = "verify";
+  state.verifyText = PROOF_VERIFY_BASE + param;
+  state.verifyResult = null;
+  render();
+  checkProofPayload(state.verifyText).then(function(r){
+    if(state.view !== "verify") return;
+    var errEl = document.getElementById("verifyError");
+    var resultEl = document.getElementById("verifyResult");
+    if(!r || r.idOnly){
+      if(errEl) errEl.textContent = t("verifyInvalid");
+      return;
+    }
+    state.verifyResult = r;
+    if(errEl) errEl.textContent = "";
+    if(resultEl){
+      resultEl.innerHTML = verifyResultHtml(r);
+      resultEl.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+  }).catch(function(){ /* verifier screen stays usable for paste/scan */ });
+  return true;
+}
+window.addEventListener("hashchange", function(){ openVerifyFromUrl(); });
+
 load();
-render();
+if(!openVerifyFromUrl()) render();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js');});}</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 </body>
 </html>
