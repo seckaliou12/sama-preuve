@@ -152,6 +152,11 @@ main{min-width:0}
 .donate-amounts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
 .donate-amounts button{min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:16px}
 .donate-amounts button[aria-pressed="true"]{border-color:var(--blue);background:var(--soft);color:var(--blue-dark)}
+.donate-amounts button small{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.donate-transparency{margin:16px 0 4px}
+.donate-transparency h4{margin:0 0 8px;font-size:16px}
+.donate-transparency ul{margin:0;padding-left:20px;color:var(--muted);line-height:1.65;font-size:14.5px}
+.foot-donate{background:none;border:0;color:var(--blue);font:inherit;font-weight:800;cursor:pointer;text-decoration:underline;padding:4px 2px}
 .donate-custom{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 12px}
 .donate-custom input{max-width:190px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font-weight:700}
 .donate-note{color:var(--muted);line-height:1.6;font-size:14px;margin:10px 0}
@@ -894,7 +899,7 @@ details.ton-details>summary{font-weight:800;color:var(--blue-dark);cursor:pointe
   <section style="max-width:820px;margin:24px auto;padding:0 18px;line-height:1.65">
     <h2>Sama Preuve — vos achats, vos documents, votre tranquillité</h2>
     <p>Activez JavaScript pour utiliser Sama Preuve. Services : reçus et garanties d’achats ; coffre-fort de documents importants chiffrés avec code PIN (acte de naissance, acte de vente, passeport) ; Sama Démarches, guides gratuits pour le passeport, la carte d’identité, le casier judiciaire en ligne, l’acte de naissance, le certificat de nationalité et l’acte de mariage au Sénégal ; Sama Yobbu, livraison par moto à Dakar avec estimation du juste prix et commande WhatsApp ; Anti-Arnaque, vérification de situations suspectes Wave / Orange Money et préparation de plainte ; Sama Contrats (cession, reconnaissance de dette, quittance de loyer, état des lieux) ; Sama Tontine (cotisations, tours, cagnotte) ; Sama Dépenses Diaspora (rapport de dépenses PDF pour la famille à l’étranger) ; Sama Produits, annonces de vente de produits et vêtements avec photos, partage WhatsApp, fiche PDF avec QR et certificat de cession après la vente ; vérification de documents par QR de preuve et empreinte SHA-256. En français, wolof et anglais.</p>
-    <p><b>Sama Preuve est gratuit pour tout le monde, sans abonnement.</b> Toutes les fonctions essentielles — reçus, garanties, documents, anti-arnaque, plainte, contrats, preuve QR, tontine, dépenses diaspora — sont gratuites et illimitées. Le service vit uniquement de dons volontaires : 500 ou 1 000 FCFA, ou le montant de votre choix, sans aucune obligation et sans avantage particulier pour les donateurs. Les dons volontaires sont ouverts via PayPal (montant converti en euros, minimum PayPal 1,00 €) ; Wave et Orange Money arriveront plus tard.</p>
+    <p><b>Sama Preuve est gratuit pour tout le monde, sans abonnement.</b> Toutes les fonctions essentielles — reçus, garanties, documents, anti-arnaque, plainte, contrats, preuve QR, tontine, dépenses diaspora — sont gratuites et illimitées. Sama Preuve est gratuit. Votre soutien nous aide à continuer. Nous souhaitons rendre les services numériques utiles et accessibles à tous. Vos contributions volontaires nous permettent de maintenir la plateforme, renforcer sa sécurité et développer de nouvelles fonctionnalités. Montants suggérés, sans obligation : 500 FCFA (petit soutien), 1 000 FCFA (soutien annuel suggéré, don unique sans renouvellement automatique), 2 500 FCFA (grand soutien), 5 000 FCFA (soutien engagé) ou montant libre, sans avantage particulier pour les donateurs. Comment votre soutien est utilisé : hébergement et maintenance technique ; sécurité et protection des documents ; nouvelles fonctionnalités ; accessibilité en wolof, français et anglais ; usage mobile plus simple ; garder les services essentiels gratuits. Les dons volontaires sont ouverts via PayPal (montant converti en euros, minimum PayPal 1,00 €) ; Wave et Orange Money arriveront plus tard.</p>
   </section>
 </noscript>
 
@@ -909,8 +914,8 @@ var STORE_KEY = "samaPreuve.v1";
    DONATION CONFIG — the ONLY place to fill in to open donations.
    Sama Preuve is a free public service: no subscription, no
    paywall, every essential feature free and unlimited for
-   everyone. Donations are purely voluntary (500 / 1,000 FCFA
-   or any custom amount) and give no extra feature.
+   everyone. Donations are purely voluntary (500 / 1,000 / 2,500 /
+   5,000 FCFA or any custom amount) and give no extra feature.
 
    PayPal activated 21 Dec 2026 with Aliou's PayPal.Me link.
    Donation choices stay in FCFA; the PayPal amount is converted
@@ -3721,7 +3726,7 @@ Object.assign(I18N.fr, {
   donateTitle:"Soutenir Sama Preuve",
   donateText:"Sama Preuve est un service public gratuit pour tout le monde : reçus, garanties, documents, anti-arnaque, plainte, contrats, preuve QR, tontine et dépenses diaspora sont gratuits et illimités, sans abonnement. Si le service vous aide et que vous le pouvez, un don volontaire aide à payer le nom de domaine, l’hébergement, le développement et le support. Donner ou non ne change rien à vos fonctions : aucun avantage, aucune limite pour les autres.",
   donateChoose:"Choisissez un montant (FCFA)",
-  donateCustom:"Autre montant",
+  donateCustom:"Montant libre",
   donateCustomPh:"Ex. 2000",
   donateSoon:"Les dons arrivent bientôt : les moyens de paiement (PayPal, Wave, Orange Money) sont en préparation. En attendant, tout reste gratuit et illimité pour tout le monde.",
   donateBtn:"Faire un don de {amount} (≈ {eur} € via PayPal)",
@@ -3740,6 +3745,20 @@ Object.assign(I18N.fr, {
   donatePromptText:"Votre preuve est en sécurité. Sama Preuve reste gratuit et illimité pour tout le monde, sans abonnement. Si vous le pouvez, un don volontaire (500 ou 1 000 FCFA, ou montant libre) aide à garder le service en ligne. Sans aucune obligation.",
   donatePromptBtn:"Soutenir Sama Preuve",
   donateLater:"Plus tard",
+  donateIntro:"Sama Preuve est gratuit. Votre soutien nous aide à continuer.",
+  donateIntroText:"Nous souhaitons rendre les services numériques utiles et accessibles à tous. Vos contributions volontaires nous permettent de maintenir la plateforme, renforcer sa sécurité et développer de nouvelles fonctionnalités.",
+  donateAmt500:"Petit soutien",
+  donateAmt1000:"Soutien annuel suggéré",
+  donateAmt2500:"Grand soutien",
+  donateAmt5000:"Soutien engagé",
+  donateOneTime:"Tous les montants sont des suggestions, pas des obligations. Chaque don est unique : aucun renouvellement automatique, aucun abonnement.",
+  donateTransparencyTitle:"Comment votre soutien est utilisé",
+  donateUse1:"Hébergement et maintenance technique",
+  donateUse2:"Sécurité et protection des documents",
+  donateUse3:"Développement de nouvelles fonctionnalités",
+  donateUse4:"Accessibilité en wolof, français et anglais",
+  donateUse5:"Amélioration de l’usage sur mobile",
+  donateUse6:"Garder les services essentiels gratuits pour tout le monde",
   donateFreePill:"Gratuit · illimité"
 });
 Object.assign(I18N.en, {
@@ -3757,7 +3776,7 @@ Object.assign(I18N.en, {
   donateTitle:"Support Sama Preuve",
   donateText:"Sama Preuve is a free public service for everyone: receipts, warranties, documents, anti-scam, complaint, contracts, QR proof, tontine and diaspora expenses are free and unlimited, with no subscription. If the service helps you and you can, a voluntary donation helps pay for the domain name, hosting, development and support. Giving or not changes nothing in your features: no advantage, and no limits for anyone else.",
   donateChoose:"Choose an amount (FCFA)",
-  donateCustom:"Other amount",
+  donateCustom:"Custom amount",
   donateCustomPh:"E.g. 2000",
   donateSoon:"Donations are opening soon: payment methods (PayPal, Wave, Orange Money) are being prepared. Meanwhile, everything stays free and unlimited for everyone.",
   donateBtn:"Donate {amount} (≈ €{eur} via PayPal)",
@@ -3776,6 +3795,20 @@ Object.assign(I18N.en, {
   donatePromptText:"Your proof is safe. Sama Preuve stays free and unlimited for everyone, with no subscription. If you can, a voluntary donation (500 or 1,000 FCFA, or any amount) helps keep the service online. With no obligation at all.",
   donatePromptBtn:"Support Sama Preuve",
   donateLater:"Later",
+  donateIntro:"Sama Preuve is free. Your support helps us continue.",
+  donateIntroText:"We want useful digital services to be accessible to everyone. Your voluntary contributions help us maintain the platform, strengthen its security and develop new features.",
+  donateAmt500:"Small support",
+  donateAmt1000:"Suggested annual support",
+  donateAmt2500:"Great support",
+  donateAmt5000:"Committed support",
+  donateOneTime:"All amounts are suggestions, not requirements. Every donation is one-time: no automatic renewal, no subscription.",
+  donateTransparencyTitle:"How your support is used",
+  donateUse1:"Hosting and technical maintenance",
+  donateUse2:"Security and protection of documents",
+  donateUse3:"Development of new features",
+  donateUse4:"Accessibility in Wolof, French and English",
+  donateUse5:"Better mobile usability",
+  donateUse6:"Keeping essential services free for everyone",
   donateFreePill:"Free · unlimited"
 });
 Object.assign(I18N.wo, {
@@ -3793,7 +3826,7 @@ Object.assign(I18N.wo, {
   donateTitle:"Dimbali Sama Preuve",
   donateText:"Sama Preuve service public bu amul fay la ngir ñépp : resi, garanti, kayit, anti-arnaque, plainte, contrat, preuve QR, tontine ak dépense diaspora amul fay, amul dig, amul abonnement. Su service bi dimbali na la te man nga, don bu volontair dina dimbali fay turu domaine bi, hébergement bi, développement bi ak support bi. Don walla donul soppi dara ci sa fonction yi : amul avantage, amul dig ngir ñeneen ñi.",
   donateChoose:"Tànnal montant bi (FCFA)",
-  donateCustom:"Yeneen montant",
+  donateCustom:"Montant bu la neex",
   donateCustomPh:"Ex. 2000",
   donateSoon:"Don yi ñëw nañu : moyen paiement yi (PayPal, Wave, Orange Money) ñu ngi leen waajal. Ci jamono jii, lépp amul fay, amul dig ngir ñépp.",
   donateBtn:"Def don {amount} (≈ {eur} € ci PayPal)",
@@ -3812,6 +3845,20 @@ Object.assign(I18N.wo, {
   donatePromptText:"Sa firnde am na kaaraange. Sama Preuve des na amul fay, amul dig ngir ñépp, amul abonnement. Su man nga, don bu volontair (500 walla 1 000 FCFA, walla montant bu la neex) dina dimbali service bi des ci internet. Amul obligation.",
   donatePromptBtn:"Dimbali Sama Preuve",
   donateLater:"Ginnaaw",
+  donateIntro:"Sama Preuve amul fay. Sa dimbali dina nu dimbali wéy.",
+  donateIntroText:"Dañu bëgg service numérique yu am njariñ te ñépp man ko jot. Sa contribution bu volontair dina dimbali ñu aar plateforme bi, gën ko aar, te yokk fonction yu bees.",
+  donateAmt500:"Dimbali bu ndaw",
+  donateAmt1000:"Dimbali at mu ñu suggere",
+  donateAmt2500:"Dimbali bu mag",
+  donateAmt5000:"Dimbali bu dëgër",
+  donateOneTime:"Montant yépp suggestion lañu, amul obligation. Don bu nekk benn yoon la : amul renouvellement automatique, amul abonnement.",
+  donateTransparencyTitle:"Naka lañu jëfandikoo sa dimbali",
+  donateUse1:"Hébergement ak maintenance technique",
+  donateUse2:"Kaaraange ak aar kayit yi",
+  donateUse3:"Yokk fonction yu bees",
+  donateUse4:"Wolof, français ak anglais ngir ñépp",
+  donateUse5:"Gën yomb ci telefon",
+  donateUse6:"Wéy amul fay ngir service yu am solo ngir ñépp",
   donateFreePill:"Amul fay · amul dig"
 });
 
@@ -4583,7 +4630,8 @@ function renderNav(){
     b.setAttribute("aria-pressed", b.getAttribute("data-lang") === state.lang ? "true" : "false");
   });
   document.getElementById("logoTag").textContent = t("logoTag");
-  document.getElementById("appFoot").textContent = t("footText");
+  document.getElementById("appFoot").innerHTML = esc(t("footText")) + ' · <button type="button" class="foot-donate" id="footDonateBtn">' + esc(t("donateTitle")) + "</button>";
+  document.getElementById("footDonateBtn").addEventListener("click", showDonateModal);
   document.documentElement.lang = state.lang === "wo" ? "wo" : state.lang;
 }
 function showMoreSheet(){
@@ -4717,8 +4765,8 @@ function viewWelcome(){
     '<article class="feature"><div class="fic">'+ic("file",23)+"</div><h3>"+t("feat3T")+"</h3><p>"+t("feat3")+"</p></article>"+
   "</section>"+
   '<section class="strip strip-donate">'+
-    '<div class="grow"><h3>'+ic("star",18)+" "+t("donateTitle")+"</h3><p>"+t("donateText")+"</p></div>"+
-    '<div class="price-big">500 · 1 000 FCFA</div>'+
+    '<div class="grow"><h3>'+ic("star",18)+" "+t("donateTitle")+"</h3><p><b>"+t("donateIntro")+"</b> "+t("donateIntroText")+"</p></div>"+
+    '<div class="price-big">500 · 1 000 · 2 500 · 5 000 FCFA</div>'+
     '<button type="button" class="btn btn-white" id="donateBtn">'+t("donateTitle")+"</button>"+
   "</section>";
 }
@@ -14770,15 +14818,17 @@ function paypalDonateUrl(amountFcfa){
 }
 function donationHtml(prefix){
   var amt = donateAmount();
-  var html = "<h3>"+t("donateTitle")+"</h3><p>"+t("donateText")+"</p>"+
+  var html = "<h3>"+t("donateTitle")+"</h3><p><b>"+t("donateIntro")+"</b></p><p>"+t("donateIntroText")+"</p><p>"+t("donateText")+"</p>"+
     '<p style="font-weight:800;margin:14px 0 0">'+t("donateChoose")+"</p>"+
     '<div class="donate-amounts" role="group" aria-label="'+esc(t("donateChoose"))+'">'+
-      [500, 1000].map(function(a){
-        return '<button type="button" data-donate-amount="'+a+'" aria-pressed="'+(!state.donateCustom && amt === a)+'">'+fmtFCFA(a)+"</button>";
+      [[500,"donateAmt500"],[1000,"donateAmt1000"],[2500,"donateAmt2500"],[5000,"donateAmt5000"]].map(function(pair){
+        var a = pair[0];
+        return '<button type="button" data-donate-amount="'+a+'" aria-pressed="'+(!state.donateCustom && amt === a)+'">'+fmtFCFA(a)+"<small>"+t(pair[1])+"</small></button>";
       }).join("")+
     "</div>"+
     '<div class="donate-custom"><label for="'+prefix+'DonateCustom" style="font-weight:800">'+t("donateCustom")+"</label>"+
-    '<input id="'+prefix+'DonateCustom" type="number" inputmode="numeric" min="1" step="1" placeholder="'+esc(t("donateCustomPh"))+'" value="'+esc(state.donateCustom || "")+'"><span style="font-weight:800">FCFA</span></div>';
+    '<input id="'+prefix+'DonateCustom" type="number" inputmode="numeric" min="1" step="1" placeholder="'+esc(t("donateCustomPh"))+'" value="'+esc(state.donateCustom || "")+'"><span style="font-weight:800">FCFA</span></div>'+
+    '<p class="donate-note">'+t("donateOneTime")+"</p>";
   if(!donationConfigured()){
     html += '<div class="donate-soon" role="status">'+t("donateSoon")+"</div>"+
       '<button type="button" class="btn btn-primary" disabled aria-disabled="true">'+t("donateBtnSoon")+"</button>";
@@ -14804,7 +14854,10 @@ function donationHtml(prefix){
     html += "</div>"+
       '<p class="donate-note"><b>'+t("donateNeverPin")+"</b></p>";
   }
-  html += '<p class="donate-note">'+t("donateLegal")+"</p>";
+  html += '<div class="donate-transparency"><h4>'+t("donateTransparencyTitle")+"</h4><ul>"+
+    [1,2,3,4,5,6].map(function(i){ return "<li>"+t("donateUse"+i)+"</li>"; }).join("")+
+    "</ul></div>"+
+    '<p class="donate-note">'+t("donateLegal")+"</p>";
   return html;
 }
 function bindDonate(prefix){
