@@ -593,6 +593,15 @@ footer.app-foot{max-width:1180px;margin:0 auto;padding:0 18px 110px;color:var(--
 .plainte-next{background:var(--soft2);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:20px}
 .plainte-next h3{margin:0 0 4px;font-size:17px;display:flex;gap:9px;align-items:center}
 .plainte-next .steps li{font-size:14.5px}
+.pl-cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.pl-cat{text-align:left;border:1.5px solid var(--line);background:var(--soft2);border-radius:14px;padding:13px;cursor:pointer;color:inherit;font:inherit}
+.pl-cat b{display:block;font-size:15px;margin-bottom:4px}.pl-cat span{font-size:13px;line-height:1.45;color:var(--muted)}
+.pl-cat[aria-pressed="true"]{border-color:var(--red);background:var(--red-bg)}
+.pl-safety{background:#FDECEC;border:1.5px solid #F0A8A0;border-radius:16px;padding:16px;margin:0 0 18px;line-height:1.6}
+.pl-safety h3{margin:0 0 8px}.pl-legal{background:var(--soft2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;line-height:1.6;font-size:14.5px;margin:0 0 18px}
+.pl-q{border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}.pl-q p{margin:0 0 10px;font-weight:700;line-height:1.5}
+.pl-yn{display:flex;gap:8px;flex-wrap:wrap}.pl-yn button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font:inherit;font-weight:800;cursor:pointer}
+.pl-yn button[aria-pressed="true"]{background:var(--blue-dark);color:#fff;border-color:var(--blue-dark)}
 @media (max-width:900px){
   .bottomnav{grid-template-columns:repeat(5,1fr)}
   .bottomnav button{font-size:11px;padding:7px 2px;min-height:56px}
@@ -3862,15 +3871,143 @@ Object.assign(I18N.wo, {
   donateFreePill:"Amul fay · amul dig"
 });
 
+
+/* ---- Legal plainte Phase 1 structure (articles hidden pending review) ---- */
+Object.assign(I18N.fr,{
+ plCatTitle:"Que s’est-il passé ?", plCatSub:"Choisissez la situation la plus proche. Vous pouvez changer ensuite. Écrivez seulement ce que vous savez ; « je ne sais pas » est une réponse valable.",
+ plLegalDisclaimer:"<b>Information juridique générale, pas un conseil d’avocat.</b> Sama Preuve vous aide à organiser les faits. Seuls la police, la gendarmerie, le procureur et le juge décident de la qualification des faits. Une plainte ne garantit ni arrestation, ni poursuite, ni indemnisation.",
+ plArticlesHidden:"<b>Articles de loi :</b> ils apparaîtront ici après revue par un avocat/juriste sénégalais. Pour l’instant, aucun article n’est présenté comme applicable à votre situation : la qualification appartient à la police, à la gendarmerie et au procureur.",
+ plSafetyTitle:"Votre sécurité d’abord", plSafetyText:"Si vous êtes en danger immédiat, éloignez-vous si vous le pouvez et appelez : <b>Police 17</b> · <b>Gendarmerie 800 00 20 20</b> · <b>Pompiers 18</b> · <b>SAMU 1515</b>. Vous décidez si et quand porter plainte ; ce brouillon peut rester sur ce téléphone.",
+ plMedical:"<b>Soins et preuves :</b> allez dès que possible dans une structure de santé et demandez un <b>certificat médical</b>. Si c’est possible et sûr, gardez les vêtements dans un sac en papier et conservez messages, captures et journal d’appels. Si vous vous êtes déjà lavé(e) ou changé(e), ce n’est pas votre faute : les soins et la plainte restent possibles.",
+ plQuickExit:"Quitter vite cet écran", plDiscreet:"Mode discret (titre neutre, pas de partage WhatsApp)", plDiscreetTitle:"Mes notes",
+ plPinNote:"Ce brouillon reste sur ce téléphone, sans envoi ni analyse du contenu. Gardez vos preuves dans Documents, protégés par votre code PIN si vous en avez défini un.",
+ plQuestions:"Questions pour organiser les faits", plQuestionsSub:"Répondez seulement si vous savez. Ces réponses aident à raconter les faits ; elles ne décident pas de la qualification juridique.",
+ plYes:"Oui", plNo:"Non", plUnknown:"Je ne sais pas",
+ plPlace:"Lieu des faits", plPlacePh:"Ex. quartier, ville, en ligne…",
+ plHarm:"Préjudice subi", plHarmPh:"Ex. argent perdu, blessure, peur, objet pris…",
+ plWitnesses:"Témoins (facultatif)", plWitnessesPh:"Noms ou contacts seulement si vous êtes à l’aise",
+ plPrior:"Démarches déjà faites (facultatif)", plPriorPh:"Ex. appel à l’opérateur, visite au commissariat, certificat médical…",
+ plWhereTitle:"Où déposer ?", plWhereText:"En personne, avec votre pièce d’identité : commissariat de police ou brigade de gendarmerie, ou directement auprès du Procureur de la République. Gardez une copie complète, demandez un récépissé ou un numéro de plainte, et notez la date, le lieu et le nom de l’agent si on vous le donne.",
+ plWhereConsumer:"Pour un litige d’achat/garantie, commencez par le vendeur avec votre reçu et la garantie. Si le vendeur refuse, gardez les preuves écrites ; une plainte pénale n’est pas automatique pour un simple désaccord ou une dette.",
+ evMedical:"Certificat médical", evPhotos:"Photos des blessures / dégâts / objets"
+});
+Object.assign(I18N.en,{
+ plCatTitle:"What happened?", plCatSub:"Choose the closest situation. You can change it later. Write only what you know; “I don’t know” is a valid answer.",
+ plLegalDisclaimer:"<b>General legal information, not a lawyer’s advice.</b> Sama Preuve helps you organise the facts. Only the police, gendarmerie, prosecutor and judge decide how facts are legally qualified. A complaint guarantees neither arrest, prosecution nor compensation.",
+ plArticlesHidden:"<b>Legal articles:</b> they will appear here after review by a Senegalese lawyer/jurist. For now, no article is presented as applicable to your situation: qualification belongs to the police, gendarmerie and prosecutor.",
+ plSafetyTitle:"Your safety first", plSafetyText:"If you are in immediate danger, move away if you can and call: <b>Police 17</b> · <b>Gendarmerie 800 00 20 20</b> · <b>Fire brigade 18</b> · <b>SAMU 1515</b>. You decide whether and when to file; this draft can stay on this phone.",
+ plMedical:"<b>Care and evidence:</b> go to a health facility as soon as possible and ask for a <b>medical certificate</b>. If possible and safe, keep clothes in a paper bag and keep messages, screenshots and call logs. If you already washed or changed, it is not your fault: care and a complaint remain possible.",
+ plQuickExit:"Leave this screen quickly", plDiscreet:"Discreet mode (neutral title, no WhatsApp sharing)", plDiscreetTitle:"My notes",
+ plPinNote:"This draft stays on this phone, with no sending and no content analytics. Keep evidence in Documents, protected by your PIN if you set one.",
+ plQuestions:"Questions to organise the facts", plQuestionsSub:"Answer only if you know. These answers help tell the facts; they do not decide the legal qualification.",
+ plYes:"Yes", plNo:"No", plUnknown:"I don’t know",
+ plPlace:"Place of the facts", plPlacePh:"E.g. neighbourhood, town, online…",
+ plHarm:"Harm suffered", plHarmPh:"E.g. money lost, injury, fear, item taken…",
+ plWitnesses:"Witnesses (optional)", plWitnessesPh:"Names or contacts only if you are comfortable",
+ plPrior:"Steps already taken (optional)", plPriorPh:"E.g. called operator, visited police, medical certificate…",
+ plWhereTitle:"Where to file?", plWhereText:"In person, with your ID: police station or gendarmerie brigade, or directly to the Public Prosecutor. Keep a full copy, ask for a receipt or complaint number, and note the date, place and officer’s name if given.",
+ plWhereConsumer:"For a purchase/warranty dispute, start with the seller with your receipt and warranty. If the seller refuses, keep written proof; a criminal complaint is not automatic for a simple disagreement or debt.",
+ evMedical:"Medical certificate", evPhotos:"Photos of injuries / damage / items"
+});
+Object.assign(I18N.wo,{
+ plCatTitle:"Lan mooy am ?", plCatSub:"Tànnal situation bi gën a jege. Man nga soppi ginnaaw. Bindal li nga xam rekk ; « xamu ma » réponse bu baax la.",
+ plLegalDisclaimer:"<b>Xam-xam bu ñépp ci yoon wi, du ndigalum avocat.</b> Sama Preuve day la dimbali teg faits yi ci ordre. Police, gendarmerie, procureur ak juge rekk ñoo man a wax qualification bu faits yi. Plainte du garanti arrestation, poursuite walla indemnisation.",
+ plArticlesHidden:"<b>Articles yu yoon wi :</b> dinañu feeñ fii ginnaaw revue avocat/juriste bu Senegaal. Léegi, amul article bu ñu won ne mooy applicable ci sa situation : qualification police, gendarmerie ak procureur la.",
+ plSafetyTitle:"Sa sécurité bu njëkk", plSafetyText:"Su nga nekk ci danger léegi, génnal su man nga te woo : <b>Police 17</b> · <b>Gendarmerie 800 00 20 20</b> · <b>Pompiers 18</b> · <b>SAMU 1515</b>. Yaw nga tànn su nga dépose plainte ak kañ ; brouillon bii man na des ci telefòn bii.",
+ plMedical:"<b>Soins ak preuve yi :</b> demal léegi ci structure santé te laaj <b>certificat médical</b>. Su man na te am na sécurité, aaral yéré yi ci sac papier te aaral messages, captures ak journal appels. Su nga sangu walla soppi yéré ba noppi, du sa faute : soins ak plainte man nañu am ba léegi.",
+ plQuickExit:"Génn léegi ci écran bii", plDiscreet:"Mode discret (titre neutre, amul partage WhatsApp)", plDiscreetTitle:"Sama notes",
+ plPinNote:"Brouillon bii ci telefòn bii la des, amul envoi, amul analyse contenu. Aaral sa preuve yi ci Kayit yi, code PIN bi aar na leen su nga am ko.",
+ plQuestions:"Laaj ngir teg faits yi ci ordre", plQuestionsSub:"Tontul su nga xam rekk. Tontu yii day dimbali nettali faits yi ; duñu tànn qualification juridique bi.",
+ plYes:"Waaw", plNo:"Déedéet", plUnknown:"Xamu ma",
+ plPlace:"Barab faits yi", plPlacePh:"Ex. quartier, dëkk, ci internet…",
+ plHarm:"Préjudice bi", plHarmPh:"Ex. xaalis bu ñàkk, blessure, ragal, objet bu ñu jël…",
+ plWitnesses:"Témoins (facultatif)", plWitnessesPh:"Tur walla contacts su nga am nañu laata rekk",
+ plPrior:"Démarches yu nga def ba noppi (facultatif)", plPriorPh:"Ex. woo opérateur, dem commissariat, certificat médical…",
+ plWhereTitle:"Fan lañu dépose ?", plWhereText:"Sa bopp, ak sa pièce d’identité : commissariat police walla brigade gendarmerie, walla directement Procureur de la République. Aaral copie bu mat, laaj récépissé walla numéro plainte, te bind bés bi, barab bi ak turu agent bi su ñu jox na la ko.",
+ plWhereConsumer:"Ngir litige achat/garantie, tambalil ak vendeur bi ak sa reçu ak garantie. Su vendeur bi bañ, aaral preuve yu bind ; plainte pénale du automatique ngir désaccord bu ndaw walla bor.",
+ evMedical:"Certificat médical", evPhotos:"Nataal blessure / dégâts / objet yi"
+});
+/* Versioned legal database. ALL records are pending_review and
+   verified:false — the UI must never render an article until a
+   Senegalese lawyer/jurist sets status:"verified" with verified_date
+   and verifier. Candidate data lives here only for the review pack. */
+var LEGAL_SN_DB = {
+  version:"legal-sn 0.1.0-draft", published_date:null,
+  next_review_due:null, changelog:["0.1.0-draft: structure only, no article verified"],
+  articles:[
+    {id:"sn-cp-escroquerie",code:"Code pénal",article:"379",title_fr:"Escroquerie",summary_fr:"",summary_en:"",summary_wo:"",full_text_url:"",source:"candidate — verify current text incl. loi 2016-29",law_date:null,verified_date:null,verifier:null,status:"pending_review",verified:false,categories:["escroquerie"]},
+    {id:"sn-cp-abus-confiance",code:"Code pénal",article:"383/384",title_fr:"Abus de confiance",summary_fr:"",summary_en:"",summary_wo:"",full_text_url:"",source:"candidate — sources conflict 383 vs 384, lawyer must resolve",law_date:null,verified_date:null,verifier:null,status:"pending_review",verified:false,categories:["abus-confiance"]},
+    {id:"sn-cp-vol",code:"Code pénal",article:"364-372",title_fr:"Vol",summary_fr:"",summary_en:"",summary_wo:"",full_text_url:"",source:"candidate — verify range/aggravations",law_date:null,verified_date:null,verifier:null,status:"pending_review",verified:false,categories:["vol"]},
+    {id:"sn-cp-menaces",code:"Code pénal",article:"290-293",title_fr:"Menaces",summary_fr:"",summary_en:"",summary_wo:"",full_text_url:"",source:"candidate — verify by form/condition",law_date:null,verified_date:null,verifier:null,status:"pending_review",verified:false,categories:["menaces"]},
+    {id:"sn-cp-coups",code:"Code pénal",article:"294-298",title_fr:"Coups et blessures volontaires",summary_fr:"",summary_en:"",summary_wo:"",full_text_url:"",source:"candidate — verify incapacity/aggravations",law_date:null,verified_date:null,verifier:null,status:"pending_review",verified:false,categories:["coups"]},
+    {id:"sn-cp-viol",code:"Code pénal",article:"320/320 bis/319 bis",title_fr:"Viol / agression sexuelle",summary_fr:"",summary_en:"",summary_wo:"",full_text_url:"",source:"candidate — Loi 2020-05, JO 13 Jan 2020; verify definitions/aggravations",law_date:"2020-01-10",verified_date:null,verifier:null,status:"pending_review",verified:false,categories:["viol"]}
+  ]
+};
+function legalArticlesFor(cat){
+  return LEGAL_SN_DB.articles.filter(function(a){
+    return a.status === "verified" && a.verified === true &&
+      a.categories.indexOf(cat) !== -1;
+  });
+}
+var PLAINTE_CATEGORIES = [
+ {id:"escroquerie",violence:false,label:{fr:"Escroquerie / arnaque",en:"Fraud / scam",wo:"Escroquerie / arnaque"},
+  desc:{fr:"Argent ou bien obtenu par mensonges ou faux documents.",en:"Money or goods obtained by lies or false documents.",wo:"Xaalis walla bien bu ñu jël ak fen walla faux documents."},
+  questions:[
+   {id:"falseIdentity",q:{fr:"La personne a-t-elle utilisé un faux nom, une fausse qualité ou de faux documents ?",en:"Did the person use a false name, false role or false documents?",wo:"Ku bi jëfandikoo na faux tur, fausse qualité walla faux documents ?"}},
+   {id:"handedOver",q:{fr:"Avez-vous remis de l’argent ou un bien à cause de ces mensonges ?",en:"Did you hand over money or goods because of those lies?",wo:"Jox nga xaalis walla bien ndax fen yooyu ?"}},
+   {id:"proofPayment",q:{fr:"Avez-vous une preuve du paiement ou des échanges ?",en:"Do you have proof of payment or of the exchanges?",wo:"Am nga preuve paiement bi walla échanges yi ?"}}]},
+ {id:"abus-confiance",violence:false,label:{fr:"Abus de confiance",en:"Breach of trust",wo:"Abus de confiance"},
+  desc:{fr:"Bien ou argent confié, non rendu ou détourné.",en:"Property or money entrusted, not returned or misused.",wo:"Bien walla xaalis bu ñu la wóolu, delluwuñu ko walla détourné nañu ko."},
+  questions:[
+   {id:"entrusted",q:{fr:"Aviez-vous confié l’argent ou le bien à cette personne ?",en:"Had you entrusted the money or property to this person?",wo:"Wóolu nga ku bi xaalis bi walla bien bi ?"}},
+   {id:"askedBack",q:{fr:"Avez-vous demandé sa restitution, si possible par écrit ?",en:"Did you ask for it back, in writing if possible?",wo:"Laaj nga ñu dellu la ko, ci bind su man na ?"}},
+   {id:"refused",q:{fr:"La personne refuse-t-elle ou évite-t-elle de rendre ?",en:"Does the person refuse or avoid returning it?",wo:"Ku bi bañ na walla dafa daw dellu ko ?"}}]},
+ {id:"vol",violence:false,label:{fr:"Vol",en:"Theft",wo:"Sàcc"},
+  desc:{fr:"Objet, argent ou téléphone pris sans accord.",en:"Item, money or phone taken without agreement.",wo:"Objet, xaalis walla telefòn bu ñu jël te amul accord."},
+  questions:[
+   {id:"taken",q:{fr:"L’objet a-t-il été pris sans votre accord ?",en:"Was the item taken without your agreement?",wo:"Jël nañu objet bi te amul sa accord ?"}},
+   {id:"breakIn",q:{fr:"Y a-t-il eu effraction, menace ou violence ?",en:"Was there break-in, threat or violence?",wo:"Am na effraction, menace walla violence ?"}},
+   {id:"serial",q:{fr:"Connaissez-vous un numéro de série, IMEI ou une facture ?",en:"Do you know a serial number, IMEI or have an invoice?",wo:"Xam nga numéro série, IMEI walla am nga facture ?"}}]},
+ {id:"consumer",violence:false,label:{fr:"Achat / garantie",en:"Purchase / warranty",wo:"Achat / garantie"},
+  desc:{fr:"Produit défectueux, garantie refusée, vendeur injoignable.",en:"Defective product, warranty refused, seller unreachable.",wo:"Produit bu baaxul, garantie bu ñu bañ, vendeur bu ñu manul jot."},
+  questions:[
+   {id:"receipt",q:{fr:"Avez-vous un reçu ou une preuve d’achat ?",en:"Do you have a receipt or proof of purchase?",wo:"Am nga reçu walla preuve achat ?"}},
+   {id:"warranty",q:{fr:"Une garantie avait-elle été promise ou écrite ?",en:"Was a warranty promised or written?",wo:"Garantie am na bu ñu dig walla bind ?"}},
+   {id:"sellerAsked",q:{fr:"Avez-vous déjà demandé réparation, échange ou remboursement au vendeur ?",en:"Have you already asked the seller for repair, exchange or refund?",wo:"Laaj nga vendeur bi réparation, échange walla remboursement ba noppi ?"}}]},
+ {id:"menaces",violence:true,label:{fr:"Menaces",en:"Threats",wo:"Menaces"},
+  desc:{fr:"Menace de violence, de mort ou de dommage.",en:"Threat of violence, death or damage.",wo:"Menace violence, dee walla dommage."},
+  questions:[
+   {id:"written",q:{fr:"La menace est-elle écrite (message, lettre) ?",en:"Is the threat written (message, letter)?",wo:"Menace bi bind nañu ko (message, bataaxal) ?"}},
+   {id:"condition",q:{fr:"La menace exigeait-elle de l’argent ou une action ?",en:"Did the threat demand money or an action?",wo:"Menace bi laaj na xaalis walla action ?"}},
+   {id:"repeated",q:{fr:"Les menaces se répètent-elles ?",en:"Are the threats repeated?",wo:"Menaces yi ñu ngi dellu ?"}}]},
+ {id:"coups",violence:true,label:{fr:"Coups et blessures",en:"Assault / injuries",wo:"Coups ak blessures"},
+  desc:{fr:"Violence physique, blessures, agression.",en:"Physical violence, injuries, assault.",wo:"Violence ci yaram, blessures, agression."},
+  questions:[
+   {id:"medical",q:{fr:"Avez-vous vu un médecin ou obtenu un certificat médical ?",en:"Have you seen a doctor or obtained a medical certificate?",wo:"Gis nga médecin walla am nga certificat médical ?"}},
+   {id:"weapon",q:{fr:"Une arme ou un objet a-t-il été utilisé ?",en:"Was a weapon or object used?",wo:"Jëfandikoo nañu arme walla objet ?"}},
+   {id:"knownPerson",q:{fr:"Connaissez-vous la personne ?",en:"Do you know the person?",wo:"Xam nga ku bi ?"}}]},
+ {id:"viol",violence:true,label:{fr:"Viol / agression sexuelle",en:"Rape / sexual assault",wo:"Viol / agression sexuelle"},
+  desc:{fr:"Acte sexuel sans consentement. Votre sécurité d’abord.",en:"Sexual act without consent. Your safety first.",wo:"Acte sexuel te amul consentement. Sa sécurité bu njëkk."},
+  questions:[
+   {id:"medicalCare",q:{fr:"Avez-vous pu recevoir des soins médicaux ?",en:"Have you been able to receive medical care?",wo:"Man nga am soins médicaux ?"}},
+   {id:"evidenceKept",q:{fr:"Avez-vous gardé vêtements, messages ou autres preuves ?",en:"Have you kept clothes, messages or other evidence?",wo:"Aar nga yéré, messages walla yeneen preuve ?"}},
+   {id:"trustedAdult",q:{fr:"Une personne de confiance est-elle au courant et peut-elle vous accompagner ?",en:"Does a trusted person know and can they accompany you?",wo:"Ku nga wóolu xam na te man na la ànd ?"}}]}
+];
+function plainteCategory(id){
+  return PLAINTE_CATEGORIES.filter(function(c){ return c.id === id; })[0] || PLAINTE_CATEGORIES[0];
+}
+
 /* ---------------- State ---------------- */
 /* "Préparer ma plainte" draft. Kept on this phone only; the identity
    document number is deliberately never persisted (see save()). */
 function defaultPlainte(){
   return {name:"", birthDate:"", birthPlace:"", profession:"", address:"",
     city:"", phone:"", idType:"", idNumber:"",
+    category:"escroquerie", answers:{}, discreet:false,
+    place:"", harm:"", witnesses:"", priorReport:"",
     scamType:"faux-agent", factDate:"", suspectNumber:"", suspectName:"",
     operator:"", amount:"", txnRefs:"", story:"",
-    evidence:{screenshots:false, receipts:false, callLog:false,
+    evidence:{screenshots:false, receipts:false, callLog:false, medical:false, photos:false,
       idCopy:false, operatorRef:false, other:false},
     otherEvidence:"", recipient:"dsc", recipientCity:"",
     proofCode:"", proofDate:"", proofHash:"", proofCanon:""};
@@ -3971,6 +4108,15 @@ function load(){
           if(["", "wave", "orange", "free", "banque", "autre"].indexOf(pl.operator) === -1) pl.operator = "";
           if(["procureur", "dsc", "commissariat"].indexOf(pl.recipient) === -1) pl.recipient = "dsc";
           if(!SCAMS.some(function(s){ return s.id === pl.scamType; })) pl.scamType = "faux-agent";
+          if(!PLAINTE_CATEGORIES.some(function(c){ return c.id === pl.category; })) pl.category = "escroquerie";
+          pl.discreet = !!(dp && dp.discreet);
+          pl.answers = {};
+          if(dp.answers && typeof dp.answers === "object"){
+            Object.keys(dp.answers).slice(0, 40).forEach(function(k){
+              if(["yes","no","unknown"].indexOf(dp.answers[k]) !== -1)
+                pl.answers[String(k).slice(0,60)] = dp.answers[k];
+            });
+          }
           if(!/^SP-\d{4}-[A-Z0-9]{6}$/.test(pl.proofCode)) { pl.proofCode = ""; pl.proofHash = ""; pl.proofCanon = ""; }
           if(!/^\d{4}-\d{2}-\d{2}$/.test(pl.proofDate)) pl.proofDate = "";
           state.plainte = pl;
@@ -5932,7 +6078,7 @@ function plainteProofMeta(){
   var scam = scamById(p.scamType);
   return {type:"plainte", date:p.proofDate, a:p.name,
     b:p.suspectName.trim() || p.suspectNumber, amount:p.amount,
-    ref:[scam ? scam.title.fr : p.scamType, p.factDate.trim(),
+    ref:[plainteCategory(p.category).label.fr, p.factDate.trim(),
       plainteOperatorFr(p), p.txnRefs.trim()].filter(Boolean).join(" · ")};
 }
 function ctProofMeta(type, d, record){
@@ -9533,6 +9679,8 @@ function plainteEvidenceFr(p){
   if(p.evidence.idCopy) items.push("Copie de ma pièce d’identité");
   if(p.evidence.operatorRef) items.push("Référence de ma réclamation auprès de l’opérateur" +
     (plainteOperatorFr(p) ? " (" + plainteOperatorFr(p) + ")" : ""));
+  if(p.evidence.medical) items.push("Certificat médical");
+  if(p.evidence.photos) items.push("Photos des blessures / dégâts / objets concernés");
   if(p.evidence.other) items.push(p.otherEvidence.trim() || "Autres pièces justificatives");
   return items;
 }
@@ -9572,22 +9720,33 @@ function plainteLetter(){
   lines.push("À l’attention de :");
   rec.lines.forEach(function(l){ lines.push(l); });
   lines.push("");
-  lines.push("Objet : Plainte pour escroquerie " +
-    (suspect ? "contre le titulaire du numéro " + suspect : "contre X"));
+  var cat = plainteCategory(p.category);
+  lines.push("Objet : Plainte — " + cat.label.fr +
+    (suspect ? " — contre le titulaire du numéro " + suspect :
+      (p.suspectName.trim() ? " — contre " + p.suspectName.trim() : " — contre X")));
   lines.push("");
   lines.push(rec.salutation + ",");
   lines.push("");
   lines.push("J’ai l’honneur de porter plainte " +
     (suspect ? "contre le titulaire du numéro " + suspect +
-      ", dont j’ignore l’identité réelle" : "contre X") +
-    ", pour des faits d’escroquerie dont j’ai été victime" +
-    (scam ? " (" + scam.title.fr.toLowerCase() + ")" : "") + ".");
+      ", dont j’ignore l’identité réelle" :
+      (p.suspectName.trim() ? "contre " + p.suspectName.trim() : "contre X")) +
+    ", pour les faits suivants (" + cat.label.fr.toLowerCase() + ")" +
+    (p.category === "escroquerie" && scam ? " : " + scam.title.fr.toLowerCase() : "") + ".");
   lines.push("");
   lines.push("LES FAITS");
   lines.push(p.story.trim() || "[Racontez ici ce qui s’est passé, dans l’ordre : premier contact, ce qu’on vous a dit, ce que vous avez fait, quand vous avez compris.]");
   lines.push("");
   var details = [];
-  if(scam) details.push("- Type d’arnaque : " + scam.title.fr);
+  if(p.category === "escroquerie" && scam) details.push("- Type d’arnaque : " + scam.title.fr);
+  if(p.place.trim()) details.push("- Lieu des faits : " + p.place.trim());
+  cat.questions.forEach(function(q){
+    var a = p.answers && p.answers[q.id];
+    if(a) details.push("- " + q.q.fr + " " +
+      ({yes:"Oui", no:"Non", unknown:"Je ne sais pas"}[a] || a));
+  });
+  if(p.witnesses.trim()) details.push("- Témoins : " + p.witnesses.trim());
+  if(p.priorReport.trim()) details.push("- Démarches déjà faites : " + p.priorReport.trim());
   if(p.factDate.trim()) details.push("- Date et heure des faits : " + p.factDate.trim());
   if(suspect) details.push("- Numéro / compte suspect : " + suspect);
   if(p.suspectName.trim()) details.push("- Nom affiché ou présenté par le suspect : " + p.suspectName.trim());
@@ -9600,10 +9759,23 @@ function plainteLetter(){
     lines.push("");
   }
   lines.push("LE PRÉJUDICE");
+  if(p.harm.trim()) lines.push(p.harm.trim());
   lines.push(amount
     ? "Je subis un préjudice financier de " + amount +
       ", somme que je demande à récupérer si elle peut être retrouvée, ainsi qu’un préjudice moral."
-    : "Je subis un préjudice financier et moral du fait de ces agissements.");
+    : "Je subis un préjudice du fait de ces faits, dont je demande réparation selon les voies prévues par la loi.");
+  lines.push("");
+  lines.push("QUALIFICATION JURIDIQUE");
+  var verifiedArts = legalArticlesFor(p.category);
+  if(verifiedArts.length){
+    verifiedArts.forEach(function(a){
+      lines.push("- Article " + a.article + " (" + a.code + ") — " + a.title_fr +
+        " : piste à vérifier par les autorités.");
+    });
+    lines.push("Informations juridiques version " + LEGAL_SN_DB.version + ".");
+  } else {
+    lines.push("Je laisse aux autorités compétentes (police, gendarmerie, procureur) le soin de qualifier juridiquement ces faits. Aucun article de loi n’est invoqué dans cette lettre préparée avec l’aide de Sama Preuve, en attendant une revue juridique.");
+  }
   lines.push("");
   var evidence = plainteEvidenceFr(p);
   lines.push("PIÈCES JOINTES");
@@ -9625,7 +9797,7 @@ function plainteLetter(){
   lines.push("");
   lines.push(p.name.trim() || "[Votre nom complet]");
   lines.push("");
-  lines.push("— Lettre préparée avec Sama Preuve (samapreuve.com), à relire, signer et déposer en personne avec une pièce d’identité.");
+  lines.push("— Lettre préparée avec Sama Preuve (samapreuve.com), à relire, signer et déposer en personne avec une pièce d’identité. Information générale, pas un conseil d’avocat.");
   if(p.proofCode) lines.push("Preuve QR : " + p.proofCode +
     " — scannez le QR du PDF pour vérifier les données originales sur samapreuve.com.");
   return lines.join("\n");
@@ -9634,8 +9806,8 @@ function plainteSummaryText(){
   var p = state.plainte;
   ensureProofCode(p);
   var scam = scamById(p.scamType);
-  var lines = ["PLAINTE POUR ESCROQUERIE (préparée avec Sama Preuve)", ""];
-  if(scam) lines.push("Type d’arnaque : " + scam.title.fr);
+  var lines = ["PLAINTE — " + plainteCategory(p.category).label.fr.toUpperCase() + " (préparée avec Sama Preuve)", ""];
+  if(p.category === "escroquerie" && scam) lines.push("Type d’arnaque : " + scam.title.fr);
   if(p.suspectNumber.trim()) lines.push("Numéro suspect : " + p.suspectNumber.trim());
   if(p.factDate.trim()) lines.push("Date et heure : " + p.factDate.trim());
   if(fmtAmountPlain(p.amount)) lines.push("Montant perdu : " + fmtAmountPlain(p.amount));
@@ -9663,13 +9835,48 @@ function plainteSectionHtml(){
         plAddress:"address",plCity:"city",plPhone:"phone",plIdNumber:"idNumber",
         plFactDate:"factDate",plSuspectNumber:"suspectNumber",
         plSuspectName:"suspectName",plAmount:"amount",plTxnRefs:"txnRefs",
-        plOtherEvidence:"otherEvidence",plRecCity:"recipientCity"}[id]])+
+        plOtherEvidence:"otherEvidence",plRecCity:"recipientCity",plPlace:"place",plHarm:"harm",plWitnesses:"witnesses",plPrior:"priorReport"}[id]])+
       '"'+(phKey ? ' placeholder="'+esc(t(phKey))+'"' : "")+" "+(extra || "")+">");
   }
-  var html = '<section class="card yob-section" id="aa-plainte"><h2>'+ic("file",20)+" "+t("plainteTitle")+"</h2>"+
+  var cat = plainteCategory(p.category);
+  var html = '<section class="card yob-section" id="aa-plainte"><h2>'+ic("file",20)+" "+
+    (p.discreet ? t("plDiscreetTitle") : t("plainteTitle"))+"</h2>"+
     '<p class="sub">'+t("plainteSub")+"</p>"+
     '<p class="plainte-note">'+t("plainteHonest")+"</p>"+
     '<p class="plainte-price">'+t("plaintePriceNote")+"</p>"+
+    '<div class="pl-legal">'+t("plLegalDisclaimer")+"</div>"+
+    '<h3 class="plainte-h">'+ic("compass",18)+" "+t("plCatTitle")+"</h3>"+
+    '<p class="sub" style="margin-bottom:4px">'+t("plCatSub")+"</p>"+
+    '<div class="pl-cat-grid">'+PLAINTE_CATEGORIES.map(function(c){
+      return '<button type="button" class="pl-cat" data-pl-category="'+c.id+'" aria-pressed="'+
+        (p.category === c.id)+'"><b>'+esc(loc(c.label))+"</b><span>"+esc(loc(c.desc))+"</span></button>";
+    }).join("")+"</div>"+
+    (cat.violence ?
+      '<div class="pl-safety"><h3>'+ic("shield",18)+" "+t("plSafetyTitle")+"</h3>"+
+      "<p>"+t("plSafetyText")+"</p><p>"+t("plMedical")+"</p>"+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">'+
+        '<a class="btn btn-ghost btn-sm" href="tel:17">'+ic("call",15)+" Police 17</a>"+
+        '<a class="btn btn-ghost btn-sm" href="tel:800002020">'+ic("call",15)+" Gendarmerie 800 00 20 20</a>"+
+        '<a class="btn btn-ghost btn-sm" href="tel:18">'+ic("call",15)+" Pompiers 18</a>"+
+        '<a class="btn btn-ghost btn-sm" href="tel:1515">'+ic("call",15)+" SAMU 1515</a>"+
+      "</div></div>" : "")+
+    '<div class="pl-legal">'+t("plArticlesHidden")+
+      "<br><span style=\"color:var(--muted)\">"+esc(LEGAL_SN_DB.version)+"</span></div>"+
+    '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 18px">'+
+      '<label class="check-item'+(p.discreet ? " done" : "")+'" style="margin:0">'+
+        '<input type="checkbox" id="plDiscreet"'+(p.discreet ? " checked" : "")+"><span>"+t("plDiscreet")+"</span></label>"+
+      '<button type="button" class="btn btn-ghost btn-sm" id="plQuickExit">'+ic("eye",15)+" "+t("plQuickExit")+"</button>"+
+    "</div>"+
+    '<p class="hint" style="color:var(--muted);font-size:13px;line-height:1.55;margin:-8px 0 18px">'+t("plPinNote")+"</p>"+
+    '<h3 class="plainte-h">'+ic("eye",18)+" "+t("plQuestions")+"</h3>"+
+    '<p class="sub" style="margin-bottom:4px">'+t("plQuestionsSub")+"</p>"+
+    cat.questions.map(function(q){
+      var a = p.answers && p.answers[q.id];
+      return '<div class="pl-q"><p>'+esc(loc(q.q))+'</p><div class="pl-yn">'+
+        [["yes","plYes"],["no","plNo"],["unknown","plUnknown"]].map(function(o){
+          return '<button type="button" data-pl-answer="'+q.id+":"+o[0]+'" aria-pressed="'+(a === o[0])+'">'+t(o[1])+"</button>";
+        }).join("")+"</div></div>";
+    }).join("")+
 
     '<h3 class="plainte-h">'+ic("idcard",18)+" "+t("plVictim")+"</h3>"+
     '<div class="grid2">'+
@@ -9724,12 +9931,19 @@ function plainteSectionHtml(){
     field("plStory","plStory",
       '<textarea id="plStory" style="min-height:150px" placeholder="'+
       esc(t("plStoryPh"))+'">'+esc(p.story)+"</textarea>", "plStoryHint")+
+    '<div class="grid2">'+
+      text("plPlace","plPlace","plPlacePh")+
+      text("plWitnesses","plWitnesses","plWitnessesPh")+
+    "</div>"+
+    field("plHarm","plHarm",'<textarea id="plHarm" style="min-height:80px" placeholder="'+esc(t("plHarmPh"))+'">'+esc(p.harm)+"</textarea>")+
+    field("plPrior","plPrior",'<textarea id="plPrior" style="min-height:80px" placeholder="'+esc(t("plPriorPh"))+'">'+esc(p.priorReport)+"</textarea>")+
     '<p class="plainte-note" style="margin-top:-4px">'+t("plPinWarn")+"</p>"+
 
     '<h3 class="plainte-h">'+ic("folder",18)+" "+t("plEvidence")+"</h3>"+
     '<p class="sub" style="margin-bottom:4px">'+t("plEvidenceSub")+"</p>"+
     [["screenshots","evScreenshots"],["receipts","evReceipts"],["callLog","evCallLog"],
-     ["idCopy","evIdCopy"],["operatorRef","evOperatorRef"],["other","evOther"]]
+     ["idCopy","evIdCopy"],["operatorRef","evOperatorRef"],["medical","evMedical"],
+     ["photos","evPhotos"],["other","evOther"]]
      .map(function(ev){
        return '<label class="check-item'+(p.evidence[ev[0]] ? " done" : "")+'">'+
          '<input type="checkbox" data-pl-evidence="'+ev[0]+'" aria-label="'+esc(t(ev[1]))+'"'+
@@ -9741,6 +9955,8 @@ function plainteSectionHtml(){
     "</div>"+
     '<p class="hint" style="color:var(--muted);font-size:13px;line-height:1.55;margin:10px 0 0">'+t("plSaveEvidenceNote")+"</p>"+
 
+    '<div class="pl-legal"><b>'+t("plWhereTitle")+"</b><br>"+t("plWhereText")+
+      (p.category === "consumer" ? "<br>"+t("plWhereConsumer") : "")+"</div>"+
     '<h3 class="plainte-h">'+ic("compass",18)+" "+t("plRecipient")+"</h3>"+
     '<div class="grid2">'+
       field("plRecipient","plRecipient", '<select id="plRecipient">'+
@@ -9761,9 +9977,10 @@ function plainteSectionHtml(){
     '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'+
       '<button type="button" class="btn" id="plPdfBtn" style="background:var(--red);color:#fff;box-shadow:0 8px 18px rgba(180,35,24,.28)">'+ic("download")+" "+t("plPdfBtn")+"</button>"+
       '<button type="button" class="btn btn-ghost" id="plCopyBtn">'+ic("file")+" "+t("plCopyBtn")+"</button>"+
-      '<button type="button" class="btn btn-wa" id="plSharePdfBtn">'+ic("share")+" "+t("plSharePdfBtn")+"</button>"+
-      '<a class="btn btn-ghost" id="plShareBtn" target="_blank" rel="noopener noreferrer" href="'+
-        esc(waLink(null, plainteSummaryText()))+'">'+ic("chat")+" "+t("plShareBtn")+"</a>"+
+      ((p.discreet || cat.violence) ? "" :
+        '<button type="button" class="btn btn-wa" id="plSharePdfBtn">'+ic("share")+" "+t("plSharePdfBtn")+"</button>"+
+        '<a class="btn btn-ghost" id="plShareBtn" target="_blank" rel="noopener noreferrer" href="'+
+          esc(waLink(null, plainteSummaryText()))+'">'+ic("chat")+" "+t("plShareBtn")+"</a>")+
       '<button type="button" class="btn btn-danger" id="plClearBtn">'+ic("trash")+" "+t("plClearBtn")+"</button>"+
     "</div>"+
     '<p class="hint" style="color:#14532D;font-weight:700;font-size:13.5px;line-height:1.55;margin:14px 0 0">'+t("plaintePriceShort")+"</p>"+
@@ -10056,7 +10273,8 @@ function bindAnti(){
     plScamType:"scamType", plFactDate:"factDate", plSuspectNumber:"suspectNumber",
     plSuspectName:"suspectName", plOperator:"operator", plAmount:"amount",
     plTxnRefs:"txnRefs", plStory:"story", plOtherEvidence:"otherEvidence",
-    plRecipient:"recipient", plRecCity:"recipientCity"};
+    plRecipient:"recipient", plRecCity:"recipientCity",
+    plPlace:"place", plHarm:"harm", plWitnesses:"witnesses", plPrior:"priorReport"};
   function refreshPlainte(){
     var prev = document.getElementById("plLetterPreview");
     if(prev) prev.textContent = plainteLetter();
@@ -10084,6 +10302,34 @@ function bindAnti(){
     }
     el.addEventListener("input", onPl);
     el.addEventListener("change", onPl);
+  });
+  document.querySelectorAll("[data-pl-category]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.plainte.category = btn.getAttribute("data-pl-category");
+      save(); state.antiScroll = "aa-plainte"; render();
+    });
+  });
+  document.querySelectorAll("[data-pl-answer]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var parts = btn.getAttribute("data-pl-answer").split(":");
+      if(!state.plainte.answers) state.plainte.answers = {};
+      state.plainte.answers[parts[0]] = parts[1];
+      save(); refreshPlainte();
+      document.querySelectorAll("[data-pl-answer]").forEach(function(b){
+        if(b.getAttribute("data-pl-answer").split(":")[0] === parts[0])
+          b.setAttribute("aria-pressed", String(b === btn));
+      });
+    });
+  });
+  var plDiscreet = document.getElementById("plDiscreet");
+  if(plDiscreet) plDiscreet.addEventListener("change", function(){
+    state.plainte.discreet = plDiscreet.checked;
+    save(); state.antiScroll = "aa-plainte"; render();
+  });
+  var plQuickExit = document.getElementById("plQuickExit");
+  if(plQuickExit) plQuickExit.addEventListener("click", function(){
+    if(typeof lockDocuments === "function") lockDocuments();
+    go("dashboard");
   });
   document.querySelectorAll("[data-pl-evidence]").forEach(function(box){
     box.addEventListener("change", function(){
