@@ -894,7 +894,7 @@ details.ton-details>summary{font-weight:800;color:var(--blue-dark);cursor:pointe
   <section style="max-width:820px;margin:24px auto;padding:0 18px;line-height:1.65">
     <h2>Sama Preuve — vos achats, vos documents, votre tranquillité</h2>
     <p>Activez JavaScript pour utiliser Sama Preuve. Services : reçus et garanties d’achats ; coffre-fort de documents importants chiffrés avec code PIN (acte de naissance, acte de vente, passeport) ; Sama Démarches, guides gratuits pour le passeport, la carte d’identité, le casier judiciaire en ligne, l’acte de naissance, le certificat de nationalité et l’acte de mariage au Sénégal ; Sama Yobbu, livraison par moto à Dakar avec estimation du juste prix et commande WhatsApp ; Anti-Arnaque, vérification de situations suspectes Wave / Orange Money et préparation de plainte ; Sama Contrats (cession, reconnaissance de dette, quittance de loyer, état des lieux) ; Sama Tontine (cotisations, tours, cagnotte) ; Sama Dépenses Diaspora (rapport de dépenses PDF pour la famille à l’étranger) ; Sama Produits, annonces de vente de produits et vêtements avec photos, partage WhatsApp, fiche PDF avec QR et certificat de cession après la vente ; vérification de documents par QR de preuve et empreinte SHA-256. En français, wolof et anglais.</p>
-    <p><b>Sama Preuve est gratuit pour tout le monde, sans abonnement.</b> Toutes les fonctions essentielles — reçus, garanties, documents, anti-arnaque, plainte, contrats, preuve QR, tontine, dépenses diaspora — sont gratuites et illimitées. Le service vit uniquement de dons volontaires : 500 ou 1 000 FCFA, ou le montant de votre choix, sans aucune obligation et sans avantage particulier pour les donateurs. Les moyens de don arrivent bientôt.</p>
+    <p><b>Sama Preuve est gratuit pour tout le monde, sans abonnement.</b> Toutes les fonctions essentielles — reçus, garanties, documents, anti-arnaque, plainte, contrats, preuve QR, tontine, dépenses diaspora — sont gratuites et illimitées. Le service vit uniquement de dons volontaires : 500 ou 1 000 FCFA, ou le montant de votre choix, sans aucune obligation et sans avantage particulier pour les donateurs. Les dons volontaires sont ouverts via PayPal (montant converti en euros, minimum PayPal 1,00 €) ; Wave et Orange Money arriveront plus tard.</p>
   </section>
 </noscript>
 
@@ -912,11 +912,14 @@ var STORE_KEY = "samaPreuve.v1";
    everyone. Donations are purely voluntary (500 / 1,000 FCFA
    or any custom amount) and give no extra feature.
 
-   TO ACTIVATE LATER, fill ONE OR MORE fields below, e.g.:
-     paypalUrl: "https://www.paypal.me/YourName"
-       (amount is appended only if paypalCurrency is set, e.g.
-        "EUR"; otherwise the donor chooses on PayPal. A URL
-        containing {amount} gets the chosen FCFA amount.)
+   PayPal activated 21 Dec 2026 with Aliou's PayPal.Me link.
+   Donation choices stay in FCFA; the PayPal amount is converted
+   FCFA -> EUR at the fixed peg 1 EUR = 655.957 FCFA, rounded
+   to 2 decimals, with a clearly labelled 1.00 EUR PayPal
+   minimum (500 FCFA = 0.76 EUR is below it, so PayPal shows
+   1.00 EUR). NEVER append the FCFA amount as EUR.
+   Wave / Orange Money fields stay empty until Aliou has those
+   accounts; fill them later to show number + amount + copy.
      waveNumber: "77 000 00 00"        (real Wave number)
      orangeMoneyNumber: "78 000 00 00" (real Orange Money number)
      waveQr / orangeMoneyQr: "wave-qr.png" (merchant QR image
@@ -926,8 +929,8 @@ var STORE_KEY = "samaPreuve.v1";
    NEVER put a PIN, password or secret here.
    ============================================================ */
 var DONATION_CONFIG = {
-  paypalUrl: "",
-  paypalCurrency: "",
+  paypalUrl: "https://www.paypal.me/Aliou743",
+  paypalCurrency: "EUR",
   waveNumber: "",
   orangeMoneyNumber: "",
   waveQr: "",
@@ -3721,10 +3724,10 @@ Object.assign(I18N.fr, {
   donateCustom:"Autre montant",
   donateCustomPh:"Ex. 2000",
   donateSoon:"Les dons arrivent bientôt : les moyens de paiement (PayPal, Wave, Orange Money) sont en préparation. En attendant, tout reste gratuit et illimité pour tout le monde.",
-  donateBtn:"Faire un don de {amount}",
+  donateBtn:"Faire un don de {amount} (≈ {eur} € via PayPal)",
   donateBtnSoon:"Les dons arrivent bientôt",
   donatePaypal:"Donner avec PayPal",
-  donatePaypalNote:"Vous choisirez le montant sur PayPal. Ne partagez jamais votre mot de passe PayPal avec qui que ce soit.",
+  donatePaypalNote:"PayPal ne prend pas les FCFA : le montant est converti en euros au taux fixe 1 € = 655,957 FCFA, avec un minimum PayPal de 1,00 € (500 FCFA ≈ 0,76 €, donc PayPal affichera 1,00 €). Vérifiez le montant en euros sur PayPal avant de confirmer ; des frais PayPal peuvent s’appliquer. Ne partagez jamais votre mot de passe PayPal avec qui que ce soit.",
   donateWave:"Donner avec Wave",
   donateOrange:"Donner avec Orange Money",
   donateSendTo:"Envoyez {amount} à ce numéro, depuis votre application {method} :",
@@ -3757,10 +3760,10 @@ Object.assign(I18N.en, {
   donateCustom:"Other amount",
   donateCustomPh:"E.g. 2000",
   donateSoon:"Donations are opening soon: payment methods (PayPal, Wave, Orange Money) are being prepared. Meanwhile, everything stays free and unlimited for everyone.",
-  donateBtn:"Donate {amount}",
+  donateBtn:"Donate {amount} (≈ €{eur} via PayPal)",
   donateBtnSoon:"Donations opening soon",
   donatePaypal:"Donate with PayPal",
-  donatePaypalNote:"You will choose the amount on PayPal. Never share your PayPal password with anyone.",
+  donatePaypalNote:"PayPal does not take FCFA: the amount is converted to euros at the fixed peg 1 EUR = 655.957 FCFA, with a 1.00 EUR PayPal minimum (500 FCFA ≈ 0.76 EUR, so PayPal will show 1.00 EUR). Check the euro amount on PayPal before confirming; PayPal fees may apply. Never share your PayPal password with anyone.",
   donateWave:"Donate with Wave",
   donateOrange:"Donate with Orange Money",
   donateSendTo:"Send {amount} to this number, from your {method} app:",
@@ -3793,10 +3796,10 @@ Object.assign(I18N.wo, {
   donateCustom:"Yeneen montant",
   donateCustomPh:"Ex. 2000",
   donateSoon:"Don yi ñëw nañu : moyen paiement yi (PayPal, Wave, Orange Money) ñu ngi leen waajal. Ci jamono jii, lépp amul fay, amul dig ngir ñépp.",
-  donateBtn:"Def don {amount}",
+  donateBtn:"Def don {amount} (≈ {eur} € ci PayPal)",
   donateBtnSoon:"Don yi ñëw nañu",
   donatePaypal:"Don ak PayPal",
-  donatePaypalNote:"Dinga tànn montant bi ci PayPal. Bul jox mukk sa mot de passe PayPal kenn.",
+  donatePaypalNote:"PayPal du jël FCFA : montant bi dañu ko soppi ci euro ci taux bu sax 1 € = 655,957 FCFA, ak minimum PayPal 1,00 € (500 FCFA ≈ 0,76 €, kon PayPal dina wone 1,00 €). Seetal montant euro bi ci PayPal laata nga confirmer ; frais PayPal man nañu am. Bul jox mukk sa mot de passe PayPal kenn.",
   donateWave:"Don ak Wave",
   donateOrange:"Don ak Orange Money",
   donateSendTo:"Yónnee {amount} ci nimero bii, ci sa application {method} :",
@@ -14742,12 +14745,26 @@ function donateAmount(){
   if(custom && custom > 0) return custom;
   return state.donateAmount || 1000;
 }
-function paypalDonateUrl(amount){
+/* FCFA -> EUR at the fixed peg 1 EUR = 655.957 FCFA, rounded
+   to 2 decimals, minimum 1.00 EUR for PayPal (clearly labelled
+   in the UI: 500 FCFA converts to 0.76 EUR, below the minimum,
+   so the PayPal amount shown is 1.00 EUR). */
+function fcfaToEur(fcfa){
+  var eur = Math.round((fcfa / 655.957) * 100) / 100;
+  return Math.max(1, eur);
+}
+function fmtEur(eur){
+  var v = eur.toFixed(2);
+  return state.lang === "en" ? v : v.replace(".", ",");
+}
+function paypalDonateUrl(amountFcfa){
   var url = String(DONATION_CONFIG.paypalUrl || "").trim();
   if(!url) return "";
-  if(url.indexOf("{amount}") !== -1) return url.split("{amount}").join(String(amount));
+  var eur = fcfaToEur(amountFcfa).toFixed(2);
+  if(url.indexOf("{amount}") !== -1) return url.split("{amount}").join(eur);
   if(/paypal\.me\//i.test(url) && DONATION_CONFIG.paypalCurrency){
-    return url.replace(/\/+$/, "") + "/" + amount + String(DONATION_CONFIG.paypalCurrency).toUpperCase();
+    return url.replace(/\/+$/, "") + "/" + eur +
+      String(DONATION_CONFIG.paypalCurrency).toUpperCase();
   }
   return url;
 }
@@ -14769,7 +14786,7 @@ function donationHtml(prefix){
     html += '<div class="donate-methods">';
     if(DONATION_CONFIG.paypalUrl){
       html += '<div class="donate-method"><b>'+t("donatePaypal")+"</b>"+
-        '<a class="btn btn-primary" href="'+esc(paypalDonateUrl(amt))+'" target="_blank" rel="noopener noreferrer">'+t("donateBtn",{amount:fmtFCFA(amt)})+"</a>"+
+        '<a class="btn btn-primary" href="'+esc(paypalDonateUrl(amt))+'" target="_blank" rel="noopener noreferrer">'+t("donateBtn",{amount:fmtFCFA(amt), eur:fmtEur(fcfaToEur(amt))})+"</a>"+
         '<p class="donate-note">'+t("donatePaypalNote")+"</p></div>";
     }
     [["Wave", DONATION_CONFIG.waveNumber, DONATION_CONFIG.waveQr, "donateWave"],
